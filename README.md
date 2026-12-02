@@ -9,7 +9,7 @@ cascade layers. See [AGENTS.md](AGENTS.md) for goals, rules and the roadmap.
 | Group | Components |
 | --- | --- |
 | Actions | `Button` (filled, tonal, danger, outlined, text; icons; link form; pending), `IconButton` (standard, tonal; label shown as a tooltip), `ConnectedButtonGroup` (single or multiple), `Chip` (filter, assist, link; `status` for a non-interactive state), `Fab` (extended: icon and label), `Toolbar` (one tab stop, arrow keys between tools) |
-| Fields | `TextField` (prefix, trailing action), `TextArea`, `Select` (listbox, or `native` for the platform picker), `ComboBox` (suggestions, sections, custom values, async), `ColorSwatches`, `Checkbox`, `RadioGroup`, `ChoiceTileGroup` (one-tap single choice as a grid of icon tiles, two or three columns by container width), `Switch`, `Slider` |
+| Fields | `TextField` (prefix, trailing action), `TextArea`, `Select` (listbox, or `native` for the platform picker), `ComboBox` (suggestions, sections, custom values, async), `ColorSwatches`, `Checkbox`, `RadioGroup`, `ChoiceTileGroup` (one-tap single choice as a grid of icon tiles, two or three columns by container width; a tile that reveals more, such as "Other" opening a text field, sets `isExpanded` and `controls`), `Switch`, `Slider` |
 | Text and status | `Link` (`isExternal` for a new-tab link), `Badge` (neutral, success, warning, error), `Icon` (sizes your own glyph; `ui-kit/icons` adds a few Material Symbols paths), `LinearProgress` (determinate, indeterminate) |
 | Containers | `Card` (filled, outlined; optional primary action), `List` and `ListItem`, `Disclosure` |
 | Overlays and feedback | `Dialog` (dialog, alert dialog), `Sheet` (bottom sheet on phones, side sheet on wider windows), `SnackbarHost` and `useSnackbar`, `Menu` |

@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { readFileSync } from 'node:fs';
+import { useState } from 'react';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { ChoiceTileGroup, type ChoiceTileGroupProps } from './ChoiceTileGroup';
@@ -122,6 +123,32 @@ describe('ChoiceTileGroup', () => {
     expect(css).toMatch(/\.kit-choice-tile-group__tiles \{[^}]*grid-template-columns: repeat\(2, minmax\(0, 1fr\)\);[^}]*grid-auto-rows: 1fr/);
     expect(css).toMatch(/@container kit-choice-tile-group \(width >= 30rem\) \{\s*\.kit-choice-tile-group__tiles \{\s*grid-template-columns: repeat\(3, minmax\(0, 1fr\)\)/);
     expect(css).not.toMatch(/clamp\(|cqi|vw/);
+  });
+
+  it('tells assistive tech that a tile shows or hides more content, and only that tile', async () => {
+    const user = userEvent.setup();
+    function Other() {
+      const [value, setValue] = useState<string | null>(null);
+      return (
+        <>
+          <ChoiceTileGroup label="Who can see this?" value={value} onChange={setValue}>
+            <ChoiceTileGroup.Tile id="everyone">Everyone</ChoiceTileGroup.Tile>
+            <ChoiceTileGroup.Tile id="other" isExpanded={value === 'other'} controls="other-answer">
+              Other
+            </ChoiceTileGroup.Tile>
+          </ChoiceTileGroup>
+          <div id="other-answer" hidden={value !== 'other'} />
+        </>
+      );
+    }
+    render(<Other />);
+    expect(tile('Other')).toHaveAttribute('aria-expanded', 'false');
+    expect(tile('Other')).toHaveAttribute('aria-controls', 'other-answer');
+    expect(tile('Everyone')).not.toHaveAttribute('aria-expanded');
+    expect(tile('Everyone')).not.toHaveAttribute('aria-controls');
+    await user.click(tile('Other'));
+    expect(tile('Other')).toHaveAttribute('aria-expanded', 'true');
+    expect(tile('Other')).toHaveAttribute('aria-pressed', 'true');
   });
 
   it('throws outside a group', () => {

@@ -1052,3 +1052,15 @@ export function Consumer830ChoiceTiles() {
     </ChoiceTileGroup>
   );
 }
+
+// ---- Added in 9.2.0: ChoiceTileGroup.Tile isExpanded and controls ----
+export const choiceTileReveals: ChoiceTileProps = { ...choiceTileProps, isExpanded: true, controls: 'other-answer' };
+
+export function Consumer920ChoiceTileReveals() {
+  return (
+    <ChoiceTileGroup label="Who can see this?">
+      <ChoiceTileGroup.Tile {...choiceTileReveals} />
+      <ChoiceTileGroup.Tile id="other" isExpanded={false} controls="other-answer">Other</ChoiceTileGroup.Tile>
+    </ChoiceTileGroup>
+  );
+}

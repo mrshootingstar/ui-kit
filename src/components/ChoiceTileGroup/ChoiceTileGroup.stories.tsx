@@ -2,7 +2,9 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, userEvent, within } from 'storybook/test';
 import { iconPath, iconViewBox, type IconName } from '../../icons';
 import { Icon as StoryIcon } from '../../stories/icons';
+import { useState } from 'react';
 import { Icon } from '../Icon';
+import { TextField } from '../TextField';
 import { ChoiceTileGroup, type ChoiceTileGroupProps } from './ChoiceTileGroup';
 
 const docs = `
@@ -16,7 +18,9 @@ One-tap single choice as a grid of tiles, for a question with about four to eigh
 
 **ChoiceTileGroup props:** \`label\` (required, names the list), \`value\` / \`defaultValue\` (a tile \`id\` or \`null\`), \`onChange(id)\` (not called again for the chosen tile, a locked tile or a busy one), \`isDisabled\` (locks every tile), \`className\`, \`ref\`.
 
-**ChoiceTileGroup.Tile props:** \`id\`, \`children\` (the label), \`icon\` (decorative, centred above the label; \`ui-kit/icons\` or any glyph), \`isDisabled\`, \`isBusy\`, \`className\`, \`ref\`.
+**ChoiceTileGroup.Tile props:** \`id\`, \`children\` (the label), \`icon\` (decorative, centred above the label; \`ui-kit/icons\` or any glyph), \`isDisabled\`, \`isBusy\`, \`isExpanded\` and \`controls\` (for a tile that shows or hides more content, rendered as \`aria-expanded\` and \`aria-controls\`), \`className\`, \`ref\`.
+
+**Revealing more:** a tile such as "Other" that reveals a text field when chosen says so with \`isExpanded\` (\`true\` while the content shows) and \`controls\` (the content's \`id\`). Leave both out on tiles that reveal nothing. Focus stays on the tile; the revealed field comes next in the tab order.
 
 **Classes:** \`kit-choice-tile-group\` (the container), \`kit-choice-tile-group__tiles\` (the grid list), \`kit-choice-tile\` (each item), \`kit-choice-tile__button\`, \`kit-choice-tile__icon\`, \`kit-choice-tile__label\`, \`kit-choice-tile__check\`.
 
@@ -106,6 +110,43 @@ export const States: Story = {
     const canvas = within(canvasElement);
     await expect(canvas.getByRole('button', { name: 'Chosen' })).toHaveAttribute('aria-pressed', 'true');
     await expect(canvas.getByRole('button', { name: 'Locked' })).toHaveAttribute('aria-disabled', 'true');
+  },
+};
+
+function OtherAnswer() {
+  const [chosen, setChosen] = useState<string | null>(null);
+  const isOther = chosen === 'other';
+  return (
+    <div>
+      <ChoiceTileGroup label="Who can see this?" value={chosen} onChange={setChosen}>
+        {answers.slice(0, 3).map((answer) => (
+          <ChoiceTileGroup.Tile key={answer.id} id={answer.id} icon={answer.icon}>
+            {answer.label}
+          </ChoiceTileGroup.Tile>
+        ))}
+        <ChoiceTileGroup.Tile id="other" icon={<StoryIcon name="settings" />} isExpanded={isOther} controls="other-answer">
+          Other
+        </ChoiceTileGroup.Tile>
+      </ChoiceTileGroup>
+      <div id="other-answer" hidden={!isOther}>
+        {isOther && <TextField label="Who else?" />}
+      </div>
+    </div>
+  );
+}
+
+/** Revealing more: "Other" shows a text field when chosen, and says so with `isExpanded` and `controls`. */
+export const RevealsMore: Story = {
+  render: () => <OtherAnswer />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const other = canvas.getByRole('button', { name: 'Other' });
+    await expect(other).toHaveAttribute('aria-expanded', 'false');
+    await expect(other).toHaveAttribute('aria-controls', 'other-answer');
+    await expect(canvas.getByRole('button', { name: 'Everyone' })).not.toHaveAttribute('aria-expanded');
+    await userEvent.click(other);
+    await expect(other).toHaveAttribute('aria-expanded', 'true');
+    await expect(canvas.getByRole('textbox', { name: 'Who else?' })).toBeVisible();
   },
 };
 

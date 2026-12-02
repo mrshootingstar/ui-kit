@@ -61,12 +61,16 @@ export type ChoiceTileProps = {
   isDisabled?: boolean;
   /** Work for this tile is under way, such as saving the answer: a spinner replaces the icon, the tile is `aria-busy`, presses are ignored, and React Aria announces the pending state to a focused tile. */
   isBusy?: boolean;
+  /** This tile shows or hides more content, such as an "Other" tile that reveals a text field: `true` while it is shown. Rendered as `aria-expanded`; leave it out for a tile that reveals nothing. */
+  isExpanded?: boolean;
+  /** The `id` of the content this tile shows or hides, rendered as `aria-controls`. */
+  controls?: string;
   className?: string;
   ref?: Ref<HTMLLIElement>;
 };
 
 /** One choice of a ChoiceTileGroup: a tile button with an icon above its label. */
-function Tile({ id, children, icon, isDisabled = false, isBusy = false, className, ref }: ChoiceTileProps) {
+function Tile({ id, children, icon, isDisabled = false, isBusy = false, isExpanded, controls, className, ref }: ChoiceTileProps) {
   const tiles = useContext(TilesContext);
   if (!tiles) throw new Error('ChoiceTileGroup.Tile must be inside a ChoiceTileGroup.');
   const selected = tiles.value === id;
@@ -85,6 +89,8 @@ function Tile({ id, children, icon, isDisabled = false, isBusy = false, classNam
         // A locked tile stays in the tab order (aria-disabled, not disabled), so its text can still be read.
         aria-disabled={locked || undefined}
         aria-pressed={selected}
+        aria-expanded={isExpanded}
+        aria-controls={controls}
         isPending={isBusy}
         onPress={() => {
           if (!locked) tiles.choose(id);
