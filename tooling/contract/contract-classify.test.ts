@@ -132,7 +132,7 @@ describe('the gate allows a minor, and refuses a patch, for', () => {
   });
 
   it('a 9.1.1–9.2.0 snapshot that still lists open unions', () => {
-    const old = { ...before, [retiredOpenUnionsFile]: [] };
+    const old: Contract = { ...before, [retiredOpenUnionsFile]: [] };
     expect(releaseBump(old, before, old[shapesFile]).required).toBe('none');
   });
 });
