@@ -2,7 +2,7 @@
 
 All notable changes to this kit. Versions follow semantic versioning.
 
-## Unreleased
+## 9.1.1 (2026-12-02)
 
 - Contract gate: a changed existing declaration may ship in a minor when the gate proves it is one of two additions, optional props added to a component's props type (every existing member, its optionality, readonly and resolved type unchanged), or members added to a string-literal union the previous release listed as open. Everything else, and any line it cannot classify, stays a major. The compiler now records the structure behind `api.txt` in `contract/api-shapes.txt`, and `contract/open-unions.txt` lists the open unions (tag `@openUnion`). Snapshots from before this release have no structure, so against them every changed line stays a major; this release ships no API change and snapshots the structure, so the next release can use it. The compatibility promise now says that code which enumerates props or open-union members exhaustively may break in a minor (README, "Versioning and compatibility").
 - No union is open yet. `IconName` stays closed, because opening a union is itself a major: a new icon is still a major.
