@@ -1,0 +1,24 @@
+@layer kit {
+  .kit-spinner {
+    flex: none;
+    box-sizing: border-box;
+    inline-size: var(--kit-comp-spinner-size);
+    block-size: var(--kit-comp-spinner-size);
+    border: var(--kit-comp-spinner-width) solid currentcolor;
+    border-inline-end-color: transparent;
+    border-radius: var(--kit-comp-spinner-progress-dot-shape);
+    animation: kit-spin var(--kit-comp-spinner-period) linear infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .kit-spinner {
+      animation: none;
+    }
+  }
+
+  @keyframes kit-spin {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+}

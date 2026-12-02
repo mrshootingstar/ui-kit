@@ -1,0 +1,388 @@
+# Changelog
+
+All notable changes to this kit. Versions follow semantic versioning.
+
+## 8.2.0
+
+Three fixes. Nothing changes in the public API. It's a minor only because two internal port types join the type declarations.
+
+- NavigationBar labels break only between words (#96, consumer-d).
+  - When a single word doesn't fit its share, as with five destinations at 200% text, the bar shrinks every label by one factor, just enough for the longest word to fit.
+  - It never shrinks below the label's size at 100% text, and tracking scales too, so a shrunk label looks like the 100% one. At 100% text nothing changes.
+  - A word that doesn't fit even then falls back to a hyphen where the browser hyphenates, else a break.
+  - The rail grows with the text and isn't affected.
+- IconButton centres content larger than its 24px icon slot, such as a 40px Avatar, on the button, its state layer and focus ring. That content keeps its own size (#95, consumer-d). Drop any local `inline-size`/`block-size: auto` override.
+- Calendar: a neighbouring month's day past `minValue` or `maxValue` keeps the dashed disabled edge, like in-month ones. In-range neighbouring days stay muted (#94, consumer-e).
+
+## 8.1.0
+
+Additions for consumer-a, to cut first-visit size; nothing changes for existing code.
+
+- Presets: each shipped preset also comes split. `presets/<preset>/system.css` holds the reference and system tokens with the scheme, contrast, density and motion switches. `presets/<preset>/<Component>.css` holds that component's `--kit-comp-*` tokens plus those of the components and parts it reads. Import system.css and the parts a page uses. `presets/<preset>.css` is unchanged. The files are generated from it, and a test proves they add up to exactly its declarations. On a page using six common components, the theme CSS drops from about 9.8 KB to 4.7 KB gzip (#92).
+- TooltiplessIconButton: IconButton without the tooltip, in its own module. A page that only uses it carries none of React Aria's tooltip or positioning code, about 6.4 KB gzip less. `label` stays the accessible name. Prefer IconButton where a visible tooltip helps pointer users. Importing IconButton anywhere on the page brings the tooltip back. The release's package check proves the saving. Exports `TooltiplessIconButtonProps` (#93).
+
+## 8.0.0
+
+For consumer-a; nothing is removed or renamed.
+
+Upgrade note: Button's props and `Destination` gain optional props, and the gate counts that as a major. No code change is needed.
+
+- Button (action and link forms): `aria-current` is now typed and documented; React Aria already forwarded it. `aria-description` is read after the name as the button's description. The kit renders it as a hidden element referenced by `aria-describedby`, merged after any caller's ids, since the native attribute is still an ARIA 1.3 draft with uneven screen reader support (#91).
+- Navigation `Destination`: `description`, read after the name as the link's accessible description and never shown. It works for items and the footer, and a badge still joins the name (#91).
+
+## 7.0.0
+
+For consumers a and e; nothing is removed or renamed.
+
+Upgrade note: `IconName` gains `undo`, and `SelectOptionProps`, `NavigationProps` and `PageSectionProps` gain optional props. The gate counts that as a major. Code only breaks if it switches exhaustively over `IconName`.
+
+- Rating: a row of N icon choices, such as a 1–5 rating. It is built on React Aria's RadioGroup (horizontal), so it has roving tabindex and arrows; the kit adds Home and End. The caller passes `icon` (unchosen) and `selectedIcon` (chosen), so chosen differs by shape. Hover previews a value without choosing it. `valueText(n, max)` (default "n of max") names each option, and `showValue` shows the chosen one beside the row. It has `description`, `error`, `isInvalid`, `isDisabled`, `isReadOnly` and `isRequired`, like the other fields. Exports `RatingProps`; classes `kit-rating*`; hooks `[data-filled]`, `[data-preview]`; tokens `comp.rating.*` (#90).
+- NavigationRail, NavigationBar: `footer`, one destination after the main list, such as an account entry. It sits outside the list, has the destination look and `aria-current`, and is routed like the items. In the rail it is pinned to the foot below a rule; in the bar it takes the trailing share after a rule. Class `kit-navigation__footer`; tokens `comp.navigation.footer-divider*` (#89).
+- Icons: `undo`, from Material Symbols like the rest (#86).
+- NativeSelect.Option (and `Select.Option`): `lang`, the language of the option's text, for language pickers (WCAG 3.1.2) (#87).
+- PageSection: `titleRef`, the title heading, which then takes `tabIndex={-1}`, so a page opened at a section can move focus to its title on arrival. The title shows the focus ring (#88).
+
+## 6.0.0
+
+For consumer-a; nothing is removed or renamed.
+
+Upgrade note: `ChoiceListProps`, `ChoiceListItemProps` and `LinkProps` gain optional props, and the gate counts that as a major. No code change is needed. `dist/` now holds one module per source file instead of one shared chunk. Import paths are unchanged, so only code that reached into `dist/shared-*.js` breaks.
+
+- Build: dist keeps one module per source file (`preserveModules`), so a component used only in a lazy route stays out of every other route's first load. The release's package check builds a two-route app to prove it (#85).
+- NativeSelect, `NativeSelect.Option`: the native select in its own module. It imports no listbox or popover code, so use it when only the native form is needed. `Select native` is unchanged and still carries both forms. Exports `NativeSelectProps`; `SelectOptionProps` now lives with it (#85).
+- Toolbar, `Toolbar.Separator`: a labelled group of tools that is one tab stop, with arrow keys between the tools, built on React Aria's Toolbar. A nested ConnectedButtonGroup joins the same arrow order, and moving onto a segment never chooses it. A horizontal toolbar wraps when narrow. Exports `ToolbarProps`, `ToolbarSeparatorProps`, `ToolbarOrientation`; classes `kit-toolbar`, `kit-toolbar__separator`; tokens `comp.toolbar.*` (#83).
+- Link: `isExternal` opens the link in a new tab (`target="_blank"`, `rel="noopener noreferrer"`) and draws an open-in-new arrow after the text. Visually hidden `newTabLabel` (default "opens in a new tab") ends the accessible name. A caller's `iconEnd` replaces the arrow (#84).
+- ChoiceListItem: `marker` draws a leading key, such as "A", in a fixed-width outlined box. It starts the row's name ("A, Stop at the line"); pass `<span aria-hidden>` to keep it silent. Classes `kit-choice-list-item__content`, `__marker`, `__marker-separator`; tokens `comp.choice-list.marker-*` (#81).
+- ChoiceList: `emphasizeRight` (default true) briefly fades and scales the right mark when a row turns right, with emphasized-decelerate easing. Marks present on first render don't animate, and reduced motion stops it. Hook `[data-emphasized]`; tokens `comp.choice-list.mark-emphasis-duration`, `-easing` (#82).
+
+## 5.0.0
+
+Additions for consumer-a; nothing is removed or renamed.
+
+Upgrade note: `DataTableProps` gains an optional prop and `IconName` gains `circle`. The contract gate counts a changed declaration as a major. Code only breaks if it switches exhaustively over `IconName`. Otherwise no change is needed.
+
+- StackedMeter: one bar of named segments that add up to a whole, with an optional text line. Segments differ by pattern (`solid`, `hatch`, `dots`, `outline`) as well as tone (`success`, `warning`, `error`, `neutral`, `primary`, `secondary`, `tertiary`). The kit computes the percents from the values by largest remainder, so they sum to 100 and the bar and the line always agree. Negative or non-finite values count as 0. The bar is `role="img"`, named by `label` and described by the line, which is visually hidden when `showLine` is off. `formatLine(share)` formats each part; the default reads "62% done 31". Exports `StackedMeterProps`, `StackedMeterSegment`, `StackedMeterShare`, `StackedMeterTone`, `StackedMeterPattern`; classes `kit-stacked-meter*`; tokens `comp.stacked-meter.*` (#79).
+- TileGrid, `TileGrid.Tile`, `TileGrid.Section`: a navigable progress overview of small square tiles, built on React Aria GridList in grid layout. The arrow keys move across sections. Each tile shows a mono number with the caller's state icon at its top end. `current` gives a secondary fill and a solid outline (`aria-current`); `next` gives a dashed primary outline. A tile opens through `onPress` or `href`, and `strip` adds a decorative bottom strip. Tiles are at least the target size (`--kit-sys-target-min`) and grow with text. A tile's `label` must contain its visible number. Exports `TileGridProps`, `TileGridTileProps`, `TileGridSectionProps`; classes `kit-tile-grid*`; hooks `[data-current]`, `[data-next]`; tokens `comp.tile-grid.*` (#71).
+- DataTable: `currentRowId` marks the reader's current record with `aria-current="true"`, `[data-current]`, the secondary-container tier and a 4px start-edge bar. Tokens `comp.data-table.current-row-container`, `-label`, `-edge`, `-edge-width` (#80).
+- Icons: `circle`, from Material Symbols like the rest, for open states.
+
+## 4.0.0
+
+Additions for consumer-a; nothing is removed or renamed.
+
+Upgrade note: `CardVariant` and `ChipStatus` gain members, and Card's `action` now has its own type, `CardAction`. The contract gate counts a widened type as a changed line, so this is a major. Code only breaks if it switches exhaustively over `CardVariant` or `ChipStatus`, or assigns a Card action to a variable typed `PrimaryAction` that also sets `isSelected`. Otherwise no change is needed.
+
+- Card: variants `secondary`, `tertiary` and `inverse` (container and on-container roles). In an inverse card, links, buttons, icon buttons and the focus ring inside the content switch to the inverse roles (#72).
+- Card action (`CardAction`): `isSelected` (buttons only) sets `aria-pressed`, `[data-selected]`, the selected container and a check mark (`kit-card__check`); a card with `isSelected` set keeps room for the mark (`[data-selectable]`). `isDisabled` disables the action and adds `[data-disabled]` with a dashed edge (#76).
+- PageSection: `tone` (`'secondary' | 'tertiary'`, type `PageSectionTone`), a band on that container; the title and label take its on-container role; hook `[data-tone]` (#72).
+- Chip: status `primary` and `tertiary`, for tags that are not a status (#73).
+- ChoiceList, ChoiceListItem: answer rows for a question. Pressing one answers at once; `isDisabled` locks every row (`aria-disabled`, so the rows stay focusable for review). `marks` sets `right`, `wrong` or `selected` per id, shown by fill, weight, a drawn mark and text in the accessible name (`rightLabel`, `wrongLabel`, `selectedLabel`). Exports `ChoiceListProps`, `ChoiceListItemProps`, `ChoiceMark`; tokens `comp.choice-list.*` (#75).
+- PressTarget: a pressable for content the caller positions and paints, such as a scene label or a timeline marker. It adds the kit's focus ring, state layer, pressed and disabled states, and the target floor. Named by its children or `aria-label`. Exports `PressTargetProps`, `PressTargetNaming`; tokens `comp.press-target.*` (#74).
+- ConnectedButtonGroup: `showLabel` draws the label above the group and names it by `aria-labelledby`; `description` draws a hint under it, tied by `aria-describedby`. Classes `kit-connected-button-group-field*`; tokens `comp.connected-button-group.field-*` and `description*` (#77).
+- Disclosure and ExpandableListItem: `triggerRef`, to move focus to the trigger on arrival (#78).
+
+## 3.1.0
+
+New components; additive only.
+
+- ExpandableList, ExpandableListItem: a list whose rows open one at a time (React Aria DisclosureGroup), where the open row holds the screen's primary action. Each row is the disclosure trigger, with `id`, `label`, `overline`, `supporting`, `leading`, `trailing` and `current` like ListItem, and `children` as the panel. Its accessible name is its leading, overline, label, supporting and trailing text in reading order, so its name matches what it shows. A chevron turns as the row opens, and an open row steps up a surface tier. The list takes `expandedKey`, `defaultExpandedKey` and `onExpandedChange(key | null)`. On a narrow container (about 320px at normal text size, 640px at 200%) the figure, text and status stack, so the row never scrolls sideways. Exports `ExpandableListProps`, `ExpandableListItemProps`; classes `kit-expandable-list*`, `kit-expandable-list-item*`, plus List's `kit-list*`; tokens `comp.expandable-list.*` (#14).
+- ListFigure: short text for a row's leading slot, such as a time, a date or a short name, in the display face (title-large) with tabular figures. It works in ListItem and ExpandableListItem. Exports `ListFigureProps`; class `kit-list-figure`; tokens `comp.list-figure.*` (#14).
+- OneTimeCodeField: one filled field for a short numeric code, with one-time-code autofill and a numeric keyboard. Typed and pasted text keeps only its digits, cut to `length`, so "123-456" fills it. `onComplete(code)` fires once each time the code reaches its length. Exports `OneTimeCodeFieldProps`; class `kit-one-time-code-field`; token `comp.one-time-code-field.tracking` (#22).
+
+## 3.0.1
+
+- List: a row's action takes the row's label colour, so its hover, pressed and focus state layers mix that colour instead of the browser's button colour (black) (#70).
+
+## 3.0.0
+
+A major only because the contract gate counts every changed declaration as breaking: two unions widen and four prop types gain optional props. Nothing is removed or renamed.
+
+**Upgrade note.** Change the pinned tag to `v3.0.0`. No code change is needed unless you switch exhaustively over `IconButtonVariant` (add `filled` and `outlined`) or `BadgeStatus` (add `tertiary`). Every consumer in [CONSUMERS.md](CONSUMERS.md) upgrades the same way.
+
+- IconButton: `filled` (primary fill, on-primary icon, for a screen's one primary action) and `outlined` (an outline-variant edge on no fill, beside text) variants. Tokens `comp.icon-button.filled.*`, `comp.icon-button.outlined.*` (#53).
+- Calendar, RangeCalendar, DatePicker, DateRangePicker: `defaultFocusedDay`, the ISO day the calendar opens on while there is no value; the pickers also start typing from it (#55).
+- DateRangePicker: `onPartialChange({ start, end })` on every edit, each end an ISO day or `null`, so a half-typed range differs from a cleared one (both `null`). `onChange` keeps reporting only whole ranges or `null`. Exports `PartialDayRange` (#58).
+- Badge: a `tertiary` status, the scheme's accent role for a mark that is not a status. Tokens `comp.badge.tertiary-container`, `-tertiary-label` (#60).
+
+## 2.1.0
+
+New components and fixes; additive only.
+
+- DataTable: dense records on React Aria Table, with a `caption` (its accessible name) and `columns` (`key`, `header`, `align`, `numeric`, `truncate`, `sortable`, `render`). It takes caller-controlled sorting (`sortDescriptor`, `onSortChange`; the kit doesn't sort the data), whole-row links (`rowHref`; client routing through the app's React Aria `RouterProvider`), and a `pagination` footer ("1–50 of 1,318" in the locale's numbers) with previous and next buttons. Numeric columns use tabular figures and end alignment. A truncated cell shows its full text on hover and on keyboard focus. The table scrolls sideways inside its own region, so the page never does. Exports `DataTableProps`, `DataTableColumn`, `DataTableAlign`, `DataTableSort`, `DataTablePagination`, `DataTableRange`; classes `kit-data-table*`; tokens `comp.data-table.*` (#64).
+- FileDrop: a drop target around page content (React Aria DropZone), with a tonal Button that opens the file picker (FileTrigger) for keyboard and touch. Dropped, pasted and picked files all go through one filter: `accept` (MIME types, wildcards such as `image/*`, extensions such as `.pdf`) and `maxSize`. `onFiles` gets the accepted files and `onReject` gets `{ file, reason: 'type' | 'size' }`. While files are dragged over it, `[data-drop-target]` draws a scrim, a dashed outline and the drop label. Exports `FileDropProps`, `FileDropRejection`, `FileDropRejectionReason`; classes `kit-file-drop*`; tokens `comp.file-drop.*` (#65).
+- CodeBlock: code and JSON in mono type, with a copy Button that reads `copiedLabel` for `copiedDuration` ms and announces it politely. It has an optional `language` tag and `highlightLines` (an edge bar as well as a tint). With `wrap` the code wraps; without it, the code scrolls sideways in a named, focusable region. There is no syntax colouring. Exports `CodeBlockProps`, `copiedDuration`; classes `kit-code-block*`; tokens `comp.code-block.*` (#66).
+- Banner: a full-width message, a Callout with an optional `closeAction` at the far end after its one action; the app removes it on dismiss. Exports `BannerProps`; classes `kit-banner`, `kit-banner__close`; token `comp.banner.action-gap` (#67).
+- RangeCalendar: a range reads as one band across each week row. The band ends halfway into the start and end days and has the house corner at the row ends; days inside keep the heavier figure and the bar. The start day of an unfinished range gets `[data-anchor]` and a dashed ring. Tokens `comp.calendar.range-shape`, `comp.calendar.anchor-outline`, `-anchor-outline-width`, `-anchor-outline-offset` (#56, #57).
+- ConnectedButtonGroup: `--kit-comp-connected-button-group-selected-edge-color` (default the outline) draws the selected item's edge, like #51's edge tokens (#54).
+- Snackbar: the host is a React Aria top layer, so a modal open behind it never hides it from assistive technology (#61).
+- Package: the stylelint presets also ship in the kit, as `ui-kit/stylelint/tokens` and `ui-kit/stylelint/house-shape`, so npm projects get them; `stylelint` 18 or later is an optional peer (#62).
+
+## 2.0.0
+
+A major only because the contract gate counts every changed declaration as breaking: two existing types widen. Nothing is removed or renamed.
+
+**Upgrade note.** Change the pinned tag to `v2.0.0`. No code change is needed unless you switch exhaustively over `IconName` (add the five new names) or build `Destination` objects through a type that must match it exactly. Every consumer in [CONSUMERS.md](CONSUMERS.md) upgrades the same way.
+
+- NavigationBar, NavigationRail: a destination takes an optional `badge: { count?, label }`. The badge sits on the icon's top end corner: the count (999+ above 999) on an `error` fill, or a dot without a count. Its `label` joins the link's accessible name after the destination's, such as "Messages, 4 unread", while the visible label stays the same. `DestinationBadge` is exported; class `kit-navigation__badge` (`[data-dot]` without a count); tokens `comp.navigation.badge-*` (#59).
+- Icons: `help`, `lock`, `sync`, `sync_problem` and `warning`, from the same Material Symbols Outlined 400 set (#63).
+
+## 1.2.0
+
+New components (Sheet, Fab, LargeTopAppBar, Tabs, TabLinks, ComboBox, ColorSwatches and the calendar family) and theme options; additive only.
+
+- Theme: `tones` also pins `inverse-surface` and `inverse-on-surface` (from the `inverseNeutral` palette, or the neutral one), `outline` and `outline-variant` (neutral-variant palette), and the status roles `success`, `warning`, `error` with their `on-` and `-container` roles (each from its own status palette). Every role takes a tone per mode and optionally per contrast level; a pinned fill without a pinned text role gets readable text from the same palette (#47, #49, #50).
+- Theme: `ui-kit-theme` warns when `outline` is below 3:1 against a surface tier. In 1.x it only warns; a later major fails the build (#49).
+- Theme: `floor: { darkest }` raises every role darker than that tone to that tone of its own palette, so nothing paints pure black. `shadow` and `scrim` are exempt, and the 4.5:1 checks run on the result (#48).
+- Tokens: `--kit-comp-button-tonal-edge-color` (default `transparent`) and `--kit-comp-chip-selected-edge-color` (default the selected container) draw an edge on tonal buttons and selected chips. Set them on a scope, such as a sheet, dialog or bar, where the fill sits too close to its surface (#51).
+- Tokens: `--kit-ref-typeface-brand-width` (default `100%`) sets `font-stretch` on the brand-face roles, through `--kit-sys-typescale-<role>-width` for display, headline and title and a `-width` component token wherever a component uses one. Faces without a width axis ignore it (#52).
+- Sheet: a new modal sheet, a bottom sheet on a window under 600px wide and a side sheet at the inline end above it, with the screen behind visible. A header holds the title and an optional `closeAction` (such as an `IconButton` with `slot="close"`), the body scrolls, and an optional `actions` row stays pinned at the bottom with its last action at the far end. Focus is trapped and returns to the trigger; Escape and a press on the scrim close it. It portals into its theme boundary like Dialog and, at 200% text, stays inside the window without sideways scroll. `Sheet.Trigger`, `SheetProps` and `SheetTriggerProps` are exported; classes `kit-sheet*`; tokens `comp.sheet.*` (#19).
+- Fab: a new extended floating action button, an icon and a label on a raised `primary-container` fill, 56px tall, with the house corner (never round). `FabProps` is exported; classes `kit-fab`, `kit-fab__icon`, `kit-fab__label`; tokens `comp.fab.*` (#38).
+- LargeTopAppBar: a new top app bar with a large title in a band below the bar row, on the surface-container tier like TopAppBar (the collapsed row steps up to surface-container-high). It sticks to the top of its scrolling ancestor; the band scrolls under the row, and then the bar gets `[data-collapsed]`, the row takes its scrolled container colour and shows the small title. Brand bands come from the tokens `comp.top-app-bar.large.*` (container, scrolled container, title, icon, band padding, title type). `TopAppBar` and `TopAppBarProps` are unchanged; `LargeTopAppBarProps` is exported (#26).
+
+- Tabs: `Tabs` with `Tabs.List`, `Tabs.Tab` and `Tabs.Panel` (React Aria Tabs), in M3 `primary` and `secondary` variants. The chosen tab shows an indicator and a bolder label as well as its colour; state layers, visible focus, 48px targets, and the row scrolls sideways when too narrow. `TabLinks` draws the same row as a `nav` of links, each to its own page, with the current one `aria-current="page"`; it routes like NavigationBar (`onNavigate(id)` or the app's React Aria `RouterProvider`). Each tab takes an optional `count` after its label, read as part of its name. Exports `TabsProps`, `TabsVariant`, `TabListProps`, `TabProps`, `TabPanelProps`, `TabLinksProps`, `TabLink`; classes `kit-tabs*`, `kit-tab-links`; hook `[data-variant]`; tokens `comp.tabs.*` (#46).
+- ComboBox: `ComboBox` with `ComboBox.Item` (rich children, `textValue`) and `ComboBox.Section` (optional `title`, a divider between sections), on React Aria ComboBox in the filled field with the Select list's look. `allowsCustomValue`, `description` and `error`, the typing hints (`autoCapitalize`, `autoCorrect`, `spellCheck`), `filter` (`contains` or `none` for caller-filtered results), `isLoading` with a spinner and `loadingText`, and `emptyText`; a visually hidden, always-mounted `role="status"` region announces loading and no results. The list portals into the theme boundary. Exports `ComboBoxProps`, `ComboBoxItemProps`, `ComboBoxSectionProps`; classes `kit-combo-box*`; hook `[data-loading]`; tokens `comp.combo-box.*` (#17).
+- ColorSwatches: pick one colour from a small set of named square swatches with the house corner, `{ id, label, color, onColor? }` in any CSS colour. Built as a React Aria grid ListBox (the structure of `ColorSwatchPicker`, which cannot take custom-property colours). The chosen swatch shows a check mark and a thicker outline; 48px targets; names for screen readers and in a tooltip on hover and focus. Exports `ColorSwatchesProps`, `Swatch`; classes `kit-color-swatches*`; tokens `comp.color-swatches.*` (#40).
+
+- Calendar family (#18, #29, #36, #37), on React Aria's date components and one shared month view. Days, months, times and ranges are ISO strings (`YYYY-MM-DD`, `YYYY-MM`, `HH:mm`, `{ start, end }`); no React Aria date types enter the contract. Every month view has month paging with named buttons (`previousLabel`, `nextLabel`), full keyboard navigation, a `today` marker (an outline; the platform's today when `today` is left out), day tiles at least the target size, and a polite note line under the grid that shows and announces the focused day's `unavailableReason` and `describeDay`. Chosen days add a heavier figure and a bar to their fill; unavailable days are struck through; disabled days have the dashed edge.
+  - `Calendar`: an inline month calendar where people tap days; `onPick(day)` reports each tap and the caller updates `value` (ISO days). `bands` (`{ from, to, strong? }`) draw runs of days, with `[data-band]`, `[data-band-start]`, `[data-band-end]` hooks. `minValue`, `maxValue`, `unavailableReason`, `describeDay`, `firstDayOfWeek`, `isDisabled`, `isReadOnly`.
+  - `RangeCalendar`: an inline calendar that picks a start and an end day, both inclusive (`value`, `defaultValue`, `onChange(range)`).
+  - `MonthGrid`: a month view with the caller's content per day (`renderDay`), `describeDay` for screen readers, `month`/`defaultMonth`/`onMonthChange`, `selected`/`defaultSelected`/`onSelect`, and an optional hover `preview` on devices that hover (supplementary; Escape hides it; `[data-preview-hidden]`).
+  - `DateField` and `TimeField`: filled fields like TextField (label above, supporting and error text, disabled, required), edited part by part. `TimeField` takes `hourCycle` (12 or 24) and `minuteStep` (the minute arrows step by it).
+  - `DatePicker` and `DateRangePicker`: the filled field with a calendar popover, portalled into the nearest theme boundary; `unavailableReason`, `minValue`, `maxValue`, `isOpen`/`defaultOpen`/`onOpenChange`, `icon`, `calendarLabel`; the range picker takes `startName` and `endName`.
+  - Exported types: `CalendarProps`, `RangeCalendarProps`, `MonthGridProps`, `DateFieldProps`, `DateFieldBaseProps`, `TimeFieldProps`, `DatePickerProps`, `DateRangePickerProps`, `CalendarBand`, `CalendarFirstDay`, `CalendarNaming`, `DayRange`.
+  - Tokens `comp.calendar.*` (container, heading, weekday, cell, selected, range, today, band, unavailable, note, popover and segment roles) and `comp.month-grid.*` (cell, outside, selected, today, items and preview). Classes `kit-calendar*`, `kit-month-grid*`, `kit-date-field*`, `kit-time-field*`, `kit-date-picker*`, `kit-date-range-picker`; `ui-kit/css/Calendar.css`, `DateField.css`, `DatePicker.css` and `MonthGrid.css`.
+- Dependency: `@internationalized/date` 3.12.4, React Aria's own date library (already installed with React Aria; now declared and pinned so the kit can convert ISO strings).
+
+## 1.1.0
+
+Theme options and accessibility fixes; additive only. The new components planned for 1.1 move to 1.2.
+
+- Theme: `tones` pins brand roles per contrast level too, like surface roles; a level left out keeps the generated pair (#39). A single number per mode still works.
+- Theme: `inverseNeutral` sets the palette of `inverse-surface` and `inverse-on-surface`, so snackbars and tooltips can carry a brand tint on a near-grey page (#42).
+- RadioGroup: at 200% text the ring's target square grows with it, so the ring keeps space before its label (#45).
+- Dialog: at 200% text on a phone the dialog stays inside the window and never scrolls sideways. It cannot grow past its scrim, long words hyphenate or break, and each action fits its width (#44).
+- NavigationBar: at 200% text the bar stays inside the window. Each destination takes an equal share that may be narrower than its one-line label, and labels and indicators wrap or shrink within it; targets stay at least 48px (#43).
+- Dialog and Menu: an overlay that mounts already open portals straight into its theme boundary. Before, its first render portalled to the body, and React Aria left the app `aria-hidden` (#41).
+
+## 1.0.0
+
+The first stable release. The contract gate marks it major: existing props types widened (IconButton, TextField, TextArea, Button, NavigationRail, Chip) or became unions (`SelectProps`), `spellCheck` took React's type, and every disabled control gained a visual shape cue. Code that renders kit components needs no changes.
+
+- IconButton: a link form. With `href` (and `target`, `rel` and other link props) it renders a link with the same look and tooltip; `IconButtonActionProps` and `IconButtonLinkProps` are exported.
+- TextField and TextArea: name a field with `label`, `aria-label` or `aria-labelledby` (one is required). Without `label` no label is drawn inside the field, for labels placed above it on the grid.
+- Button: `size` (`default` | `large`), with `ButtonSize` exported and a `[data-size]` hook. `large` is 56px tall with a title-medium label, for the one heavy action on a screen; it keeps the house corner. New tokens `comp.button.large.*` (height, padding, gap, icon size, label type).
+- NavigationRail: `header`, content above the destinations (a wordmark or a menu button) on the rail's container and padding, first in focus order and outside the destination list; `NavigationRailProps` is exported; class `kit-navigation__header`.
+- TextField and TextArea: `autoCapitalize`, `autoCorrect` and `spellCheck` reach the native control, for code and name entry. They take React's input types (`spellCheck` is a boolean or `'true'`/`'false'`).
+- TextField: `prefix`, fixed text before the value inside the field (such as a calling code), which also describes the input; classes `kit-text-field__row` and `kit-text-field__prefix`; tokens `comp.text-field.prefix` and `comp.text-field.prefix-gap`.
+- TextField: `trailing`, one IconButton on the trailing edge inside the filled container (such as a show-password toggle with `aria-pressed`). It comes after the input in focus order, keeps its own state layers and never drives the field's focus indicator; the input keeps the rest of the container. Classes `kit-text-field__frame` and `kit-text-field__trailing`.
+- Select: `native` mode, a real `<select>` of `Select.Option`s (`value`, `isDisabled`) in the same filled field and chevron, so phones open the platform's own picker; a press anywhere on the field opens it (`showPicker()` where allowed). Named like TextField (`label`, `aria-label` or `aria-labelledby`); `value`, `defaultValue`, `onChange(value)`. The open list uses system canvas colours. Its markup uses kit classes and data hooks only (new: `kit-select__native`, `[data-native]`); the Select story documents a plain-HTML snippet of it for non-React DOM, kept in step by a test. `SelectProps` is now the union of `SelectListProps` (the listbox form, unchanged) and `SelectNativeProps`; `SelectOptionProps` is exported.
+- `ui-kit/icons`, a new entry: the path data of twelve Material Symbols that sit beside kit components (check, close, cloud_off, error, event_available, event_busy, mail, place, refresh, sms, star, verified; Outlined, weight 400, Apache-2.0), with `iconPath(name)`, `iconNames`, `iconViewBox` and the `IconName` type. Pass the path to `Icon`'s `glyph`; `Icon` itself stays glyph-agnostic. The package now ships `licenses/material-symbols-LICENSE`, and `NOTICE` and `LICENSES.md` record the source.
+- Presets: optional `status` seeds `{ success?, warning?, error? }` (hex or HCT), so a preset can move its status hues away from its brand seeds. Each is generated like today's status roles and checked at 4.5:1 in every mode and contrast; left out, the kit's seeds apply and no token value changes.
+- Presets: `tones` also pins the surface roles (`surface`, `surface-dim`, `surface-bright`, `surface-container-lowest` to `-highest`) to tones of the neutral palette per mode and, optionally, per contrast level (`{ "dark": 6 }` or `{ "dark": { "standard": 17, "high": 21 } }`); pinning `surface` also sets `background`. The token build and `ui-kit-theme` now fail when a container tier steps less than 1.03:1 from the page or the tier below it. The shipped presets pass unchanged.
+- Chip: `kind="status"`, a non-interactive chip (a `span`, no target row or state layers) that shows a state as an icon and a word in a status role's colours: `status` (`neutral` | `success` | `warning` | `error`, default `neutral`) and `icon`. `StatusChipProps` and `ChipStatus` are exported; `[data-status]` hook; tokens `comp.chip.status-*` (32px tall with a 20px icon).
+- Disabled state: every disabled control draws a shape cue beside the muted colour, from the new token `--kit-sys-state-disabled-outline-style` (`dashed`): a dashed border on Button, ConnectedButtonGroup items, Chip, Checkbox, Radio and Switch; a dashed inset outline on IconButton, the filled fields (TextField, TextArea, Select, SearchField), Select and Menu items and the Disclosure trigger; a dashed outline round the Slider rail; a dashed underline on Link. This is an intentional visual change. A disabled outlined Button's edge now takes the disabled label colour.
+- Tokens: `--kit-sys-measure-reading` (`65ch`), the maximum inline size of running text. Dimension tokens accept `ch`.
+- `ui-kit-theme` ships prebuilt in the kit package (`bin`, `dist/bin/ui-kit-theme.js`): one Node module with its dependencies bundled, reading the installed kit's own `tokens.json`, so `npx ui-kit-theme …` works in npm and pnpm projects without a TypeScript runner. Bundled licences are in `dist/bin/THIRD-PARTY-LICENSES.txt`. The tooling package no longer declares a `ui-kit-theme` bin; `ui-kit-tooling/theme/cli` still exports `themeFile`. `pnpm package-check` now installs the packed kit into an empty npm project and runs the bin with only Node on the path.
+- Tooling: the token stylelint preset lets declarations inside `@font-face` name a self-hosted face and its weight range literally. The font check moved from `declaration-property-value-disallowed-list` to the new `kit/font-tokens` rule; every other rule is unchanged.
+
+### Upgrade note
+
+Change the pinned tag from `v0.x` to `v1.0.0`. Run `ui-kit-theme` from the kit package (`npx ui-kit-theme` or `pnpm exec ui-kit-theme`); a project that installed the tooling package only for that bin can drop it. Every 0.6 export, prop, class, token and state hook still works as before; code that passes `label` keeps compiling unchanged. Types that read into `SelectProps` (such as `SelectProps['selectedKey']`) now use `SelectListProps`; exhaustive checks over `ChipProps['kind']` gain `status`. Review screens with disabled controls for the new dashed edge (`--kit-sys-state-disabled-outline-style` sets its line style).
+
+## 0.6.0
+
+Additions only; every 0.5 export, prop, class, token and state hook is unchanged.
+
+- Colour roles: `--kit-sys-color-surface-tint` and the fixed roles
+  `--kit-sys-color-{primary,secondary,tertiary}-fixed`, `-fixed-dim`, `on-…-fixed` and
+  `on-…-fixed-variant`, in every preset, mode and contrast level.
+- Presets: seeds as hex or HCT `{ hue, chroma }`; optional `neutral` and `neutralVariant`
+  seeds (a colour or a brand seed's hue at a chroma, shared or per mode); `variant`;
+  per-mode `tones` for brand roles; named `accents` with `accent-<name>`, `on-accent-<name>`,
+  `accent-<name>-container` and `on-accent-<name>-container` roles and opt-in pinned tones.
+  The token build fails when a text pair, accents included, is below 4.5:1.
+- `ui-kit/tokens.json`: the base token tree and theme attributes, read by `ui-kit-theme`.
+- Every built JS module starts with `"use client"`, so Next.js App Router server components
+  can import the kit.
+- Button and IconButton stories show `preventFocusOnPress` (already passed through).
+- Tooling 0.6.0: `ui-kit-theme <preset.json> -o <theme.css> [--scope <selector>]` writes a
+  project's preset as a stand-alone token file; `ui-kit-tooling/stylelint/tokens`, a
+  token-only stylelint preset with the `kit/token-prefix` rule and `allowPrefixes`; the
+  theme generator, contrast pairs and CSS blocks are importable from `ui-kit-tooling/theme/*`.
+- README: preset options, theme scope, server components and the token preset.
+
+## 0.5.0
+
+Additions only; every 0.4 export, prop, class, token and state hook is unchanged.
+
+- Structure: `Divider` (horizontal or vertical, `inset`), `TopAppBar` (a `header` with an
+  optional navigation action, the title as the screen's heading, and actions) and
+  `BottomAppBar` (a named toolbar of actions with an optional primary action at the end;
+  arrow keys move between them; clear of the bottom safe area).
+- Feedback: `Callout` (neutral, success, warning, error; optional title, icon and one action;
+  `announce` makes it a polite status or an assertive alert; text-style actions take the
+  callout's ink), `CircularProgress` (determinate or indeterminate, still under reduced motion)
+  and `Tooltip` (plain, on hover and keyboard focus, Escape hides it, describes the control by
+  `aria-describedby`).
+- Fields: `SearchField` (one filled row, optional search glyph, a visible clear button while
+  there is text when `clearIcon` is given, Escape clears, the whole row focuses the text).
+- Identity: `Avatar` (initials or a picture on the avatar round shape; hidden unless
+  `label`led).
+- New component tokens: `comp.divider.*`, `comp.callout.*`, `comp.avatar.*`,
+  `comp.circular-progress.*`, `comp.tooltip.*`, `comp.search-field.*`, `comp.top-app-bar.*`,
+  `comp.bottom-app-bar.*`.
+- Visual baselines default to `~/portfolio/ui-kit-visual-baselines.noindex`.
+
+## 0.4.0
+
+Additions only; every 0.3 export, prop, class, token and state hook is unchanged.
+
+- Fields: `TextArea` (the TextField look, `rows`), `Select` with `Select.Item` (filled field,
+  listbox popover, check mark on the chosen option), `Checkbox` (checked, indeterminate,
+  invalid), `RadioGroup` with `RadioGroup.Item`, `Switch` (check mark in the handle while on)
+  and `Slider` (one value, shown at the label row's end).
+- Choices: `ConnectedButtonGroup` with `ConnectedButtonGroup.Item` (single or multiple, check
+  mark on chosen segments) and `Chip` (`kind` filter, assist or link).
+- Text and status: `Link` (inline, always underlined, `aria-current`), `Badge` (neutral,
+  success, warning, error) and `Icon` (sizes any `glyph` the project supplies; hidden unless
+  `label`led). The kit ships no icon set: check, dash and chevron marks inside components are
+  drawn by CSS from tokens.
+- Containers: `Card` (filled, outlined; one optional primary action covering the card, with
+  other targets beside it, never nested), `List` and `ListItem` (leading, overline,
+  supporting, trailing; actionable as a whole; `current`) and `Disclosure` (heading level,
+  summary and lead stay visible).
+- Overlays and feedback: `Dialog` (modal or alert dialog, focus trap and restore, close slot,
+  `Dialog.Trigger`), `SnackbarHost` and `useSnackbar` (one at a time, one action, 4 to 10
+  seconds or persistent, pauses on hover and focus, Escape, focus return) and `Menu` with
+  `Menu.Item` and `Menu.Section` (shortcuts, checked items).
+- Navigation and progress: `NavigationBar` and `NavigationRail` (current destination, real
+  links or `onNavigate` for client routing) and `LinearProgress` (determinate with a stop
+  mark, or indeterminate).
+- Layout: `Grid` with `Grid.Item` (12 columns from 760px of container width; stacks in DOM
+  order below that and under `[data-comfort]`) and `PageSection` (label and title above the
+  content, rules between sections).
+- Status colour roles `--kit-sys-color-{success,warning}` with `on-`, `-container` and
+  `on-…-container` variants, from their own fixed palettes at every contrast level.
+- Shared filled-field classes `kit-field`, `kit-field__container`, `kit-field__label`,
+  `kit-field__required`, `kit-field__description`, `kit-field__error`, added beside
+  TextField's own classes.
+- Overlays (Select, Menu, Dialog) portal into the nearest theme boundary, like IconButton's
+  tooltip.
+- Storybook: a comfort toggle in the toolbar, a Layout section, stories with play functions
+  for every component and state, and every component on the Overview page.
+- Visual snapshots: `pnpm visual` compares the Overview in light and dark at standard, medium
+  and high contrast against reviewed baselines kept outside git; `pnpm visual:update` rewrites
+  them.
+- Decoupled, opt-in entry points (root entry and `styles.css` behave as before):
+  - `ui-kit/core` (the components, no CSS) and `ui-kit/core.css` (structure and states only;
+    every visual value from `--kit-sys-*` and `--kit-comp-*` tokens). Its only built-in
+    values are three accessibility fallbacks: a 24px target floor, a visible focus ring and
+    reduced-motion handling.
+  - `ui-kit/presets/m3-expressive.css` and `ui-kit/presets/plain.css`: each preset as a token
+    file only, generated with the scheme generator at build time.
+  - `ui-kit/css/<Component>.css`: one component's CSS with what it shares, to import only
+    what a project uses. Named imports tree-shake (`sideEffects` covers CSS only).
+  - `ui-kit/tooling/stylelint/house-shape`: the house-shape rule as an optional stylelint
+    plugin, with the house corner as an option (`{ corner: '4px' }`).
+- Proofs in the checks: every component renders with core CSS and no tokens and keeps 24px
+  targets and visible focus; a test preset with round corners, a serif face and other
+  colours restyles the kit as a token file only and passes axe; dependency-cruiser forbids
+  core from importing token files, presets, stories or tooling; importing `Button` alone
+  bundles no other component.
+- Story icons are Material Symbols kept in `src/stories/icons/` (not shipped).
+- New components own small props: plain values and callbacks (`onSelectionChange(id)`,
+  `onAction(id)`, `onChange(value)`), never React Aria keys, selections or events. The 0.3
+  components keep their React Aria-derived types until a major. `ui-kit/headless` still exposes
+  React Aria's types on purpose.
+- Platform ports (`Clock`, `Scheduler`, `FocusPort`, `ThemeContainerPort`) with browser adapters
+  injected only by the public component wrappers; no provider is needed. The snackbar's timing
+  rules are pure functions of state and time with golden tests; its durations are validated at
+  the edge (a missing or non-finite time takes the default).
+- Layer rules in `pnpm boundaries` (ports, adapters, internals, components, entries; one index
+  per layer) and an ESLint ban on browser globals outside the adapters.
+- `tooling/` is its own package (`ui-kit-tooling`, installed from the tag with
+  `&path:/tooling`) with its own dependencies: the house-shape rule (moved from `stylelint/`),
+  the theme generator (moved from `tokens/build/schemes.ts`), a zod schema that the token build
+  now applies to every token and preset file, the drift counter (now recognising scoped
+  `@scope/ui-kit` imports and subpaths, with `--fail` for a non-zero exit) and the contract gate.
+- Release: `pnpm package-check` installs the packed kit in an empty folder and imports every
+  entry; visual baselines live outside git in `~/dev/ui-kit-visual-baselines.noindex/` and a
+  missing one fails the visual run and the release.
+- Review fixes: Ctrl/Cmd+A in a multiple-selection `Menu` reports every enabled item (it
+  reported none); a snackbar replacement keeps the action element and its focus, and when the
+  replacement has no action, focus returns to where it came from and the time runs again. The
+  `FocusPort` also covers focus entering and leaving and press-to-focus, and ESLint rejects DOM
+  classes as values and DOM queries or focus calls outside the adapters. Menu, Select and
+  tooltip gaps are tokens (`--kit-comp-menu-offset`, `--kit-comp-select-menu-offset`,
+  `--kit-comp-icon-button-tooltip-offset`). `Link` is at least 24px square; a card's action
+  drops the native button border; a vertical `ConnectedButtonGroup` stacks its segments.
+  Without tokens, the slider handle, checkbox box and switch track keep a size, so their focus
+  rings show; the visual proof now checks the target size and focus ring of every interactive
+  kind. The contract records defaults of compound parts (`Dialog.role`, `Grid.Item.span`); the
+  token schema checks each value against its `$type`; package-check also installs the tooling
+  package alone and runs its CLI.
+- Token values: no existing token value changes. New tokens: `--kit-comp-mark-size`,
+  `--kit-comp-mark-stroke`, the status colour roles and each new component's `--kit-comp-*`.
+
+## 0.3.1
+
+- Compatibility promise: every release stays backward compatible unless it is a major version,
+  0.x included (rules in `AGENTS.md`, "Versioning and compatibility").
+- `contract/`: committed snapshot of the public contract: for every code entry in `exports`, the
+  exported names and their full resolved types (headless re-exports included) and every emitted
+  declaration; `exports` mappings and peer ranges; prop defaults; `data-*` hooks per component
+  with their values; `kit-*` classes; presets; token values per selector.
+- `contract/history/v0.3.0/`: the v0.3.0 snapshot, extracted from the tag; `pnpm release` adds
+  each new release's snapshot there. Each snapshot has a manifest (sha256 and line count per
+  file) that the gate verifies.
+- `react-aria-components` stays pinned exactly; the pin and, one level deep, the external types
+  the kit's props import are part of the contract. A pin change needs a major unless the
+  version's CHANGELOG names it on a "Dependency" line.
+- `contract/usage.tsx`: a consumer fixture the type check compiles against every export and prop.
+- `pnpm contract [--update]`, part of `pnpm check` and `pnpm release`: fails on a stale snapshot,
+  a missing or empty history snapshot, a version step too small for the change since it, or a
+  changed token value the version's CHANGELOG entry does not name.
+- `CONSUMERS.md` lists consumers by neutral id and pinned tag.
+- No component, token or CSS changes.
+
+## 0.3.0
+
+- `Button`: filled, tonal, danger (destructive, error role), outlined and text variants; `iconStart` and `iconEnd`; link form
+  through `href` (React Aria `Link`); `isPending` keeps the name and focus and blocks presses.
+- `IconButton`: standard and tonal variants; required `label` as the accessible name, shown
+  as a tooltip on hover and keyboard focus, portalled into the nearest theme boundary so
+  scoped tokens apply; pending state.
+- `TextField`: filled field with a label above the value, description and error; a required
+  field shows an asterisk with a translatable text alternative (`requiredLabel`); a press
+  anywhere on the padded container focuses the input.
+- Stories for every variant and state, an Overview page, a state-hook matrix per component,
+  unit and interaction tests, and axe on every story.
+- `ui-kit/headless` re-exports React Aria Components.
+- Shape: one house corner token `sys.shape.corner` (4px), `sys.shape.bar` (0) and an
+  exhaustive list of named round tokens; the `kit/house-shape` stylelint rule checks the
+  aliases, every `border-radius`, and that each round token is used only by its own anatomy.
+- Story icons are self-hosted Material Symbols (Apache-2.0, see `NOTICE`).
+- `pnpm drift <path> [--legacy file]` counts raw controls, non-kit control imports and
+  listed legacy imports in a consumer, from the TypeScript AST.
+- `pnpm release` tags a release commit that carries `dist/`; branches never track it.
+- A single story for the plain preset.
+
+## 0.2.0
+
+- Token pipeline: Style Dictionary (DTCG) sources in `tokens/`, compiled to
+  `--kit-ref-*`, `--kit-sys-*` and `--kit-comp-*` custom properties in `@layer kit`.
+- Colour roles from three seeds with Material's color utilities (2025 spec), light and dark at
+  standard, medium (default) and high contrast.
+- Type roles (display, headline, title, body, label), one 4px house corner plus named round
+  tokens, an 8pt space scale, motion with reduced-motion handling, elevation, focus ring,
+  target size (`--kit-sys-target-min`, 48px default, 24px floor) and density.
+- Presets as token files: `m3-expressive` (default) and `plain`.
+
+## 0.1.0
+
+- Package scaffold: React 19 peer, strict TypeScript, Vite library build (ESM, type
+  declarations, one CSS file).
+- Storybook with an Overview page, the accessibility addon and a toolbar for preset, mode,
+  contrast and density.
+- Vitest with Testing Library, ESLint, stylelint (no literal colours, sizes or radii outside
+  token sources) and a `check` script.

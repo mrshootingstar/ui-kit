@@ -1,0 +1,26 @@
+{
+  "comp": {
+    "card": {
+      "filled-container": { "$type": "color", "$value": "{sys.color.surface-container-highest}" },
+      "outlined-container": { "$type": "color", "$value": "{sys.color.surface}" },
+      "outlined-outline": { "$type": "color", "$value": "{sys.color.outline-variant}" },
+      "outline-width": { "$type": "dimension", "$value": "{sys.border.thin}" },
+      "label": { "$type": "color", "$value": "{sys.color.on-surface}" },
+      "secondary-container": { "$type": "color", "$value": "{sys.color.secondary-container}" },
+      "secondary-label": { "$type": "color", "$value": "{sys.color.on-secondary-container}" },
+      "tertiary-container": { "$type": "color", "$value": "{sys.color.tertiary-container}" },
+      "tertiary-label": { "$type": "color", "$value": "{sys.color.on-tertiary-container}" },
+      "inverse-container": { "$type": "color", "$value": "{sys.color.inverse-surface}" },
+      "inverse-label": { "$type": "color", "$value": "{sys.color.inverse-on-surface}" },
+      "inverse-action": { "$type": "color", "$value": "{sys.color.inverse-primary}" },
+      "selected-container": { "$type": "color", "$value": "{sys.color.secondary-container}" },
+      "selected-label": { "$type": "color", "$value": "{sys.color.on-secondary-container}" },
+      "selected-mark": { "$type": "color", "$value": "{sys.color.on-secondary-container}" },
+      "disabled-container": { "$type": "color", "$value": "{sys.color.on-surface}" },
+      "disabled-outline": { "$type": "color", "$value": "{sys.color.on-surface}" },
+      "shape": { "$type": "dimension", "$value": "{sys.shape.corner}" },
+      "padding": { "$type": "dimension", "$value": "{sys.space.200}" },
+      "gap": { "$type": "dimension", "$value": "{sys.space.100}" }
+    }
+  }
+}

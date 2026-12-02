@@ -1,0 +1,18 @@
+{
+  "comp": {
+    "divider": {
+      "color": {
+        "$type": "color",
+        "$value": "{sys.color.outline-variant}"
+      },
+      "thickness": {
+        "$type": "dimension",
+        "$value": "{sys.border.thin}"
+      },
+      "inset": {
+        "$type": "dimension",
+        "$value": "{sys.space.200}"
+      }
+    }
+  }
+}

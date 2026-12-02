@@ -1,0 +1,54 @@
+@layer kit {
+  .kit-badge {
+    --_kit-badge-container: var(--kit-comp-badge-neutral-container);
+    --_kit-badge-label: var(--kit-comp-badge-neutral-label);
+
+    display: inline-flex;
+    gap: var(--kit-comp-badge-gap);
+    align-items: center;
+    box-sizing: border-box;
+    min-block-size: var(--kit-comp-badge-height);
+    padding-inline: var(--kit-comp-badge-padding-inline);
+    border-radius: var(--kit-comp-badge-shape);
+    background-color: var(--_kit-badge-container);
+    color: var(--_kit-badge-label);
+    font-family: var(--kit-comp-badge-label-font);
+    font-size: var(--kit-comp-badge-label-size);
+    font-weight: var(--kit-comp-badge-label-weight);
+    line-height: var(--kit-comp-badge-label-line-height);
+    letter-spacing: var(--kit-comp-badge-label-tracking);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .kit-badge[data-status="success"] {
+    --_kit-badge-container: var(--kit-comp-badge-success-container);
+    --_kit-badge-label: var(--kit-comp-badge-success-label);
+  }
+
+  .kit-badge[data-status="warning"] {
+    --_kit-badge-container: var(--kit-comp-badge-warning-container);
+    --_kit-badge-label: var(--kit-comp-badge-warning-label);
+  }
+
+  .kit-badge[data-status="error"] {
+    --_kit-badge-container: var(--kit-comp-badge-error-container);
+    --_kit-badge-label: var(--kit-comp-badge-error-label);
+  }
+
+  .kit-badge[data-status="tertiary"] {
+    --_kit-badge-container: var(--kit-comp-badge-tertiary-container);
+    --_kit-badge-label: var(--kit-comp-badge-tertiary-label);
+  }
+
+  .kit-badge__icon {
+    display: inline-flex;
+    inline-size: var(--kit-comp-badge-icon-size);
+    block-size: var(--kit-comp-badge-icon-size);
+  }
+
+  .kit-badge__icon > :is(svg, .kit-icon) {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+}

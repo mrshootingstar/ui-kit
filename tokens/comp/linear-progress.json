@@ -1,0 +1,13 @@
+{
+  "comp": {
+    "linear-progress": {
+      "height": { "$type": "dimension", "$value": "0.25rem" },
+      "indicator": { "$type": "color", "$value": "{sys.color.primary}" },
+      "track": { "$type": "color", "$value": "{sys.color.secondary-container}" },
+      "shape": { "$type": "dimension", "$value": "{sys.shape.bar}" },
+      "progress-dot-shape": { "$type": "dimension", "$value": "{sys.shape.round.progress-dot}" },
+      "indeterminate-width": { "$type": "dimension", "$value": "40%" },
+      "period": { "$type": "duration", "$value": "1500ms" }
+    }
+  }
+}

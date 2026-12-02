@@ -1,0 +1,7 @@
+{
+  "comp": {
+    "icon": {
+      "size": { "$type": "dimension", "$value": "{sys.icon.size}" }
+    }
+  }
+}

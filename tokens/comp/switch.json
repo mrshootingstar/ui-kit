@@ -1,0 +1,28 @@
+{
+  "comp": {
+    "switch": {
+      "track-width": { "$type": "dimension", "$value": "3.25rem" },
+      "track-height": { "$type": "dimension", "$value": "2rem" },
+      "handle-size": { "$type": "dimension", "$value": "1rem" },
+      "selected-handle-size": { "$type": "dimension", "$value": "1.5rem" },
+      "pressed-handle-size": { "$type": "dimension", "$value": "1.75rem" },
+      "icon-size": { "$type": "dimension", "$value": "1rem" },
+      "outline-width": { "$type": "dimension", "$value": "{sys.border.thick}" },
+      "track": { "$type": "color", "$value": "{sys.color.surface-container-highest}" },
+      "outline": { "$type": "color", "$value": "{sys.color.outline}" },
+      "handle": { "$type": "color", "$value": "{sys.color.outline}" },
+      "selected-track": { "$type": "color", "$value": "{sys.color.primary}" },
+      "selected-handle": { "$type": "color", "$value": "{sys.color.on-primary}" },
+      "selected-icon": { "$type": "color", "$value": "{sys.color.on-primary-container}" },
+      "disabled": { "$type": "color", "$value": "{sys.color.on-surface}" },
+      "disabled-selected-handle": { "$type": "color", "$value": "{sys.color.surface}" },
+      "label": { "$type": "color", "$value": "{sys.color.on-surface}" },
+      "shape": { "$type": "dimension", "$value": "{sys.shape.round.switch}" },
+      "gap": { "$type": "dimension", "$value": "{sys.space.200}" },
+      "label-font": { "$type": "fontFamily", "$value": "{sys.typescale.body-large.font}" },
+      "label-size": { "$type": "dimension", "$value": "{sys.typescale.body-large.size}" },
+      "label-line-height": { "$type": "dimension", "$value": "{sys.typescale.body-large.line-height}" },
+      "label-tracking": { "$type": "dimension", "$value": "{sys.typescale.body-large.tracking}" }
+    }
+  }
+}

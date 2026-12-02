@@ -1,0 +1,113 @@
+{
+  "name": "ui-kit",
+  "version": "8.2.0",
+  "description": "A themeable React component kit built on React Aria Components.",
+  "license": "UNLICENSED",
+  "private": true,
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./core": {
+      "types": "./dist/types/core.d.ts",
+      "import": "./dist/core.js"
+    },
+    "./headless": {
+      "types": "./dist/types/headless.d.ts",
+      "import": "./dist/headless.js"
+    },
+    "./icons": {
+      "types": "./dist/types/icons.d.ts",
+      "import": "./dist/icons.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./core.css": "./dist/core.css",
+    "./css/*.css": "./dist/css/*.css",
+    "./presets/*.css": "./dist/presets/*.css",
+    "./tokens.json": "./dist/tokens.json",
+    "./stylelint/tokens": "./dist/stylelint/tokens.js",
+    "./stylelint/house-shape": "./dist/stylelint/house-shape.js",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "ui-kit-theme": "./dist/bin/ui-kit-theme.js"
+  },
+  "files": [
+    "dist",
+    "NOTICE",
+    "LICENSES.md",
+    "licenses"
+  ],
+  "scripts": {
+    "tokens": "tsx tokens/build/build.ts",
+    "drift": "tsx tooling/drift/drift.ts",
+    "release": "sh scripts/release.sh",
+    "build": "pnpm tokens && vite build && tsx scripts/build-css.ts && tsc -p tsconfig.build.json && vite build --config vite.bin.config.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . && stylelint \"src/**/*.css\" && stylelint --config stylelint.tokens.config.js src/tokens/tokens.css \"src/tokens/presets/*.css\"",
+    "test": "vitest run",
+    "boundaries": "depcruise src --config .dependency-cruiser.cjs",
+    "check": "pnpm lint && pnpm boundaries && pnpm typecheck && pnpm contract && pnpm test",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build -o storybook-static",
+    "contract": "tsx tooling/contract/contract.ts",
+    "visual": "playwright test",
+    "visual:update": "playwright test --update-snapshots=all",
+    "package-check": "tsx scripts/package-check.ts"
+  },
+  "peerDependencies": {
+    "react": ">=19",
+    "react-dom": ">=19",
+    "stylelint": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "stylelint": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "@internationalized/date": "3.12.4",
+    "react-aria-components": "1.22.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@material/material-color-utilities": "0.4.0",
+    "@playwright/test": "1.63.0",
+    "@storybook/addon-a11y": "10.6.8",
+    "@storybook/addon-docs": "10.6.8",
+    "@storybook/react": "10.6.8",
+    "@storybook/react-vite": "10.6.8",
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/jest-dom": "8.0.0",
+    "@testing-library/react": "16.3.3",
+    "@testing-library/user-event": "14.6.13",
+    "@types/node": "22.20.5",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.0",
+    "axe-core": "4.14.1",
+    "dependency-cruiser": "18.9.0",
+    "eslint": "10.15.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "globals": "17.14.0",
+    "jsdom": "31.0.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "storybook": "10.6.8",
+    "style-dictionary": "5.8.0",
+    "stylelint": "18.1.0",
+    "stylelint-config-standard": "41.1.0",
+    "tsx": "4.23.15",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0",
+    "vite": "8.3.8",
+    "vitest": "5.1.1",
+    "zod": "4.6.7"
+  },
+  "packageManager": "pnpm@10.26.0"
+}

@@ -1,0 +1,9 @@
+{
+  "$description": "Default preset: Material 3 Expressive roles from three neutral, generic seeds (blue, teal, amber).",
+  "seeds": {
+    "primary": "#3559c7",
+    "secondary": "#167d7f",
+    "tertiary": "#b7791f"
+  },
+  "tokens": {}
+}

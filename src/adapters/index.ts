@@ -1,0 +1,135 @@
+/**
+ * Browser adapters for the platform ports. Imported only by the public component wrappers,
+ * which inject them into internals. Each touches browser globals only when called.
+ */
+import { getLocalTimeZone, today } from '@internationalized/date';
+import { themeAttributes, type ClipboardPort, type Clock, type DayClock, type FocusPort, type PickerPort, type Scheduler, type ScrollPort, type ThemeContainerPort, type WordMeasure, type WordMeasurePort } from '../ports';
+
+export const browserClock: Clock = { now: () => Date.now() };
+
+export const browserDayClock: DayClock = { today: () => today(getLocalTimeZone()).toString() };
+
+export const browserScheduler: Scheduler = {
+  after: (ms, run) => {
+    const timer = setTimeout(run, ms);
+    return () => clearTimeout(timer);
+  },
+};
+
+export const browserFocus: FocusPort = {
+  isWithin: (container) => Boolean(container?.contains(container.ownerDocument.activeElement)),
+  moveTo: (target) => {
+    if (target?.isConnected) target.focus();
+  },
+  enteredFrom: (container, from) => (from instanceof HTMLElement && !container.contains(from) ? from : null),
+  leaves: (container, to) => !(to instanceof Node && container.contains(to)),
+  pressFocuses: (control, pressed): control is HTMLElement =>
+    Boolean(control && !control.matches(':disabled') && !(pressed instanceof Node && control.contains(pressed))),
+};
+
+export const browserClipboard: ClipboardPort = {
+  writeText: async (text) => {
+    await navigator.clipboard.writeText(text);
+  },
+};
+
+export const browserPicker: PickerPort = {
+  open: (control) => {
+    try {
+      control?.showPicker?.();
+    } catch {
+      // Not allowed here (no user activation, or a cross-origin frame): focus alone remains, and the keyboard opens it.
+    }
+  },
+};
+
+const boundarySelector = themeAttributes.map((name) => `[${name}]`).join(', ');
+
+export const browserThemeContainer: ThemeContainerPort = {
+  around: (node) => {
+    const boundary = node?.closest(boundarySelector);
+    return boundary && boundary !== node?.ownerDocument.documentElement ? boundary : undefined;
+  },
+};
+
+export const browserScroll: ScrollPort = {
+  watchBand: (bar, band, onChange) => {
+    const document = band.ownerDocument;
+    const view = document.defaultView;
+    const measure = () => {
+      const barBox = bar.getBoundingClientRect();
+      const bandBox = band.getBoundingClientRect();
+      onChange({ collapsed: bandBox.height > 0 && bandBox.bottom <= barBox.bottom + 1, bandSize: bandBox.height });
+    };
+    let frame = 0;
+    const schedule = () => {
+      if (frame || !view) return;
+      frame = view.requestAnimationFrame(() => {
+        frame = 0;
+        measure();
+      });
+    };
+    // Scroll events do not bubble, but a capturing listener on the document hears every scrolling ancestor.
+    document.addEventListener('scroll', schedule, { capture: true, passive: true });
+    const resize = typeof ResizeObserver === 'function' ? new ResizeObserver(schedule) : undefined;
+    resize?.observe(bar);
+    resize?.observe(band);
+    measure();
+    return () => {
+      document.removeEventListener('scroll', schedule, { capture: true });
+      resize?.disconnect();
+      if (frame) view?.cancelAnimationFrame(frame);
+    };
+  },
+};
+
+function measureWords(container: Element, labels: string): WordMeasure {
+  const document = container.ownerDocument;
+  const view = document.defaultView;
+  let availableWidth = Infinity;
+  const wordWidths: number[] = [];
+  for (const label of container.querySelectorAll(labels)) {
+    const room = label.parentElement;
+    if (room && view) {
+      const style = view.getComputedStyle(room);
+      availableWidth = Math.min(availableWidth, room.clientWidth - parseFloat(style.paddingInlineStart) - parseFloat(style.paddingInlineEnd));
+    }
+    // A probe inside the label inherits its font, weight and tracking; it never takes part in layout.
+    const probe = document.createElement('span');
+    probe.style.cssText = 'position: absolute; visibility: hidden; white-space: nowrap;';
+    label.append(probe);
+    for (const word of (label.textContent ?? '').split(/\s+/).filter(Boolean)) {
+      probe.textContent = word;
+      wordWidths.push(probe.getBoundingClientRect().width);
+    }
+    probe.remove();
+  }
+  const rootFontSize = view ? parseFloat(view.getComputedStyle(document.documentElement).fontSize) : NaN;
+  return { availableWidth: Number.isFinite(availableWidth) ? availableWidth : 0, wordWidths, rootFontSize };
+}
+
+export const browserWordMeasure: WordMeasurePort = {
+  watchWords: (container, labels, onChange) => {
+    const document = container.ownerDocument;
+    const view = document.defaultView;
+    let stopped = false;
+    let frame = 0;
+    const schedule = () => {
+      if (stopped || frame || !view) return;
+      frame = view.requestAnimationFrame(() => {
+        frame = 0;
+        onChange(measureWords(container, labels));
+      });
+    };
+    const resize = typeof ResizeObserver === 'function' ? new ResizeObserver(schedule) : undefined;
+    resize?.observe(container);
+    // Word widths change when the label font finishes loading; `fonts` is missing outside browsers.
+    void document.fonts?.ready.then(schedule);
+    onChange(measureWords(container, labels));
+    return () => {
+      stopped = true;
+      resize?.disconnect();
+      if (frame) view?.cancelAnimationFrame(frame);
+    };
+  },
+};

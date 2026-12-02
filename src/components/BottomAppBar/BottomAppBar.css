@@ -1,0 +1,29 @@
+@layer kit {
+  .kit-bottom-app-bar {
+    display: flex;
+    gap: var(--kit-comp-bottom-app-bar-gap);
+    align-items: center;
+    box-sizing: border-box;
+    min-block-size: var(--kit-comp-bottom-app-bar-height);
+    padding-inline: var(--kit-comp-bottom-app-bar-padding-inline);
+    padding-block-end: env(safe-area-inset-bottom, 0);
+    border-radius: var(--kit-comp-bottom-app-bar-shape);
+    background-color: var(--kit-comp-bottom-app-bar-container);
+    color: var(--kit-comp-bottom-app-bar-icon);
+  }
+
+  .kit-bottom-app-bar__actions {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    gap: var(--kit-comp-bottom-app-bar-gap);
+    align-items: center;
+    min-inline-size: 0;
+  }
+
+  .kit-bottom-app-bar__primary {
+    display: flex;
+    flex: none;
+    align-items: center;
+  }
+}

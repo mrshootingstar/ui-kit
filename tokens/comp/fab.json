@@ -1,0 +1,22 @@
+{
+  "comp": {
+    "fab": {
+      "container": { "$type": "color", "$value": "{sys.color.primary-container}" },
+      "label": { "$type": "color", "$value": "{sys.color.on-primary-container}" },
+      "elevation": { "$type": "shadow", "$value": "{sys.elevation.level3}" },
+      "disabled-container": { "$type": "color", "$value": "{sys.color.on-surface}" },
+      "disabled-label": { "$type": "color", "$value": "{sys.color.on-surface}" },
+      "shape": { "$type": "dimension", "$value": "{sys.shape.corner}" },
+      "height": { "$type": "dimension", "$value": "3.5rem" },
+      "padding-inline": { "$type": "dimension", "$value": "{sys.space.200}" },
+      "gap": { "$type": "dimension", "$value": "{sys.space.150}" },
+      "icon-size": { "$type": "dimension", "$value": "{sys.icon.size}" },
+      "label-font": { "$type": "fontFamily", "$value": "{sys.typescale.title-medium.font}" },
+      "label-width": { "$type": "number", "$value": "{sys.typescale.title-medium.width}" },
+      "label-size": { "$type": "dimension", "$value": "{sys.typescale.title-medium.size}" },
+      "label-weight": { "$type": "fontWeight", "$value": "{sys.typescale.title-medium.weight}" },
+      "label-line-height": { "$type": "dimension", "$value": "{sys.typescale.title-medium.line-height}" },
+      "label-tracking": { "$type": "dimension", "$value": "{sys.typescale.title-medium.tracking}" }
+    }
+  }
+}

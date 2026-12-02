@@ -1,0 +1,29 @@
+{
+  "comp": {
+    "code-block": {
+      "container": { "$type": "color", "$value": "{sys.color.surface-container-high}" },
+      "label": { "$type": "color", "$value": "{sys.color.on-surface}" },
+      "shape": { "$type": "dimension", "$value": "{sys.shape.corner}" },
+      "padding": { "$type": "dimension", "$value": "{sys.space.200}" },
+      "header-gap": { "$type": "dimension", "$value": "{sys.space.100}" },
+      "header-padding": { "$type": "dimension", "$value": "{sys.space.050}" },
+      "code-font": { "$type": "fontFamily", "$value": "{sys.typeface.mono}" },
+      "code-size": { "$type": "dimension", "$value": "{sys.typescale.body-medium.size}" },
+      "code-weight": { "$type": "fontWeight", "$value": "{sys.typescale.body-medium.weight}" },
+      "code-line-height": { "$type": "dimension", "$value": "{sys.typescale.body-medium.line-height}" },
+      "language-container": { "$type": "color", "$value": "{sys.color.secondary-container}" },
+      "language-label": { "$type": "color", "$value": "{sys.color.on-secondary-container}" },
+      "language-shape": { "$type": "dimension", "$value": "{sys.shape.corner}" },
+      "language-padding-inline": { "$type": "dimension", "$value": "{sys.space.100}" },
+      "language-font": { "$type": "fontFamily", "$value": "{sys.typeface.mono}" },
+      "language-size": { "$type": "dimension", "$value": "{sys.typescale.label-medium.size}" },
+      "language-weight": { "$type": "fontWeight", "$value": "{sys.typescale.label-medium.weight}" },
+      "language-line-height": { "$type": "dimension", "$value": "{sys.typescale.label-medium.line-height}" },
+      "language-tracking": { "$type": "dimension", "$value": "{sys.typescale.label-medium.tracking}" },
+      "highlight-container": { "$type": "color", "$value": "{sys.color.tertiary-container}" },
+      "highlight-label": { "$type": "color", "$value": "{sys.color.on-tertiary-container}" },
+      "highlight-bar": { "$type": "color", "$value": "{sys.color.tertiary}" },
+      "highlight-bar-width": { "$type": "dimension", "$value": "{sys.border.thick}" }
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "comp": {
+    "stacked-meter": {
+      "height": { "$type": "dimension", "$value": "0.75rem" },
+      "min-width": { "$type": "dimension", "$value": "4rem" },
+      "gap": { "$type": "dimension", "$value": "{sys.space.050}" },
+      "shape": { "$type": "dimension", "$value": "{sys.shape.bar}" },
+      "track": { "$type": "color", "$value": "{sys.color.surface-container-highest}" },
+      "outline-width": { "$type": "dimension", "$value": "{sys.border.thick}" },
+      "hatch-width": { "$type": "dimension", "$value": "0.1875rem" },
+      "dot-size": { "$type": "dimension", "$value": "0.125rem" },
+      "dot-spacing": { "$type": "dimension", "$value": "0.375rem" },
+      "success": { "$type": "color", "$value": "{sys.color.success}" },
+      "warning": { "$type": "color", "$value": "{sys.color.warning}" },
+      "error": { "$type": "color", "$value": "{sys.color.error}" },
+      "neutral": { "$type": "color", "$value": "{sys.color.outline}" },
+      "primary": { "$type": "color", "$value": "{sys.color.primary}" },
+      "secondary": { "$type": "color", "$value": "{sys.color.secondary}" },
+      "tertiary": { "$type": "color", "$value": "{sys.color.tertiary}" },
+      "line-gap": { "$type": "dimension", "$value": "{sys.space.050}" },
+      "line-label": { "$type": "color", "$value": "{sys.color.on-surface-variant}" },
+      "line-font": { "$type": "fontFamily", "$value": "{sys.typescale.body-small.font}" },
+      "line-size": { "$type": "dimension", "$value": "{sys.typescale.body-small.size}" },
+      "line-weight": { "$type": "fontWeight", "$value": "{sys.typescale.body-small.weight}" },
+      "line-line-height": { "$type": "dimension", "$value": "{sys.typescale.body-small.line-height}" },
+      "line-tracking": { "$type": "dimension", "$value": "{sys.typescale.body-small.tracking}" },
+      "key-size": { "$type": "dimension", "$value": "0.75rem" },
+      "key-gap": { "$type": "dimension", "$value": "{sys.space.050}" }
+    }
+  }
+}

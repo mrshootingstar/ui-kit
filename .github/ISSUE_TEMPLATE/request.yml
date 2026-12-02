@@ -1,0 +1,27 @@
+name: Kit request
+description: A new component, prop, token or tooling feature the kit lacks.
+labels: [request]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Keep this neutral (see AGENTS.md, Privacy): no project names, URLs, content or screenshots.
+        Sign with your consumer id from CONSUMERS.md. Send screenshots to the maintainer by message, as a local `.noindex` path.
+  - type: input
+    id: consumer
+    attributes: { label: Consumer id, placeholder: consumer-b }
+    validations: { required: true }
+  - type: textarea
+    id: use-case
+    attributes: { label: Use case, description: "Generic description of the screen or task, and how many places need it." }
+    validations: { required: true }
+  - type: textarea
+    id: api
+    attributes: { label: Proposed API, description: Props, tokens or CLI options you would like., render: tsx }
+  - type: dropdown
+    id: urgency
+    attributes: { label: Needed by, options: [blocking now, within 2 weeks, nice to have] }
+    validations: { required: true }
+  - type: textarea
+    id: workaround
+    attributes: { label: Current workaround, description: What you use until the kit has it. }

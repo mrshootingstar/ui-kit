@@ -1,0 +1,207 @@
+/* The filled field from TextField (kit-field__*), with a trailing button and the Select list's look. */
+@layer kit {
+  /* The open button overlays the container's end; the container keeps a full target clear for it. */
+  .kit-combo-box__frame {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .kit-combo-box__container,
+  .kit-combo-box__trigger {
+    grid-area: 1 / 1;
+  }
+
+  .kit-combo-box__container {
+    padding-inline-end: max(var(--kit-sys-target-min), var(--kit-sys-target-floor));
+  }
+
+  .kit-combo-box__row {
+    display: flex;
+    gap: var(--kit-comp-combo-box-gap);
+    align-items: center;
+    min-inline-size: 0;
+  }
+
+  .kit-combo-box__input {
+    flex: 1;
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: none;
+    outline: none;
+    background: none;
+    color: var(--kit-comp-text-field-input);
+    font-family: var(--kit-comp-text-field-input-font);
+    font-size: var(--kit-comp-text-field-input-size);
+    line-height: var(--kit-comp-text-field-input-line-height);
+    letter-spacing: var(--kit-comp-text-field-input-tracking);
+  }
+
+  .kit-combo-box__input::placeholder {
+    color: var(--kit-comp-text-field-supporting);
+  }
+
+  .kit-combo-box__row > .kit-spinner {
+    color: var(--kit-comp-text-field-label);
+  }
+
+  .kit-combo-box__trigger {
+    --_kit-combo-box-state: transparent;
+
+    display: inline-flex;
+    place-self: center end;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-inline-size: max(var(--kit-sys-target-min), var(--kit-sys-target-floor));
+    min-block-size: max(var(--kit-sys-target-min), var(--kit-sys-target-floor));
+    margin: 0;
+    padding: 0;
+    border: none;
+    outline: none;
+    background-color: transparent;
+    background-image: linear-gradient(var(--_kit-combo-box-state), var(--_kit-combo-box-state));
+    color: var(--kit-comp-text-field-label);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .kit-combo-box__trigger[data-hovered] {
+    --_kit-combo-box-state: color-mix(in srgb, currentcolor var(--kit-sys-state-hover), transparent);
+  }
+
+  .kit-combo-box__trigger[data-pressed] {
+    --_kit-combo-box-state: color-mix(in srgb, currentcolor var(--kit-sys-state-pressed), transparent);
+  }
+
+  .kit-combo-box__chevron {
+    transition: transform var(--kit-sys-motion-duration-short) var(--kit-sys-motion-easing-standard);
+  }
+
+  .kit-combo-box[data-open] .kit-combo-box__chevron {
+    transform: rotate(0.5turn);
+  }
+
+  .kit-field[data-disabled] :is(.kit-combo-box__input, .kit-combo-box__trigger) {
+    color: color-mix(in srgb, var(--kit-comp-text-field-disabled) var(--kit-sys-state-disabled-content), transparent);
+    cursor: default;
+  }
+
+  /* Read by screen readers only: clipped to nothing, never display: none. */
+  .kit-combo-box__status {
+    position: absolute;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    inline-size: var(--kit-sys-border-thin);
+    block-size: var(--kit-sys-border-thin);
+  }
+
+  .kit-combo-box__popover {
+    box-sizing: border-box;
+    /* stylelint-disable-next-line custom-property-pattern -- React Aria sets --trigger-width on the popover. */
+    min-inline-size: var(--trigger-width);
+    max-block-size: var(--kit-comp-select-menu-max-height);
+    overflow: auto;
+    padding-block: var(--kit-comp-select-menu-padding-block);
+    border-radius: var(--kit-comp-select-menu-shape);
+    background-color: var(--kit-comp-select-menu-container);
+    box-shadow: var(--kit-comp-select-menu-elevation);
+    color: var(--kit-comp-select-menu-label);
+  }
+
+  .kit-combo-box__popover[data-placement="bottom"] {
+    margin-block-start: var(--kit-comp-select-menu-offset);
+  }
+
+  .kit-combo-box__popover[data-placement="top"] {
+    margin-block-end: var(--kit-comp-select-menu-offset);
+  }
+
+  .kit-combo-box__list {
+    outline: none;
+  }
+
+  .kit-combo-box__section + .kit-combo-box__section {
+    margin-block-start: var(--kit-comp-select-menu-padding-block);
+    padding-block-start: var(--kit-comp-select-menu-padding-block);
+    border-block-start: var(--kit-comp-combo-box-divider-width) solid var(--kit-comp-combo-box-divider);
+  }
+
+  .kit-combo-box__header {
+    padding-block: var(--kit-comp-combo-box-header-padding-block);
+    padding-inline: var(--kit-comp-select-item-padding-inline);
+    color: var(--kit-comp-combo-box-header-label);
+    font-family: var(--kit-comp-combo-box-header-font);
+    font-size: var(--kit-comp-combo-box-header-size);
+    font-weight: var(--kit-comp-combo-box-header-weight);
+    line-height: var(--kit-comp-combo-box-header-line-height);
+    letter-spacing: var(--kit-comp-combo-box-header-tracking);
+  }
+
+  .kit-combo-box__empty {
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    min-block-size: max(var(--kit-sys-target-min), var(--kit-sys-target-floor));
+    padding-inline: var(--kit-comp-select-item-padding-inline);
+    color: var(--kit-comp-combo-box-empty-label);
+    font-family: var(--kit-comp-select-item-label-font);
+    font-size: var(--kit-comp-select-item-label-size);
+    line-height: var(--kit-comp-select-item-label-line-height);
+    letter-spacing: var(--kit-comp-select-item-label-tracking);
+  }
+
+  .kit-combo-box__item {
+    --_kit-combo-box-item-state: transparent;
+
+    display: flex;
+    gap: var(--kit-comp-combo-box-gap);
+    align-items: center;
+    box-sizing: border-box;
+    min-block-size: max(var(--kit-sys-target-min), var(--kit-sys-target-floor));
+    padding-inline: var(--kit-comp-select-item-padding-inline);
+    outline: none;
+    background-image: linear-gradient(var(--_kit-combo-box-item-state), var(--_kit-combo-box-item-state));
+    font-family: var(--kit-comp-select-item-label-font);
+    font-size: var(--kit-comp-select-item-label-size);
+    line-height: var(--kit-comp-select-item-label-line-height);
+    letter-spacing: var(--kit-comp-select-item-label-tracking);
+    cursor: pointer;
+  }
+
+  .kit-combo-box__item-label {
+    flex: 1;
+    min-inline-size: 0;
+  }
+
+  .kit-combo-box__item[data-selected] {
+    background-color: var(--kit-comp-select-item-selected-container);
+    color: var(--kit-comp-select-item-selected-label);
+  }
+
+  .kit-combo-box__item[data-hovered] {
+    --_kit-combo-box-item-state: color-mix(in srgb, currentcolor var(--kit-sys-state-hover), transparent);
+  }
+
+  .kit-combo-box__item[data-pressed] {
+    --_kit-combo-box-item-state: color-mix(in srgb, currentcolor var(--kit-sys-state-pressed), transparent);
+  }
+
+  /* The input keeps DOM focus; the item under the virtual cursor is marked focused, and focus-visible from the keyboard. */
+  .kit-combo-box__item[data-focused] {
+    --_kit-combo-box-item-state: color-mix(in srgb, currentcolor var(--kit-sys-state-focus), transparent);
+  }
+
+  .kit-combo-box__item[data-focus-visible] {
+    outline: var(--kit-sys-focus-width) solid var(--kit-sys-focus-color);
+    outline-offset: calc(-1 * var(--kit-sys-focus-width));
+  }
+
+  .kit-combo-box__item[data-disabled] {
+    color: color-mix(in srgb, var(--kit-comp-select-menu-label) var(--kit-sys-state-disabled-content), transparent);
+    outline: var(--kit-sys-border-thin) var(--kit-sys-state-disabled-outline-style) currentcolor;
+    outline-offset: calc(-1 * var(--kit-sys-border-thin));
+    cursor: default;
+  }
+}

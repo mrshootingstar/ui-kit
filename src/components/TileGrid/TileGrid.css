@@ -1,0 +1,136 @@
+@layer kit {
+  /* As many columns as fit; a tile is never smaller than the target tokens or its text. */
+  .kit-tile-grid,
+  .kit-tile-grid__section {
+    --_kit-tile-grid-min: max(
+      var(--kit-comp-tile-grid-size, var(--kit-sys-target-floor)),
+      var(--kit-comp-tile-grid-text-size, var(--kit-sys-target-floor)),
+      var(--kit-sys-target-min),
+      var(--kit-sys-target-floor)
+    );
+
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(var(--_kit-tile-grid-min), 1fr));
+    gap: var(--kit-comp-tile-grid-gap);
+    min-inline-size: 0;
+    outline: none;
+  }
+
+  /* Sections span the grid and repeat its columns, so tiles line up from one section to the next. */
+  .kit-tile-grid:has(> .kit-tile-grid__section) {
+    row-gap: var(--kit-comp-tile-grid-section-gap);
+  }
+
+  .kit-tile-grid__section {
+    grid-column: 1 / -1;
+    row-gap: var(--kit-comp-tile-grid-gap);
+  }
+
+  .kit-tile-grid__title {
+    grid-column: 1 / -1;
+    margin-block-end: calc(var(--kit-comp-tile-grid-title-gap) - var(--kit-comp-tile-grid-gap));
+    color: var(--kit-comp-tile-grid-title);
+    font-family: var(--kit-comp-tile-grid-title-font);
+    font-size: var(--kit-comp-tile-grid-title-size);
+    font-weight: var(--kit-comp-tile-grid-title-weight);
+    font-stretch: var(--kit-comp-tile-grid-title-width);
+    line-height: var(--kit-comp-tile-grid-title-line-height);
+    letter-spacing: var(--kit-comp-tile-grid-title-tracking);
+  }
+
+  /* An icon row on top, the label in the middle and a matching empty row below keep the label centred. */
+  .kit-tile-grid__tile {
+    --_kit-tile-grid-container: var(--kit-comp-tile-grid-container);
+    --_kit-tile-grid-state: transparent;
+
+    position: relative;
+    display: grid;
+    grid-template-rows: var(--kit-comp-tile-grid-icon-size) 1fr var(--kit-comp-tile-grid-icon-size);
+    box-sizing: border-box;
+    aspect-ratio: 1;
+    min-inline-size: var(--_kit-tile-grid-min);
+    min-block-size: var(--_kit-tile-grid-min);
+    overflow: hidden;
+    border: var(--kit-comp-tile-grid-outline-width) solid transparent;
+    border-radius: var(--kit-comp-tile-grid-shape);
+    outline: none;
+    background-color: var(--_kit-tile-grid-container);
+    background-image: linear-gradient(var(--_kit-tile-grid-state), var(--_kit-tile-grid-state));
+    color: var(--kit-comp-tile-grid-label);
+    text-decoration: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .kit-tile-grid__icon {
+    display: inline-flex;
+    grid-row: 1;
+    justify-self: end;
+    inline-size: var(--kit-comp-tile-grid-icon-size);
+    block-size: var(--kit-comp-tile-grid-icon-size);
+    color: var(--kit-comp-tile-grid-icon);
+  }
+
+  .kit-tile-grid__icon > :is(svg, .kit-icon) {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .kit-tile-grid__label {
+    grid-row: 2;
+    place-self: center;
+    font-family: var(--kit-comp-tile-grid-label-font);
+    font-size: var(--kit-comp-tile-grid-label-size);
+    font-weight: var(--kit-comp-tile-grid-label-weight);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--kit-comp-tile-grid-label-line-height);
+    white-space: nowrap;
+  }
+
+  .kit-tile-grid__strip {
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline: 0;
+    display: flex;
+    block-size: var(--kit-comp-tile-grid-strip-height);
+    overflow: hidden;
+  }
+
+  /* Next: an outline, dashed so it differs from current by more than colour. */
+  .kit-tile-grid__tile[data-next] {
+    border-style: var(--kit-comp-tile-grid-next-outline-style);
+    border-color: var(--kit-comp-tile-grid-next-outline);
+  }
+
+  /* Current: a filled tile, a solid outline and a bolder label. */
+  .kit-tile-grid__tile[data-current] {
+    --_kit-tile-grid-container: var(--kit-comp-tile-grid-current-container);
+
+    border-style: solid;
+    border-color: var(--kit-comp-tile-grid-current-outline);
+    color: var(--kit-comp-tile-grid-current-label);
+  }
+
+  .kit-tile-grid__tile[data-current] .kit-tile-grid__label {
+    font-weight: var(--kit-comp-tile-grid-current-weight);
+  }
+
+  .kit-tile-grid__tile[data-current] .kit-tile-grid__icon {
+    color: inherit;
+  }
+
+  .kit-tile-grid__tile[data-hovered] {
+    --_kit-tile-grid-state: color-mix(in srgb, currentcolor var(--kit-sys-state-hover), transparent);
+  }
+
+  .kit-tile-grid__tile[data-pressed] {
+    --_kit-tile-grid-state: color-mix(in srgb, currentcolor var(--kit-sys-state-pressed), transparent);
+  }
+
+  .kit-tile-grid__tile[data-focus-visible] {
+    --_kit-tile-grid-state: color-mix(in srgb, currentcolor var(--kit-sys-state-focus), transparent);
+
+    outline: var(--kit-sys-focus-width) solid var(--kit-sys-focus-color);
+    outline-offset: var(--kit-sys-focus-offset);
+  }
+}

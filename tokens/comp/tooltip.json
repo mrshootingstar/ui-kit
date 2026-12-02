@@ -1,0 +1,54 @@
+{
+  "comp": {
+    "tooltip": {
+      "container": {
+        "$type": "color",
+        "$value": "{sys.color.inverse-surface}"
+      },
+      "label": {
+        "$type": "color",
+        "$value": "{sys.color.inverse-on-surface}"
+      },
+      "shape": {
+        "$type": "dimension",
+        "$value": "{sys.shape.corner}"
+      },
+      "padding-inline": {
+        "$type": "dimension",
+        "$value": "{sys.space.100}"
+      },
+      "padding-block": {
+        "$type": "dimension",
+        "$value": "{sys.space.050}"
+      },
+      "offset": {
+        "$type": "dimension",
+        "$value": "{sys.space.050}"
+      },
+      "max-width": {
+        "$type": "dimension",
+        "$value": "20rem"
+      },
+      "label-font": {
+        "$type": "fontFamily",
+        "$value": "{sys.typescale.body-small.font}"
+      },
+      "label-size": {
+        "$type": "dimension",
+        "$value": "{sys.typescale.body-small.size}"
+      },
+      "label-weight": {
+        "$type": "fontWeight",
+        "$value": "{sys.typescale.body-small.weight}"
+      },
+      "label-line-height": {
+        "$type": "dimension",
+        "$value": "{sys.typescale.body-small.line-height}"
+      },
+      "label-tracking": {
+        "$type": "dimension",
+        "$value": "{sys.typescale.body-small.tracking}"
+      }
+    }
+  }
+}

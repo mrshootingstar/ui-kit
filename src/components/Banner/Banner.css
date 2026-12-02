@@ -1,0 +1,16 @@
+@layer kit {
+  .kit-banner {
+    inline-size: 100%;
+  }
+
+  /* The action and the dismiss control share Callout's action slot, side by side. */
+  .kit-banner .kit-callout__action {
+    display: flex;
+    gap: var(--kit-comp-banner-action-gap);
+    align-items: center;
+  }
+
+  .kit-banner__close {
+    display: inline-flex;
+  }
+}

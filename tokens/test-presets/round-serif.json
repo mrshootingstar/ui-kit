@@ -1,0 +1,19 @@
+{
+  "$description": "Test preset, never shipped: proves a token file alone restyles the kit (round corners, a serif face, other colours). Light, medium contrast, scoped to data-theme=\"round-serif\".",
+  "seeds": {
+    "primary": "#7a3b1d",
+    "secondary": "#1d5c7a",
+    "tertiary": "#4d6b1f"
+  },
+  "tokens": {
+    "ref": {
+      "shape": {
+        "house": { "$type": "dimension", "$value": "16px" }
+      },
+      "typeface": {
+        "brand": { "$type": "fontFamily", "$value": "Georgia, \"Times New Roman\", serif" },
+        "plain": { "$type": "fontFamily", "$value": "Georgia, \"Times New Roman\", serif" }
+      }
+    }
+  }
+}

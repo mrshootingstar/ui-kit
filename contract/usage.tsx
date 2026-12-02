@@ -1,0 +1,1018 @@
+/**
+ * A consumer as of 0.3.0, kept by hand: it uses every public export and every kit-owned prop.
+ * `pnpm typecheck` compiles it, so a new required prop or a narrowed type fails even if the snapshot
+ * in contract/ is updated. Only add to it; changing or removing a line here is a major release.
+ */
+import { createRef } from 'react';
+import * as Headless from '../src/headless.ts';
+import {
+  Button,
+  IconButton,
+  TextField,
+  type ButtonActionProps,
+  type ButtonLinkProps,
+  type ButtonProps,
+  type ButtonVariant,
+  type IconButtonActionProps,
+  type IconButtonLinkProps,
+  type IconButtonProps,
+  type IconButtonVariant,
+  type TextFieldProps,
+} from '../src/index.ts';
+
+export const buttonVariants: ButtonVariant[] = ['filled', 'tonal', 'danger', 'outlined', 'text'];
+export const iconButtonVariants: IconButtonVariant[] = ['standard', 'tonal'];
+
+export const actionProps: ButtonActionProps = {
+  variant: 'filled',
+  iconStart: <span />,
+  iconEnd: <span />,
+  className: 'consumer',
+  children: 'Save',
+  ref: createRef<HTMLButtonElement>(),
+  isPending: false,
+  isDisabled: false,
+  type: 'submit',
+  autoFocus: false,
+  onPress: () => {},
+};
+
+export const linkProps: ButtonLinkProps = {
+  href: '/next',
+  variant: 'text',
+  iconStart: <span />,
+  iconEnd: <span />,
+  className: 'consumer',
+  children: 'Next',
+  ref: createRef<HTMLAnchorElement>(),
+  target: '_blank',
+};
+
+export const buttonProps: ButtonProps[] = [actionProps, linkProps, { children: 'Minimal' }];
+
+export const iconButtonProps: IconButtonProps = {
+  icon: <span />,
+  label: 'Close',
+  variant: 'tonal',
+  className: 'consumer',
+  ref: createRef<HTMLButtonElement>(),
+  isPending: false,
+  isDisabled: false,
+  onPress: () => {},
+};
+
+export const iconButtonActionProps: IconButtonActionProps = { icon: <span />, label: 'Bold', preventFocusOnPress: true };
+
+export const iconButtonLinkProps: IconButtonLinkProps = {
+  icon: <span />,
+  label: 'Settings',
+  href: '/settings',
+  target: '_blank',
+  rel: 'noopener',
+  variant: 'standard',
+  ref: createRef<HTMLAnchorElement>(),
+};
+
+export const iconButtonPropsList: IconButtonProps[] = [iconButtonProps, iconButtonActionProps, iconButtonLinkProps];
+
+export const textFieldProps: TextFieldProps = {
+  label: 'Name',
+  description: 'As on your ID',
+  error: 'Enter a name',
+  placeholder: 'Name',
+  requiredLabel: 'required',
+  className: 'consumer',
+  ref: createRef<HTMLDivElement>(),
+  isRequired: true,
+  isInvalid: false,
+  isDisabled: false,
+  name: 'name',
+  value: '',
+  onChange: (value: string) => void value,
+};
+
+export function Consumer() {
+  return (
+    <>
+      {buttonProps.map((props, index) => (
+        <Button key={index} {...props} />
+      ))}
+      <Button>Text only</Button>
+      <IconButton icon={<span />} label="Add" />
+      <Button preventFocusOnPress>Keep focus</Button>
+      <IconButton icon={<span />} label="Bold" preventFocusOnPress />
+      <IconButton icon={<span />} label="Settings" href="/settings" target="_blank" />
+      <IconButton {...iconButtonProps} />
+      <TextField label="Minimal" />
+      <TextField aria-labelledby="row-label" />
+      <TextField aria-label="Search terms" />
+      <TextField {...textFieldProps} />
+      <Headless.Button>Unstyled</Headless.Button>
+    </>
+  );
+}
+
+// ---- Added in 0.4.0 ----
+import {
+  Badge,
+  Card,
+  Checkbox,
+  Chip,
+  ConnectedButtonGroup,
+  Dialog,
+  Disclosure,
+  Grid,
+  Icon,
+  LinearProgress,
+  Link,
+  List,
+  ListItem,
+  Menu,
+  NavigationBar,
+  NavigationRail,
+  PageSection,
+  RadioGroup,
+  Select,
+  Slider,
+  SnackbarHost,
+  snackbarDuration,
+  Switch,
+  TextArea,
+  useSnackbar,
+  type AssistChipProps,
+  type BadgeProps,
+  type BadgeStatus,
+  type CardProps,
+  type CardVariant,
+  type CheckboxProps,
+  type ChipProps,
+  type ConnectedButtonGroupItemProps,
+  type ConnectedButtonGroupProps,
+  type Destination,
+  type DialogProps,
+  type DialogTriggerProps,
+  type DisclosureProps,
+  type FilterChipProps,
+  type GridItemProps,
+  type GridProps,
+  type GridSpan,
+  type IconProps,
+  type LinearProgressProps,
+  type LinkChipProps,
+  type LinkProps,
+  type ListItemProps,
+  type ListProps,
+  type MenuItemProps,
+  type MenuProps,
+  type MenuSectionProps,
+  type NavigationProps,
+  type PageSectionProps,
+  type PrimaryAction,
+  type RadioGroupItemProps,
+  type RadioGroupProps,
+  type SelectItemProps,
+  type SelectProps,
+  type SliderProps,
+  type SnackbarHostProps,
+  type SnackbarMessage,
+  type SwitchProps,
+  type TextAreaProps,
+} from '../src/index.ts';
+import * as Core from '../src/core.ts';
+
+const noop = () => {};
+const pressAction: PrimaryAction = { label: 'Open lesson', onPress: noop };
+const linkAction: PrimaryAction = { label: 'Read more', href: '/more' };
+export const badgeStatuses: BadgeStatus[] = ['neutral', 'success', 'warning', 'error'];
+export const cardVariants: CardVariant[] = ['filled', 'outlined'];
+export const spans: GridSpan[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+export const durations: number[] = [snackbarDuration.min, snackbarDuration.default, snackbarDuration.max];
+
+export const textAreaProps: TextAreaProps = {
+  label: 'Notes', description: 'Optional', error: 'Too long', placeholder: 'Notes', rows: 4, requiredLabel: 'required',
+  className: 'consumer', ref: createRef<HTMLDivElement>(), value: '', defaultValue: '', onChange: (value: string) => void value,
+  isDisabled: false, isReadOnly: false, isRequired: false, isInvalid: false, maxLength: 200, name: 'notes', id: 'notes',
+};
+export const selectProps: SelectProps = {
+  label: 'Size', description: 'Pick one', error: 'Choose a size', children: null, placeholder: 'Choose', selectedKey: null,
+  defaultSelectedKey: 's', onSelectionChange: (id: string | null) => void id, disabledKeys: ['xl'], isOpen: false, defaultOpen: false,
+  onOpenChange: (open: boolean) => void open, isDisabled: false,
+  isRequired: true, isInvalid: false, name: 'size', id: 'size', requiredLabel: 'required', className: 'consumer',
+  ref: createRef<HTMLDivElement>(),
+};
+export const selectItemProps: SelectItemProps = { id: 's', children: 'Small', textValue: 'Small', isDisabled: false, className: 'consumer' };
+export const checkboxProps: CheckboxProps = {
+  children: 'Agree', isSelected: false, defaultSelected: false, onChange: (on: boolean) => void on, isIndeterminate: false,
+  isDisabled: false, isRequired: false, isInvalid: false, name: 'agree', value: 'yes', id: 'agree', className: 'consumer',
+  ref: createRef<HTMLLabelElement>(),
+};
+export const radioGroupProps: RadioGroupProps = {
+  label: 'Plan', description: 'Change later', error: 'Pick a plan', children: null, value: null, defaultValue: 'a',
+  onChange: (value: string) => void value, orientation: 'vertical', isDisabled: false, isRequired: true, isInvalid: false,
+  name: 'plan', id: 'plan', requiredLabel: 'required', className: 'consumer', ref: createRef<HTMLDivElement>(),
+};
+export const radioItemProps: RadioGroupItemProps = { value: 'a', children: 'A', isDisabled: false, id: 'a', className: 'consumer', ref: createRef<HTMLLabelElement>() };
+export const switchProps: SwitchProps = {
+  children: 'Sounds', isSelected: true, defaultSelected: true, onChange: (on: boolean) => void on, isDisabled: false,
+  name: 'sounds', value: 'on', id: 'sounds', className: 'consumer', ref: createRef<HTMLLabelElement>(),
+};
+export const sliderProps: SliderProps = {
+  label: 'Volume', value: 4, defaultValue: 4, onChange: (value: number) => void value, onChangeEnd: (value: number) => void value,
+  minValue: 0, maxValue: 10, step: 1, formatOptions: { style: 'decimal' }, isDisabled: false, name: 'volume', id: 'volume',
+  className: 'consumer', ref: createRef<HTMLDivElement>(),
+};
+export const groupProps: ConnectedButtonGroupProps = {
+  label: 'Period', children: null, selectionMode: 'single', selectedKeys: ['day'], defaultSelectedKeys: ['day'],
+  onSelectionChange: (ids: Set<string>) => void ids, disallowEmptySelection: true, orientation: 'horizontal', isDisabled: false,
+  id: 'period', className: 'consumer', ref: createRef<HTMLDivElement>(),
+};
+export const groupItemProps: ConnectedButtonGroupItemProps = { id: 'day', children: 'Day', isDisabled: false, className: 'consumer', ref: createRef<HTMLButtonElement>() };
+export const filterChip: FilterChipProps = {
+  kind: 'filter', children: 'Signs', iconStart: <span />, iconEnd: <span />, isSelected: false, defaultSelected: false,
+  onChange: (on: boolean) => void on, isDisabled: false, id: 'signs', className: 'consumer', ref: createRef<HTMLButtonElement>(),
+};
+export const assistChip: AssistChipProps = { kind: 'assist', children: 'Share', onPress: noop, isDisabled: false, ref: createRef<HTMLButtonElement>() };
+export const linkChip: LinkChipProps = { kind: 'link', children: 'Help', href: '/help', target: '_blank', rel: 'noopener', onPress: noop, ref: createRef<HTMLAnchorElement>() };
+export const chips: ChipProps[] = [filterChip, assistChip, linkChip];
+export const linkProps04: LinkProps = {
+  href: '/a', 'aria-current': 'page', target: '_self', rel: 'next', onPress: noop, isDisabled: false, id: 'a', iconStart: <span />,
+  iconEnd: <span />, className: 'consumer', children: 'A', ref: createRef<HTMLAnchorElement>(),
+};
+export const badgeProps: BadgeProps = { label: '3', status: 'success', icon: <span />, className: 'consumer', ref: createRef<HTMLSpanElement>() };
+export const iconProps: IconProps = { glyph: <svg />, label: 'Home', className: 'consumer', ref: createRef<HTMLSpanElement>() };
+export const progressProps: LinearProgressProps = {
+  label: 'Lessons', value: 3, minValue: 0, maxValue: 10, isIndeterminate: false, valueText: '3 of 10', id: 'p', className: 'consumer',
+  ref: createRef<HTMLDivElement>(),
+};
+export const cardProps: CardProps[] = [
+  { variant: 'outlined', action: pressAction, children: 'Body', className: 'consumer', ref: createRef<HTMLElement>() },
+  { action: linkAction },
+];
+export const listProps: ListProps = { label: 'Lessons', ordered: true, children: null, className: 'consumer', ref: createRef<HTMLOListElement & HTMLUListElement>() };
+export const listItemProps: ListItemProps = {
+  label: 'Signs', overline: 'Step 1', supporting: 'Shapes', leading: <span />, trailing: '3', action: pressAction, current: true,
+  className: 'consumer', ref: createRef<HTMLLIElement>(),
+};
+export const disclosureProps: DisclosureProps = {
+  title: 'Details', summary: '2 of 5', lead: <span />, headingLevel: 3, children: 'Body', isExpanded: false, defaultExpanded: false,
+  onExpandedChange: (open: boolean) => void open, isDisabled: false, id: 'details', className: 'consumer', ref: createRef<HTMLDivElement>(),
+};
+export const dialogProps: DialogProps = {
+  title: 'Discard?', actions: null, role: 'alertdialog', children: 'Body', isOpen: false, defaultOpen: false,
+  onOpenChange: (open: boolean) => void open, isDismissable: false, isKeyboardDismissDisabled: false, className: 'consumer',
+  ref: createRef<HTMLDivElement>(),
+};
+export const dialogTriggerProps: DialogTriggerProps = { children: null, isOpen: false, defaultOpen: false, onOpenChange: (open: boolean) => void open };
+export const message: SnackbarMessage = { label: 'Saved', action: { label: 'Undo', onPress: noop }, durationMs: null };
+export const snackbarHostProps: SnackbarHostProps = { children: null, closeLabel: 'Close', className: 'consumer' };
+export const menuProps: MenuProps = {
+  trigger: null, 'aria-label': 'More', children: null, onAction: (id: string) => void id, selectionMode: 'multiple',
+  selectedKeys: ['a'], defaultSelectedKeys: ['a'], onSelectionChange: (ids: Set<string>) => void ids, disabledKeys: ['b'],
+  isOpen: false, defaultOpen: false, onOpenChange: (open: boolean) => void open, className: 'consumer', ref: createRef<HTMLDivElement>(),
+};
+export const menuItemProps: MenuItemProps = { id: 'a', children: 'Copy', textValue: 'Copy', isDisabled: false, onAction: noop, icon: <span />, shortcut: 'Ctrl+C', className: 'consumer' };
+export const menuSectionProps: MenuSectionProps = { id: 's', title: 'Edit', children: null, className: 'consumer' };
+export const destinations: Destination[] = [{ id: 'home', label: 'Home', icon: <span />, href: '/' }];
+export const navigationProps: NavigationProps = {
+  label: 'Main', items: destinations, current: 'home', onNavigate: (id: string) => void id, className: 'consumer', ref: createRef<HTMLElement>(),
+};
+export const gridProps: GridProps = { children: null, className: 'consumer', ref: createRef<HTMLDivElement>() };
+export const gridItemProps: GridItemProps = { span: 6, children: null, className: 'consumer', ref: createRef<HTMLDivElement>() };
+export const pageSectionProps: PageSectionProps = {
+  title: 'Signs', label: 'Step 1', id: 'signs', headingLevel: 2, children: null, className: 'consumer', ref: createRef<HTMLElement>(),
+};
+
+function SnackbarUser() {
+  const snackbar = useSnackbar();
+  return <Button onPress={() => snackbar.show(message)}>Save</Button>;
+}
+
+export function Consumer04() {
+  return (
+    <SnackbarHost>
+      <SnackbarUser />
+      <Core.Button>From core</Core.Button>
+      <TextArea {...textAreaProps} />
+      <TextArea aria-labelledby="row-label" />
+      <TextArea aria-label="Notes" />
+      <Select {...selectProps}>
+        <Select.Item {...selectItemProps} />
+      </Select>
+      <Checkbox {...checkboxProps} />
+      <RadioGroup {...radioGroupProps}>
+        <RadioGroup.Item {...radioItemProps} />
+      </RadioGroup>
+      <Switch {...switchProps} />
+      <Slider {...sliderProps} />
+      <ConnectedButtonGroup {...groupProps}>
+        <ConnectedButtonGroup.Item {...groupItemProps} />
+      </ConnectedButtonGroup>
+      {chips.map((props, index) => (
+        <Chip key={index} {...props} />
+      ))}
+      <Link {...linkProps04} />
+      <Badge {...badgeProps} />
+      <Icon {...iconProps} />
+      <LinearProgress {...progressProps} />
+      {cardProps.map((props, index) => (
+        <Card key={index} {...props} />
+      ))}
+      <List {...listProps}>
+        <ListItem {...listItemProps} />
+      </List>
+      <Disclosure {...disclosureProps} />
+      <Dialog.Trigger {...dialogTriggerProps}>
+        <Button>Open</Button>
+        <Dialog {...dialogProps} />
+      </Dialog.Trigger>
+      <Menu {...menuProps}>
+        <Menu.Section {...menuSectionProps}>
+          <Menu.Item {...menuItemProps} />
+        </Menu.Section>
+      </Menu>
+      <NavigationBar {...navigationProps} />
+      <NavigationRail {...navigationProps} />
+      <Grid {...gridProps}>
+        <Grid.Item {...gridItemProps} />
+      </Grid>
+      <PageSection {...pageSectionProps} />
+    </SnackbarHost>
+  );
+}
+
+// ---- Added in 0.5.0 ----
+import {
+  Avatar,
+  BottomAppBar,
+  Callout,
+  CircularProgress,
+  Divider,
+  SearchField,
+  Tooltip,
+  TopAppBar,
+  type AvatarProps,
+  type BottomAppBarProps,
+  type CalloutProps,
+  type CalloutStatus,
+  type CircularProgressProps,
+  type DividerProps,
+  type SearchFieldProps,
+  type TooltipPlacement,
+  type TooltipProps,
+  type TopAppBarProps,
+} from '../src/index.ts';
+
+export const dividerProps: DividerProps = { orientation: 'vertical', inset: true, className: 'consumer', ref: createRef<HTMLElement>() };
+export const calloutStatuses: CalloutStatus[] = ['neutral', 'success', 'warning', 'error'];
+export const calloutProps: CalloutProps = {
+  status: 'error', title: 'Not saved', icon: <span />, children: 'Try again', action: <span />, announce: 'assertive', className: 'consumer', ref: createRef<HTMLDivElement>(),
+};
+export const avatarProps: AvatarProps = { initials: 'AB', src: '/a.png', label: 'Account', className: 'consumer', ref: createRef<HTMLSpanElement>() };
+export const circularProgressProps: CircularProgressProps = {
+  value: 3, minValue: 0, maxValue: 8, isIndeterminate: false, id: 'upload', label: 'Upload', valueText: '3 of 8', className: 'consumer', ref: createRef<HTMLDivElement>(),
+};
+export const tooltipPlacements: TooltipPlacement[] = ['top', 'bottom', 'start', 'end'];
+export const tooltipProps: Omit<TooltipProps, 'children'> = { label: 'Adds an item', placement: 'bottom', delay: 500, className: 'consumer' };
+export const searchFieldProps: SearchFieldProps = {
+  label: 'Search', placeholder: 'Search items', icon: <span />, clearIcon: <span />, clearLabel: 'Clear', className: 'consumer', ref: createRef<HTMLDivElement>(),
+  value: '', onChange: (value: string) => void value, onSubmit: (value: string) => void value, onClear: () => {}, isDisabled: false,
+};
+export const topAppBarProps: TopAppBarProps = {
+  title: 'Library', headingLevel: 2, leading: <span />, actions: <span />, className: 'consumer', ref: createRef<HTMLElement>(),
+};
+export const bottomAppBarProps: BottomAppBarProps = { label: 'Actions', children: <span />, primary: <span />, className: 'consumer', ref: createRef<HTMLDivElement>() };
+
+export function Consumer05() {
+  return (
+    <>
+      <Divider {...dividerProps} />
+      <Callout {...calloutProps} />
+      <Avatar {...avatarProps} />
+      <CircularProgress {...circularProgressProps} />
+      <Tooltip {...tooltipProps}>
+        <Button>Add</Button>
+      </Tooltip>
+      <SearchField {...searchFieldProps} />
+      <TopAppBar {...topAppBarProps} />
+      <BottomAppBar {...bottomAppBarProps} />
+    </>
+  );
+}
+
+// ---- Added in 1.0.0 ----
+import {
+  Chip as Chip100,
+  NavigationRail as Rail100,
+  Select as Select100,
+  TextArea as TextArea100,
+  TextField as TextField100,
+  type ButtonSize,
+  type ChipStatus,
+  type NavigationRailProps,
+  type StatusChipProps,
+  type SelectListProps,
+  type SelectNativeProps,
+  type SelectOptionProps,
+} from '../src/index.ts';
+
+export const buttonSizes: ButtonSize[] = ['default', 'large'];
+export const largeActionProps: ButtonActionProps = { size: 'large', children: 'Book', onPress: noop };
+export const largeLinkProps: ButtonLinkProps = { size: 'large', href: '/book', children: 'Book' };
+
+export const navigationRailProps: NavigationRailProps = { ...navigationProps, header: <span /> };
+
+export const selectListProps: SelectListProps = { ...selectProps, native: false };
+export const selectNativeProps: SelectNativeProps = {
+  native: true, label: 'Language', children: null, value: 'ts', defaultValue: 'ts', onChange: (value: string) => void value,
+  description: 'Used for highlighting', error: 'Choose one', isDisabled: false, isRequired: true, isInvalid: false, name: 'language',
+  id: 'language', requiredLabel: 'required', className: 'consumer', ref: createRef<HTMLDivElement>(),
+};
+export const selectOptionProps: SelectOptionProps = { value: 'ts', children: 'TypeScript', isDisabled: false };
+
+export const chipStatuses: ChipStatus[] = ['neutral', 'success', 'warning', 'error'];
+export const statusChipProps: StatusChipProps = {
+  kind: 'status', status: 'success', icon: <span />, children: 'Available', className: 'consumer', id: 'availability', ref: createRef<HTMLSpanElement>(),
+};
+
+export function Consumer100() {
+  return (
+    <>
+      <Button {...largeActionProps} />
+      <Button {...largeLinkProps} />
+      <Button size="default">Save</Button>
+      <Rail100 {...navigationRailProps} />
+      <Chip100 {...statusChipProps} />
+      <Chip100 kind="status">Draft</Chip100>
+      <Select100 {...selectListProps} />
+      <Select100 {...selectNativeProps}>
+        <Select100.Option {...selectOptionProps} />
+      </Select100>
+      <Select100 native aria-label="Language">
+        <Select100.Option value="py">Python</Select100.Option>
+      </Select100>
+      <Select100 native aria-labelledby="row-label">
+        <Select100.Option value="ts">TypeScript</Select100.Option>
+      </Select100>
+      <TextField100 label="Code" autoCapitalize="characters" autoCorrect="off" spellCheck={false} />
+      <TextField100 label="Phone" prefix="+1" />
+      <TextField100 label="Password" trailing={<IconButton icon={<span />} label="Show" aria-pressed={false} />} />
+      <TextArea100 label="Note" autoCapitalize="sentences" autoCorrect="on" spellCheck />
+    </>
+  );
+}
+
+import { iconNames, iconPath, iconViewBox, type IconName } from '../src/icons.ts';
+
+export const iconName: IconName = 'verified';
+export const iconPaths: string[] = iconNames.map((name: IconName) => iconPath(name));
+export const iconBox: string = iconViewBox;
+
+// ---- Added in 1.2.0: Sheet, Fab, LargeTopAppBar ----
+import {
+  Fab,
+  LargeTopAppBar,
+  Sheet,
+  type FabProps,
+  type LargeTopAppBarProps,
+  type SheetProps,
+  type SheetTriggerProps,
+} from '../src/index.ts';
+
+export const sheetProps: SheetProps = {
+  title: 'Edit', closeAction: <span />, actions: null, children: 'Body', isOpen: false, defaultOpen: false,
+  onOpenChange: (open: boolean) => void open, isDismissable: false, isKeyboardDismissDisabled: false, className: 'consumer',
+  ref: createRef<HTMLDivElement>(),
+};
+export const sheetTriggerProps: SheetTriggerProps = { children: null, isOpen: false, defaultOpen: false, onOpenChange: (open: boolean) => void open };
+export const fabProps: FabProps = { icon: <span />, children: 'New', onPress: noop, isDisabled: false, className: 'consumer', ref: createRef<HTMLButtonElement>() };
+export const largeTopAppBarProps: LargeTopAppBarProps = {
+  title: 'Library', headingLevel: 2, leading: <span />, actions: <span />, className: 'consumer', ref: createRef<HTMLElement>(),
+};
+
+export function Consumer120Overlay() {
+  return (
+    <>
+      <Sheet.Trigger {...sheetTriggerProps}>
+        <Button>Edit</Button>
+        <Sheet {...sheetProps} />
+      </Sheet.Trigger>
+      <Sheet title="Minimal" />
+      <Fab {...fabProps} />
+      <Fab icon={<span />}>Minimal</Fab>
+      <LargeTopAppBar {...largeTopAppBarProps} />
+      <LargeTopAppBar title="Minimal" />
+    </>
+  );
+}
+
+import {
+  ColorSwatches as ColorSwatches120,
+  ComboBox as ComboBox120,
+  TabLinks as TabLinks120,
+  Tabs as Tabs120,
+  type ColorSwatchesProps,
+  type ComboBoxItemProps,
+  type ComboBoxProps,
+  type ComboBoxSectionProps,
+  type Swatch,
+  type TabLink,
+  type TabLinksProps,
+  type TabListProps,
+  type TabPanelProps,
+  type TabProps,
+  type TabsProps,
+  type TabsVariant,
+} from '../src/index.ts';
+
+export const tabsVariants: TabsVariant[] = ['primary', 'secondary'];
+export const tabsProps: TabsProps = {
+  variant: 'secondary', selectedKey: 'a', defaultSelectedKey: 'a', onSelectionChange: (id: string) => void id, disabledKeys: ['b'],
+  isDisabled: false, children: null, className: 'consumer', ref: createRef<HTMLDivElement>(),
+};
+export const tabListProps: TabListProps = { 'aria-label': 'Sections', 'aria-labelledby': 'heading', children: null, className: 'consumer' };
+export const tabProps: TabProps = { id: 'a', children: 'First', count: 3, isDisabled: false, className: 'consumer' };
+export const tabPanelProps: TabPanelProps = { id: 'a', children: 'Panel', className: 'consumer' };
+export const tabLink: TabLink = { id: 'waiting', label: 'Waiting', href: '/waiting', count: 3 };
+export const tabLinksProps: TabLinksProps = {
+  label: 'Queue', variant: 'primary', items: [tabLink], current: 'waiting', onNavigate: (id: string) => void id, className: 'consumer',
+  ref: createRef<HTMLElement>(),
+};
+
+export const comboBoxProps: ComboBoxProps = {
+  label: 'Place', children: null, description: 'Type to search', error: 'Choose one', placeholder: 'Search', inputValue: '', defaultInputValue: '',
+  onInputChange: (value: string) => void value, selectedKey: null, defaultSelectedKey: 'a', onSelectionChange: (id: string | null) => void id,
+  allowsCustomValue: true, filter: 'none', isLoading: false, loadingText: 'Loading', emptyText: 'None', disabledKeys: ['b'], isDisabled: false,
+  isReadOnly: false, isRequired: true, isInvalid: false, name: 'place', id: 'place', autoFocus: false, requiredLabel: 'required',
+  openLabel: 'Show suggestions', autoCapitalize: 'words', autoCorrect: 'off', spellCheck: false, className: 'consumer', ref: createRef<HTMLDivElement>(),
+};
+export const comboBoxItemProps: ComboBoxItemProps = { id: 'a', children: 'A', textValue: 'A', isDisabled: false, className: 'consumer' };
+export const comboBoxSectionProps: ComboBoxSectionProps = { id: 's', title: 'Saved', 'aria-label': 'Saved', children: null, className: 'consumer' };
+
+export const swatch: Swatch = { id: 'tone-1', label: 'Blue', color: 'var(--tone-1)', onColor: 'var(--on-tone-1)' };
+export const colorSwatchesProps: ColorSwatchesProps = {
+  label: 'Colour', swatches: [swatch], value: 'tone-1', defaultValue: 'tone-1', onChange: (id: string) => void id, isDisabled: false,
+  className: 'consumer', ref: createRef<HTMLDivElement>(),
+};
+import {
+  Calendar as Calendar120,
+  DateField as DateField120,
+  DatePicker as DatePicker120,
+  DateRangePicker as DateRangePicker120,
+  MonthGrid as MonthGrid120,
+  RangeCalendar as RangeCalendar120,
+  TimeField as TimeField120,
+  type CalendarBand,
+  type CalendarFirstDay,
+  type CalendarNaming,
+  type CalendarProps,
+  type DateFieldBaseProps,
+  type DateFieldProps,
+  type DatePickerProps,
+  type DateRangePickerProps,
+  type DayRange,
+  type MonthGridProps,
+  type RangeCalendarProps,
+  type TimeFieldProps,
+} from '../src/index.ts';
+
+export const calendarFirstDays: CalendarFirstDay[] = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+export const calendarBand: CalendarBand = { from: '2026-10-26', to: '2026-10-30', strong: true };
+export const calendarNaming: CalendarNaming = { 'aria-labelledby': 'days-title' };
+export const dayRange: DayRange = { start: '2026-11-02', end: '2026-11-04' };
+const reason = (day: string) => (day === '2026-10-14' ? 'Closed' : null);
+
+export const calendarProps: CalendarProps = {
+  'aria-label': 'Days', 'aria-labelledby': 'days-title', value: ['2026-10-24'], onPick: (day: string) => void day, bands: [calendarBand],
+  minValue: '2026-10-01', maxValue: '2027-10-01', today: '2026-10-13', unavailableReason: reason, describeDay: (day: string) => day,
+  firstDayOfWeek: 'mon', isDisabled: false, isReadOnly: false, previousLabel: 'Previous month', nextLabel: 'Next month',
+  className: 'consumer', ref: createRef<HTMLDivElement>(),
+};
+export const rangeCalendarProps: RangeCalendarProps = {
+  'aria-label': 'Stay', value: dayRange, defaultValue: null, onChange: (range: DayRange) => void range, minValue: '2026-10-01', maxValue: '2027-10-01',
+  today: '2026-10-13', unavailableReason: reason, describeDay: () => null, firstDayOfWeek: 'sun', isDisabled: false, isReadOnly: false,
+  previousLabel: 'Earlier', nextLabel: 'Later', className: 'consumer', ref: createRef<HTMLDivElement>(),
+};
+export const monthGridProps: MonthGridProps = {
+  'aria-label': 'Schedule', month: '2026-11', defaultMonth: '2026-11', onMonthChange: (month: string) => void month, selected: '2026-11-25',
+  defaultSelected: null, onSelect: (day: string) => void day, renderDay: (day: string) => <span>{day}</span>, describeDay: () => '2 items',
+  preview: () => <span />, today: '2026-11-25', firstDayOfWeek: 'sun', minValue: '2026-01-01', maxValue: '2027-12-31', isDisabled: false,
+  previousLabel: 'Previous month', nextLabel: 'Next month', className: 'consumer', ref: createRef<HTMLDivElement>(),
+};
+export const dateFieldBaseProps: DateFieldBaseProps = {
+  label: 'Start', description: 'Help', error: 'Wrong', isDisabled: false, isReadOnly: false, isRequired: true, isInvalid: false, autoFocus: false,
+  name: 'start', id: 'start', requiredLabel: 'required', className: 'consumer', ref: createRef<HTMLDivElement>(),
+};
+export const dateFieldProps: DateFieldProps = {
+  ...dateFieldBaseProps, value: '2026-11-25', defaultValue: null, onChange: (day: string | null) => void day, minValue: '2026-01-01', maxValue: '2027-12-31',
+};
+export const timeFieldProps: TimeFieldProps = {
+  ...dateFieldBaseProps, value: '19:00', defaultValue: null, onChange: (time: string | null) => void time, hourCycle: 12, minuteStep: 15,
+};
+export const datePickerProps: DatePickerProps = {
+  ...dateFieldProps, unavailableReason: reason, today: '2026-11-20', firstDayOfWeek: 'mon', isOpen: false, defaultOpen: false,
+  onOpenChange: (open: boolean) => void open, icon: <span />, calendarLabel: 'Show calendar', previousLabel: 'Previous month', nextLabel: 'Next month',
+};
+export const dateRangePickerProps: DateRangePickerProps = {
+  label: 'Stay', value: dayRange, defaultValue: null, onChange: (range: DayRange | null) => void range, startName: 'from', endName: 'to',
+  minValue: '2026-01-01', maxValue: '2027-12-31', unavailableReason: reason, today: '2026-11-20', firstDayOfWeek: 'sun', isOpen: false,
+  defaultOpen: false, onOpenChange: (open: boolean) => void open, icon: <span />, calendarLabel: 'Show calendar', previousLabel: 'Earlier',
+  nextLabel: 'Later', description: 'Both days inclusive', error: 'Wrong', isDisabled: false, isReadOnly: false, isRequired: false, isInvalid: false,
+  autoFocus: false, id: 'stay', requiredLabel: 'required', className: 'consumer', ref: createRef<HTMLDivElement>(),
+};
+
+export function Consumer120() {
+  return (
+    <>
+      <Tabs120 {...tabsProps}>
+        <Tabs120.List {...tabListProps}>
+          <Tabs120.Tab {...tabProps} />
+        </Tabs120.List>
+        <Tabs120.Panel {...tabPanelProps} />
+      </Tabs120>
+      <TabLinks120 {...tabLinksProps} />
+      <TabLinks120 label="Queue" items={[tabLink]} current="waiting" />
+      <ComboBox120 {...comboBoxProps}>
+        <ComboBox120.Section {...comboBoxSectionProps}>
+          <ComboBox120.Item {...comboBoxItemProps} />
+        </ComboBox120.Section>
+      </ComboBox120>
+      <ComboBox120 aria-label="Place">
+        <ComboBox120.Item id="a">A</ComboBox120.Item>
+      </ComboBox120>
+      <ColorSwatches120 {...colorSwatchesProps} />
+      <ColorSwatches120 aria-labelledby="row" swatches={[swatch]} />
+      <Calendar120 {...calendarProps} />
+      <Calendar120 aria-labelledby="days-title" />
+      <RangeCalendar120 {...rangeCalendarProps} />
+      <MonthGrid120 {...monthGridProps} />
+      <DateField120 {...dateFieldProps} />
+      <DateField120 aria-label="Start date" />
+      <TimeField120 {...timeFieldProps} />
+      <TimeField120 aria-labelledby="time-label" />
+      <DatePicker120 {...datePickerProps} />
+      <DateRangePicker120 {...dateRangePickerProps} />
+    </>
+  );
+}
+
+// ---- Added in 2.0.0 and 2.1.0: DestinationBadge, Banner, CodeBlock, DataTable, FileDrop ----
+import {
+  Banner,
+  CodeBlock,
+  DataTable,
+  FileDrop,
+  NavigationBar as NavigationBar210,
+  copiedDuration,
+  type BannerProps,
+  type CodeBlockProps,
+  type DataTableAlign,
+  type DataTableColumn,
+  type DataTablePagination,
+  type DataTableProps,
+  type DataTableRange,
+  type DataTableSort,
+  type DestinationBadge,
+  type FileDropProps,
+  type FileDropRejection,
+  type FileDropRejectionReason,
+} from '../src/index.ts';
+
+export const destinationBadge: DestinationBadge = { count: 4, label: '4 unread' };
+export const bannerProps: BannerProps = {
+  status: 'warning', title: 'Pending', icon: <span />, children: 'Body', action: <span />, closeAction: <span />, announce: 'polite',
+  className: 'consumer', ref: createRef<HTMLDivElement>(),
+};
+export const codeBlockProps: CodeBlockProps = {
+  code: 'echo hi', label: 'Command', language: 'shell', wrap: false, highlightLines: [1], copyLabel: 'Copy', copiedLabel: 'Copied',
+  className: 'consumer', ref: createRef<HTMLDivElement>(),
+};
+export const copiedMs: number = copiedDuration;
+type Record210 = { id: string; name: string; amount: number };
+export const dataTableAlign: DataTableAlign = 'end';
+export const dataTableSort: DataTableSort = { column: 'name', direction: 'ascending' };
+export const dataTableColumn: DataTableColumn<Record210> = {
+  key: 'amount', header: 'Amount', align: 'end', numeric: true, truncate: false, sortable: true, render: (row: Record210) => row.amount,
+};
+export const dataTableRange = (range: DataTableRange) => `${range.start}–${range.end} of ${range.total}`;
+export const dataTablePagination: DataTablePagination = {
+  page: 1, pageSize: 50, total: 120, onPageChange: (page: number) => void page, previousLabel: 'Previous', nextLabel: 'Next', rangeLabel: dataTableRange,
+};
+export const dataTableProps: DataTableProps<Record210> = {
+  caption: 'Records', columns: [dataTableColumn], rows: [{ id: 'a', name: 'A', amount: 1 }], getRowId: (row: Record210) => row.id,
+  rowHref: (row: Record210) => `#${row.id}`, sortDescriptor: dataTableSort, onSortChange: (sort: DataTableSort) => void sort,
+  pagination: dataTablePagination, className: 'consumer', ref: createRef<HTMLDivElement>(),
+};
+export const fileDropReason: FileDropRejectionReason = 'size';
+export const fileDropProps: FileDropProps = {
+  accept: ['image/*', '.pdf'], multiple: true, maxSize: 1024, onFiles: (files: File[]) => void files,
+  onReject: (rejections: FileDropRejection[]) => void rejections, label: 'Drop files', buttonLabel: 'Choose files', dropLabel: 'Drop to upload',
+  children: null, className: 'consumer', ref: createRef<HTMLDivElement>(),
+};
+
+export function Consumer210() {
+  return (
+    <>
+      <NavigationBar210 label="Main" current="a" items={[{ id: 'a', label: 'A', icon: <span />, href: '#a', badge: destinationBadge }]} />
+      <Banner {...bannerProps} />
+      <Banner>Minimal</Banner>
+      <CodeBlock {...codeBlockProps} />
+      <CodeBlock code="x" label="Minimal" />
+      <DataTable {...dataTableProps} />
+      <DataTable<Record210> caption="Minimal" columns={[{ key: 'name', header: 'Name' }]} rows={[]} />
+      <FileDrop {...fileDropProps} />
+      <FileDrop onFiles={(files: File[]) => void files} label="Drop" buttonLabel="Choose" />
+    </>
+  );
+}
+
+// ---- Added in 3.0.0: IconButton filled/outlined, Badge tertiary, defaultFocusedDay, onPartialChange ----
+import {
+  Badge as Badge300,
+  DateRangePicker as DateRangePicker300,
+  IconButton as IconButton300,
+  RangeCalendar as RangeCalendar300,
+  type BadgeStatus as BadgeStatus300,
+  type DateRangePickerProps as DateRangePickerProps300,
+  type IconButtonVariant as IconButtonVariant300,
+  type PartialDayRange,
+} from '../src/index.ts';
+
+export const iconButtonVariants300: IconButtonVariant300[] = ['standard', 'tonal', 'filled', 'outlined'];
+export const badgeStatus300: BadgeStatus300 = 'tertiary';
+export const partialDayRange: PartialDayRange = { start: '2026-11-02', end: null };
+export const dateRangePickerProps300: DateRangePickerProps300 = {
+  label: 'Stay', defaultFocusedDay: '2027-01-15', onPartialChange: (range: PartialDayRange) => void range,
+};
+
+export function Consumer300() {
+  return (
+    <>
+      <IconButton300 icon={<span />} label="Copy" variant="filled" />
+      <IconButton300 icon={<span />} label="More" variant="outlined" />
+      <Badge300 label="New" status={badgeStatus300} />
+      <RangeCalendar300 aria-label="Stay" defaultFocusedDay="2027-01-15" />
+      <DateRangePicker300 {...dateRangePickerProps300} />
+    </>
+  );
+}
+
+// ---- Added in 3.1.0: ExpandableList, ListFigure, OneTimeCodeField ----
+import {
+  ExpandableList,
+  ExpandableListItem,
+  ListFigure,
+  ListItem as ListItem310,
+  OneTimeCodeField,
+  type ExpandableListItemProps,
+  type ExpandableListProps,
+  type ListFigureProps,
+  type OneTimeCodeFieldProps,
+} from '../src/index.ts';
+
+export const expandableListProps: ExpandableListProps = {
+  label: 'Schedule', expandedKey: 'a', defaultExpandedKey: null, onExpandedChange: (key: string | null) => void key, children: null,
+  className: 'consumer', ref: createRef<HTMLDivElement>(),
+};
+export const expandableListItemProps: ExpandableListItemProps = {
+  id: 'a', label: 'Visit', overline: 'Today', supporting: 'Two plants', leading: <span />, trailing: <span />, current: false,
+  children: 'Panel', className: 'consumer', ref: createRef<HTMLLIElement>(),
+};
+export const listFigureProps: ListFigureProps = { children: '09:30', className: 'consumer', ref: createRef<HTMLSpanElement>() };
+export const oneTimeCodeFieldProps: OneTimeCodeFieldProps = {
+  label: 'Code', length: 6, value: '', defaultValue: '', onChange: (code: string) => void code, onComplete: (code: string) => void code,
+  description: 'Sent by text', error: null, isRequired: true, isDisabled: false, autoFocus: false, name: 'code', requiredLabel: 'required',
+  className: 'consumer', ref: createRef<HTMLDivElement>(),
+};
+
+export function Consumer310() {
+  return (
+    <>
+      <ExpandableList {...expandableListProps}>
+        <ExpandableListItem {...expandableListItemProps} leading={<ListFigure {...listFigureProps} />} />
+        <ExpandableListItem id="b" label="Minimal">Panel</ExpandableListItem>
+      </ExpandableList>
+      <ListItem310 label="Row" leading={<ListFigure>Mon</ListFigure>} />
+      <OneTimeCodeField {...oneTimeCodeFieldProps} />
+      <OneTimeCodeField aria-label="Code" length={4} />
+    </>
+  );
+}
+
+// ---- Added in 4.0.0: tonal Card and PageSection, Card action states, Chip tags, ChoiceList, PressTarget, labelled ConnectedButtonGroup, triggerRef ----
+import {
+  Card as Card400,
+  ChoiceList,
+  ChoiceListItem,
+  Chip as Chip400,
+  ConnectedButtonGroup as ConnectedButtonGroup400,
+  Disclosure as Disclosure400,
+  ExpandableList as ExpandableList400,
+  ExpandableListItem as ExpandableListItem400,
+  PageSection as PageSection400,
+  PressTarget,
+  type CardAction,
+  type ChoiceListItemProps,
+  type ChoiceListProps,
+  type ChoiceMark,
+  type PageSectionTone,
+  type PressTargetNaming,
+  type PressTargetProps,
+} from '../src/index.ts';
+
+export const cardVariants400: CardVariant[] = ['filled', 'outlined', 'secondary', 'tertiary', 'inverse'];
+export const chipStatuses400: ChipStatus[] = ['neutral', 'success', 'warning', 'error', 'primary', 'tertiary'];
+export const pageSectionTones400: PageSectionTone[] = ['secondary', 'tertiary'];
+export const cardSelectAction: CardAction = { label: 'Choose', onPress: () => {}, isSelected: true, isDisabled: false };
+export const cardLinkAction: CardAction = { label: 'Open', href: '/a', isDisabled: true };
+export const choiceMarks: ChoiceMark[] = ['right', 'wrong', 'selected'];
+export const choiceListProps: ChoiceListProps = {
+  label: 'Answers', value: 'a', defaultValue: null, onChange: (id: string) => void id, isDisabled: true,
+  marks: { a: 'right', b: 'wrong' }, rightLabel: 'Right answer', wrongLabel: 'Wrong answer', selectedLabel: 'Your answer',
+  children: null, className: 'consumer', ref: createRef<HTMLUListElement>(),
+};
+export const choiceListItemProps: ChoiceListItemProps = { id: 'a', children: 'Paris', className: 'consumer', ref: createRef<HTMLLIElement>() };
+export const pressTargetNaming: PressTargetNaming = { 'aria-label': 'Jump to 1:20' };
+export const pressTargetProps: PressTargetProps = {
+  children: 'Answer', isDisabled: false, onPress: () => {}, onHoverChange: (hovered: boolean) => void hovered,
+  onFocusChange: (focused: boolean) => void focused, className: 'consumer', style: { left: 4, top: 8 }, ref: createRef<HTMLButtonElement>(),
+};
+
+export function Consumer400() {
+  const triggerRef = createRef<HTMLButtonElement>();
+  return (
+    <>
+      <Card400 variant="inverse" action={cardSelectAction}>Card</Card400>
+      <Card400 variant="secondary" action={cardLinkAction}>Card</Card400>
+      <Chip400 kind="status" status="tertiary">New</Chip400>
+      <PageSection400 title="Story" tone="tertiary">Band</PageSection400>
+      <ChoiceList {...choiceListProps}>
+        <ChoiceListItem {...choiceListItemProps} />
+      </ChoiceList>
+      <PressTarget {...pressTargetProps} />
+      <PressTarget aria-label="Marker" />
+      <ConnectedButtonGroup400 label="Theme" showLabel description="Follows your device in System">
+        <ConnectedButtonGroup400.Item id="light">Light</ConnectedButtonGroup400.Item>
+      </ConnectedButtonGroup400>
+      <Disclosure400 title="Comfort" triggerRef={triggerRef}>Body</Disclosure400>
+      <ExpandableList400 label="Rows">
+        <ExpandableListItem400 id="a" label="Row" triggerRef={triggerRef}>Panel</ExpandableListItem400>
+      </ExpandableList400>
+    </>
+  );
+}
+
+// ---- Added in 5.0.0: StackedMeter, TileGrid, DataTable currentRowId, circle icon ----
+import {
+  DataTable as DataTable500,
+  StackedMeter,
+  TileGrid,
+  type DataTableProps as DataTableProps500,
+  type StackedMeterPattern,
+  type StackedMeterProps,
+  type StackedMeterSegment,
+  type StackedMeterShare,
+  type StackedMeterTone,
+  type TileGridProps,
+  type TileGridSectionProps,
+  type TileGridTileProps,
+} from '../src/index.ts';
+
+export const circleIcon: IconName = 'circle';
+export const stackedMeterTones: StackedMeterTone[] = ['success', 'warning', 'error', 'neutral', 'primary', 'secondary', 'tertiary'];
+export const stackedMeterPatterns: StackedMeterPattern[] = ['solid', 'hatch', 'dots', 'outline'];
+export const stackedMeterSegment: StackedMeterSegment = { id: 'done', label: 'done', value: 31, tone: 'success', pattern: 'solid' };
+export const stackedMeterProps: StackedMeterProps = {
+  label: 'Coverage', segments: [stackedMeterSegment, { id: 'pending', label: 'pending', value: 12, tone: 'warning', pattern: 'hatch' }],
+  formatLine: (share: StackedMeterShare) => `${share.label}: ${share.valueText} (${share.percentText}, ${share.percent})`,
+  showLine: true, className: 'consumer', ref: createRef<HTMLDivElement>(),
+};
+export const tileGridProps: TileGridProps = { label: 'Items', children: null, className: 'consumer', ref: createRef<HTMLDivElement>() };
+export const tileGridTileProps: TileGridTileProps = {
+  id: '41', label: '41: done', children: '41', icon: <span />, current: true, next: false, onPress: () => {}, href: '#41', strip: <span />, className: 'consumer',
+};
+export const tileGridSectionProps: TileGridSectionProps = { id: 's1', title: 'Part 1', children: null, className: 'consumer' };
+export const dataTableCurrent: DataTableProps500<Record210> = { ...dataTableProps, currentRowId: 'a' };
+
+export function Consumer500() {
+  return (
+    <>
+      <StackedMeter {...stackedMeterProps} />
+      <StackedMeter label="Minimal" segments={[stackedMeterSegment]} />
+      <TileGrid label="Items">
+        <TileGrid.Section title="Part 1">
+          <TileGrid.Tile {...tileGridTileProps} />
+        </TileGrid.Section>
+        <TileGrid.Tile id="42" label="42: open">42</TileGrid.Tile>
+      </TileGrid>
+      <DataTable500 {...dataTableCurrent} />
+    </>
+  );
+}
+
+// ---- Added in 6.0.0: NativeSelect, Toolbar, external Link, ChoiceList marker and emphasis ----
+import {
+  ChoiceList as ChoiceList600,
+  ChoiceListItem as ChoiceListItem600,
+  Link as Link600,
+  NativeSelect,
+  Toolbar,
+  type NativeSelectProps,
+  type SelectOptionProps as SelectOptionProps600,
+  type ToolbarOrientation,
+  type ToolbarProps,
+  type ToolbarSeparatorProps,
+} from '../src/index.ts';
+
+export const nativeSelectProps: NativeSelectProps = {
+  label: 'Sounds', value: 'on', defaultValue: 'on', onChange: (value: string) => void value, description: 'Plays on answers', error: null,
+  isDisabled: false, isRequired: true, isInvalid: false, name: 'sounds', id: 'sounds', requiredLabel: 'required', children: null,
+  className: 'consumer', ref: createRef<HTMLDivElement>(),
+};
+export const nativeSelectOption: SelectOptionProps600 = { value: 'on', children: 'On', isDisabled: false };
+export const toolbarOrientations: ToolbarOrientation[] = ['horizontal', 'vertical'];
+export const toolbarProps: ToolbarProps = { label: 'Zoom', orientation: 'horizontal', id: 'zoom', children: null, className: 'consumer', ref: createRef<HTMLDivElement>() };
+export const toolbarSeparatorProps: ToolbarSeparatorProps = { className: 'consumer', ref: createRef<HTMLElement>() };
+
+export function Consumer600() {
+  return (
+    <>
+      <NativeSelect {...nativeSelectProps}>
+        <NativeSelect.Option {...nativeSelectOption} />
+      </NativeSelect>
+      <NativeSelect aria-label="Sounds">
+        <NativeSelect.Option value="off">Off</NativeSelect.Option>
+      </NativeSelect>
+      <Toolbar {...toolbarProps}>
+        <Toolbar.Separator {...toolbarSeparatorProps} />
+      </Toolbar>
+      <Link600 href="https://example.com" isExternal newTabLabel="opens in a new tab">Source</Link600>
+      <ChoiceList600 label="Answers" emphasizeRight={false}>
+        <ChoiceListItem600 id="a" marker="A">Stop at the line</ChoiceListItem600>
+      </ChoiceList600>
+    </>
+  );
+}
+
+// ---- Added in 7.0.0: Rating, navigation footer, PageSection titleRef, option lang, undo icon ----
+import {
+  NavigationBar as NavigationBar700,
+  NavigationRail as NavigationRail700,
+  NativeSelect as NativeSelect700,
+  PageSection as PageSection700,
+  Rating,
+  type Destination as Destination700,
+  type RatingProps,
+} from '../src/index.ts';
+
+export const undoIcon: IconName = 'undo';
+export const navigationFooter: Destination700 = { id: 'you', label: 'You', icon: <span />, href: '/you' };
+export const ratingProps: RatingProps = {
+  label: 'How healthy?', max: 5, value: 3, defaultValue: null, onChange: (value: number) => void value,
+  icon: <span />, selectedIcon: <span />, valueText: (n: number, max: number) => `${n} of ${max}`, showValue: true,
+  description: 'Tap a leaf', error: null, isInvalid: false, isDisabled: false, isReadOnly: false, isRequired: true,
+  requiredLabel: 'required', name: 'health', className: 'consumer', ref: createRef<HTMLDivElement>(),
+};
+
+export function Consumer700() {
+  const titleRef = createRef<HTMLHeadingElement>();
+  return (
+    <>
+      <Rating {...ratingProps} />
+      <Rating aria-label="Rating" icon={<span />} selectedIcon={<span />} />
+      <NavigationRail700 label="Main" items={[]} current="you" footer={navigationFooter} />
+      <NavigationBar700 label="Main" items={[]} current="you" footer={navigationFooter} />
+      <PageSection700 title="Your account" titleRef={titleRef}>Body</PageSection700>
+      <NativeSelect700 aria-label="Language">
+        <NativeSelect700.Option value="de" lang="de">Deutsch</NativeSelect700.Option>
+      </NativeSelect700>
+    </>
+  );
+}
+
+// ---- Added in 8.0.0: Button aria-current and aria-description, Destination description ----
+import { Button as Button800, type Destination as Destination800 } from '../src/index.ts';
+
+export const describedDestination: Destination800 = { id: 'you', label: 'You', icon: <span />, href: '/you', description: 'Your progress and settings' };
+
+export function Consumer800() {
+  return (
+    <>
+      <Button800 variant="text" aria-current="page" aria-description="Your progress and settings" onPress={() => {}}>You</Button800>
+      <Button800 href="/you" aria-current={false} aria-description="Your page">You</Button800>
+    </>
+  );
+}
+
+// ---- Added in 8.1.0: TooltiplessIconButton ----
+import { TooltiplessIconButton, type TooltiplessIconButtonProps } from '../src/index.ts';
+
+export const tooltiplessIconButtonProps: TooltiplessIconButtonProps = { icon: <span />, label: 'Menu', variant: 'filled', className: 'consumer', onPress: () => {} };
+
+export function Consumer810() {
+  return (
+    <>
+      <TooltiplessIconButton {...tooltiplessIconButtonProps} />
+      <TooltiplessIconButton icon={<span />} label="Open" href="/a" />
+    </>
+  );
+}

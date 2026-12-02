@@ -1,0 +1,49 @@
+@layer kit {
+  .kit-circular-progress {
+    display: inline-flex;
+    flex: none;
+    inline-size: var(--kit-comp-circular-progress-size);
+    block-size: var(--kit-comp-circular-progress-size);
+  }
+
+  .kit-circular-progress__svg {
+    inline-size: 100%;
+    block-size: 100%;
+    transform: rotate(-0.25turn);
+  }
+
+  .kit-circular-progress__track,
+  .kit-circular-progress__indicator {
+    fill: none;
+    stroke-width: var(--kit-comp-circular-progress-width);
+  }
+
+  .kit-circular-progress__track {
+    stroke: var(--kit-comp-circular-progress-track);
+  }
+
+  .kit-circular-progress__indicator {
+    stroke: var(--kit-comp-circular-progress-indicator);
+    transition: stroke-dasharray var(--kit-sys-motion-duration-medium) var(--kit-sys-motion-easing-standard);
+  }
+
+  .kit-circular-progress[data-indeterminate] .kit-circular-progress__svg {
+    animation: kit-circular-progress-spin var(--kit-comp-circular-progress-period) linear infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .kit-circular-progress[data-indeterminate] .kit-circular-progress__svg {
+      animation: none;
+    }
+  }
+
+  @keyframes kit-circular-progress-spin {
+    from {
+      transform: rotate(-0.25turn);
+    }
+
+    to {
+      transform: rotate(0.75turn);
+    }
+  }
+}

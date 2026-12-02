@@ -1,0 +1,29 @@
+{
+  "comp": {
+    "dialog": {
+      "container": { "$type": "color", "$value": "{sys.color.surface-container-high}" },
+      "title": { "$type": "color", "$value": "{sys.color.on-surface}" },
+      "supporting": { "$type": "color", "$value": "{sys.color.on-surface-variant}" },
+      "scrim": { "$type": "color", "$value": "{sys.color.scrim}" },
+      "scrim-opacity": { "$type": "number", "$value": "32%" },
+      "elevation": { "$type": "shadow", "$value": "{sys.elevation.level3}" },
+      "shape": { "$type": "dimension", "$value": "{sys.shape.corner}" },
+      "layer": { "$type": "number", "$value": "100" },
+      "max-width": { "$type": "dimension", "$value": "35rem" },
+      "margin": { "$type": "dimension", "$value": "{sys.space.300}" },
+      "padding": { "$type": "dimension", "$value": "{sys.space.300}" },
+      "gap": { "$type": "dimension", "$value": "{sys.space.200}" },
+      "actions-gap": { "$type": "dimension", "$value": "{sys.space.100}" },
+      "title-font": { "$type": "fontFamily", "$value": "{sys.typescale.headline-small.font}" },
+      "title-width": { "$type": "number", "$value": "{sys.typescale.headline-small.width}" },
+      "title-size": { "$type": "dimension", "$value": "{sys.typescale.headline-small.size}" },
+      "title-weight": { "$type": "fontWeight", "$value": "{sys.typescale.headline-small.weight}" },
+      "title-line-height": { "$type": "dimension", "$value": "{sys.typescale.headline-small.line-height}" },
+      "title-tracking": { "$type": "dimension", "$value": "{sys.typescale.headline-small.tracking}" },
+      "supporting-font": { "$type": "fontFamily", "$value": "{sys.typescale.body-medium.font}" },
+      "supporting-size": { "$type": "dimension", "$value": "{sys.typescale.body-medium.size}" },
+      "supporting-line-height": { "$type": "dimension", "$value": "{sys.typescale.body-medium.line-height}" },
+      "supporting-tracking": { "$type": "dimension", "$value": "{sys.typescale.body-medium.tracking}" }
+    }
+  }
+}

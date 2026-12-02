@@ -1,0 +1,112 @@
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { useState } from 'react';
+import { expect, fireEvent, fn, waitFor, within } from 'storybook/test';
+import { FileDrop, type FileDropProps, type FileDropRejection } from '.';
+
+const docs = `
+A page region that takes files dropped anywhere on it, built on React Aria \`DropZone\` and \`FileTrigger\`. It wraps the page content (\`children\`) and puts a tonal kit \`Button\` first, which opens the file picker: the keyboard and touch path. While files are dragged over the region, an overlay draws a scrim, a dashed outline and the drop label over it, so the state shows by more than colour. The drop target itself is a visually hidden button named \`label\`: keyboard drag and drop and pasting files (with it focused) go through it, and its focus rings the region.
+
+Dropped, pasted and picked files all pass the same rules: \`accept\` matches MIME types (\`application/pdf\`), wildcards (\`image/*\`) and extensions (\`.pdf\`, by the end of the name, case-insensitive); \`maxSize\` is in bytes and inclusive. The type is checked before the size. Accepted files go to \`onFiles(files)\`, turned-away ones to \`onReject([{ file, reason: 'type' | 'size' }])\`; neither is called with an empty list. Without \`multiple\` only the first file of a drop or pick counts. Folders and dragged text are ignored. It shows no upload list or progress: that is the page's job.
+
+**Props:** \`accept\` (\`string[]\`, absent accepts any type), \`multiple\` (default \`false\`), \`maxSize\` (bytes), \`onFiles\`, \`onReject\`, \`label\` (names the drop target), \`buttonLabel\` (the picker button's text), \`dropLabel\` (the overlay text, defaults to \`label\`), \`children\`, \`className\`, \`ref\` (the region). Translate every label.
+
+**Classes:** \`kit-file-drop\` (the region), \`kit-file-drop__action\` (holds the picker button), \`kit-file-drop__overlay\`, \`kit-file-drop__label\`.
+
+**State hooks:** region \`[data-drop-target]\` (files are over it; shows the overlay), \`[data-focus-visible]\` (the hidden drop target has keyboard focus), \`[data-hovered]\`, \`[data-focused]\`. The button keeps Button's hooks.
+
+**Custom properties:** \`--kit-comp-file-drop-gap\`, \`--kit-comp-file-drop-scrim\`, \`--kit-comp-file-drop-scrim-opacity\`, \`--kit-comp-file-drop-outline\`, \`--kit-comp-file-drop-outline-width\`, \`--kit-comp-file-drop-outline-style\`, \`--kit-comp-file-drop-outline-inset\`, \`--kit-comp-file-drop-shape\`, \`--kit-comp-file-drop-label-container\`, \`--kit-comp-file-drop-label\`, \`--kit-comp-file-drop-label-padding-block\`, \`--kit-comp-file-drop-label-padding-inline\`, \`--kit-comp-file-drop-label-elevation\`, \`--kit-comp-file-drop-label-*\` (type, with \`-width\`), \`--kit-comp-file-drop-layer\`. The button uses Button's tonal properties.
+`;
+
+const file = (name: string, type: string, size = 10) => new File(['x'.repeat(size)], name, { type });
+
+/** A native file drag as React Aria reads it; test runners have no DataTransfer to build one from. */
+const transfer = (files: File[]) => ({
+  types: ['Files'],
+  items: files.map((item) => ({ kind: 'file', type: item.type, getAsFile: () => item })),
+  files,
+  getData: () => '',
+  dropEffect: 'none',
+  effectAllowed: 'all',
+});
+
+const reasons: Record<FileDropRejection['reason'], string> = { type: 'not an image or PDF', size: 'larger than 5 MB' };
+
+function UploadPage(props: Partial<FileDropProps>) {
+  const [accepted, setAccepted] = useState<string[]>([]);
+  const [rejected, setRejected] = useState<string[]>([]);
+  return (
+    <FileDrop
+      accept={['image/*', 'application/pdf']}
+      multiple
+      maxSize={5 * 1024 * 1024}
+      label="Upload files"
+      buttonLabel="Choose files"
+      dropLabel="Drop images or PDFs to upload"
+      {...props}
+      onFiles={(files) => {
+        props.onFiles?.(files);
+        setAccepted(files.map((item) => item.name));
+      }}
+      onReject={(rejections) => {
+        props.onReject?.(rejections);
+        setRejected(rejections.map(({ file: item, reason }) => `${item.name}: ${reasons[reason]}`));
+      }}
+    >
+      <p className="kit-showcase__text">Drop images or PDFs anywhere on this region, or choose them with the button.</p>
+      <p className="kit-showcase__text" aria-live="polite">
+        Accepted: {accepted.length > 0 ? accepted.join(', ') : 'none'}
+      </p>
+      <p className="kit-showcase__text" aria-live="polite">
+        Rejected: {rejected.length > 0 ? rejected.join('; ') : 'none'}
+      </p>
+    </FileDrop>
+  );
+}
+
+const meta = {
+  title: 'Components/FileDrop',
+  component: FileDrop,
+  tags: ['autodocs'],
+  args: { label: 'Upload files', buttonLabel: 'Choose files', onFiles: fn(), onReject: fn() },
+  parameters: { docs: { description: { component: docs } } },
+  decorators: [(Story) => <div className="kit-showcase__stack"><Story /></div>],
+} satisfies Meta<FileDropProps>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Default: Story = {
+  render: (args) => <UploadPage onFiles={args.onFiles} onReject={args.onReject} />,
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement);
+    const zone = canvasElement.querySelector('.kit-file-drop') as HTMLElement;
+    const photo = file('photo.png', 'image/png');
+    const notes = file('notes.txt', 'text/plain');
+    const dataTransfer = transfer([photo, notes]);
+    fireEvent.dragEnter(zone, { dataTransfer });
+    await expect(zone).toHaveAttribute('data-drop-target', 'true');
+    fireEvent.drop(zone, { dataTransfer });
+    await waitFor(() => expect(args.onFiles).toHaveBeenCalledWith([photo]));
+    await expect(args.onReject).toHaveBeenCalledWith([{ file: notes, reason: 'type' }]);
+    await expect(canvas.getByText('Rejected: notes.txt: not an image or PDF')).toBeInTheDocument();
+    await expect(zone).not.toHaveAttribute('data-drop-target');
+  },
+};
+
+/** One file at a time: the picker takes one, and a drop counts only its first file. */
+export const Single: Story = {
+  render: (args) => <UploadPage multiple={false} buttonLabel="Choose a file" onFiles={args.onFiles} onReject={args.onReject} />,
+};
+
+/** The drag-over state painted through `[data-drop-target]`, without a drag. */
+export const DragOver: Story = {
+  render: () => (
+    <div className="kit-file-drop" data-drop-target="true" aria-hidden="true">
+      <p className="kit-showcase__text">Page content under the overlay.</p>
+      <p className="kit-showcase__text">More page content.</p>
+      <div className="kit-file-drop__overlay">
+        <span className="kit-file-drop__label">Drop images or PDFs to upload</span>
+      </div>
+    </div>
+  ),
+};

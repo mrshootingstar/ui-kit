@@ -1,0 +1,49 @@
+@layer kit {
+  .kit-tooltip {
+    box-sizing: border-box;
+    max-inline-size: var(--kit-comp-tooltip-max-width);
+    padding-block: var(--kit-comp-tooltip-padding-block);
+    padding-inline: var(--kit-comp-tooltip-padding-inline);
+    border-radius: var(--kit-comp-tooltip-shape);
+    background-color: var(--kit-comp-tooltip-container);
+    color: var(--kit-comp-tooltip-label);
+    font-family: var(--kit-comp-tooltip-label-font);
+    font-size: var(--kit-comp-tooltip-label-size);
+    font-weight: var(--kit-comp-tooltip-label-weight);
+    line-height: var(--kit-comp-tooltip-label-line-height);
+    letter-spacing: var(--kit-comp-tooltip-label-tracking);
+    pointer-events: none;
+  }
+
+  .kit-tooltip[data-placement="top"] {
+    margin-block-end: var(--kit-comp-tooltip-offset);
+  }
+
+  .kit-tooltip[data-placement="bottom"] {
+    margin-block-start: var(--kit-comp-tooltip-offset);
+  }
+
+  .kit-tooltip[data-placement="left"] {
+    margin-inline-end: var(--kit-comp-tooltip-offset);
+  }
+
+  .kit-tooltip[data-placement="right"] {
+    margin-inline-start: var(--kit-comp-tooltip-offset);
+  }
+
+  .kit-tooltip[data-entering] {
+    animation: kit-tooltip-in var(--kit-sys-motion-duration-short) var(--kit-sys-motion-easing-standard);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .kit-tooltip[data-entering] {
+      animation: none;
+    }
+  }
+
+  @keyframes kit-tooltip-in {
+    from {
+      opacity: 0;
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "comp": {
+    "mark": {
+      "size": { "$type": "dimension", "$value": "{sys.icon.size}" },
+      "stroke": { "$type": "dimension", "$value": "{sys.border.thick}" }
+    }
+  }
+}

@@ -1,0 +1,136 @@
+@layer kit {
+  .kit-tabs {
+    --_kit-tabs-selected-label: var(--kit-comp-tabs-primary-selected-label);
+    --_kit-tabs-indicator: var(--kit-comp-tabs-primary-indicator);
+    --_kit-tabs-indicator-height: var(--kit-comp-tabs-primary-indicator-height);
+
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+  }
+
+  .kit-tabs[data-variant="secondary"] {
+    --_kit-tabs-selected-label: var(--kit-comp-tabs-secondary-selected-label);
+    --_kit-tabs-indicator: var(--kit-comp-tabs-secondary-indicator);
+    --_kit-tabs-indicator-height: var(--kit-comp-tabs-secondary-indicator-height);
+  }
+
+  /* Tabs keep their natural width and the row scrolls sideways once they no longer fit. */
+  .kit-tabs__list {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    overflow-x: auto;
+    background-color: var(--kit-comp-tabs-container);
+    box-shadow: inset 0 calc(-1 * var(--kit-comp-tabs-divider-width)) 0 0 var(--kit-comp-tabs-divider);
+    list-style: none;
+    scrollbar-width: thin;
+  }
+
+  .kit-tabs__entry {
+    display: flex;
+    flex: 1 0 auto;
+  }
+
+  .kit-tabs__tab {
+    --_kit-tabs-state: transparent;
+    --_kit-tabs-mark: transparent;
+
+    position: relative;
+    display: flex;
+    flex: 1 0 auto;
+    justify-content: center;
+    box-sizing: border-box;
+    min-inline-size: max(var(--kit-sys-target-min), var(--kit-sys-target-floor));
+    min-block-size: max(var(--kit-sys-target-min), var(--kit-sys-target-floor));
+    padding-inline: var(--kit-comp-tabs-padding-inline);
+    outline: none;
+    background-image: linear-gradient(var(--_kit-tabs-state), var(--_kit-tabs-state));
+    color: var(--kit-comp-tabs-label);
+    font-family: var(--kit-comp-tabs-label-font);
+    font-size: var(--kit-comp-tabs-label-size);
+    font-weight: var(--kit-comp-tabs-label-weight);
+    font-stretch: var(--kit-comp-tabs-label-width);
+    line-height: var(--kit-comp-tabs-label-line-height);
+    letter-spacing: var(--kit-comp-tabs-label-tracking);
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* The primary indicator spans the label and count; the secondary one spans the whole tab. */
+  .kit-tabs__content {
+    position: relative;
+    display: flex;
+    gap: var(--kit-comp-tabs-gap);
+    align-items: center;
+  }
+
+  .kit-tabs[data-variant="primary"] .kit-tabs__content::after,
+  .kit-tabs[data-variant="secondary"] .kit-tabs__tab::after {
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline: 0;
+    block-size: var(--_kit-tabs-indicator-height);
+    border-start-start-radius: var(--kit-comp-tabs-indicator-shape);
+    border-start-end-radius: var(--kit-comp-tabs-indicator-shape);
+    background-color: var(--_kit-tabs-mark);
+    content: "";
+  }
+
+  .kit-tabs__count {
+    box-sizing: border-box;
+    min-inline-size: var(--kit-comp-tabs-count-min-width);
+    padding-inline: var(--kit-comp-tabs-count-padding-inline);
+    border-radius: var(--kit-comp-tabs-count-shape);
+    background-color: var(--kit-comp-tabs-count-container);
+    color: var(--kit-comp-tabs-count-label);
+    font-family: var(--kit-comp-tabs-count-font);
+    font-size: var(--kit-comp-tabs-count-size);
+    font-weight: var(--kit-comp-tabs-count-weight);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--kit-comp-tabs-count-line-height);
+    letter-spacing: var(--kit-comp-tabs-count-tracking);
+    text-align: center;
+  }
+
+  /* Chosen differs by an indicator and weight as well as colour. */
+  .kit-tabs__tab:is([data-selected], [data-current]) {
+    --_kit-tabs-mark: var(--_kit-tabs-indicator);
+
+    color: var(--_kit-tabs-selected-label);
+    font-weight: var(--kit-comp-tabs-selected-weight);
+  }
+
+  .kit-tabs__tab[data-hovered] {
+    --_kit-tabs-state: color-mix(in srgb, currentcolor var(--kit-sys-state-hover), transparent);
+  }
+
+  .kit-tabs__tab[data-pressed] {
+    --_kit-tabs-state: color-mix(in srgb, currentcolor var(--kit-sys-state-pressed), transparent);
+  }
+
+  .kit-tabs__tab[data-focus-visible] {
+    --_kit-tabs-state: color-mix(in srgb, currentcolor var(--kit-sys-state-focus), transparent);
+
+    outline: var(--kit-sys-focus-width) solid var(--kit-sys-focus-color);
+    outline-offset: calc(-1 * var(--kit-sys-focus-width));
+  }
+
+  .kit-tabs__tab[data-disabled] {
+    color: color-mix(in srgb, var(--kit-comp-tabs-disabled) var(--kit-sys-state-disabled-content), transparent);
+    outline: var(--kit-sys-border-thin) var(--kit-sys-state-disabled-outline-style) currentcolor;
+    outline-offset: calc(-1 * var(--kit-sys-border-thin));
+    cursor: default;
+  }
+
+  .kit-tabs__panel {
+    outline: none;
+  }
+
+  .kit-tabs__panel[data-focus-visible] {
+    outline: var(--kit-sys-focus-width) solid var(--kit-sys-focus-color);
+    outline-offset: var(--kit-sys-focus-offset);
+  }
+}

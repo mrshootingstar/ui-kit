@@ -1,0 +1,10 @@
+{
+  "comp": {
+    "toolbar": {
+      "gap": { "$type": "dimension", "$value": "{sys.space.100}" },
+      "separator-color": { "$type": "color", "$value": "{sys.color.outline-variant}" },
+      "separator-width": { "$type": "dimension", "$value": "{sys.border.thin}" },
+      "separator-spacing": { "$type": "dimension", "$value": "{sys.space.100}" }
+    }
+  }
+}

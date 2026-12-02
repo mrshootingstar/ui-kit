@@ -1,0 +1,51 @@
+@layer kit {
+  .kit-mark {
+    position: relative;
+    display: inline-block;
+    flex: none;
+    box-sizing: border-box;
+    inline-size: var(--kit-comp-mark-size);
+    block-size: var(--kit-comp-mark-size);
+  }
+
+  .kit-mark::before {
+    position: absolute;
+    box-sizing: border-box;
+    content: "";
+  }
+
+  /* Drawn with physical sides so the marks never mirror in right-to-left text. */
+  .kit-mark[data-mark="check"]::before {
+    top: 12%;
+    left: 36%;
+    width: 30%;
+    height: 58%;
+    border-right: var(--kit-comp-mark-stroke) solid currentcolor;
+    border-bottom: var(--kit-comp-mark-stroke) solid currentcolor;
+    transform: rotate(45deg);
+  }
+
+  .kit-mark[data-mark="dash"]::before {
+    top: calc(50% - var(--kit-comp-mark-stroke) / 2);
+    right: 20%;
+    left: 20%;
+    height: var(--kit-comp-mark-stroke);
+    background-color: currentcolor;
+  }
+
+  .kit-mark[data-mark="chevron"]::before {
+    top: 22%;
+    left: 32%;
+    width: 36%;
+    height: 36%;
+    border-right: var(--kit-comp-mark-stroke) solid currentcolor;
+    border-bottom: var(--kit-comp-mark-stroke) solid currentcolor;
+    transform: rotate(45deg);
+  }
+
+  .kit-mark__glyph {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+}

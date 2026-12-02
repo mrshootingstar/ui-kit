@@ -1,0 +1,9 @@
+dependency react-aria-components	1.22.1
+entry . import	./dist/index.js
+entry . types	./dist/types/index.d.ts
+entry ./headless import	./dist/headless.js
+entry ./headless types	./dist/types/headless.d.ts
+entry ./package.json	./package.json
+entry ./styles.css	./dist/styles.css
+peer react	>=19
+peer react-dom	>=19

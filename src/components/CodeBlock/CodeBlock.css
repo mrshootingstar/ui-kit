@@ -1,0 +1,107 @@
+@layer kit {
+  /* The block never grows past its container: long lines scroll inside it, so the page never scrolls sideways. */
+  .kit-code-block {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    border-radius: var(--kit-comp-code-block-shape);
+    background-color: var(--kit-comp-code-block-container);
+    color: var(--kit-comp-code-block-label);
+  }
+
+  .kit-code-block__header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--kit-comp-code-block-header-gap);
+    align-items: center;
+    padding-block: var(--kit-comp-code-block-header-padding);
+    padding-inline: var(--kit-comp-code-block-padding) var(--kit-comp-code-block-header-padding);
+  }
+
+  .kit-code-block__language {
+    padding-inline: var(--kit-comp-code-block-language-padding-inline);
+    border-radius: var(--kit-comp-code-block-language-shape);
+    background-color: var(--kit-comp-code-block-language-container);
+    color: var(--kit-comp-code-block-language-label);
+    font-family: var(--kit-comp-code-block-language-font);
+    font-size: var(--kit-comp-code-block-language-size);
+    font-weight: var(--kit-comp-code-block-language-weight);
+    line-height: var(--kit-comp-code-block-language-line-height);
+    letter-spacing: var(--kit-comp-code-block-language-tracking);
+  }
+
+  .kit-code-block__copy {
+    margin-inline-start: auto;
+  }
+
+  .kit-code-block__pre {
+    margin: 0;
+    padding-block-end: var(--kit-comp-code-block-padding);
+    overflow-x: auto;
+    border-end-start-radius: var(--kit-comp-code-block-shape);
+    border-end-end-radius: var(--kit-comp-code-block-shape);
+    outline: none;
+    font-family: var(--kit-comp-code-block-code-font);
+    font-size: var(--kit-comp-code-block-code-size);
+    font-weight: var(--kit-comp-code-block-code-weight);
+    line-height: var(--kit-comp-code-block-code-line-height);
+    white-space: pre;
+    scrollbar-width: thin;
+  }
+
+  .kit-code-block__pre:focus-visible {
+    outline: var(--kit-sys-focus-width) solid var(--kit-sys-focus-color);
+    outline-offset: calc(-1 * var(--kit-sys-focus-width));
+  }
+
+  .kit-code-block[data-wrap] .kit-code-block__pre {
+    overflow-x: visible;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  /* As wide as the longest line, so a marked line's tint runs the full scroll width. */
+  .kit-code-block__code {
+    display: inline-block;
+    box-sizing: border-box;
+    min-inline-size: 100%;
+    font: inherit;
+  }
+
+  .kit-code-block[data-wrap] .kit-code-block__code {
+    display: block;
+  }
+
+  .kit-code-block__line {
+    display: inline-block;
+    box-sizing: border-box;
+    min-inline-size: 100%;
+    padding-inline: calc(var(--kit-comp-code-block-padding) - var(--kit-comp-code-block-highlight-bar-width)) var(--kit-comp-code-block-padding);
+    border-inline-start: var(--kit-comp-code-block-highlight-bar-width) solid transparent;
+    vertical-align: top;
+  }
+
+  /* Keeps an empty line one line tall, so its mark still shows; generated content is never copied. */
+  .kit-code-block__line:empty::before {
+    content: "\200B";
+  }
+
+  /* A marked line shows a start-edge bar as well as its tint. */
+  .kit-code-block__line[data-highlighted] {
+    border-inline-start-color: var(--kit-comp-code-block-highlight-bar);
+    background-color: var(--kit-comp-code-block-highlight-container);
+    color: var(--kit-comp-code-block-highlight-label);
+  }
+
+  .kit-code-block__status {
+    position: absolute;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    inline-size: var(--kit-sys-border-thin);
+    block-size: var(--kit-sys-border-thin);
+  }
+}

@@ -1,0 +1,213 @@
+import type { ComponentProps, ReactNode, Ref } from 'react';
+import {
+  Cell,
+  Column,
+  Row,
+  Table,
+  TableBody,
+  TableHeader,
+  useLocale,
+  type SortDescriptor,
+} from 'react-aria-components';
+import { IconButton } from '../IconButton';
+import { cx, Mark } from '../../internal';
+
+export type DataTableAlign = 'start' | 'end';
+
+export type DataTableColumn<T> = {
+  /** The column's id; a cell shows `row[key]` unless `render` is given. */
+  key: string;
+  header: ReactNode;
+  /** Defaults to `end` for numeric columns and `start` otherwise. */
+  align?: DataTableAlign;
+  /** Tabular figures, aligned to the end. */
+  numeric?: boolean;
+  /** One line with an ellipsis; the full text shows on hover and on keyboard focus of the cell. */
+  truncate?: boolean;
+  /** The header sorts on press; the caller sorts the rows through `onSortChange`. */
+  sortable?: boolean;
+  /** Custom cell content. */
+  render?: (row: T) => ReactNode;
+};
+
+export type DataTableSort = { column: string; direction: 'ascending' | 'descending' };
+
+/** The numbers of a page range, already formatted for the locale. */
+export type DataTableRange = { start: string; end: string; total: string };
+
+export type DataTablePagination = {
+  /** The current page, from 1. */
+  page: number;
+  pageSize: number;
+  /** The number of rows across all pages. */
+  total: number;
+  onPageChange: (page: number) => void;
+  /** Names the previous-page button; translate it with the rest of the UI. */
+  previousLabel?: string;
+  /** Names the next-page button; translate it with the rest of the UI. */
+  nextLabel?: string;
+  /** The range text; defaults to "1–50 of 1,318". */
+  rangeLabel?: (range: DataTableRange) => string;
+};
+
+export type DataTableProps<T extends object> = {
+  /** Names the table for assistive technology. */
+  caption: string;
+  columns: readonly DataTableColumn<T>[];
+  /** The rows of the current page, in the order shown. */
+  rows: readonly T[];
+  /** A stable id for each row; the row's position when left out. */
+  getRowId?: (row: T) => string | number;
+  /** Makes each row one link to its detail view. A React Aria `RouterProvider` routes it client side. */
+  rowHref?: (row: T) => string;
+  /** The id (from `getRowId`) of the reader's current record: its row is marked as current. */
+  currentRowId?: string | number;
+  sortDescriptor?: DataTableSort;
+  onSortChange?: (sort: DataTableSort) => void;
+  /** Shows a footer with the range and previous and next buttons. */
+  pagination?: DataTablePagination;
+  className?: string;
+  ref?: Ref<HTMLDivElement>;
+};
+
+const defaultRange = ({ start, end, total }: DataTableRange) => `${start}–${end} of ${total}`;
+
+/**
+ * React Aria's Row passes no `aria-*` attributes through, so the current row renders its own element.
+ * The row props are typed for a virtualized `div` too; this table is never virtualized, so it is a `tr`.
+ */
+const currentRow = (props: ComponentProps<'tr'> | ComponentProps<'div'>) => (
+  <tr {...(props as ComponentProps<'tr'>)} aria-current="true" />
+);
+
+const alignOf =<T,>(column: DataTableColumn<T>): DataTableAlign => column.align ?? (column.numeric ? 'end' : 'start');
+
+function contentOf<T extends object>(row: T, column: DataTableColumn<T>): ReactNode {
+  if (column.render) return column.render(row);
+  const value = (row as Record<string, unknown>)[column.key];
+  if (value == null || typeof value === 'boolean') return null;
+  return typeof value === 'string' || typeof value === 'number' ? value : String(value);
+}
+
+function Footer({ page, pageSize, total, onPageChange, previousLabel = 'Previous page', nextLabel = 'Next page', rangeLabel = defaultRange }: DataTablePagination) {
+  const { locale } = useLocale();
+  const format = new Intl.NumberFormat(locale);
+  const start = total === 0 ? 0 : (page - 1) * pageSize + 1;
+  const end = Math.min(page * pageSize, total);
+  return (
+    <div className="kit-data-table__footer">
+      <span className="kit-data-table__range" aria-live="polite">
+        {rangeLabel({ start: format.format(start), end: format.format(end), total: format.format(total) })}
+      </span>
+      <div className="kit-data-table__paging">
+        <IconButton
+          label={previousLabel}
+          className="kit-data-table__previous"
+          isDisabled={page <= 1}
+          onPress={() => onPageChange(page - 1)}
+          icon={<Mark kind="chevron" className="kit-data-table__previous-mark" />}
+        />
+        <IconButton
+          label={nextLabel}
+          className="kit-data-table__next"
+          isDisabled={end >= total}
+          onPress={() => onPageChange(page + 1)}
+          icon={<Mark kind="chevron" className="kit-data-table__next-mark" />}
+        />
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Dense records in rows and columns, one page at a time. Arrow keys move between rows and cells;
+ * with `rowHref`, Enter or a press opens the row's detail view. Sorting and paging stay with the
+ * caller. The table scrolls sideways inside its own region, never the page.
+ */
+export function DataTable<T extends object>({
+  caption,
+  columns,
+  rows,
+  getRowId,
+  rowHref,
+  currentRowId,
+  sortDescriptor,
+  onSortChange,
+  pagination,
+  className,
+  ref,
+}: DataTableProps<T>) {
+  return (
+    <div ref={ref} className={cx('kit-data-table', className)}>
+      <div className="kit-data-table__scroller">
+        <Table
+          aria-label={caption}
+          className="kit-data-table__table"
+          sortDescriptor={sortDescriptor}
+          onSortChange={onSortChange && ((sort: SortDescriptor) => onSortChange({ column: String(sort.column), direction: sort.direction }))}
+        >
+          <TableHeader className="kit-data-table__head">
+            {columns.map((column, index) => (
+              <Column
+                key={column.key}
+                id={column.key}
+                isRowHeader={index === 0}
+                allowsSorting={column.sortable}
+                className="kit-data-table__column"
+                data-align={alignOf(column)}
+              >
+                <span className="kit-data-table__column-content">
+                  <span className="kit-data-table__column-label">{column.header}</span>
+                  {column.sortable && <Mark kind="chevron" className="kit-data-table__sort-mark" />}
+                </span>
+              </Column>
+            ))}
+          </TableHeader>
+          <TableBody className="kit-data-table__body">
+            {rows.map((row, rowIndex) => {
+              const id = getRowId ? getRowId(row) : rowIndex;
+              const isCurrent = currentRowId !== undefined && id === currentRowId;
+              return (
+                <Row
+                  key={id}
+                  id={id}
+                  href={rowHref?.(row)}
+                  className="kit-data-table__row"
+                  data-current={isCurrent || undefined}
+                  render={isCurrent ? currentRow : undefined}
+                >
+                  {columns.map((column) => {
+                    const content = contentOf(row, column);
+                    return (
+                      <Cell
+                        key={column.key}
+                        className="kit-data-table__cell"
+                        data-align={alignOf(column)}
+                        data-numeric={column.numeric || undefined}
+                        data-truncate={column.truncate || undefined}
+                      >
+                        {column.truncate
+                          ? ({ isHovered, isFocusVisible }) => (
+                              <>
+                                <span className="kit-data-table__text">{content}</span>
+                                {(isHovered || isFocusVisible) && (
+                                  <span className="kit-data-table__reveal" aria-hidden="true">
+                                    {content}
+                                  </span>
+                                )}
+                              </>
+                            )
+                          : content}
+                      </Cell>
+                    );
+                  })}
+                </Row>
+              );
+            })}
+          </TableBody>
+        </Table>
+      </div>
+      {pagination && <Footer {...pagination} />}
+    </div>
+  );
+}

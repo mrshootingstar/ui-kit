@@ -1,0 +1,3 @@
+Button.variant	'filled'
+IconButton.variant	'standard'
+TextField.requiredLabel	'required'

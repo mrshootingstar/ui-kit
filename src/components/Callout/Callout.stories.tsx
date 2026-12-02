@@ -1,0 +1,52 @@
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect, within } from 'storybook/test';
+import { Button } from '../Button';
+import { Callout } from './Callout';
+
+const docs = `
+An inline message on a tonal container. \`status\` sets the tone (neutral, success, warning, error); the words carry the meaning, never the colour alone. \`announce\` makes it a live region: \`polite\` (\`role="status"\`) or \`assertive\` (\`role="alert"\`, for errors that block the task).
+
+**Props:** \`status\`, \`title\`, \`icon\` (decorative), \`children\`, \`action\` (one action, such as a Button), \`announce\`, \`className\`, \`ref\`.
+
+**Classes:** \`kit-callout\`, \`kit-callout__icon\`, \`kit-callout__content\`, \`kit-callout__title\`, \`kit-callout__body\`, \`kit-callout__action\`.
+
+**State hooks:** \`[data-status]\`.
+
+**Custom properties:** \`--kit-comp-callout-{neutral,success,warning,error}-container\`, \`--kit-comp-callout-{neutral,success,warning,error}-label\`, \`--kit-comp-callout-shape\`, \`--kit-comp-callout-padding\`, \`--kit-comp-callout-gap\`, \`--kit-comp-callout-icon-size\`, \`--kit-comp-callout-title-{font,size,weight,line-height,tracking}\`, \`--kit-comp-callout-body-{font,size,weight,line-height,tracking}\`.
+`;
+
+const meta = {
+  title: 'Components/Callout',
+  component: Callout,
+  tags: ['autodocs'],
+  args: { children: 'Changes are saved as you type.' },
+  parameters: { docs: { description: { component: docs } } },
+  decorators: [(Story) => <div className="kit-showcase__field"><Story /></div>],
+} satisfies Meta<typeof Callout>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Neutral: Story = {};
+
+export const Success: Story = {
+  args: { status: 'success', title: 'Right', children: 'The answer matches.', announce: 'polite' },
+  play: async ({ canvasElement }) => {
+    await expect(within(canvasElement).getByRole('status')).toHaveTextContent('Right');
+  },
+};
+
+export const Warning: Story = { args: { status: 'warning', title: 'Check the units', children: 'The answer has no unit.' } };
+
+export const ErrorStatus: Story = {
+  args: {
+    status: 'error',
+    title: 'Not saved',
+    children: 'The last change could not be saved.',
+    announce: 'assertive',
+    action: <Button variant="text">Retry</Button>,
+  },
+  play: async ({ canvasElement }) => {
+    await expect(within(canvasElement).getByRole('alert')).toHaveAttribute('data-status', 'error');
+  },
+};

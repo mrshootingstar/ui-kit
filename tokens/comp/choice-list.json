@@ -1,0 +1,40 @@
+{
+  "comp": {
+    "choice-list": {
+      "gap": { "$type": "dimension", "$value": "{sys.space.100}" },
+      "min-height": { "$type": "dimension", "$value": "3.5rem" },
+      "padding-block": { "$type": "dimension", "$value": "{sys.space.150}" },
+      "padding-inline": { "$type": "dimension", "$value": "{sys.space.200}" },
+      "content-gap": { "$type": "dimension", "$value": "{sys.space.200}" },
+      "shape": { "$type": "dimension", "$value": "{sys.shape.corner}" },
+      "container": { "$type": "color", "$value": "{sys.color.surface-container-high}" },
+      "label": { "$type": "color", "$value": "{sys.color.on-surface}" },
+      "locked-label": { "$type": "color", "$value": "{sys.color.on-surface-variant}" },
+      "selected-container": { "$type": "color", "$value": "{sys.color.secondary-container}" },
+      "selected-label": { "$type": "color", "$value": "{sys.color.on-secondary-container}" },
+      "right-container": { "$type": "color", "$value": "{sys.color.success-container}" },
+      "right-label": { "$type": "color", "$value": "{sys.color.on-success-container}" },
+      "wrong-container": { "$type": "color", "$value": "{sys.color.error-container}" },
+      "wrong-label": { "$type": "color", "$value": "{sys.color.on-error-container}" },
+      "marked-weight": { "$type": "fontWeight", "$value": "{ref.weight.bold}" },
+      "mark-size": { "$type": "dimension", "$value": "{sys.icon.size}" },
+      "mark-stroke": { "$type": "dimension", "$value": "{sys.border.thick}" },
+      "mark-emphasis-duration": { "$type": "duration", "$value": "{sys.motion.duration.medium}" },
+      "mark-emphasis-easing": { "$type": "cubicBezier", "$value": "{sys.motion.easing.emphasized}" },
+      "marker-box-size": { "$type": "dimension", "$value": "{sys.icon.size}" },
+      "marker-padding-inline": { "$type": "dimension", "$value": "{sys.space.050}" },
+      "marker-outline": { "$type": "dimension", "$value": "{sys.border.thin}" },
+      "marker-shape": { "$type": "dimension", "$value": "{sys.shape.corner}" },
+      "marker-label-font": { "$type": "fontFamily", "$value": "{sys.typescale.label-large.font}" },
+      "marker-label-size": { "$type": "dimension", "$value": "{sys.typescale.label-large.size}" },
+      "marker-label-weight": { "$type": "fontWeight", "$value": "{sys.typescale.label-large.weight}" },
+      "marker-label-line-height": { "$type": "dimension", "$value": "{sys.typescale.label-large.line-height}" },
+      "marker-label-tracking": { "$type": "dimension", "$value": "{sys.typescale.label-large.tracking}" },
+      "label-font": { "$type": "fontFamily", "$value": "{sys.typescale.body-large.font}" },
+      "label-size": { "$type": "dimension", "$value": "{sys.typescale.body-large.size}" },
+      "label-weight": { "$type": "fontWeight", "$value": "{sys.typescale.body-large.weight}" },
+      "label-line-height": { "$type": "dimension", "$value": "{sys.typescale.body-large.line-height}" },
+      "label-tracking": { "$type": "dimension", "$value": "{sys.typescale.body-large.tracking}" }
+    }
+  }
+}

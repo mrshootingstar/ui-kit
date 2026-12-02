@@ -1,0 +1,107 @@
+@layer kit {
+  .kit-connected-button-group-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--kit-comp-connected-button-group-field-gap);
+    align-items: stretch;
+  }
+
+  .kit-connected-button-group-field__label {
+    color: var(--kit-comp-connected-button-group-field-label);
+    font-family: var(--kit-comp-connected-button-group-field-label-font);
+    font-size: var(--kit-comp-connected-button-group-field-label-size);
+    font-weight: var(--kit-comp-connected-button-group-field-label-weight);
+    line-height: var(--kit-comp-connected-button-group-field-label-line-height);
+    letter-spacing: var(--kit-comp-connected-button-group-field-label-tracking);
+  }
+
+  .kit-connected-button-group-field__description {
+    color: var(--kit-comp-connected-button-group-description);
+    font-family: var(--kit-comp-connected-button-group-description-font);
+    font-size: var(--kit-comp-connected-button-group-description-size);
+    line-height: var(--kit-comp-connected-button-group-description-line-height);
+    letter-spacing: var(--kit-comp-connected-button-group-description-tracking);
+  }
+
+  .kit-connected-button-group-field[data-disabled] :is(.kit-connected-button-group-field__label, .kit-connected-button-group-field__description) {
+    color: color-mix(in srgb, var(--kit-comp-connected-button-group-disabled) var(--kit-sys-state-disabled-content), transparent);
+  }
+
+  .kit-connected-button-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--kit-comp-connected-button-group-gap);
+  }
+
+  .kit-connected-button-group[data-orientation="vertical"] {
+    flex-flow: column nowrap;
+    align-items: stretch;
+  }
+
+  .kit-connected-button {
+    --_kit-connected-button-container: var(--kit-comp-connected-button-group-container);
+    --_kit-connected-button-label: var(--kit-comp-connected-button-group-label);
+    --_kit-connected-button-state: transparent;
+
+    display: inline-flex;
+    flex: 1 1 auto;
+    gap: var(--kit-comp-connected-button-group-icon-gap);
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-inline-size: max(var(--kit-sys-target-min), var(--kit-sys-target-floor));
+    min-block-size: max(var(--kit-sys-target-min), var(--kit-sys-target-floor));
+    padding-inline: calc(var(--kit-comp-connected-button-group-padding-inline) + var(--kit-sys-density-scale) * var(--kit-sys-density-step));
+    border: var(--kit-comp-connected-button-group-outline-width) solid var(--kit-comp-connected-button-group-outline);
+    border-radius: var(--kit-comp-connected-button-group-shape);
+    outline: none;
+    background-color: var(--_kit-connected-button-container);
+    background-image: linear-gradient(var(--_kit-connected-button-state), var(--_kit-connected-button-state));
+    color: var(--_kit-connected-button-label);
+    font-family: var(--kit-comp-connected-button-group-label-font);
+    font-size: var(--kit-comp-connected-button-group-label-size);
+    font-weight: var(--kit-comp-connected-button-group-label-weight);
+    line-height: var(--kit-comp-connected-button-group-label-line-height);
+    letter-spacing: var(--kit-comp-connected-button-group-label-tracking);
+    overflow-wrap: anywhere;
+    cursor: pointer;
+    transition: background-color var(--kit-sys-motion-duration-short) var(--kit-sys-motion-easing-standard);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .kit-connected-button[data-selected] {
+    --_kit-connected-button-container: var(--kit-comp-connected-button-group-selected-container);
+    --_kit-connected-button-label: var(--kit-comp-connected-button-group-selected-label);
+
+    border-color: var(--kit-comp-connected-button-group-selected-edge-color);
+  }
+
+  .kit-connected-button[data-hovered] {
+    --_kit-connected-button-state: color-mix(in srgb, var(--_kit-connected-button-label) var(--kit-sys-state-hover), transparent);
+  }
+
+  .kit-connected-button[data-pressed] {
+    --_kit-connected-button-state: color-mix(in srgb, var(--_kit-connected-button-label) var(--kit-sys-state-pressed), transparent);
+  }
+
+  .kit-connected-button[data-focus-visible] {
+    --_kit-connected-button-state: color-mix(in srgb, var(--_kit-connected-button-label) var(--kit-sys-state-focus), transparent);
+
+    outline: var(--kit-sys-focus-width) solid var(--kit-sys-focus-color);
+    outline-offset: var(--kit-sys-focus-offset);
+  }
+
+  .kit-connected-button[data-disabled] {
+    --_kit-connected-button-container: color-mix(in srgb, var(--kit-comp-connected-button-group-disabled) var(--kit-sys-state-disabled-container), transparent);
+    --_kit-connected-button-label: color-mix(in srgb, var(--kit-comp-connected-button-group-disabled) var(--kit-sys-state-disabled-content), transparent);
+    --_kit-connected-button-state: transparent;
+
+    border-style: var(--kit-sys-state-disabled-outline-style);
+    cursor: default;
+  }
+
+  .kit-connected-button__check {
+    inline-size: var(--kit-comp-connected-button-group-icon-size);
+    block-size: var(--kit-comp-connected-button-group-icon-size);
+  }
+}

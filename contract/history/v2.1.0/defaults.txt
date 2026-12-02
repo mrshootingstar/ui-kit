@@ -1,0 +1,59 @@
+Badge.status	'neutral'
+Button.size	'default'
+Button.variant	'filled'
+Calendar.nextLabel	'Next month'
+Calendar.previousLabel	'Previous month'
+Calendar.value	none
+Callout.status	'neutral'
+Card.variant	'filled'
+Chip.status	'neutral'
+CircularProgress.percentage	0
+CodeBlock.copiedLabel	'Copied'
+CodeBlock.copyLabel	'Copy'
+CodeBlock.wrap	false
+CodeBlockView.highlightLines	[]
+ComboBox.emptyText	'No results'
+ComboBox.filter	'contains'
+ComboBox.loadingText	'Loading…'
+ComboBox.openLabel	'Show suggestions'
+ComboBox.requiredLabel	'required'
+ConnectedButtonGroup.selectionMode	'single'
+DateField.requiredLabel	'required'
+DatePicker.calendarLabel	'Show calendar'
+DatePicker.nextLabel	'Next month'
+DatePicker.previousLabel	'Previous month'
+DatePicker.requiredLabel	'required'
+DateRangePicker.calendarLabel	'Show calendar'
+DateRangePicker.nextLabel	'Next month'
+DateRangePicker.previousLabel	'Previous month'
+DateRangePicker.requiredLabel	'required'
+Dialog.role	'dialog'
+Disclosure.headingLevel	3
+Divider.inset	false
+Divider.orientation	'horizontal'
+FileDrop.multiple	false
+Grid.Item.span	12
+IconButton.variant	'standard'
+LargeTopAppBar.headingLevel	1
+LinearProgress.percentage	0
+List.ordered	false
+ListItem.current	false
+MonthGrid.nextLabel	'Next month'
+MonthGrid.previousLabel	'Previous month'
+PageSection.headingLevel	2
+RadioGroup.requiredLabel	'required'
+RangeCalendar.nextLabel	'Next month'
+RangeCalendar.previousLabel	'Previous month'
+SearchField.clearLabel	'Clear search'
+Select.requiredLabel	'required'
+Sheet.isDismissable	true
+SnackbarHost.closeLabel	'Close'
+TabLinks.variant	'primary'
+Tabs.variant	'primary'
+TextArea.requiredLabel	'required'
+TextArea.rows	3
+TextField.requiredLabel	'required'
+TimeField.defaultValue	null
+TimeField.requiredLabel	'required'
+Tooltip.placement	'top'
+TopAppBar.headingLevel	1

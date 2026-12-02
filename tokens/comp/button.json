@@ -1,0 +1,156 @@
+{
+  "comp": {
+    "button": {
+      "filled": {
+        "container": {
+          "$type": "color",
+          "$value": "{sys.color.primary}"
+        },
+        "label": {
+          "$type": "color",
+          "$value": "{sys.color.on-primary}"
+        }
+      },
+      "tonal": {
+        "container": {
+          "$type": "color",
+          "$value": "{sys.color.secondary-container}"
+        },
+        "label": {
+          "$type": "color",
+          "$value": "{sys.color.on-secondary-container}"
+        },
+        "edge-color": {
+          "$type": "color",
+          "$value": "transparent"
+        }
+      },
+      "danger": {
+        "container": {
+          "$type": "color",
+          "$value": "{sys.color.error}"
+        },
+        "label": {
+          "$type": "color",
+          "$value": "{sys.color.on-error}"
+        }
+      },
+      "outlined": {
+        "outline": {
+          "$type": "color",
+          "$value": "{sys.color.outline}"
+        },
+        "outline-width": {
+          "$type": "dimension",
+          "$value": "{sys.border.thin}"
+        },
+        "label": {
+          "$type": "color",
+          "$value": "{sys.color.primary}"
+        }
+      },
+      "text": {
+        "label": {
+          "$type": "color",
+          "$value": "{sys.color.primary}"
+        }
+      },
+      "disabled": {
+        "container": {
+          "$type": "color",
+          "$value": "{sys.color.on-surface}"
+        },
+        "label": {
+          "$type": "color",
+          "$value": "{sys.color.on-surface}"
+        }
+      },
+      "shape": {
+        "$type": "dimension",
+        "$value": "{sys.shape.corner}"
+      },
+      "padding-inline": {
+        "$type": "dimension",
+        "$value": "{sys.space.300}"
+      },
+      "padding-inline-text": {
+        "$type": "dimension",
+        "$value": "{sys.space.150}"
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": "{sys.space.100}"
+      },
+      "icon-size": {
+        "$type": "dimension",
+        "$value": "{sys.icon.size}"
+      },
+      "label-font": {
+        "$type": "fontFamily",
+        "$value": "{sys.typescale.label-large.font}"
+      },
+      "label-size": {
+        "$type": "dimension",
+        "$value": "{sys.typescale.label-large.size}"
+      },
+      "label-line-height": {
+        "$type": "dimension",
+        "$value": "{sys.typescale.label-large.line-height}"
+      },
+      "label-weight": {
+        "$type": "fontWeight",
+        "$value": "{sys.typescale.label-large.weight}"
+      },
+      "label-tracking": {
+        "$type": "dimension",
+        "$value": "{sys.typescale.label-large.tracking}"
+      },
+      "large": {
+        "height": {
+          "$type": "dimension",
+          "$value": "3.5rem"
+        },
+        "padding-inline": {
+          "$type": "dimension",
+          "$value": "{sys.space.300}"
+        },
+        "padding-inline-text": {
+          "$type": "dimension",
+          "$value": "{sys.space.200}"
+        },
+        "gap": {
+          "$type": "dimension",
+          "$value": "{sys.space.100}"
+        },
+        "icon-size": {
+          "$type": "dimension",
+          "$value": "{sys.icon.size}"
+        },
+        "label-font": {
+          "$type": "fontFamily",
+          "$value": "{sys.typescale.title-medium.font}"
+        },
+        "label-width": {
+          "$type": "number",
+          "$value": "{sys.typescale.title-medium.width}"
+        },
+        "label-size": {
+          "$type": "dimension",
+          "$value": "{sys.typescale.title-medium.size}"
+        },
+        "label-line-height": {
+          "$type": "dimension",
+          "$value": "{sys.typescale.title-medium.line-height}"
+        },
+        "label-weight": {
+          "$type": "fontWeight",
+          "$value": "{sys.typescale.title-medium.weight}"
+        },
+        "label-tracking": {
+          "$type": "dimension",
+          "$value": "{sys.typescale.title-medium.tracking}"
+        }
+      }
+    }
+  }
+}

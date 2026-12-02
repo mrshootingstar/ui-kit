@@ -1,0 +1,26 @@
+@layer kit {
+  .kit-divider {
+    flex: none;
+    align-self: stretch;
+    box-sizing: border-box;
+    margin: 0;
+    border: none;
+    background-color: var(--kit-comp-divider-color);
+  }
+
+  .kit-divider[data-orientation="horizontal"] {
+    block-size: var(--kit-comp-divider-thickness);
+  }
+
+  .kit-divider[data-orientation="vertical"] {
+    inline-size: var(--kit-comp-divider-thickness);
+  }
+
+  .kit-divider[data-orientation="horizontal"][data-inset] {
+    margin-inline: var(--kit-comp-divider-inset);
+  }
+
+  .kit-divider[data-orientation="vertical"][data-inset] {
+    margin-block: var(--kit-comp-divider-inset);
+  }
+}

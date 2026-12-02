@@ -1,0 +1,33 @@
+{
+  "comp": {
+    "sheet": {
+      "container": { "$type": "color", "$value": "{sys.color.surface-container-low}" },
+      "title": { "$type": "color", "$value": "{sys.color.on-surface}" },
+      "supporting": { "$type": "color", "$value": "{sys.color.on-surface-variant}" },
+      "divider": { "$type": "color", "$value": "{sys.color.outline-variant}" },
+      "divider-width": { "$type": "dimension", "$value": "{sys.border.thin}" },
+      "scrim": { "$type": "color", "$value": "{sys.color.scrim}" },
+      "scrim-opacity": { "$type": "number", "$value": "32%" },
+      "elevation": { "$type": "shadow", "$value": "{sys.elevation.level1}" },
+      "shape": { "$type": "dimension", "$value": "{sys.shape.corner}" },
+      "layer": { "$type": "number", "$value": "100" },
+      "side-width": { "$type": "dimension", "$value": "25rem" },
+      "bottom-offset": { "$type": "dimension", "$value": "{sys.space.800}" },
+      "padding": { "$type": "dimension", "$value": "{sys.space.300}" },
+      "close-padding": { "$type": "dimension", "$value": "{sys.space.100}" },
+      "gap": { "$type": "dimension", "$value": "{sys.space.200}" },
+      "header-gap": { "$type": "dimension", "$value": "{sys.space.100}" },
+      "actions-gap": { "$type": "dimension", "$value": "{sys.space.100}" },
+      "title-font": { "$type": "fontFamily", "$value": "{sys.typescale.title-large.font}" },
+      "title-width": { "$type": "number", "$value": "{sys.typescale.title-large.width}" },
+      "title-size": { "$type": "dimension", "$value": "{sys.typescale.title-large.size}" },
+      "title-weight": { "$type": "fontWeight", "$value": "{sys.typescale.title-large.weight}" },
+      "title-line-height": { "$type": "dimension", "$value": "{sys.typescale.title-large.line-height}" },
+      "title-tracking": { "$type": "dimension", "$value": "{sys.typescale.title-large.tracking}" },
+      "supporting-font": { "$type": "fontFamily", "$value": "{sys.typescale.body-medium.font}" },
+      "supporting-size": { "$type": "dimension", "$value": "{sys.typescale.body-medium.size}" },
+      "supporting-line-height": { "$type": "dimension", "$value": "{sys.typescale.body-medium.line-height}" },
+      "supporting-tracking": { "$type": "dimension", "$value": "{sys.typescale.body-medium.tracking}" }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "$description": "Plain preset: a token file only. Different seeds and type, same house shape.",
+  "seeds": {
+    "primary": "#4b5563",
+    "secondary": "#5b6b4f",
+    "tertiary": "#8a4f6d"
+  },
+  "tokens": {
+    "ref": {
+      "typeface": {
+        "brand": { "$type": "fontFamily", "$value": "Georgia, \"Times New Roman\", serif" },
+        "plain": { "$type": "fontFamily", "$value": "\"Helvetica Neue\", Arial, sans-serif" }
+      },
+      "weight": {
+        "medium": { "$type": "fontWeight", "$value": "600" }
+      }
+    }
+  }
+}

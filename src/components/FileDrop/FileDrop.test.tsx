@@ -1,0 +1,107 @@
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { describe, expect, it, vi } from 'vitest';
+import { FileDrop, type FileDropProps } from './FileDrop';
+
+const file = (name: string, type: string, size = 10) => new File(['x'.repeat(size)], name, { type });
+const photo = file('photo.png', 'image/png');
+const scan = file('scan.pdf', 'application/pdf');
+const notes = file('notes.txt', 'text/plain');
+const large = file('large.png', 'image/png', 2000);
+
+/** jsdom has no DataTransfer; React Aria reads only these fields of a native file drag. */
+const transfer = (files: File[]) => ({
+  types: ['Files'],
+  items: files.map((item) => ({ kind: 'file', type: item.type, getAsFile: () => item })),
+  files,
+  getData: () => '',
+  dropEffect: 'none',
+  effectAllowed: 'all',
+});
+
+function setup(props: Partial<FileDropProps> = {}) {
+  const onFiles = vi.fn();
+  const onReject = vi.fn();
+  const view = render(
+    <FileDrop label="Upload files" buttonLabel="Choose files" dropLabel="Drop to upload" accept={['image/*', '.pdf']} maxSize={1000} multiple onFiles={onFiles} onReject={onReject} className="extra" {...props}>
+      <p>Page content</p>
+    </FileDrop>,
+  );
+  const zone = view.container.querySelector('.kit-file-drop') as HTMLElement;
+  return { onFiles, onReject, zone, view };
+}
+
+describe('FileDrop', () => {
+  it('wraps the content with a named drop target and a picker button, and merges the caller class', () => {
+    const { zone } = setup();
+    expect(zone).toHaveClass('extra');
+    expect(zone).toHaveTextContent('Page content');
+    expect(screen.getByRole('button', { name: 'Choose files' })).toHaveClass('kit-button');
+    expect(screen.getByRole('button', { name: 'Upload files' })).toBeInTheDocument();
+  });
+
+  it('marks the region as a drop target while files are over it and clears it when they leave', () => {
+    const { zone } = setup();
+    const dataTransfer = transfer([photo]);
+    fireEvent.dragEnter(zone, { dataTransfer });
+    fireEvent.dragOver(zone, { dataTransfer });
+    expect(zone).toHaveAttribute('data-drop-target', 'true');
+    expect(zone.querySelector('.kit-file-drop__overlay')).toHaveTextContent('Drop to upload');
+    fireEvent.dragLeave(zone, { dataTransfer });
+    expect(zone).not.toHaveAttribute('data-drop-target');
+  });
+
+  it('labels the overlay with the drop target name when no drop label is given', () => {
+    const { zone } = setup({ dropLabel: undefined });
+    expect(zone.querySelector('.kit-file-drop__label')).toHaveTextContent('Upload files');
+  });
+
+  it('passes dropped files through the rules and reports the rejected ones with a reason', async () => {
+    const { zone, onFiles, onReject } = setup();
+    const dataTransfer = transfer([photo, notes, scan, large]);
+    fireEvent.dragEnter(zone, { dataTransfer });
+    await act(async () => {
+      fireEvent.drop(zone, { dataTransfer });
+    });
+    await waitFor(() => expect(onFiles).toHaveBeenCalledWith([photo, scan]));
+    expect(onReject).toHaveBeenCalledWith([
+      { file: notes, reason: 'type' },
+      { file: large, reason: 'size' },
+    ]);
+    expect(zone).not.toHaveAttribute('data-drop-target');
+  });
+
+  it('takes only the first file when it does not allow several', async () => {
+    const { zone, onFiles, onReject } = setup({ multiple: false });
+    const dataTransfer = transfer([photo, scan]);
+    fireEvent.dragEnter(zone, { dataTransfer });
+    await act(async () => {
+      fireEvent.drop(zone, { dataTransfer });
+    });
+    await waitFor(() => expect(onFiles).toHaveBeenCalledWith([photo]));
+    expect(onReject).not.toHaveBeenCalled();
+  });
+
+  it('opens the picker from the button, with the accepted types, and applies the same rules', async () => {
+    const user = userEvent.setup({ applyAccept: false });
+    const { zone, onFiles, onReject } = setup();
+    const input = zone.querySelector('input[type="file"]') as HTMLInputElement;
+    expect(input).toHaveAttribute('accept', 'image/*,.pdf');
+    expect(input).toHaveAttribute('multiple');
+    const click = vi.spyOn(input, 'click');
+    await user.click(screen.getByRole('button', { name: 'Choose files' }));
+    expect(click).toHaveBeenCalled();
+    await user.upload(input, [photo, notes]);
+    expect(onFiles).toHaveBeenCalledWith([photo]);
+    expect(onReject).toHaveBeenCalledWith([{ file: notes, reason: 'type' }]);
+  });
+
+  it('opens the picker from the keyboard', async () => {
+    const user = userEvent.setup();
+    const { zone } = setup();
+    const click = vi.spyOn(zone.querySelector('input[type="file"]') as HTMLInputElement, 'click');
+    screen.getByRole('button', { name: 'Choose files' }).focus();
+    await user.keyboard('{Enter}');
+    expect(click).toHaveBeenCalled();
+  });
+});

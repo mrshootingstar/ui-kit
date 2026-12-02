@@ -1,0 +1,7 @@
+{
+  "comp": {
+    "banner": {
+      "action-gap": { "$type": "dimension", "$value": "{sys.space.100}" }
+    }
+  }
+}

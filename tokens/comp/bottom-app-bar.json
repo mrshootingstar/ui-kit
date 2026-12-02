@@ -1,0 +1,30 @@
+{
+  "comp": {
+    "bottom-app-bar": {
+      "container": {
+        "$type": "color",
+        "$value": "{sys.color.surface-container}"
+      },
+      "icon": {
+        "$type": "color",
+        "$value": "{sys.color.on-surface-variant}"
+      },
+      "height": {
+        "$type": "dimension",
+        "$value": "5rem"
+      },
+      "padding-inline": {
+        "$type": "dimension",
+        "$value": "{sys.space.200}"
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": "{sys.space.100}"
+      },
+      "shape": {
+        "$type": "dimension",
+        "$value": "{sys.shape.bar}"
+      }
+    }
+  }
+}

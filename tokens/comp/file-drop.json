@@ -1,0 +1,26 @@
+{
+  "comp": {
+    "file-drop": {
+      "gap": { "$type": "dimension", "$value": "{sys.space.200}" },
+      "scrim": { "$type": "color", "$value": "{sys.color.scrim}" },
+      "scrim-opacity": { "$type": "number", "$value": "32%" },
+      "outline": { "$type": "color", "$value": "{sys.color.primary}" },
+      "outline-width": { "$type": "dimension", "$value": "{sys.border.thick}" },
+      "outline-style": { "$type": "string", "$value": "dashed" },
+      "outline-inset": { "$type": "dimension", "$value": "{sys.space.100}" },
+      "shape": { "$type": "dimension", "$value": "{sys.shape.corner}" },
+      "label-container": { "$type": "color", "$value": "{sys.color.primary-container}" },
+      "label": { "$type": "color", "$value": "{sys.color.on-primary-container}" },
+      "label-padding-block": { "$type": "dimension", "$value": "{sys.space.150}" },
+      "label-padding-inline": { "$type": "dimension", "$value": "{sys.space.300}" },
+      "label-elevation": { "$type": "shadow", "$value": "{sys.elevation.level2}" },
+      "label-font": { "$type": "fontFamily", "$value": "{sys.typescale.title-medium.font}" },
+      "label-width": { "$type": "number", "$value": "{sys.typescale.title-medium.width}" },
+      "label-size": { "$type": "dimension", "$value": "{sys.typescale.title-medium.size}" },
+      "label-weight": { "$type": "fontWeight", "$value": "{sys.typescale.title-medium.weight}" },
+      "label-line-height": { "$type": "dimension", "$value": "{sys.typescale.title-medium.line-height}" },
+      "label-tracking": { "$type": "dimension", "$value": "{sys.typescale.title-medium.tracking}" },
+      "layer": { "$type": "number", "$value": "10" }
+    }
+  }
+}

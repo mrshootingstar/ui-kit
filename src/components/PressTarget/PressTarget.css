@@ -1,0 +1,51 @@
+@layer kit {
+  /*
+   * No container, shape or size of its own beyond the target floor: the caller's class paints the
+   * content (with background-color, which keeps the state layer) and its corners.
+   */
+  .kit-press-target {
+    --_kit-press-target-state: transparent;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-inline-size: max(var(--kit-sys-target-min), var(--kit-sys-target-floor));
+    min-block-size: max(var(--kit-sys-target-min), var(--kit-sys-target-floor));
+    margin: 0;
+    padding: 0;
+    border: none;
+    outline: none;
+    background-color: transparent;
+
+    /* The state layer is painted over the caller's fill and follows its corners. */
+    background-image: linear-gradient(var(--_kit-press-target-state), var(--_kit-press-target-state));
+    color: inherit;
+    font: inherit;
+    text-align: inherit;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .kit-press-target[data-hovered] {
+    --_kit-press-target-state: color-mix(in srgb, currentcolor var(--kit-sys-state-hover), transparent);
+  }
+
+  .kit-press-target[data-pressed] {
+    --_kit-press-target-state: color-mix(in srgb, currentcolor var(--kit-sys-state-pressed), transparent);
+  }
+
+  .kit-press-target[data-focus-visible] {
+    --_kit-press-target-state: color-mix(in srgb, currentcolor var(--kit-sys-state-focus), transparent);
+
+    outline: var(--kit-sys-focus-width) solid var(--kit-sys-focus-color);
+    outline-offset: var(--kit-comp-press-target-focus-offset);
+  }
+
+  .kit-press-target[data-disabled] {
+    outline: var(--kit-sys-border-thin) var(--kit-sys-state-disabled-outline-style) currentcolor;
+    outline-offset: calc(-1 * var(--kit-sys-border-thin));
+    opacity: var(--kit-comp-press-target-disabled-opacity);
+    cursor: default;
+  }
+}

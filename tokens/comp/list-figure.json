@@ -1,0 +1,12 @@
+{
+  "comp": {
+    "list-figure": {
+      "font": { "$type": "fontFamily", "$value": "{sys.typescale.title-large.font}" },
+      "width": { "$type": "number", "$value": "{sys.typescale.title-large.width}" },
+      "size": { "$type": "dimension", "$value": "{sys.typescale.title-large.size}" },
+      "weight": { "$type": "fontWeight", "$value": "{sys.typescale.title-large.weight}" },
+      "line-height": { "$type": "dimension", "$value": "{sys.typescale.title-large.line-height}" },
+      "tracking": { "$type": "dimension", "$value": "{sys.typescale.title-large.tracking}" }
+    }
+  }
+}

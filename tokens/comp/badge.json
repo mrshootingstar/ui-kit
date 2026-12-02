@@ -1,0 +1,26 @@
+{
+  "comp": {
+    "badge": {
+      "height": { "$type": "dimension", "$value": "1.5rem" },
+      "padding-inline": { "$type": "dimension", "$value": "{sys.space.100}" },
+      "gap": { "$type": "dimension", "$value": "{sys.space.050}" },
+      "icon-size": { "$type": "dimension", "$value": "1rem" },
+      "shape": { "$type": "dimension", "$value": "{sys.shape.corner}" },
+      "neutral-container": { "$type": "color", "$value": "{sys.color.surface-container-highest}" },
+      "neutral-label": { "$type": "color", "$value": "{sys.color.on-surface-variant}" },
+      "success-container": { "$type": "color", "$value": "{sys.color.success-container}" },
+      "success-label": { "$type": "color", "$value": "{sys.color.on-success-container}" },
+      "warning-container": { "$type": "color", "$value": "{sys.color.warning-container}" },
+      "warning-label": { "$type": "color", "$value": "{sys.color.on-warning-container}" },
+      "error-container": { "$type": "color", "$value": "{sys.color.error-container}" },
+      "error-label": { "$type": "color", "$value": "{sys.color.on-error-container}" },
+      "tertiary-container": { "$type": "color", "$value": "{sys.color.tertiary-container}" },
+      "tertiary-label": { "$type": "color", "$value": "{sys.color.on-tertiary-container}" },
+      "label-font": { "$type": "fontFamily", "$value": "{sys.typescale.label-medium.font}" },
+      "label-size": { "$type": "dimension", "$value": "{sys.typescale.label-medium.size}" },
+      "label-weight": { "$type": "fontWeight", "$value": "{sys.typescale.label-medium.weight}" },
+      "label-line-height": { "$type": "dimension", "$value": "{sys.typescale.label-medium.line-height}" },
+      "label-tracking": { "$type": "dimension", "$value": "{sys.typescale.label-medium.tracking}" }
+    }
+  }
+}

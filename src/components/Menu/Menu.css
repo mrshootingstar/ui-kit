@@ -1,0 +1,135 @@
+@layer kit {
+  .kit-menu__popover {
+    box-sizing: border-box;
+    min-inline-size: var(--kit-comp-menu-min-width);
+    max-block-size: var(--kit-comp-menu-max-height);
+    overflow: auto;
+    border-radius: var(--kit-comp-menu-shape);
+    background-color: var(--kit-comp-menu-container);
+    box-shadow: var(--kit-comp-menu-elevation);
+    color: var(--kit-comp-menu-label);
+  }
+
+  .kit-menu {
+    padding-block: var(--kit-comp-menu-padding-block);
+    outline: none;
+  }
+
+  .kit-menu__section + .kit-menu__section {
+    margin-block-start: var(--kit-comp-menu-padding-block);
+    padding-block-start: var(--kit-comp-menu-padding-block);
+    border-block-start: var(--kit-comp-menu-divider-width) solid var(--kit-comp-menu-divider);
+  }
+
+  .kit-menu__header {
+    padding-block: var(--kit-comp-menu-header-padding-block);
+    padding-inline: var(--kit-comp-menu-item-padding-inline);
+    color: var(--kit-comp-menu-supporting);
+    font-family: var(--kit-comp-menu-header-font);
+    font-stretch: var(--kit-comp-menu-header-width);
+    font-size: var(--kit-comp-menu-header-size);
+    font-weight: var(--kit-comp-menu-header-weight);
+    line-height: var(--kit-comp-menu-header-line-height);
+    letter-spacing: var(--kit-comp-menu-header-tracking);
+  }
+
+  .kit-menu__item {
+    --_kit-menu-item-state: transparent;
+
+    display: flex;
+    gap: var(--kit-comp-menu-item-gap);
+    align-items: center;
+    box-sizing: border-box;
+    min-block-size: max(var(--kit-sys-target-min), var(--kit-sys-target-floor));
+    padding-inline: var(--kit-comp-menu-item-padding-inline);
+    outline: none;
+    background-color: var(--_kit-menu-item-state);
+    color: inherit;
+    font-family: var(--kit-comp-menu-item-label-font);
+    font-size: var(--kit-comp-menu-item-label-size);
+    line-height: var(--kit-comp-menu-item-label-line-height);
+    letter-spacing: var(--kit-comp-menu-item-label-tracking);
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .kit-menu__item[data-hovered] {
+    --_kit-menu-item-state: color-mix(in srgb, currentcolor var(--kit-sys-state-hover), transparent);
+  }
+
+  .kit-menu__item[data-pressed] {
+    --_kit-menu-item-state: color-mix(in srgb, currentcolor var(--kit-sys-state-pressed), transparent);
+  }
+
+  .kit-menu__item[data-focus-visible] {
+    --_kit-menu-item-state: color-mix(in srgb, currentcolor var(--kit-sys-state-focus), transparent);
+
+    outline: var(--kit-sys-focus-width) solid var(--kit-sys-focus-color);
+    outline-offset: calc(-1 * var(--kit-sys-focus-width));
+  }
+
+  .kit-menu__item[data-selected] {
+    background-color: var(--kit-comp-menu-selected-container);
+    color: var(--kit-comp-menu-selected-label);
+  }
+
+  .kit-menu__item[data-disabled] {
+    color: color-mix(in srgb, var(--kit-comp-menu-label) var(--kit-sys-state-disabled-content), transparent);
+    outline: var(--kit-sys-border-thin) var(--kit-sys-state-disabled-outline-style) currentcolor;
+    outline-offset: calc(-1 * var(--kit-sys-border-thin));
+    cursor: default;
+  }
+
+  .kit-menu__check,
+  .kit-menu__icon {
+    display: inline-flex;
+    flex: none;
+    inline-size: var(--kit-comp-menu-icon-size);
+    block-size: var(--kit-comp-menu-icon-size);
+  }
+
+  .kit-menu__icon {
+    color: var(--kit-comp-menu-supporting);
+  }
+
+  .kit-menu__item[data-selected] .kit-menu__icon {
+    color: inherit;
+  }
+
+  .kit-menu__check > .kit-mark,
+  .kit-menu__icon > :is(svg, .kit-icon) {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .kit-menu__label {
+    flex: 1;
+  }
+
+  .kit-menu__shortcut {
+    color: var(--kit-comp-menu-supporting);
+    font-family: var(--kit-comp-menu-shortcut-font);
+    font-size: var(--kit-comp-menu-shortcut-size);
+  }
+
+  .kit-menu__item[data-selected] .kit-menu__shortcut {
+    color: inherit;
+  }
+
+  /* The gap to the trigger is a token: React Aria places the overlay flush, the margin opens the gap. */
+  .kit-menu__popover[data-placement="bottom"] {
+    margin-block-start: var(--kit-comp-menu-offset);
+  }
+
+  .kit-menu__popover[data-placement="top"] {
+    margin-block-end: var(--kit-comp-menu-offset);
+  }
+
+  .kit-menu__popover[data-placement="left"] {
+    margin-inline-end: var(--kit-comp-menu-offset);
+  }
+
+  .kit-menu__popover[data-placement="right"] {
+    margin-inline-start: var(--kit-comp-menu-offset);
+  }
+}

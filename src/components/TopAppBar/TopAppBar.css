@@ -1,0 +1,97 @@
+@layer kit {
+  .kit-top-app-bar {
+    display: flex;
+    gap: var(--kit-comp-top-app-bar-gap);
+    align-items: center;
+    box-sizing: border-box;
+    min-block-size: var(--kit-comp-top-app-bar-height);
+    padding-inline: var(--kit-comp-top-app-bar-padding-inline);
+    border-radius: var(--kit-comp-top-app-bar-shape);
+    background-color: var(--kit-comp-top-app-bar-container);
+    color: var(--kit-comp-top-app-bar-icon);
+  }
+
+  .kit-top-app-bar__leading,
+  .kit-top-app-bar__actions {
+    display: flex;
+    flex: none;
+    gap: var(--kit-comp-top-app-bar-gap);
+    align-items: center;
+  }
+
+  .kit-top-app-bar__title {
+    flex: 1;
+    min-inline-size: 0;
+    margin: 0;
+    overflow: hidden;
+    color: var(--kit-comp-top-app-bar-title);
+    font-family: var(--kit-comp-top-app-bar-title-font);
+    font-stretch: var(--kit-comp-top-app-bar-title-width);
+    font-size: var(--kit-comp-top-app-bar-title-size);
+    font-weight: var(--kit-comp-top-app-bar-title-weight);
+    line-height: var(--kit-comp-top-app-bar-title-line-height);
+    letter-spacing: var(--kit-comp-top-app-bar-title-tracking);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .kit-top-app-bar:not(:has(.kit-top-app-bar__leading)) .kit-top-app-bar__title {
+    padding-inline-start: var(--kit-comp-top-app-bar-padding-inline);
+  }
+
+  /* LargeTopAppBar: TopAppBar's bar row, plus a band with the large title that scrolls under the row. */
+  .kit-large-top-app-bar {
+    --_kit-large-top-app-bar-row: var(--kit-comp-top-app-bar-large-container);
+
+    position: sticky;
+    top: calc(-1 * var(--_kit-large-top-app-bar-band));
+    z-index: var(--kit-comp-top-app-bar-large-layer);
+    background-color: var(--kit-comp-top-app-bar-large-container);
+  }
+
+  .kit-large-top-app-bar[data-collapsed] {
+    --_kit-large-top-app-bar-row: var(--kit-comp-top-app-bar-large-scrolled-container);
+  }
+
+  .kit-top-app-bar.kit-large-top-app-bar__bar {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background-color: var(--_kit-large-top-app-bar-row);
+    color: var(--kit-comp-top-app-bar-large-icon);
+    transition: background-color var(--kit-sys-motion-duration-medium) var(--kit-sys-motion-easing-standard);
+  }
+
+  .kit-top-app-bar__title.kit-large-top-app-bar__compact-title {
+    visibility: hidden;
+    opacity: 0;
+    color: var(--kit-comp-top-app-bar-large-title);
+    transition:
+      opacity var(--kit-sys-motion-duration-short) var(--kit-sys-motion-easing-standard),
+      visibility var(--kit-sys-motion-duration-short) var(--kit-sys-motion-easing-standard);
+  }
+
+  .kit-large-top-app-bar[data-collapsed] .kit-large-top-app-bar__compact-title {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  /* The large title wraps, and long words break, so the band never scrolls sideways (200% text). */
+  .kit-large-top-app-bar__band {
+    padding-block: var(--kit-comp-top-app-bar-large-band-padding-block-start) var(--kit-comp-top-app-bar-large-band-padding-block-end);
+    padding-inline: var(--kit-comp-top-app-bar-large-band-padding-inline);
+  }
+
+  .kit-large-top-app-bar__title {
+    margin: 0;
+    overflow-wrap: break-word;
+    hyphens: auto;
+    color: var(--kit-comp-top-app-bar-large-title);
+    font-family: var(--kit-comp-top-app-bar-large-title-font);
+    font-stretch: var(--kit-comp-top-app-bar-large-title-width);
+    font-size: var(--kit-comp-top-app-bar-large-title-size);
+    font-weight: var(--kit-comp-top-app-bar-large-title-weight);
+    line-height: var(--kit-comp-top-app-bar-large-title-line-height);
+    letter-spacing: var(--kit-comp-top-app-bar-large-title-tracking);
+  }
+}

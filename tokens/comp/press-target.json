@@ -1,0 +1,8 @@
+{
+  "comp": {
+    "press-target": {
+      "focus-offset": { "$type": "dimension", "$value": "{sys.focus.offset}" },
+      "disabled-opacity": { "$type": "number", "$value": "{sys.state.disabled-content}" }
+    }
+  }
+}

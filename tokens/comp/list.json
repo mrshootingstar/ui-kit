@@ -1,0 +1,33 @@
+{
+  "comp": {
+    "list": {
+      "min-height": { "$type": "dimension", "$value": "3.5rem" },
+      "padding-block": { "$type": "dimension", "$value": "{sys.space.100}" },
+      "padding-inline": { "$type": "dimension", "$value": "{sys.space.200}" },
+      "gap": { "$type": "dimension", "$value": "{sys.space.200}" },
+      "label": { "$type": "color", "$value": "{sys.color.on-surface}" },
+      "supporting": { "$type": "color", "$value": "{sys.color.on-surface-variant}" },
+      "leading": { "$type": "color", "$value": "{sys.color.on-surface-variant}" },
+      "divider": { "$type": "color", "$value": "{sys.color.outline-variant}" },
+      "divider-width": { "$type": "dimension", "$value": "{sys.border.thin}" },
+      "current-container": { "$type": "color", "$value": "{sys.color.secondary-container}" },
+      "current-label": { "$type": "color", "$value": "{sys.color.on-secondary-container}" },
+      "current-weight": { "$type": "fontWeight", "$value": "{ref.weight.bold}" },
+      "shape": { "$type": "dimension", "$value": "{sys.shape.corner}" },
+      "label-font": { "$type": "fontFamily", "$value": "{sys.typescale.body-large.font}" },
+      "label-size": { "$type": "dimension", "$value": "{sys.typescale.body-large.size}" },
+      "label-weight": { "$type": "fontWeight", "$value": "{sys.typescale.body-large.weight}" },
+      "label-line-height": { "$type": "dimension", "$value": "{sys.typescale.body-large.line-height}" },
+      "label-tracking": { "$type": "dimension", "$value": "{sys.typescale.body-large.tracking}" },
+      "supporting-font": { "$type": "fontFamily", "$value": "{sys.typescale.body-medium.font}" },
+      "supporting-size": { "$type": "dimension", "$value": "{sys.typescale.body-medium.size}" },
+      "supporting-line-height": { "$type": "dimension", "$value": "{sys.typescale.body-medium.line-height}" },
+      "supporting-tracking": { "$type": "dimension", "$value": "{sys.typescale.body-medium.tracking}" },
+      "small-font": { "$type": "fontFamily", "$value": "{sys.typescale.label-small.font}" },
+      "small-size": { "$type": "dimension", "$value": "{sys.typescale.label-small.size}" },
+      "small-weight": { "$type": "fontWeight", "$value": "{sys.typescale.label-small.weight}" },
+      "small-line-height": { "$type": "dimension", "$value": "{sys.typescale.label-small.line-height}" },
+      "small-tracking": { "$type": "dimension", "$value": "{sys.typescale.label-small.tracking}" }
+    }
+  }
+}

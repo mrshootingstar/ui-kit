@@ -1,0 +1,119 @@
+@layer kit {
+  .kit-radio-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--kit-comp-radio-gap);
+    color: var(--kit-comp-radio-label);
+  }
+
+  .kit-radio-group .kit-field__label {
+    color: var(--kit-comp-radio-group-label);
+    font-family: var(--kit-comp-radio-group-label-font);
+    font-stretch: var(--kit-comp-radio-group-label-width);
+    font-size: var(--kit-comp-radio-group-label-size);
+    font-weight: var(--kit-comp-radio-group-label-weight);
+    line-height: var(--kit-comp-radio-group-label-line-height);
+    letter-spacing: var(--kit-comp-radio-group-label-tracking);
+  }
+
+  .kit-radio-group[data-invalid] .kit-field__label {
+    color: var(--kit-comp-radio-error);
+  }
+
+  .kit-radio-group .kit-field__description,
+  .kit-radio-group .kit-field__error {
+    padding-inline: 0;
+  }
+
+  .kit-radio-group__items {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .kit-radio-group[data-orientation="horizontal"] .kit-radio-group__items {
+    flex-flow: row wrap;
+    column-gap: var(--kit-comp-radio-gap);
+  }
+
+  .kit-radio {
+    --_kit-radio-ring: var(--kit-comp-radio-outline);
+    --_kit-radio-state: transparent;
+
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    min-block-size: max(var(--kit-sys-target-min), var(--kit-sys-target-floor));
+    padding-inline-end: var(--kit-comp-radio-gap);
+    font-family: var(--kit-comp-radio-label-font);
+    font-size: var(--kit-comp-radio-label-size);
+    line-height: var(--kit-comp-radio-label-line-height);
+    letter-spacing: var(--kit-comp-radio-label-tracking);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* A full target square holding the ring; the state layer fills the square. */
+  .kit-radio__control {
+    /* Without tokens this is invalid and the target floor applies. */
+    --_kit-radio-fit: calc(var(--kit-comp-radio-ring-size) + 2 * var(--kit-sys-space-100));
+
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+
+    /* Grows with the ring at large text sizes, so the ring always keeps space before the label. */
+    inline-size: max(var(--kit-sys-target-min), var(--kit-sys-target-floor), var(--_kit-radio-fit, var(--kit-sys-target-floor)));
+    block-size: max(var(--kit-sys-target-min), var(--kit-sys-target-floor), var(--_kit-radio-fit, var(--kit-sys-target-floor)));
+    border-radius: var(--kit-comp-radio-shape);
+    background-color: var(--_kit-radio-state);
+  }
+
+  .kit-radio__dot {
+    box-sizing: border-box;
+    inline-size: var(--kit-comp-radio-ring-size);
+    block-size: var(--kit-comp-radio-ring-size);
+    border: var(--kit-comp-radio-outline-width) solid var(--_kit-radio-ring);
+    border-radius: var(--kit-comp-radio-shape);
+    background-clip: content-box;
+    transition: padding var(--kit-sys-motion-duration-short) var(--kit-sys-motion-easing-standard);
+  }
+
+  .kit-radio[data-selected] {
+    --_kit-radio-ring: var(--kit-comp-radio-selected);
+  }
+
+  .kit-radio[data-selected] .kit-radio__dot {
+    padding: var(--kit-comp-radio-dot-inset);
+    background-color: var(--_kit-radio-ring);
+  }
+
+  .kit-radio[data-invalid] {
+    --_kit-radio-ring: var(--kit-comp-radio-error);
+  }
+
+  .kit-radio[data-hovered] {
+    --_kit-radio-state: color-mix(in srgb, var(--_kit-radio-ring) var(--kit-sys-state-hover), transparent);
+  }
+
+  .kit-radio[data-pressed] {
+    --_kit-radio-state: color-mix(in srgb, var(--_kit-radio-ring) var(--kit-sys-state-pressed), transparent);
+  }
+
+  .kit-radio[data-focus-visible] .kit-radio__control {
+    outline: var(--kit-sys-focus-width) solid var(--kit-sys-focus-color);
+    outline-offset: calc(-1 * var(--kit-sys-focus-width));
+  }
+
+  .kit-radio[data-disabled] {
+    --_kit-radio-ring: color-mix(in srgb, var(--kit-comp-radio-disabled) var(--kit-sys-state-disabled-content), transparent);
+    --_kit-radio-state: transparent;
+
+    color: color-mix(in srgb, var(--kit-comp-radio-disabled) var(--kit-sys-state-disabled-content), transparent);
+    cursor: default;
+  }
+
+  .kit-radio[data-disabled] .kit-radio__dot {
+    border-style: var(--kit-sys-state-disabled-outline-style);
+  }
+}

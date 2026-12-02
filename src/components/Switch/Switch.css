@@ -1,0 +1,103 @@
+@layer kit {
+  .kit-switch {
+    --_kit-switch-track: var(--kit-comp-switch-track);
+    --_kit-switch-outline: var(--kit-comp-switch-outline);
+    --_kit-switch-handle: var(--kit-comp-switch-handle);
+    --_kit-switch-handle-size: var(--kit-comp-switch-handle-size);
+    --_kit-switch-state: transparent;
+
+    display: inline-flex;
+    gap: var(--kit-comp-switch-gap);
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
+    min-block-size: max(var(--kit-sys-target-min), var(--kit-sys-target-floor));
+    min-inline-size: max(var(--kit-sys-target-min), var(--kit-sys-target-floor));
+    color: var(--kit-comp-switch-label);
+    font-family: var(--kit-comp-switch-label-font);
+    font-size: var(--kit-comp-switch-label-size);
+    line-height: var(--kit-comp-switch-label-line-height);
+    letter-spacing: var(--kit-comp-switch-label-tracking);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .kit-switch__track {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    box-sizing: border-box;
+
+    /* Without tokens the track keeps a size, so its focus ring shows. */
+    inline-size: var(--kit-comp-switch-track-width, calc(var(--kit-sys-target-floor) * 2));
+    block-size: var(--kit-comp-switch-track-height, var(--kit-sys-target-floor));
+    padding-inline: calc((var(--kit-comp-switch-track-height) - var(--_kit-switch-handle-size)) / 2 - var(--kit-comp-switch-outline-width));
+    border: var(--kit-comp-switch-outline-width) solid var(--_kit-switch-outline);
+    border-radius: var(--kit-comp-switch-shape);
+    background-color: var(--_kit-switch-track);
+    background-image: linear-gradient(var(--_kit-switch-state), var(--_kit-switch-state));
+  }
+
+  .kit-switch__handle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--_kit-switch-handle-size);
+    block-size: var(--_kit-switch-handle-size);
+    border-radius: var(--kit-comp-switch-shape);
+    background-color: var(--_kit-switch-handle);
+    color: var(--kit-comp-switch-selected-icon);
+    transition:
+      inline-size var(--kit-sys-motion-duration-short) var(--kit-sys-motion-easing-standard),
+      block-size var(--kit-sys-motion-duration-short) var(--kit-sys-motion-easing-standard),
+      margin var(--kit-sys-motion-duration-short) var(--kit-sys-motion-easing-standard);
+  }
+
+  .kit-switch__icon {
+    inline-size: var(--kit-comp-switch-icon-size);
+    block-size: var(--kit-comp-switch-icon-size);
+  }
+
+  .kit-switch[data-selected] {
+    --_kit-switch-track: var(--kit-comp-switch-selected-track);
+    --_kit-switch-outline: var(--kit-comp-switch-selected-track);
+    --_kit-switch-handle: var(--kit-comp-switch-selected-handle);
+    --_kit-switch-handle-size: var(--kit-comp-switch-selected-handle-size);
+  }
+
+  .kit-switch[data-selected] .kit-switch__handle {
+    margin-inline-start: auto;
+  }
+
+  .kit-switch[data-pressed] {
+    --_kit-switch-handle-size: var(--kit-comp-switch-pressed-handle-size);
+  }
+
+  .kit-switch[data-hovered] {
+    --_kit-switch-state: color-mix(in srgb, var(--kit-comp-switch-label) var(--kit-sys-state-hover), transparent);
+  }
+
+  .kit-switch[data-focus-visible] .kit-switch__track {
+    outline: var(--kit-sys-focus-width) solid var(--kit-sys-focus-color);
+    outline-offset: var(--kit-sys-focus-offset);
+  }
+
+  .kit-switch[data-disabled] {
+    --_kit-switch-track: color-mix(in srgb, var(--kit-comp-switch-disabled) var(--kit-sys-state-disabled-container), transparent);
+    --_kit-switch-outline: color-mix(in srgb, var(--kit-comp-switch-disabled) var(--kit-sys-state-disabled-container), transparent);
+    --_kit-switch-handle: color-mix(in srgb, var(--kit-comp-switch-disabled) var(--kit-sys-state-disabled-content), transparent);
+    --_kit-switch-state: transparent;
+
+    color: color-mix(in srgb, var(--kit-comp-switch-disabled) var(--kit-sys-state-disabled-content), transparent);
+    cursor: default;
+  }
+
+  .kit-switch[data-disabled] .kit-switch__track {
+    border-style: var(--kit-sys-state-disabled-outline-style);
+    border-color: color-mix(in srgb, var(--kit-comp-switch-disabled) var(--kit-sys-state-disabled-content), transparent);
+  }
+
+  .kit-switch[data-disabled][data-selected] {
+    --_kit-switch-handle: var(--kit-comp-switch-disabled-selected-handle);
+  }
+}

@@ -1,0 +1,122 @@
+@layer kit {
+  .kit-expandable-list {
+    container: kit-expandable-list / inline-size;
+  }
+
+  /* Columns shared by the trigger (as a subgrid) and the panel, so the panel lines up with the row's text. */
+  .kit-expandable-list-item__disclosure {
+    display: grid;
+    grid-template-columns: [leading] auto [text] minmax(0, 1fr) [trailing] auto [chevron] auto [end];
+    border-radius: var(--kit-comp-list-shape);
+  }
+
+  .kit-expandable-list-item:not([data-current]) .kit-expandable-list-item__disclosure[data-expanded] {
+    background-color: var(--kit-comp-expandable-list-expanded-container);
+  }
+
+  .kit-expandable-list-item__trigger {
+    --_kit-expandable-list-state: transparent;
+
+    display: grid;
+    grid-column: leading / end;
+    grid-template-columns: subgrid;
+    align-items: center;
+    box-sizing: border-box;
+    min-block-size: max(var(--kit-comp-list-min-height, var(--kit-sys-target-floor)), var(--kit-sys-target-min), var(--kit-sys-target-floor));
+    margin: 0;
+    padding-block: calc(var(--kit-comp-list-padding-block) + var(--kit-sys-density-scale) * var(--kit-sys-density-step) / 2);
+    padding-inline: var(--kit-comp-list-padding-inline);
+    border: none;
+    border-radius: var(--kit-comp-list-shape);
+    outline: none;
+    background-color: var(--_kit-expandable-list-state);
+    color: inherit; /* The state layer mixes the row's label colour, not the browser's button colour. */
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .kit-expandable-list-item__trigger[data-hovered] {
+    --_kit-expandable-list-state: color-mix(in srgb, currentcolor var(--kit-sys-state-hover), transparent);
+  }
+
+  .kit-expandable-list-item__trigger[data-pressed] {
+    --_kit-expandable-list-state: color-mix(in srgb, currentcolor var(--kit-sys-state-pressed), transparent);
+  }
+
+  .kit-expandable-list-item__trigger[data-focus-visible] {
+    --_kit-expandable-list-state: color-mix(in srgb, currentcolor var(--kit-sys-state-focus), transparent);
+
+    outline: var(--kit-sys-focus-width) solid var(--kit-sys-focus-color);
+    outline-offset: calc(-1 * var(--kit-sys-focus-width));
+  }
+
+  .kit-expandable-list-item__leading {
+    grid-column: leading;
+    margin-inline-end: var(--kit-comp-list-gap);
+  }
+
+  .kit-expandable-list-item__text {
+    grid-column: text;
+  }
+
+  .kit-expandable-list-item__trailing {
+    grid-column: trailing;
+    margin-inline-start: var(--kit-comp-list-gap);
+  }
+
+  .kit-expandable-list-item__chevron {
+    grid-column: chevron;
+    margin-inline-start: var(--kit-comp-list-gap);
+    color: var(--kit-comp-expandable-list-chevron);
+    transition: transform var(--kit-sys-motion-duration-short) var(--kit-sys-motion-easing-standard);
+  }
+
+  .kit-expandable-list-item[data-current] .kit-expandable-list-item__chevron {
+    color: inherit;
+  }
+
+  .kit-expandable-list-item__disclosure[data-expanded] .kit-expandable-list-item__chevron {
+    transform: rotate(0.5turn);
+  }
+
+  .kit-expandable-list-item__panel {
+    grid-column: text / end;
+    min-inline-size: 0;
+    padding-inline-end: var(--kit-comp-list-padding-inline);
+  }
+
+  .kit-expandable-list-item__panel[data-expanded] {
+    padding-block-end: var(--kit-comp-expandable-list-panel-padding-block);
+  }
+
+  /*
+   * Narrow rows (or large text) stack the figure, the text and the status in one column, so a row
+   * never scrolls sideways. Container queries cannot read custom properties; rem follows the text size.
+   */
+  /* stylelint-disable-next-line unit-disallowed-list */
+  @container kit-expandable-list (width < 20rem) {
+    .kit-expandable-list-item__disclosure {
+      grid-template-columns: [leading text trailing] minmax(0, 1fr) [chevron] auto [end];
+    }
+
+    .kit-expandable-list-item__trigger {
+      row-gap: var(--kit-comp-expandable-list-stack-gap);
+    }
+
+    .kit-expandable-list-item__leading,
+    .kit-expandable-list-item__trailing {
+      justify-self: start;
+      margin-inline: 0;
+    }
+
+    .kit-expandable-list-item__chevron {
+      grid-row: 1;
+    }
+
+    .kit-expandable-list-item__panel {
+      padding-inline-start: var(--kit-comp-list-padding-inline);
+    }
+  }
+}

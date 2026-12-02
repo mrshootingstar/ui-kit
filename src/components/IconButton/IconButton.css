@@ -1,0 +1,128 @@
+@layer kit {
+  .kit-icon-button {
+    --_kit-icon-button-container: transparent;
+    --_kit-icon-button-icon: var(--kit-comp-icon-button-standard-icon);
+    --_kit-icon-button-state: transparent;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    inline-size: max(var(--kit-sys-target-min), var(--kit-sys-target-floor));
+    block-size: max(var(--kit-sys-target-min), var(--kit-sys-target-floor));
+    padding: 0;
+    border: none;
+    border-radius: var(--kit-comp-icon-button-shape);
+    outline: none;
+    background-color: var(--_kit-icon-button-container);
+    background-image: linear-gradient(var(--_kit-icon-button-state), var(--_kit-icon-button-state));
+    color: var(--_kit-icon-button-icon);
+    cursor: pointer;
+    transition: background-color var(--kit-sys-motion-duration-short) var(--kit-sys-motion-easing-standard);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .kit-icon-button[data-variant="tonal"] {
+    --_kit-icon-button-container: var(--kit-comp-icon-button-tonal-container);
+    --_kit-icon-button-icon: var(--kit-comp-icon-button-tonal-icon);
+  }
+
+  .kit-icon-button[data-variant="filled"] {
+    --_kit-icon-button-container: var(--kit-comp-icon-button-filled-container);
+    --_kit-icon-button-icon: var(--kit-comp-icon-button-filled-icon);
+  }
+
+  .kit-icon-button[data-variant="outlined"] {
+    --_kit-icon-button-icon: var(--kit-comp-icon-button-outlined-icon);
+
+    border: var(--kit-comp-icon-button-outlined-outline-width) solid var(--kit-comp-icon-button-outlined-outline);
+  }
+
+  .kit-icon-button[data-hovered] {
+    --_kit-icon-button-state: color-mix(in srgb, var(--_kit-icon-button-icon) var(--kit-sys-state-hover), transparent);
+  }
+
+  .kit-icon-button[data-focus-visible] {
+    --_kit-icon-button-state: color-mix(in srgb, var(--_kit-icon-button-icon) var(--kit-sys-state-focus), transparent);
+
+    outline: var(--kit-sys-focus-width) solid var(--kit-sys-focus-color);
+    outline-offset: var(--kit-sys-focus-offset);
+  }
+
+  .kit-icon-button[data-pressed] {
+    --_kit-icon-button-state: color-mix(in srgb, var(--_kit-icon-button-icon) var(--kit-sys-state-pressed), transparent);
+  }
+
+  .kit-icon-button[data-disabled] {
+    --_kit-icon-button-icon: color-mix(in srgb, var(--kit-comp-icon-button-disabled-icon) var(--kit-sys-state-disabled-content), transparent);
+    --_kit-icon-button-state: transparent;
+
+    outline: var(--kit-sys-border-thin) var(--kit-sys-state-disabled-outline-style) var(--_kit-icon-button-icon);
+    outline-offset: calc(-1 * var(--kit-sys-border-thin));
+    cursor: default;
+  }
+
+  .kit-icon-button[data-disabled]:is([data-variant="tonal"], [data-variant="filled"]) {
+    --_kit-icon-button-container: color-mix(in srgb, var(--kit-comp-icon-button-disabled-container) var(--kit-sys-state-disabled-container), transparent);
+  }
+
+  .kit-icon-button[data-pending] {
+    cursor: progress;
+  }
+
+  /* Content larger than the icon slot, such as an Avatar, keeps its size and centres on the button (#95). */
+  .kit-icon-button__icon {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--kit-comp-icon-button-icon-size);
+    block-size: var(--kit-comp-icon-button-icon-size);
+  }
+
+  .kit-icon-button__icon > * {
+    flex: none;
+  }
+
+  .kit-icon-button__icon > :is(svg, .kit-icon) {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .kit-icon-button__tooltip {
+    box-sizing: border-box;
+    max-inline-size: max-content;
+    padding-block: var(--kit-comp-icon-button-tooltip-padding-block);
+    padding-inline: var(--kit-comp-icon-button-tooltip-padding-inline);
+    border-radius: var(--kit-comp-icon-button-tooltip-shape);
+    background-color: var(--kit-comp-icon-button-tooltip-container);
+    color: var(--kit-comp-icon-button-tooltip-label);
+    font-family: var(--kit-comp-icon-button-tooltip-label-font);
+    font-size: var(--kit-comp-icon-button-tooltip-label-size);
+    font-weight: var(--kit-comp-icon-button-tooltip-label-weight);
+    line-height: var(--kit-comp-icon-button-tooltip-label-line-height);
+    letter-spacing: var(--kit-comp-icon-button-tooltip-label-tracking);
+    transition: opacity var(--kit-sys-motion-duration-short) var(--kit-sys-motion-easing-standard);
+  }
+
+  .kit-icon-button__tooltip:is([data-entering], [data-exiting]) {
+    opacity: 0;
+  }
+
+  /* The gap to the trigger is a token: React Aria places the overlay flush, the margin opens the gap. */
+  .kit-icon-button__tooltip[data-placement="bottom"] {
+    margin-block-start: var(--kit-comp-icon-button-tooltip-offset);
+  }
+
+  .kit-icon-button__tooltip[data-placement="top"] {
+    margin-block-end: var(--kit-comp-icon-button-tooltip-offset);
+  }
+
+  .kit-icon-button__tooltip[data-placement="left"] {
+    margin-inline-end: var(--kit-comp-icon-button-tooltip-offset);
+  }
+
+  .kit-icon-button__tooltip[data-placement="right"] {
+    margin-inline-start: var(--kit-comp-icon-button-tooltip-offset);
+  }
+}

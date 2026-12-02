@@ -1,0 +1,35 @@
+{
+  "comp": {
+    "tile-grid": {
+      "size": { "$type": "dimension", "$value": "{sys.target.min}", "$description": "The smallest tile; the tile never falls below the target tokens, whatever this says." },
+      "text-size": { "$type": "dimension", "$value": "3rem", "$description": "The tile size the label and icon need, in rem so tiles grow with the text size." },
+      "gap": { "$type": "dimension", "$value": "{sys.space.100}" },
+      "section-gap": { "$type": "dimension", "$value": "{sys.space.300}" },
+      "title-gap": { "$type": "dimension", "$value": "{sys.space.050}" },
+      "container": { "$type": "color", "$value": "{sys.color.surface-container-high}" },
+      "label": { "$type": "color", "$value": "{sys.color.on-surface}" },
+      "icon": { "$type": "color", "$value": "{sys.color.on-surface-variant}" },
+      "icon-size": { "$type": "dimension", "$value": "0.875rem" },
+      "shape": { "$type": "dimension", "$value": "{sys.shape.corner}" },
+      "outline-width": { "$type": "dimension", "$value": "{sys.border.thick}" },
+      "current-container": { "$type": "color", "$value": "{sys.color.secondary-container}" },
+      "current-label": { "$type": "color", "$value": "{sys.color.on-secondary-container}" },
+      "current-outline": { "$type": "color", "$value": "{sys.color.secondary}" },
+      "next-outline": { "$type": "color", "$value": "{sys.color.primary}" },
+      "next-outline-style": { "$type": "string", "$value": "dashed", "$description": "Line style of the next tile's outline, so next differs from current (solid) by more than colour." },
+      "strip-height": { "$type": "dimension", "$value": "{sys.space.050}" },
+      "label-font": { "$type": "fontFamily", "$value": "{sys.typeface.mono}" },
+      "label-size": { "$type": "dimension", "$value": "{sys.typescale.label-medium.size}" },
+      "label-weight": { "$type": "fontWeight", "$value": "{sys.typescale.label-medium.weight}" },
+      "label-line-height": { "$type": "dimension", "$value": "{sys.typescale.label-medium.line-height}" },
+      "current-weight": { "$type": "fontWeight", "$value": "{ref.weight.bold}" },
+      "title": { "$type": "color", "$value": "{sys.color.on-surface-variant}" },
+      "title-font": { "$type": "fontFamily", "$value": "{sys.typescale.title-small.font}" },
+      "title-width": { "$type": "number", "$value": "{sys.typescale.title-small.width}" },
+      "title-size": { "$type": "dimension", "$value": "{sys.typescale.title-small.size}" },
+      "title-weight": { "$type": "fontWeight", "$value": "{sys.typescale.title-small.weight}" },
+      "title-line-height": { "$type": "dimension", "$value": "{sys.typescale.title-small.line-height}" },
+      "title-tracking": { "$type": "dimension", "$value": "{sys.typescale.title-small.tracking}" }
+    }
+  }
+}

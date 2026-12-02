@@ -1,0 +1,55 @@
+@layer kit {
+  .kit-file-drop {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--kit-comp-file-drop-gap);
+    min-inline-size: 0;
+    outline: none;
+  }
+
+  .kit-file-drop__action {
+    display: flex;
+  }
+
+  /* Over the region only while files are dragged over it; it never takes the pointer, so the drop lands on the region. */
+  .kit-file-drop__overlay {
+    position: absolute;
+    inset: 0;
+    z-index: var(--kit-comp-file-drop-layer);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--kit-comp-file-drop-shape);
+    background-color: color-mix(in srgb, var(--kit-comp-file-drop-scrim) var(--kit-comp-file-drop-scrim-opacity), transparent);
+    outline: var(--kit-comp-file-drop-outline-width) var(--kit-comp-file-drop-outline-style) var(--kit-comp-file-drop-outline);
+    outline-offset: calc(-1 * var(--kit-comp-file-drop-outline-inset));
+    pointer-events: none;
+  }
+
+  /* Drag-over shows a scrim, a dashed outline and a label, not a colour change alone. */
+  .kit-file-drop[data-drop-target] > .kit-file-drop__overlay {
+    display: flex;
+  }
+
+  .kit-file-drop__label {
+    padding-block: var(--kit-comp-file-drop-label-padding-block);
+    padding-inline: var(--kit-comp-file-drop-label-padding-inline);
+    border-radius: var(--kit-comp-file-drop-shape);
+    background-color: var(--kit-comp-file-drop-label-container);
+    box-shadow: var(--kit-comp-file-drop-label-elevation);
+    color: var(--kit-comp-file-drop-label);
+    font-family: var(--kit-comp-file-drop-label-font);
+    font-size: var(--kit-comp-file-drop-label-size);
+    font-weight: var(--kit-comp-file-drop-label-weight);
+    font-stretch: var(--kit-comp-file-drop-label-width);
+    line-height: var(--kit-comp-file-drop-label-line-height);
+    letter-spacing: var(--kit-comp-file-drop-label-tracking);
+  }
+
+  /* The drop target itself is a hidden button (keyboard drag and paste); its focus rings the region. */
+  .kit-file-drop[data-focus-visible] {
+    outline: var(--kit-sys-focus-width) solid var(--kit-sys-focus-color);
+    outline-offset: var(--kit-sys-focus-offset);
+  }
+}

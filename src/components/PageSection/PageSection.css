@@ -1,0 +1,79 @@
+@layer kit {
+  .kit-page-section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--kit-comp-page-section-gap);
+  }
+
+  .kit-page-section + .kit-page-section {
+    margin-block-start: var(--kit-comp-page-section-spacing);
+    padding-block-start: var(--kit-comp-page-section-spacing);
+    border-block-start: var(--kit-comp-page-section-rule-width) solid var(--kit-comp-page-section-rule);
+  }
+
+  /* A toned section is a band: its fill parts it from the page, so no rule sits next to it. */
+  .kit-page-section[data-tone] {
+    --kit-comp-page-section-title: var(--_kit-page-section-ink);
+    --kit-comp-page-section-label: var(--_kit-page-section-ink);
+
+    box-sizing: border-box;
+    padding-block: var(--kit-comp-page-section-band-padding-block);
+    padding-inline: var(--kit-comp-page-section-band-padding-inline);
+    border-radius: var(--kit-comp-page-section-band-shape);
+    background-color: var(--_kit-page-section-band);
+    color: var(--_kit-page-section-ink);
+  }
+
+  .kit-page-section[data-tone="secondary"] {
+    --_kit-page-section-band: var(--kit-comp-page-section-secondary-container);
+    --_kit-page-section-ink: var(--kit-comp-page-section-secondary-label);
+  }
+
+  .kit-page-section[data-tone="tertiary"] {
+    --_kit-page-section-band: var(--kit-comp-page-section-tertiary-container);
+    --_kit-page-section-ink: var(--kit-comp-page-section-tertiary-label);
+  }
+
+  .kit-page-section[data-tone] + .kit-page-section {
+    padding-block-start: 0;
+    border-block-start: none;
+  }
+
+  .kit-page-section + .kit-page-section[data-tone] {
+    padding-block-start: var(--kit-comp-page-section-band-padding-block);
+    border-block-start: none;
+  }
+
+  .kit-page-section__header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--kit-comp-page-section-header-gap);
+  }
+
+  .kit-page-section__label {
+    margin: 0;
+    color: var(--kit-comp-page-section-label);
+    font-family: var(--kit-comp-page-section-label-font);
+    font-size: var(--kit-comp-page-section-label-size);
+    font-weight: var(--kit-comp-page-section-label-weight);
+    line-height: var(--kit-comp-page-section-label-line-height);
+    letter-spacing: var(--kit-comp-page-section-label-tracking);
+  }
+
+  .kit-page-section__title {
+    margin: 0;
+    color: var(--kit-comp-page-section-title);
+    font-family: var(--kit-comp-page-section-title-font);
+    font-stretch: var(--kit-comp-page-section-title-width);
+    font-size: var(--kit-comp-page-section-title-size);
+    font-weight: var(--kit-comp-page-section-title-weight);
+    line-height: var(--kit-comp-page-section-title-line-height);
+    letter-spacing: var(--kit-comp-page-section-title-tracking);
+  }
+
+  /* A title focused on arrival shows where focus landed. */
+  .kit-page-section__title:focus-visible {
+    outline: var(--kit-sys-focus-width) solid var(--kit-sys-focus-color);
+    outline-offset: var(--kit-sys-focus-offset);
+  }
+}

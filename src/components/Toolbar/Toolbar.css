@@ -1,0 +1,35 @@
+@layer kit {
+  /* A row that wraps onto more lines when it is too narrow, so no tool hides and the page never scrolls sideways. */
+  .kit-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--kit-comp-toolbar-gap);
+    align-items: center;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+
+  .kit-toolbar[data-orientation="vertical"] {
+    flex-flow: column nowrap;
+    align-items: flex-start;
+  }
+
+  .kit-toolbar__separator {
+    flex: none;
+    align-self: stretch;
+    box-sizing: border-box;
+    margin: 0;
+    border: none;
+    background-color: var(--kit-comp-toolbar-separator-color);
+  }
+
+  .kit-toolbar__separator[data-orientation="vertical"] {
+    inline-size: var(--kit-comp-toolbar-separator-width);
+    margin-inline: var(--kit-comp-toolbar-separator-spacing);
+  }
+
+  .kit-toolbar__separator[data-orientation="horizontal"] {
+    block-size: var(--kit-comp-toolbar-separator-width);
+    margin-block: var(--kit-comp-toolbar-separator-spacing);
+  }
+}

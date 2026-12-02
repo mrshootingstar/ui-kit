@@ -1,0 +1,149 @@
+/* The filled field: TextField's look, shared by TextArea, Select and RadioGroup (kit-field__* classes). */
+@layer kit {
+  .kit-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--kit-comp-text-field-gap);
+    min-inline-size: 0;
+  }
+
+  .kit-field__container {
+    --_kit-field-indicator: var(--kit-comp-text-field-indicator);
+    --_kit-field-indicator-width: var(--kit-comp-text-field-indicator-width);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--kit-comp-text-field-gap);
+    box-sizing: border-box;
+    min-block-size: max(var(--kit-comp-text-field-container-height, var(--kit-sys-target-floor)), var(--kit-sys-target-min), var(--kit-sys-target-floor));
+    padding-block: calc(var(--kit-comp-text-field-padding-block) + var(--kit-sys-density-scale) * var(--kit-sys-density-step) / 2);
+    padding-inline: var(--kit-comp-text-field-padding-inline);
+    border-radius: var(--kit-comp-text-field-shape);
+    background-color: var(--kit-comp-text-field-container);
+    box-shadow: inset 0 calc(-1 * var(--_kit-field-indicator-width)) 0 0 var(--_kit-field-indicator);
+    cursor: text;
+  }
+
+  .kit-field__container:focus-within {
+    --_kit-field-indicator: var(--kit-comp-text-field-indicator-focus);
+    --_kit-field-indicator-width: var(--kit-comp-text-field-indicator-width-focus);
+  }
+
+  .kit-field__container:has([data-focus-visible]) {
+    outline: var(--kit-sys-focus-width) solid var(--kit-sys-focus-color);
+    outline-offset: var(--kit-sys-focus-offset);
+  }
+
+  .kit-field__label {
+    color: var(--kit-comp-text-field-label);
+    font-family: var(--kit-comp-text-field-label-font);
+    font-size: var(--kit-comp-text-field-label-size);
+    line-height: var(--kit-comp-text-field-label-line-height);
+    letter-spacing: var(--kit-comp-text-field-label-tracking);
+    cursor: inherit;
+  }
+
+  .kit-field__container:focus-within .kit-field__label {
+    color: var(--kit-comp-text-field-label-focus);
+  }
+
+  .kit-field__description,
+  .kit-field__error {
+    padding-inline: var(--kit-comp-text-field-padding-inline);
+    color: var(--kit-comp-text-field-supporting);
+    font-family: var(--kit-comp-text-field-supporting-font);
+    font-size: var(--kit-comp-text-field-supporting-size);
+    line-height: var(--kit-comp-text-field-supporting-line-height);
+    letter-spacing: var(--kit-comp-text-field-supporting-tracking);
+  }
+
+  .kit-field[data-invalid] .kit-field__container {
+    --_kit-field-indicator: var(--kit-comp-text-field-error);
+  }
+
+  .kit-field[data-invalid] .kit-field__label,
+  .kit-field__error {
+    color: var(--kit-comp-text-field-error);
+  }
+
+  .kit-field[data-disabled] .kit-field__container {
+    --_kit-field-indicator: color-mix(in srgb, var(--kit-comp-text-field-disabled) var(--kit-sys-state-disabled-content), transparent);
+
+    outline: var(--kit-sys-border-thin) var(--kit-sys-state-disabled-outline-style) var(--_kit-field-indicator);
+    outline-offset: calc(-1 * var(--kit-sys-border-thin));
+    background-color: color-mix(in srgb, var(--kit-comp-text-field-disabled) var(--kit-sys-state-disabled-container), transparent);
+    cursor: default;
+  }
+
+  .kit-field[data-disabled] :is(.kit-field__label, .kit-field__description) {
+    color: color-mix(in srgb, var(--kit-comp-text-field-disabled) var(--kit-sys-state-disabled-content), transparent);
+  }
+
+  .kit-text-field__input,
+  .kit-text-area__input {
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: none;
+    outline: none;
+    background: none;
+    color: var(--kit-comp-text-field-input);
+    font-family: var(--kit-comp-text-field-input-font);
+    font-size: var(--kit-comp-text-field-input-size);
+    line-height: var(--kit-comp-text-field-input-line-height);
+    letter-spacing: var(--kit-comp-text-field-input-tracking);
+  }
+
+  .kit-text-field__row {
+    display: flex;
+    gap: var(--kit-comp-text-field-prefix-gap);
+    align-items: baseline;
+    min-inline-size: 0;
+  }
+
+  .kit-text-field__row > .kit-text-field__input {
+    flex: 1;
+  }
+
+  .kit-text-field__prefix {
+    flex: none;
+    color: var(--kit-comp-text-field-prefix);
+    font-family: var(--kit-comp-text-field-input-font);
+    font-size: var(--kit-comp-text-field-input-size);
+    line-height: var(--kit-comp-text-field-input-line-height);
+    letter-spacing: var(--kit-comp-text-field-input-tracking);
+  }
+
+  /* The trailing action overlays the container's end; the container keeps a full target clear for it. */
+  .kit-text-field__frame {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .kit-text-field__frame > .kit-text-field__container,
+  .kit-text-field__trailing {
+    grid-area: 1 / 1;
+  }
+
+  .kit-text-field__frame > .kit-text-field__container {
+    padding-inline-end: max(var(--kit-sys-target-min), var(--kit-sys-target-floor));
+  }
+
+  .kit-text-field__trailing {
+    display: flex;
+    place-self: center end;
+  }
+
+  :is(.kit-text-field__input, .kit-text-area__input)::placeholder {
+    color: var(--kit-comp-text-field-supporting);
+  }
+
+  .kit-text-area__input {
+    resize: vertical;
+  }
+
+  .kit-field[data-disabled] :is(.kit-text-field__input, .kit-text-area__input, .kit-text-field__prefix) {
+    color: color-mix(in srgb, var(--kit-comp-text-field-disabled) var(--kit-sys-state-disabled-content), transparent);
+  }
+}

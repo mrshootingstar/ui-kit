@@ -1,0 +1,29 @@
+@layer kit {
+  .kit-avatar {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    inline-size: var(--kit-comp-avatar-size);
+    block-size: var(--kit-comp-avatar-size);
+    overflow: hidden;
+    border-radius: var(--kit-comp-avatar-shape);
+    background-color: var(--kit-comp-avatar-container);
+    color: var(--kit-comp-avatar-label);
+    font-family: var(--kit-comp-avatar-label-font);
+    font-stretch: var(--kit-comp-avatar-label-width);
+    font-size: var(--kit-comp-avatar-label-size);
+    font-weight: var(--kit-comp-avatar-label-weight);
+    line-height: var(--kit-comp-avatar-label-line-height);
+    letter-spacing: var(--kit-comp-avatar-label-tracking);
+    text-transform: uppercase;
+    user-select: none;
+  }
+
+  .kit-avatar__image {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+}

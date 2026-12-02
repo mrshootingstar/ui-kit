@@ -1,0 +1,7 @@
+node_modules/
+dist/
+storybook-static/
+*.noindex/
+.DS_Store
+.env*
+.worktrees/

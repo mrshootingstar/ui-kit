@@ -1,0 +1,37 @@
+{
+  "name": "ui-kit-tooling",
+  "version": "1.0.0",
+  "description": "Optional development tools for the UI kit: theme generator, token schema, drift counter, contract gate, the house-shape stylelint rule and a token-only stylelint preset. Never a runtime dependency.",
+  "license": "UNLICENSED",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./stylelint/house-shape": "./stylelint/house-shape.js",
+    "./theme/schemes": "./theme/schemes.ts",
+    "./theme/schema": "./theme/schema.ts",
+    "./theme/css": "./theme/css.ts",
+    "./theme/contrast": "./theme/contrast.ts",
+    "./theme/cli": "./theme/cli.ts",
+    "./stylelint/tokens": "./stylelint/tokens.js",
+    "./stylelint/token-prefix": "./stylelint/token-prefix.js",
+    "./stylelint/font-tokens": "./stylelint/font-tokens.js",
+    "./drift": "./drift/drift-count.ts",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "ui-kit-drift": "./drift/drift.ts"
+  },
+  "dependencies": {
+    "@material/material-color-utilities": "0.4.0",
+    "style-dictionary": "5.8.0",
+    "tsx": "4.23.15",
+    "typescript": "6.0.3",
+    "zod": "4.6.7"
+  },
+  "peerDependencies": {
+    "stylelint": ">=16"
+  },
+  "peerDependenciesMeta": {
+    "stylelint": { "optional": true }
+  }
+}

@@ -1,0 +1,28 @@
+@layer kit {
+  .kit-grid {
+    container: kit-grid / inline-size;
+  }
+
+  .kit-grid__track {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--kit-comp-grid-row-gap) var(--kit-comp-grid-column-gap);
+  }
+
+  .kit-grid__item {
+    grid-column: 1 / -1;
+    min-inline-size: 0;
+  }
+
+  /* Container queries cannot read custom properties, so the stacking width is written here once. */
+  /* stylelint-disable-next-line unit-disallowed-list */
+  @container kit-grid (width >= 760px) {
+    .kit-grid__track:not([data-comfort] *) {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+
+    .kit-grid__item:not([data-comfort] *) {
+      grid-column: span var(--_kit-grid-span, 12);
+    }
+  }
+}

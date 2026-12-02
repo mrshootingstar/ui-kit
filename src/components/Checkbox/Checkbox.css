@@ -1,0 +1,92 @@
+@layer kit {
+  .kit-checkbox {
+    --_kit-checkbox-box: transparent;
+    --_kit-checkbox-outline: var(--kit-comp-checkbox-outline);
+    --_kit-checkbox-mark: var(--kit-comp-checkbox-selected-mark);
+    --_kit-checkbox-state: transparent;
+
+    display: inline-flex;
+    gap: var(--kit-comp-checkbox-gap);
+    align-items: center;
+    box-sizing: border-box;
+    min-block-size: max(var(--kit-sys-target-min), var(--kit-sys-target-floor));
+    padding-inline-end: var(--kit-comp-checkbox-gap);
+    color: var(--kit-comp-checkbox-label);
+    font-family: var(--kit-comp-checkbox-label-font);
+    font-size: var(--kit-comp-checkbox-label-size);
+    line-height: var(--kit-comp-checkbox-label-line-height);
+    letter-spacing: var(--kit-comp-checkbox-label-tracking);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* The box sits centred in a full target square; the state layer fills that square. */
+  .kit-checkbox__box {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+
+    /* Without tokens the box keeps a size inside the target floor, so its focus ring shows. */
+    inline-size: var(--kit-comp-checkbox-box-size, calc(var(--kit-sys-target-floor) * 0.75));
+    block-size: var(--kit-comp-checkbox-box-size, calc(var(--kit-sys-target-floor) * 0.75));
+    margin-inline: calc((max(var(--kit-sys-target-min), var(--kit-sys-target-floor)) - var(--kit-comp-checkbox-box-size)) / 2);
+    border: var(--kit-comp-checkbox-outline-width) solid var(--_kit-checkbox-outline);
+    border-radius: var(--kit-comp-checkbox-shape);
+    background-color: var(--_kit-checkbox-box);
+    box-shadow: 0 0 0 calc((max(var(--kit-sys-target-min), var(--kit-sys-target-floor)) - var(--kit-comp-checkbox-box-size)) / 2) var(--_kit-checkbox-state);
+    color: var(--_kit-checkbox-mark);
+    transition: background-color var(--kit-sys-motion-duration-short) var(--kit-sys-motion-easing-standard);
+  }
+
+  .kit-checkbox__mark {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .kit-checkbox:is([data-selected], [data-indeterminate]) {
+    --_kit-checkbox-box: var(--kit-comp-checkbox-selected-container);
+    --_kit-checkbox-outline: var(--kit-comp-checkbox-selected-container);
+  }
+
+  .kit-checkbox[data-invalid] {
+    --_kit-checkbox-outline: var(--kit-comp-checkbox-error);
+  }
+
+  .kit-checkbox[data-invalid]:is([data-selected], [data-indeterminate]) {
+    --_kit-checkbox-box: var(--kit-comp-checkbox-error);
+    --_kit-checkbox-outline: var(--kit-comp-checkbox-error);
+    --_kit-checkbox-mark: var(--kit-comp-checkbox-error-mark);
+  }
+
+  .kit-checkbox[data-hovered] {
+    --_kit-checkbox-state: color-mix(in srgb, var(--kit-comp-checkbox-label) var(--kit-sys-state-hover), transparent);
+  }
+
+  .kit-checkbox[data-pressed] {
+    --_kit-checkbox-state: color-mix(in srgb, var(--kit-comp-checkbox-label) var(--kit-sys-state-pressed), transparent);
+  }
+
+  .kit-checkbox[data-focus-visible] .kit-checkbox__box {
+    outline: var(--kit-sys-focus-width) solid var(--kit-sys-focus-color);
+    outline-offset: var(--kit-sys-focus-offset);
+  }
+
+  .kit-checkbox[data-disabled] {
+    --_kit-checkbox-outline: color-mix(in srgb, var(--kit-comp-checkbox-disabled) var(--kit-sys-state-disabled-content), transparent);
+    --_kit-checkbox-state: transparent;
+
+    color: color-mix(in srgb, var(--kit-comp-checkbox-disabled) var(--kit-sys-state-disabled-content), transparent);
+    cursor: default;
+  }
+
+  .kit-checkbox[data-disabled] .kit-checkbox__box {
+    border-style: var(--kit-sys-state-disabled-outline-style);
+  }
+
+  .kit-checkbox[data-disabled]:is([data-selected], [data-indeterminate]) {
+    --_kit-checkbox-box: color-mix(in srgb, var(--kit-comp-checkbox-disabled) var(--kit-sys-state-disabled-content), transparent);
+    --_kit-checkbox-mark: var(--kit-comp-checkbox-disabled-mark);
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "comp": {
+    "checkbox": {
+      "box-size": { "$type": "dimension", "$value": "1.125rem" },
+      "outline": { "$type": "color", "$value": "{sys.color.on-surface-variant}" },
+      "outline-width": { "$type": "dimension", "$value": "{sys.border.thick}" },
+      "selected-container": { "$type": "color", "$value": "{sys.color.primary}" },
+      "selected-mark": { "$type": "color", "$value": "{sys.color.on-primary}" },
+      "error": { "$type": "color", "$value": "{sys.color.error}" },
+      "error-mark": { "$type": "color", "$value": "{sys.color.on-error}" },
+      "disabled": { "$type": "color", "$value": "{sys.color.on-surface}" },
+      "disabled-mark": { "$type": "color", "$value": "{sys.color.surface}" },
+      "label": { "$type": "color", "$value": "{sys.color.on-surface}" },
+      "shape": { "$type": "dimension", "$value": "{sys.shape.corner}" },
+      "gap": { "$type": "dimension", "$value": "{sys.space.050}" },
+      "label-font": { "$type": "fontFamily", "$value": "{sys.typescale.body-large.font}" },
+      "label-size": { "$type": "dimension", "$value": "{sys.typescale.body-large.size}" },
+      "label-line-height": { "$type": "dimension", "$value": "{sys.typescale.body-large.line-height}" },
+      "label-tracking": { "$type": "dimension", "$value": "{sys.typescale.body-large.tracking}" }
+    }
+  }
+}

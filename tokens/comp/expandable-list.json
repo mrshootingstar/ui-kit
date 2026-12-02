@@ -1,0 +1,10 @@
+{
+  "comp": {
+    "expandable-list": {
+      "expanded-container": { "$type": "color", "$value": "{sys.color.surface-container-low}" },
+      "chevron": { "$type": "color", "$value": "{sys.color.on-surface-variant}" },
+      "panel-padding-block": { "$type": "dimension", "$value": "{sys.space.200}" },
+      "stack-gap": { "$type": "dimension", "$value": "{sys.space.050}" }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "comp": {
+    "combo-box": {
+      "gap": { "$type": "dimension", "$value": "{sys.space.100}" },
+      "header-label": { "$type": "color", "$value": "{sys.color.on-surface-variant}" },
+      "header-padding-block": { "$type": "dimension", "$value": "{sys.space.100}" },
+      "header-font": { "$type": "fontFamily", "$value": "{sys.typescale.label-medium.font}" },
+      "header-size": { "$type": "dimension", "$value": "{sys.typescale.label-medium.size}" },
+      "header-weight": { "$type": "fontWeight", "$value": "{sys.typescale.label-medium.weight}" },
+      "header-line-height": { "$type": "dimension", "$value": "{sys.typescale.label-medium.line-height}" },
+      "header-tracking": { "$type": "dimension", "$value": "{sys.typescale.label-medium.tracking}" },
+      "divider": { "$type": "color", "$value": "{sys.color.outline-variant}" },
+      "divider-width": { "$type": "dimension", "$value": "{sys.border.thin}" },
+      "empty-label": { "$type": "color", "$value": "{sys.color.on-surface-variant}" }
+    }
+  }
+}

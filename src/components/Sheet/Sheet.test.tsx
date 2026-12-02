@@ -1,0 +1,119 @@
+import { render, screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { describe, expect, it, vi } from 'vitest';
+import { Button } from '../Button';
+import { IconButton } from '../IconButton';
+import { TextField } from '../TextField';
+import { Sheet } from './Sheet';
+
+function Editor({ onSave }: { onSave?: () => void }) {
+  return (
+    <Sheet.Trigger>
+      <Button>Edit item</Button>
+      <Sheet
+        title="Edit item"
+        className="extra"
+        closeAction={<IconButton slot="close" icon={<span />} label="Close" />}
+        actions={
+          <>
+            <Button variant="text" slot="close">
+              Cancel
+            </Button>
+            <Button slot="close" onPress={onSave}>
+              Save
+            </Button>
+          </>
+        }
+      >
+        <TextField label="Name" />
+        <TextField label="Notes" />
+      </Sheet>
+    </Sheet.Trigger>
+  );
+}
+
+describe('Sheet', () => {
+  it('opens from its trigger, named by its title, with focus inside', async () => {
+    render(<Editor />);
+    await userEvent.click(screen.getByRole('button', { name: 'Edit item' }));
+    const sheet = await screen.findByRole('dialog', { name: 'Edit item' });
+    expect(sheet).toContainElement(document.activeElement as HTMLElement);
+    expect(sheet.closest('.kit-sheet')).toHaveClass('extra');
+  });
+
+  it('puts the header first, then the body, then the action row', async () => {
+    render(<Editor />);
+    await userEvent.click(screen.getByRole('button', { name: 'Edit item' }));
+    const sheet = await screen.findByRole('dialog');
+    const parts = [...sheet.children].map((part) => part.className);
+    expect(parts).toEqual(['kit-sheet__header', 'kit-sheet__content', 'kit-sheet__actions']);
+    expect(sheet.querySelector('.kit-sheet__content')).toContainElement(screen.getByRole('textbox', { name: 'Name' }));
+  });
+
+  it('closes from the header close action and restores focus', async () => {
+    const user = userEvent.setup();
+    render(<Editor />);
+    const trigger = screen.getByRole('button', { name: 'Edit item' });
+    await user.click(trigger);
+    await user.click(await screen.findByRole('button', { name: 'Close' }));
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    await waitFor(() => expect(trigger).toHaveFocus());
+  });
+
+  it('runs and closes from an action', async () => {
+    const onSave = vi.fn();
+    const user = userEvent.setup();
+    render(<Editor onSave={onSave} />);
+    await user.click(screen.getByRole('button', { name: 'Edit item' }));
+    await user.click(await screen.findByRole('button', { name: 'Save' }));
+    expect(onSave).toHaveBeenCalledTimes(1);
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+  });
+
+  it('closes on Escape', async () => {
+    const user = userEvent.setup();
+    render(<Editor />);
+    await user.click(screen.getByRole('button', { name: 'Edit item' }));
+    await screen.findByRole('dialog');
+    await user.keyboard('{Escape}');
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+  });
+
+  it('stays open on Escape when keyboard dismissal is off', async () => {
+    const user = userEvent.setup();
+    render(<Sheet isOpen isKeyboardDismissDisabled title="Notice" />);
+    await screen.findByRole('dialog');
+    await user.keyboard('{Escape}');
+    expect(screen.getByRole('dialog', { name: 'Notice' })).toBeInTheDocument();
+  });
+
+  it('keeps focus inside while open', async () => {
+    const user = userEvent.setup();
+    render(<Editor />);
+    await user.click(screen.getByRole('button', { name: 'Edit item' }));
+    const sheet = await screen.findByRole('dialog');
+    for (let i = 0; i < 6; i += 1) {
+      await user.tab();
+      expect(sheet).toContainElement(document.activeElement as HTMLElement);
+    }
+  });
+
+  it('renders without a close action or an action row', async () => {
+    render(<Sheet isOpen title="Details">Body</Sheet>);
+    const sheet = await screen.findByRole('dialog', { name: 'Details' });
+    expect(sheet.querySelector('.kit-sheet__close')).toBeNull();
+    expect(sheet.querySelector('.kit-sheet__actions')).toBeNull();
+  });
+
+  it('mounted open inside a theme boundary, portals there and leaves the app reachable', async () => {
+    render(
+      <div data-testid="app" data-mode="dark">
+        <Sheet isOpen title="Notice" />
+      </div>,
+    );
+    const sheet = await screen.findByRole('dialog', { name: 'Notice' });
+    const app = screen.getByTestId('app');
+    expect(app).toContainElement(sheet);
+    expect(app.closest('[aria-hidden="true"]')).toBeNull();
+  });
+});

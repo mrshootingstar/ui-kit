@@ -1,0 +1,16 @@
+@layer kit {
+  .kit-icon {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--kit-comp-icon-size);
+    block-size: var(--kit-comp-icon-size);
+    color: inherit;
+  }
+
+  .kit-icon > svg {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+}

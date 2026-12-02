@@ -1,0 +1,24 @@
+{
+  "comp": {
+    "snackbar": {
+      "container": { "$type": "color", "$value": "{sys.color.inverse-surface}" },
+      "label": { "$type": "color", "$value": "{sys.color.inverse-on-surface}" },
+      "action": { "$type": "color", "$value": "{sys.color.inverse-primary}" },
+      "close": { "$type": "color", "$value": "{sys.color.inverse-on-surface}" },
+      "elevation": { "$type": "shadow", "$value": "{sys.elevation.level3}" },
+      "shape": { "$type": "dimension", "$value": "{sys.shape.corner}" },
+      "layer": { "$type": "number", "$value": "90" },
+      "margin": { "$type": "dimension", "$value": "{sys.space.200}" },
+      "max-width": { "$type": "dimension", "$value": "35rem" },
+      "min-height": { "$type": "dimension", "$value": "3rem" },
+      "padding-inline": { "$type": "dimension", "$value": "{sys.space.200}" },
+      "padding-inline-end": { "$type": "dimension", "$value": "{sys.space.050}" },
+      "padding-block": { "$type": "dimension", "$value": "{sys.space.150}" },
+      "gap": { "$type": "dimension", "$value": "{sys.space.050}" },
+      "label-font": { "$type": "fontFamily", "$value": "{sys.typescale.body-medium.font}" },
+      "label-size": { "$type": "dimension", "$value": "{sys.typescale.body-medium.size}" },
+      "label-line-height": { "$type": "dimension", "$value": "{sys.typescale.body-medium.line-height}" },
+      "label-tracking": { "$type": "dimension", "$value": "{sys.typescale.body-medium.tracking}" }
+    }
+  }
+}

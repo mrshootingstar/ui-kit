@@ -1,0 +1,124 @@
+import { render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { RouterProvider } from 'react-aria-components';
+import { describe, expect, it, vi } from 'vitest';
+import { DataTable, type DataTableColumn, type DataTableProps } from './DataTable';
+
+type Item = { id: string; name: string; note: string; amount: string };
+
+const rows: Item[] = [
+  { id: 'a', name: 'First item', note: 'A long note that is cut to one line in its cell', amount: '1,200.00' },
+  { id: 'b', name: 'Second item', note: 'Short', amount: '35.50' },
+];
+
+const columns: DataTableColumn<Item>[] = [
+  { key: 'name', header: 'Name', sortable: true },
+  { key: 'note', header: 'Note', truncate: true },
+  { key: 'amount', header: 'Amount', numeric: true, sortable: true },
+];
+
+function Example(props: Partial<DataTableProps<Item>>) {
+  return <DataTable caption="Items" columns={columns} rows={rows} getRowId={(row) => row.id} {...props} />;
+}
+
+describe('DataTable', () => {
+  it('names the table by its caption and merges the caller class', () => {
+    const { container } = render(<Example className="extra" />);
+    expect(screen.getByRole('grid', { name: 'Items' })).toHaveClass('kit-data-table__table');
+    expect(container.firstElementChild).toHaveClass('kit-data-table', 'extra');
+    expect(screen.getAllByRole('columnheader').map((cell) => cell.textContent)).toEqual(['Name', 'Note', 'Amount']);
+  });
+
+  it('marks the first column as the row header and aligns numeric columns to the end', () => {
+    render(<Example />);
+    expect(screen.getByRole('rowheader', { name: 'First item' })).toBeInTheDocument();
+    const amount = screen.getByRole('gridcell', { name: '1,200.00' });
+    expect(amount).toHaveAttribute('data-numeric', 'true');
+    expect(amount).toHaveAttribute('data-align', 'end');
+    expect(screen.getByRole('columnheader', { name: 'Amount' })).toHaveAttribute('data-align', 'end');
+  });
+
+  it('renders custom cell content', () => {
+    render(<Example columns={[...columns, { key: 'status', header: 'Status', render: (row) => <strong>{row.id.toUpperCase()}</strong> }]} />);
+    expect(screen.getByText('B').tagName).toBe('STRONG');
+  });
+
+  it('reports a sort request and marks the sorted column', async () => {
+    const onSortChange = vi.fn();
+    render(<Example sortDescriptor={{ column: 'name', direction: 'ascending' }} onSortChange={onSortChange} />);
+    expect(screen.getByRole('columnheader', { name: 'Name' })).toHaveAttribute('aria-sort', 'ascending');
+    await userEvent.click(screen.getByRole('columnheader', { name: 'Amount' }));
+    expect(onSortChange).toHaveBeenCalledWith({ column: 'amount', direction: 'ascending' });
+  });
+
+  it('opens a row link on press and with Enter', async () => {
+    const navigate = vi.fn();
+    const user = userEvent.setup();
+    render(
+      <RouterProvider navigate={navigate}>
+        <Example rowHref={(row) => `/items/${row.id}`} />
+      </RouterProvider>,
+    );
+    await user.click(screen.getByRole('rowheader', { name: 'Second item' }));
+    expect(navigate).toHaveBeenLastCalledWith('/items/b', undefined);
+    await user.keyboard('{ArrowUp}{Enter}');
+    expect(navigate).toHaveBeenLastCalledWith('/items/a', undefined);
+  });
+
+  it('shows the full text of a truncated cell on keyboard focus, hidden from assistive technology', async () => {
+    const user = userEvent.setup();
+    render(<Example />);
+    const note = screen.getByRole('gridcell', { name: rows[0]!.note });
+    expect(note.querySelector('.kit-data-table__reveal')).toBeNull();
+    await user.tab();
+    await user.keyboard('{ArrowRight}{ArrowRight}');
+    expect(note).toHaveAttribute('data-focus-visible', 'true');
+    const reveal = note.querySelector('.kit-data-table__reveal');
+    expect(reveal).toHaveTextContent(rows[0]!.note);
+    expect(reveal).toHaveAttribute('aria-hidden', 'true');
+  });
+
+  it('shows the locale-formatted range and pages with previous and next', async () => {
+    const onPageChange = vi.fn();
+    render(<Example pagination={{ page: 1, pageSize: 50, total: 1318, onPageChange }} />);
+    expect(screen.getByText('1–50 of 1,318')).toHaveClass('kit-data-table__range');
+    expect(screen.getByRole('button', { name: 'Previous page' })).toBeDisabled();
+    await userEvent.click(screen.getByRole('button', { name: 'Next page' }));
+    expect(onPageChange).toHaveBeenCalledWith(2);
+  });
+
+  it('ends the range at the total on the last page and takes translated labels', () => {
+    render(
+      <Example
+        pagination={{
+          page: 27,
+          pageSize: 50,
+          total: 1318,
+          onPageChange: () => {},
+          previousLabel: 'Back',
+          nextLabel: 'Forward',
+          rangeLabel: ({ start, end, total }) => `${start}-${end} / ${total}`,
+        }}
+      />,
+    );
+    const footer = screen.getByText('1,301-1,318 / 1,318').closest('.kit-data-table__footer') as HTMLElement;
+    expect(within(footer).getByRole('button', { name: 'Forward' })).toBeDisabled();
+    expect(within(footer).getByRole('button', { name: 'Back' })).toBeEnabled();
+  });
+
+  it('shows an empty range for no rows', () => {
+    render(<Example rows={[]} pagination={{ page: 1, pageSize: 50, total: 0, onPageChange: () => {} }} />);
+    expect(screen.getByText('0–0 of 0')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Next page' })).toBeDisabled();
+  });
+
+  it('marks the current row with aria-current and a data hook, and no other row', () => {
+    render(<Example currentRowId="b" />);
+    const current = screen.getByRole('rowheader', { name: 'Second item' }).closest('[role="row"]')!;
+    expect(current).toHaveAttribute('aria-current', 'true');
+    expect(current).toHaveAttribute('data-current', 'true');
+    const other = screen.getByRole('rowheader', { name: 'First item' }).closest('[role="row"]')!;
+    expect(other).not.toHaveAttribute('aria-current');
+    expect(other).not.toHaveAttribute('data-current');
+  });
+});

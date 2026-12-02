@@ -1,0 +1,16 @@
+{
+  "comp": {
+    "link": {
+      "label": { "$type": "color", "$value": "{sys.color.primary}" },
+      "current-label": { "$type": "color", "$value": "{sys.color.on-surface}" },
+      "current-weight": { "$type": "fontWeight", "$value": "{ref.weight.bold}" },
+      "disabled": { "$type": "color", "$value": "{sys.color.on-surface}" },
+      "underline-width": { "$type": "dimension", "$value": "{sys.border.thin}" },
+      "underline-width-hover": { "$type": "dimension", "$value": "{sys.border.thick}" },
+      "underline-offset": { "$type": "dimension", "$value": "0.15em" },
+      "icon-size": { "$type": "dimension", "$value": "1.25em" },
+      "icon-gap": { "$type": "dimension", "$value": "0.125em" },
+      "shape": { "$type": "dimension", "$value": "{sys.shape.corner}" }
+    }
+  }
+}

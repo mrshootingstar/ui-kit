@@ -1,0 +1,7 @@
+@layer kit {
+  /* Spaced tabular figures, so each digit is easy to check against the message. */
+  .kit-one-time-code-field .kit-text-field__input {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: var(--kit-comp-one-time-code-field-tracking);
+  }
+}

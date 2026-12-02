@@ -1,0 +1,62 @@
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect, fn, userEvent, within } from 'storybook/test';
+import { Badge } from '../Badge';
+import { Icon } from '../../stories/icons';
+import { List, ListItem } from './List';
+
+const docs = `
+A semantic list (\`ul\`, or \`ol\` with \`ordered\`) of \`ListItem\` rows: leading, overline, label, supporting and trailing text. A row with \`action\` is one React Aria \`Button\` (or \`Link\`, with \`href\`) as a whole, named by the action's label (include the row's visible label in it) and described by its supporting and trailing text. \`current\` marks the row for where the reader is now (\`aria-current\`).
+
+**List props:** \`label\` (required), \`ordered\`, \`children\`, \`className\`.
+
+**ListItem props:** \`label\` (required), \`overline\`, \`supporting\`, \`leading\`, \`trailing\`, \`action\` (\`{ label, onPress }\` or \`{ label, href }\`), \`current\`, \`className\`.
+
+**Classes:** \`kit-list\`, \`kit-list-item\`, \`kit-list-item__row\`, \`kit-list-item__action\`, \`kit-list-item__leading\`, \`kit-list-item__text\`, \`kit-list-item__overline\`, \`kit-list-item__label\`, \`kit-list-item__supporting\`, \`kit-list-item__trailing\`.
+
+**State hooks:** item \`[data-current]\`; action \`[data-hovered]\`, \`[data-pressed]\`, \`[data-focus-visible]\`, \`[data-current]\`.
+
+**Custom properties:** \`--kit-comp-list-min-height\`, \`--kit-comp-list-padding-block\`, \`--kit-comp-list-padding-inline\`, \`--kit-comp-list-gap\`, \`--kit-comp-list-label\`, \`--kit-comp-list-supporting\`, \`--kit-comp-list-leading\`, \`--kit-comp-list-divider\`, \`--kit-comp-list-divider-width\`, \`--kit-comp-list-current-container\`, \`--kit-comp-list-current-label\`, \`--kit-comp-list-current-weight\`, \`--kit-comp-list-shape\`, \`--kit-comp-list-label-*\`, \`--kit-comp-list-supporting-*\`, \`--kit-comp-list-small-*\`.
+`;
+
+const meta = {
+  title: 'Components/List',
+  component: List,
+  tags: ['autodocs'],
+  args: { label: 'Lessons', children: null },
+  parameters: { docs: { description: { component: docs } } },
+  decorators: [(Story) => <div className="kit-showcase__stack"><Story /></div>],
+} satisfies Meta<typeof List>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const ReadOnly: Story = {
+  render: (args) => (
+    <List {...args}>
+      <ListItem label="Introduction" supporting="Three short pages" trailing="Done" />
+      <ListItem overline="Part 2" label="The basics" supporting="Seven short pages" trailing="3 of 7" />
+      <ListItem leading={<Icon name="menuBook" />} label="Reference" supporting="Look things up" />
+    </List>
+  ),
+};
+
+export const Actionable: Story = {
+  render: (args) => {
+    const onPress = fn();
+    return (
+      <List {...args} ordered>
+        <ListItem leading={<Icon name="checkCircle" />} label="Introduction" supporting="Three short pages" trailing={<Badge label="Done" status="success" />} action={{ label: 'Introduction', onPress }} />
+        <ListItem leading={<Icon name="menuBook" />} label="The basics" supporting="Seven short pages" trailing="3 of 7" current action={{ label: 'The basics', onPress }} />
+        <ListItem leading={<Icon name="menuBook" />} label="Reference" supporting="Look things up" action={{ label: 'Reference', href: '#reference' }} />
+      </List>
+    );
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const current = canvas.getByRole('button', { name: 'The basics' });
+    await expect(current).toHaveAttribute('aria-current', 'true');
+    await expect(current).toHaveAccessibleDescription('Seven short pages 3 of 7');
+    await userEvent.click(current);
+    await expect(canvas.getByRole('link', { name: 'Reference' })).toHaveAttribute('href', '#reference');
+  },
+};

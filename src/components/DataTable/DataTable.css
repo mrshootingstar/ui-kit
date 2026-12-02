@@ -1,0 +1,250 @@
+@layer kit {
+  .kit-data-table {
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    border-radius: var(--kit-comp-data-table-shape);
+    background-color: var(--kit-comp-data-table-container);
+    overflow: hidden;
+  }
+
+  /* Wide tables scroll inside this region, so the page itself never scrolls sideways. */
+  .kit-data-table__scroller {
+    min-inline-size: 0;
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+
+  .kit-data-table__table {
+    inline-size: 100%;
+    border-collapse: collapse;
+    color: var(--kit-comp-data-table-cell-label);
+    font-family: var(--kit-comp-data-table-cell-font);
+    font-size: var(--kit-comp-data-table-cell-size);
+    font-weight: var(--kit-comp-data-table-cell-weight);
+    line-height: var(--kit-comp-data-table-cell-line-height);
+    letter-spacing: var(--kit-comp-data-table-cell-tracking);
+  }
+
+  .kit-data-table__column,
+  .kit-data-table__cell {
+    box-sizing: border-box;
+    block-size: max(var(--kit-sys-target-min), var(--kit-sys-target-floor));
+    padding-block: calc(var(--kit-comp-data-table-padding-block) + var(--kit-sys-density-scale) * var(--kit-sys-density-step) / 2);
+    padding-inline: var(--kit-comp-data-table-padding-inline);
+    outline: none;
+    text-align: start;
+    vertical-align: middle;
+  }
+
+  /* Dense rows stay one line; a table wider than its space scrolls in its own region. */
+  .kit-data-table__cell {
+    white-space: nowrap;
+  }
+
+  :is(.kit-data-table__column, .kit-data-table__cell)[data-align="end"] {
+    text-align: end;
+  }
+
+  .kit-data-table__column {
+    --_kit-data-table-state: transparent;
+
+    background-color: var(--kit-comp-data-table-header-container);
+    background-image: linear-gradient(var(--_kit-data-table-state), var(--_kit-data-table-state));
+    color: var(--kit-comp-data-table-header-label);
+    font-family: var(--kit-comp-data-table-header-font);
+    font-size: var(--kit-comp-data-table-header-size);
+    font-weight: var(--kit-comp-data-table-header-weight);
+    font-stretch: var(--kit-comp-data-table-header-width);
+    line-height: var(--kit-comp-data-table-header-line-height);
+    letter-spacing: var(--kit-comp-data-table-header-tracking);
+    white-space: nowrap;
+  }
+
+  .kit-data-table__column-content {
+    display: inline-flex;
+    gap: var(--kit-comp-data-table-sort-gap);
+    align-items: center;
+  }
+
+  .kit-data-table__column[data-align="end"] .kit-data-table__column-content {
+    flex-direction: row-reverse;
+  }
+
+  .kit-data-table__column[data-allows-sorting] {
+    cursor: pointer;
+  }
+
+  /* The sort mark shows only on the sorted column: up for ascending, down for descending. */
+  .kit-data-table__sort-mark {
+    visibility: hidden;
+  }
+
+  .kit-data-table__column[data-sort-direction] {
+    color: var(--kit-comp-data-table-sorted-label);
+    font-weight: var(--kit-comp-data-table-sorted-weight);
+  }
+
+  .kit-data-table__column[data-sort-direction] .kit-data-table__sort-mark {
+    visibility: visible;
+  }
+
+  .kit-data-table__column[data-sort-direction="ascending"] .kit-data-table__sort-mark {
+    transform: rotate(180deg);
+  }
+
+  .kit-data-table__row {
+    --_kit-data-table-state: transparent;
+
+    border-block-start: var(--kit-comp-data-table-divider-width) solid var(--kit-comp-data-table-divider);
+    outline: none;
+    background-image: linear-gradient(var(--_kit-data-table-state), var(--_kit-data-table-state));
+  }
+
+  /* The current record: the selected-row tier plus a start-edge bar, so it differs by more than colour. */
+  .kit-data-table__row[data-current] {
+    background-color: var(--kit-comp-data-table-current-row-container);
+    color: var(--kit-comp-data-table-current-row-label);
+  }
+
+  .kit-data-table__row[data-current] > .kit-data-table__cell:first-child {
+    position: relative;
+  }
+
+  .kit-data-table__row[data-current] > .kit-data-table__cell:first-child::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    inline-size: var(--kit-comp-data-table-current-row-edge-width);
+    background-color: var(--kit-comp-data-table-current-row-edge);
+  }
+
+  .kit-data-table__row[data-hovered] {
+    --_kit-data-table-state: color-mix(in srgb, currentcolor var(--kit-sys-state-hover), transparent);
+
+    cursor: pointer;
+  }
+
+  .kit-data-table__column[data-hovered] {
+    --_kit-data-table-state: color-mix(in srgb, currentcolor var(--kit-sys-state-hover), transparent);
+  }
+
+  :is(.kit-data-table__row, .kit-data-table__column)[data-pressed] {
+    --_kit-data-table-state: color-mix(in srgb, currentcolor var(--kit-sys-state-pressed), transparent);
+  }
+
+  :is(.kit-data-table__row, .kit-data-table__column, .kit-data-table__cell)[data-focus-visible] {
+    --_kit-data-table-state: color-mix(in srgb, currentcolor var(--kit-sys-state-focus), transparent);
+
+    outline: var(--kit-sys-focus-width) solid var(--kit-sys-focus-color);
+    outline-offset: calc(-1 * var(--kit-sys-focus-width));
+  }
+
+  .kit-data-table__cell[data-numeric] {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .kit-data-table__cell[data-truncate] {
+    position: relative;
+  }
+
+  .kit-data-table__text {
+    display: block;
+    max-inline-size: var(--kit-comp-data-table-truncate-max-width);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .kit-data-table__cell[data-align="end"] .kit-data-table__text {
+    margin-inline-start: auto;
+  }
+
+  /*
+   * The full text over the cell, shown on hover (after a short delay) and at once on keyboard focus.
+   * It is a visual copy only: the cell's own text already holds the full text for assistive technology.
+   */
+  .kit-data-table__reveal {
+    position: absolute;
+    z-index: 1;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    box-sizing: border-box;
+    inline-size: max-content;
+    min-inline-size: 100%;
+    max-inline-size: var(--kit-comp-data-table-reveal-max-width);
+    padding-block: calc(var(--kit-comp-data-table-padding-block) + var(--kit-sys-density-scale) * var(--kit-sys-density-step) / 2);
+    padding-inline: var(--kit-comp-data-table-padding-inline);
+    border-radius: var(--kit-comp-data-table-shape);
+    background-color: var(--kit-comp-data-table-reveal-container);
+    box-shadow: var(--kit-comp-data-table-reveal-elevation);
+    color: var(--kit-comp-data-table-reveal-label);
+    white-space: normal;
+    overflow-wrap: anywhere;
+    pointer-events: none;
+    animation: kit-data-table-reveal var(--kit-comp-data-table-reveal-delay) step-end;
+  }
+
+  .kit-data-table__cell[data-align="end"] .kit-data-table__reveal {
+    inset-inline: auto 0;
+  }
+
+  .kit-data-table__cell[data-focus-visible] .kit-data-table__reveal {
+    animation: none;
+  }
+
+  /* Near the bottom of a longer table the copy grows upward, so the region does not clip it. */
+  .kit-data-table__row:nth-last-child(-n + 2):nth-child(n + 3) .kit-data-table__reveal {
+    inset-block: auto 0;
+  }
+
+  @keyframes kit-data-table-reveal {
+    from {
+      visibility: hidden;
+    }
+  }
+
+  .kit-data-table__footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--kit-comp-data-table-footer-gap);
+    align-items: center;
+    justify-content: flex-end;
+    padding-inline: var(--kit-comp-data-table-padding-inline);
+    border-block-start: var(--kit-comp-data-table-divider-width) solid var(--kit-comp-data-table-divider);
+    background-color: var(--kit-comp-data-table-footer-container);
+    color: var(--kit-comp-data-table-footer-label);
+    font-family: var(--kit-comp-data-table-footer-font);
+    font-size: var(--kit-comp-data-table-footer-size);
+    font-weight: var(--kit-comp-data-table-footer-weight);
+    line-height: var(--kit-comp-data-table-footer-line-height);
+    letter-spacing: var(--kit-comp-data-table-footer-tracking);
+  }
+
+  .kit-data-table__range {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .kit-data-table__paging {
+    display: flex;
+    gap: var(--kit-comp-data-table-footer-gap);
+  }
+
+  .kit-data-table__previous-mark {
+    transform: rotate(90deg);
+  }
+
+  .kit-data-table__next-mark {
+    transform: rotate(-90deg);
+  }
+
+  .kit-data-table__previous-mark:dir(rtl) {
+    transform: rotate(-90deg);
+  }
+
+  .kit-data-table__next-mark:dir(rtl) {
+    transform: rotate(90deg);
+  }
+}

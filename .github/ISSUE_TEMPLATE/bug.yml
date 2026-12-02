@@ -1,0 +1,19 @@
+name: Kit bug
+description: Something in a released kit version behaves wrongly.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Keep this neutral (see AGENTS.md, Privacy). Reproduce with kit components and placeholder content only.
+  - type: input
+    id: consumer
+    attributes: { label: Consumer id, placeholder: consumer-b }
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes: { label: Kit tag, placeholder: v0.5.0 }
+    validations: { required: true }
+  - type: textarea
+    id: repro
+    attributes: { label: Repro and expected behaviour, render: tsx }
+    validations: { required: true }

@@ -1,0 +1,106 @@
+{
+  "ref": {
+    "typeface": {
+      "$type": "fontFamily",
+      "brand": {
+        "$value": "\"Roboto Flex\", Roboto, system-ui, sans-serif"
+      },
+      "plain": {
+        "$value": "Roboto, system-ui, sans-serif"
+      },
+      "mono": {
+        "$value": "\"Roboto Mono\", ui-monospace, monospace"
+      },
+      "brand-width": { "$type": "number", "$value": "100%" }
+    },
+    "weight": {
+      "$type": "fontWeight",
+      "regular": {
+        "$value": "400"
+      },
+      "medium": {
+        "$value": "500"
+      },
+      "bold": {
+        "$value": "700"
+      }
+    },
+    "space": {
+      "$type": "dimension",
+      "0": {
+        "$value": "0"
+      },
+      "050": {
+        "$value": "0.25rem"
+      },
+      "100": {
+        "$value": "0.5rem"
+      },
+      "150": {
+        "$value": "0.75rem"
+      },
+      "200": {
+        "$value": "1rem"
+      },
+      "300": {
+        "$value": "1.5rem"
+      },
+      "400": {
+        "$value": "2rem"
+      },
+      "500": {
+        "$value": "2.5rem"
+      },
+      "600": {
+        "$value": "3rem"
+      },
+      "800": {
+        "$value": "4rem"
+      }
+    },
+    "shape": {
+      "$type": "dimension",
+      "house": {
+        "$value": "4px"
+      },
+      "none": {
+        "$value": "0"
+      },
+      "full": {
+        "$value": "9999px"
+      }
+    },
+    "motion": {
+      "duration": {
+        "$type": "duration",
+        "short": {
+          "$value": "100ms"
+        },
+        "medium": {
+          "$value": "250ms"
+        },
+        "long": {
+          "$value": "500ms"
+        }
+      },
+      "easing": {
+        "$type": "cubicBezier",
+        "standard": {
+          "$value": "cubic-bezier(0.2, 0, 0, 1)"
+        },
+        "emphasized": {
+          "$value": "cubic-bezier(0.05, 0.7, 0.1, 1)"
+        },
+        "linear": {
+          "$value": "linear"
+        }
+      },
+      "period": {
+        "$type": "duration",
+        "spin": {
+          "$value": "1000ms"
+        }
+      }
+    }
+  }
+}

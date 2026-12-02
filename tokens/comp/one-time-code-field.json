@@ -1,0 +1,7 @@
+{
+  "comp": {
+    "one-time-code-field": {
+      "tracking": { "$type": "dimension", "$value": "0.25em" }
+    }
+  }
+}

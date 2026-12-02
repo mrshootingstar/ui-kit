@@ -1,0 +1,89 @@
+@layer kit {
+  .kit-slider {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--kit-comp-slider-gap);
+    color: var(--kit-comp-slider-label);
+    font-family: var(--kit-comp-slider-label-font);
+    font-size: var(--kit-comp-slider-label-size);
+    line-height: var(--kit-comp-slider-label-line-height);
+    letter-spacing: var(--kit-comp-slider-label-tracking);
+  }
+
+  .kit-slider__output {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .kit-slider__track {
+    position: relative;
+    grid-column: 1 / -1;
+    block-size: max(var(--kit-sys-target-min), var(--kit-sys-target-floor));
+    margin-inline: calc(max(var(--kit-sys-target-min), var(--kit-sys-target-floor)) / 2);
+    cursor: pointer;
+  }
+
+  .kit-slider__rail {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-start: 50%;
+    block-size: var(--kit-comp-slider-track-height);
+    overflow: hidden;
+    border-radius: var(--kit-comp-slider-track-shape);
+    background-color: var(--kit-comp-slider-inactive-track);
+    transform: translateY(-50%);
+  }
+
+  .kit-slider__fill {
+    background-color: var(--kit-comp-slider-active-track);
+  }
+
+  /* The thumb is a full target square; the handle is a bar drawn in its middle. */
+  .kit-slider__thumb {
+    /* Without tokens the handle still has a size, so its focus ring shows: a target-tall bar. */
+    --_kit-slider-handle-width: var(--kit-comp-slider-handle-width, calc(2 * var(--kit-sys-focus-width)));
+    --_kit-slider-handle-height: var(--kit-comp-slider-handle-height, var(--kit-sys-target-floor));
+
+    inset-block-start: 50%;
+    inline-size: max(var(--kit-sys-target-min), var(--kit-sys-target-floor));
+    block-size: max(var(--kit-sys-target-min), var(--kit-sys-target-floor));
+  }
+
+  .kit-slider__thumb::before {
+    position: absolute;
+    inset-block: calc((max(var(--kit-sys-target-min), var(--kit-sys-target-floor)) - var(--_kit-slider-handle-height)) / 2);
+    inset-inline-start: calc(50% - var(--_kit-slider-handle-width) / 2);
+    inline-size: var(--_kit-slider-handle-width);
+    border-radius: var(--kit-comp-slider-handle-shape);
+    background-color: var(--kit-comp-slider-handle);
+    content: "";
+  }
+
+  .kit-slider__thumb[data-focus-visible]::before {
+    outline: var(--kit-sys-focus-width) solid var(--kit-sys-focus-color);
+    outline-offset: var(--kit-sys-focus-offset);
+  }
+
+  .kit-slider__thumb[data-dragging]::before {
+    inline-size: calc(var(--_kit-slider-handle-width) / 2);
+    inset-inline-start: calc(50% - var(--_kit-slider-handle-width) / 4);
+  }
+
+  .kit-slider[data-disabled] {
+    color: color-mix(in srgb, var(--kit-comp-slider-disabled) var(--kit-sys-state-disabled-content), transparent);
+  }
+
+  .kit-slider[data-disabled] .kit-slider__track {
+    cursor: default;
+  }
+
+  .kit-slider[data-disabled] .kit-slider__fill,
+  .kit-slider[data-disabled] .kit-slider__thumb::before {
+    background-color: color-mix(in srgb, var(--kit-comp-slider-disabled) var(--kit-sys-state-disabled-content), transparent);
+  }
+
+  .kit-slider[data-disabled] .kit-slider__rail {
+    outline: var(--kit-sys-border-thin) var(--kit-sys-state-disabled-outline-style) color-mix(in srgb, var(--kit-comp-slider-disabled) var(--kit-sys-state-disabled-content), transparent);
+    outline-offset: var(--kit-sys-border-thin);
+    background-color: color-mix(in srgb, var(--kit-comp-slider-disabled) var(--kit-sys-state-disabled-container), transparent);
+  }
+}

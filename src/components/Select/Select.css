@@ -1,0 +1,155 @@
+@layer kit {
+  .kit-select__container {
+    cursor: pointer;
+  }
+
+  .kit-select__trigger {
+    display: flex;
+    gap: var(--kit-comp-select-gap);
+    align-items: center;
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: none;
+    outline: none;
+    background: none;
+    color: var(--kit-comp-text-field-input);
+    font-family: var(--kit-comp-text-field-input-font);
+    font-size: var(--kit-comp-text-field-input-size);
+    line-height: var(--kit-comp-text-field-input-line-height);
+    letter-spacing: var(--kit-comp-text-field-input-tracking);
+    text-align: start;
+    cursor: inherit;
+  }
+
+  .kit-select__value {
+    flex: 1;
+    min-inline-size: 0;
+  }
+
+  .kit-select__value[data-placeholder] {
+    color: var(--kit-comp-text-field-supporting);
+  }
+
+  .kit-select__chevron {
+    color: var(--kit-comp-text-field-label);
+    transition: transform var(--kit-sys-motion-duration-short) var(--kit-sys-motion-easing-standard);
+  }
+
+  .kit-select[data-open] .kit-select__chevron {
+    transform: rotate(0.5turn);
+  }
+
+  .kit-select__native {
+    flex: 1;
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: none;
+    outline: none;
+    background: none;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    cursor: inherit;
+    appearance: none;
+  }
+
+  /* The platform draws the open list; system colours keep it legible whatever the field's own colours are. */
+  .kit-select__native option {
+    background-color: Canvas;
+    color: CanvasText;
+  }
+
+  .kit-field__container:has(.kit-select__native:focus-visible) {
+    outline: var(--kit-sys-focus-width) solid var(--kit-sys-focus-color);
+    outline-offset: var(--kit-sys-focus-offset);
+  }
+
+  .kit-field[data-disabled] .kit-select__trigger {
+    color: color-mix(in srgb, var(--kit-comp-text-field-disabled) var(--kit-sys-state-disabled-content), transparent);
+  }
+
+  .kit-select__popover {
+    box-sizing: border-box;
+    /* stylelint-disable-next-line custom-property-pattern -- React Aria sets --trigger-width on the popover. */
+    min-inline-size: var(--trigger-width);
+    max-block-size: var(--kit-comp-select-menu-max-height);
+    overflow: auto;
+    padding-block: var(--kit-comp-select-menu-padding-block);
+    border-radius: var(--kit-comp-select-menu-shape);
+    background-color: var(--kit-comp-select-menu-container);
+    box-shadow: var(--kit-comp-select-menu-elevation);
+    color: var(--kit-comp-select-menu-label);
+  }
+
+  .kit-select__list {
+    outline: none;
+  }
+
+  .kit-select__item {
+    --_kit-select-item-state: transparent;
+
+    display: flex;
+    gap: var(--kit-comp-select-gap);
+    align-items: center;
+    box-sizing: border-box;
+    min-block-size: max(var(--kit-sys-target-min), var(--kit-sys-target-floor));
+    padding-inline: var(--kit-comp-select-item-padding-inline);
+    outline: none;
+    background-image: linear-gradient(var(--_kit-select-item-state), var(--_kit-select-item-state));
+    font-family: var(--kit-comp-select-item-label-font);
+    font-size: var(--kit-comp-select-item-label-size);
+    line-height: var(--kit-comp-select-item-label-line-height);
+    letter-spacing: var(--kit-comp-select-item-label-tracking);
+    cursor: pointer;
+  }
+
+  .kit-select__item-label {
+    flex: 1;
+  }
+
+  .kit-select__item[data-selected] {
+    background-color: var(--kit-comp-select-item-selected-container);
+    color: var(--kit-comp-select-item-selected-label);
+  }
+
+  .kit-select__item[data-hovered] {
+    --_kit-select-item-state: color-mix(in srgb, currentcolor var(--kit-sys-state-hover), transparent);
+  }
+
+  .kit-select__item[data-pressed] {
+    --_kit-select-item-state: color-mix(in srgb, currentcolor var(--kit-sys-state-pressed), transparent);
+  }
+
+  .kit-select__item[data-focus-visible] {
+    --_kit-select-item-state: color-mix(in srgb, currentcolor var(--kit-sys-state-focus), transparent);
+
+    outline: var(--kit-sys-focus-width) solid var(--kit-sys-focus-color);
+    outline-offset: calc(-1 * var(--kit-sys-focus-width));
+  }
+
+  .kit-select__item[data-disabled] {
+    color: color-mix(in srgb, var(--kit-comp-select-menu-label) var(--kit-sys-state-disabled-content), transparent);
+    outline: var(--kit-sys-border-thin) var(--kit-sys-state-disabled-outline-style) currentcolor;
+    outline-offset: calc(-1 * var(--kit-sys-border-thin));
+    cursor: default;
+  }
+
+  /* The gap to the trigger is a token: React Aria places the overlay flush, the margin opens the gap. */
+  .kit-select__popover[data-placement="bottom"] {
+    margin-block-start: var(--kit-comp-select-menu-offset);
+  }
+
+  .kit-select__popover[data-placement="top"] {
+    margin-block-end: var(--kit-comp-select-menu-offset);
+  }
+
+  .kit-select__popover[data-placement="left"] {
+    margin-inline-end: var(--kit-comp-select-menu-offset);
+  }
+
+  .kit-select__popover[data-placement="right"] {
+    margin-inline-start: var(--kit-comp-select-menu-offset);
+  }
+}

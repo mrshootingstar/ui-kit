@@ -1,0 +1,5 @@
+/* The kit as before: core CSS plus the default tokens (all presets, selectable with data-theme). */
+@layer kit;
+
+@import "./tokens/tokens.css";
+@import "./core.css";

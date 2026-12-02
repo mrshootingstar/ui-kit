@@ -1,0 +1,8 @@
+{
+  "comp": {
+    "grid": {
+      "column-gap": {"$type": "dimension", "$value": "{sys.space.300}"},
+      "row-gap": {"$type": "dimension", "$value": "{sys.space.200}"}
+    }
+  }
+}

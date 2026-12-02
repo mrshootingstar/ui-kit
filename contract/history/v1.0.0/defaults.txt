@@ -1,0 +1,27 @@
+Badge.status	'neutral'
+Button.size	'default'
+Button.variant	'filled'
+Callout.status	'neutral'
+Card.variant	'filled'
+Chip.status	'neutral'
+CircularProgress.percentage	0
+ConnectedButtonGroup.selectionMode	'single'
+Dialog.role	'dialog'
+Disclosure.headingLevel	3
+Divider.inset	false
+Divider.orientation	'horizontal'
+Grid.Item.span	12
+IconButton.variant	'standard'
+LinearProgress.percentage	0
+List.ordered	false
+ListItem.current	false
+PageSection.headingLevel	2
+RadioGroup.requiredLabel	'required'
+SearchField.clearLabel	'Clear search'
+Select.requiredLabel	'required'
+SnackbarHost.closeLabel	'Close'
+TextArea.requiredLabel	'required'
+TextArea.rows	3
+TextField.requiredLabel	'required'
+Tooltip.placement	'top'
+TopAppBar.headingLevel	1

@@ -1,0 +1,51 @@
+@layer kit {
+  /* An inline box at least the target floor tall and wide, so even a short link is a 24px target. */
+  .kit-link {
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    min-inline-size: var(--kit-sys-target-floor);
+    min-block-size: var(--kit-sys-target-floor);
+    vertical-align: bottom;
+    border-radius: var(--kit-comp-link-shape);
+    outline: none;
+    color: var(--kit-comp-link-label);
+    text-decoration-line: underline;
+    text-decoration-thickness: var(--kit-comp-link-underline-width);
+    text-underline-offset: var(--kit-comp-link-underline-offset);
+    cursor: pointer;
+  }
+
+  .kit-link[data-hovered] {
+    text-decoration-thickness: var(--kit-comp-link-underline-width-hover);
+  }
+
+  .kit-link[data-focus-visible] {
+    outline: var(--kit-sys-focus-width) solid var(--kit-sys-focus-color);
+    outline-offset: var(--kit-sys-focus-offset);
+  }
+
+  .kit-link[data-current] {
+    color: var(--kit-comp-link-current-label);
+    font-weight: var(--kit-comp-link-current-weight);
+  }
+
+  .kit-link[data-disabled] {
+    color: color-mix(in srgb, var(--kit-comp-link-disabled) var(--kit-sys-state-disabled-content), transparent);
+    text-decoration-style: var(--kit-sys-state-disabled-outline-style);
+    cursor: default;
+  }
+
+  .kit-link__icon {
+    display: inline-flex;
+    inline-size: var(--kit-comp-link-icon-size);
+    block-size: var(--kit-comp-link-icon-size);
+    margin-inline: var(--kit-comp-link-icon-gap);
+    vertical-align: middle;
+  }
+
+  .kit-link__icon > :is(svg, .kit-icon, .kit-mark) {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+}

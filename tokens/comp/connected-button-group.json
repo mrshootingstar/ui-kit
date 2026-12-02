@@ -1,0 +1,36 @@
+{
+  "comp": {
+    "connected-button-group": {
+      "gap": { "$type": "dimension", "$value": "0.125rem" },
+      "container": { "$type": "color", "$value": "{sys.color.surface-container}" },
+      "label": { "$type": "color", "$value": "{sys.color.on-surface}" },
+      "outline": { "$type": "color", "$value": "{sys.color.outline}" },
+      "outline-width": { "$type": "dimension", "$value": "{sys.border.thin}" },
+      "selected-container": { "$type": "color", "$value": "{sys.color.secondary-container}" },
+      "selected-label": { "$type": "color", "$value": "{sys.color.on-secondary-container}" },
+      "selected-edge-color": { "$type": "color", "$value": "{comp.connected-button-group.outline}" },
+      "disabled": { "$type": "color", "$value": "{sys.color.on-surface}" },
+      "shape": { "$type": "dimension", "$value": "{sys.shape.corner}" },
+      "padding-inline": { "$type": "dimension", "$value": "{sys.space.200}" },
+      "icon-gap": { "$type": "dimension", "$value": "{sys.space.100}" },
+      "icon-size": { "$type": "dimension", "$value": "1.125rem" },
+      "label-font": { "$type": "fontFamily", "$value": "{sys.typescale.label-large.font}" },
+      "label-size": { "$type": "dimension", "$value": "{sys.typescale.label-large.size}" },
+      "label-weight": { "$type": "fontWeight", "$value": "{sys.typescale.label-large.weight}" },
+      "label-line-height": { "$type": "dimension", "$value": "{sys.typescale.label-large.line-height}" },
+      "label-tracking": { "$type": "dimension", "$value": "{sys.typescale.label-large.tracking}" },
+      "field-gap": { "$type": "dimension", "$value": "{sys.space.050}" },
+      "field-label": { "$type": "color", "$value": "{sys.color.on-surface}" },
+      "field-label-font": { "$type": "fontFamily", "$value": "{sys.typescale.label-large.font}" },
+      "field-label-size": { "$type": "dimension", "$value": "{sys.typescale.label-large.size}" },
+      "field-label-weight": { "$type": "fontWeight", "$value": "{sys.typescale.label-large.weight}" },
+      "field-label-line-height": { "$type": "dimension", "$value": "{sys.typescale.label-large.line-height}" },
+      "field-label-tracking": { "$type": "dimension", "$value": "{sys.typescale.label-large.tracking}" },
+      "description": { "$type": "color", "$value": "{sys.color.on-surface-variant}" },
+      "description-font": { "$type": "fontFamily", "$value": "{sys.typescale.body-small.font}" },
+      "description-size": { "$type": "dimension", "$value": "{sys.typescale.body-small.size}" },
+      "description-line-height": { "$type": "dimension", "$value": "{sys.typescale.body-small.line-height}" },
+      "description-tracking": { "$type": "dimension", "$value": "{sys.typescale.body-small.tracking}" }
+    }
+  }
+}

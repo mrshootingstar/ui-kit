@@ -1,0 +1,79 @@
+@layer kit {
+  .kit-dialog__scrim {
+    position: fixed;
+    inset: 0;
+    z-index: var(--kit-comp-dialog-layer);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--kit-comp-dialog-margin);
+    background-color: color-mix(in srgb, var(--kit-comp-dialog-scrim) var(--kit-comp-dialog-scrim-opacity), transparent);
+  }
+
+  .kit-dialog__scrim[data-entering] {
+    animation: kit-dialog-fade var(--kit-sys-motion-duration-medium) var(--kit-sys-motion-easing-emphasized);
+  }
+
+  .kit-dialog__scrim[data-exiting] {
+    animation: kit-dialog-fade var(--kit-sys-motion-duration-short) var(--kit-sys-motion-easing-standard) reverse;
+  }
+
+  .kit-dialog {
+    box-sizing: border-box;
+    inline-size: min(100%, var(--kit-comp-dialog-max-width));
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    max-block-size: 100%;
+    overflow: auto;
+    border-radius: var(--kit-comp-dialog-shape);
+    background-color: var(--kit-comp-dialog-container);
+    box-shadow: var(--kit-comp-dialog-elevation);
+    color: var(--kit-comp-dialog-supporting);
+  }
+
+  /* Long words and labels break inside the dialog, so it never scrolls sideways (200% text). */
+  .kit-dialog__surface {
+    overflow-wrap: break-word;
+    hyphens: auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--kit-comp-dialog-gap);
+    padding: var(--kit-comp-dialog-padding);
+    outline: none;
+  }
+
+  .kit-dialog__title {
+    margin: 0;
+    color: var(--kit-comp-dialog-title);
+    font-family: var(--kit-comp-dialog-title-font);
+    font-stretch: var(--kit-comp-dialog-title-width);
+    font-size: var(--kit-comp-dialog-title-size);
+    font-weight: var(--kit-comp-dialog-title-weight);
+    line-height: var(--kit-comp-dialog-title-line-height);
+    letter-spacing: var(--kit-comp-dialog-title-tracking);
+  }
+
+  .kit-dialog__content {
+    font-family: var(--kit-comp-dialog-supporting-font);
+    font-size: var(--kit-comp-dialog-supporting-size);
+    line-height: var(--kit-comp-dialog-supporting-line-height);
+    letter-spacing: var(--kit-comp-dialog-supporting-tracking);
+  }
+
+  .kit-dialog__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--kit-comp-dialog-actions-gap);
+    justify-content: flex-end;
+  }
+
+  .kit-dialog__actions > * {
+    max-inline-size: 100%;
+  }
+
+  @keyframes kit-dialog-fade {
+    from {
+      opacity: 0;
+    }
+  }
+}

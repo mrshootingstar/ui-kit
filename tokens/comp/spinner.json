@@ -1,0 +1,22 @@
+{
+  "comp": {
+    "spinner": {
+      "size": {
+        "$type": "dimension",
+        "$value": "{sys.icon.size}"
+      },
+      "width": {
+        "$type": "dimension",
+        "$value": "{sys.border.thick}"
+      },
+      "period": {
+        "$type": "duration",
+        "$value": "{sys.motion.period.spin}"
+      },
+      "progress-dot-shape": {
+        "$type": "dimension",
+        "$value": "{sys.shape.round.progress-dot}"
+      }
+    }
+  }
+}

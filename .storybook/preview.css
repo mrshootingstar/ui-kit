@@ -1,0 +1,15 @@
+body {
+  margin: 0;
+  background-color: var(--kit-sys-color-surface);
+  color: var(--kit-sys-color-on-surface);
+  font-family: var(--kit-sys-typescale-body-medium-font);
+  font-size: var(--kit-sys-typescale-body-medium-size);
+  line-height: var(--kit-sys-typescale-body-medium-line-height);
+}
+
+/* Comfort mode as a consuming project would set it: bigger targets and text. */
+:root[data-comfort] {
+  --kit-sys-target-min: 64px;
+
+  font-size: 125%;
+}

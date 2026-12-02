@@ -1,0 +1,62 @@
+{
+  "comp": {
+    "search-field": {
+      "container": {
+        "$type": "color",
+        "$value": "{sys.color.surface-container-high}"
+      },
+      "input": {
+        "$type": "color",
+        "$value": "{sys.color.on-surface}"
+      },
+      "placeholder": {
+        "$type": "color",
+        "$value": "{sys.color.on-surface-variant}"
+      },
+      "icon": {
+        "$type": "color",
+        "$value": "{sys.color.on-surface-variant}"
+      },
+      "height": {
+        "$type": "dimension",
+        "$value": "3.5rem"
+      },
+      "padding-inline": {
+        "$type": "dimension",
+        "$value": "{sys.space.200}"
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": "{sys.space.100}"
+      },
+      "shape": {
+        "$type": "dimension",
+        "$value": "{sys.shape.corner}"
+      },
+      "icon-size": {
+        "$type": "dimension",
+        "$value": "{sys.icon.size}"
+      },
+      "input-font": {
+        "$type": "fontFamily",
+        "$value": "{sys.typescale.body-large.font}"
+      },
+      "input-size": {
+        "$type": "dimension",
+        "$value": "{sys.typescale.body-large.size}"
+      },
+      "input-weight": {
+        "$type": "fontWeight",
+        "$value": "{sys.typescale.body-large.weight}"
+      },
+      "input-line-height": {
+        "$type": "dimension",
+        "$value": "{sys.typescale.body-large.line-height}"
+      },
+      "input-tracking": {
+        "$type": "dimension",
+        "$value": "{sys.typescale.body-large.tracking}"
+      }
+    }
+  }
+}
