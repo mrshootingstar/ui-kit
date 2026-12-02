@@ -16,6 +16,7 @@ Button emits data-variant
 Button emits data-variant="danger"
 Button emits data-variant="filled"
 Button emits data-variant="outlined"
+Button emits data-variant="secondary"
 Button emits data-variant="text"
 Button emits data-variant="tonal"
 Button styles data-disabled
@@ -29,6 +30,7 @@ Button styles data-variant
 Button styles data-variant="danger"
 Button styles data-variant="filled"
 Button styles data-variant="outlined"
+Button styles data-variant="secondary"
 Button styles data-variant="text"
 Button styles data-variant="tonal"
 Calendar emits data-range="true"

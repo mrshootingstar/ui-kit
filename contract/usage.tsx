@@ -48,7 +48,7 @@ export const linkProps: ButtonLinkProps = {
   target: '_blank',
 };
 
-export const buttonProps: ButtonProps[] = [actionProps, linkProps, { children: 'Minimal' }];
+export const buttonProps: ButtonProps[] = [actionProps, linkProps, { children: 'Minimal' }, { variant: 'secondary', children: 'Secondary' }];
 
 export const iconButtonProps: IconButtonProps = {
   icon: <span />,

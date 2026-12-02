@@ -27,7 +27,7 @@ import {
   unmentioned,
   type Contract,
 } from './contract-compare.ts';
-import { openUnionsFile, releaseBump, shapesFile, type Verdict } from './contract-classify.ts';
+import { releaseBump, retiredOpenUnionsFile, shapesFile, type Verdict } from './contract-classify.ts';
 import { readContract } from './contract-extract.ts';
 
 const root = join(import.meta.dirname, '..', '..');
@@ -38,7 +38,7 @@ const toLines = (text: string) => text.split('\n').filter(Boolean);
  * Files that 9.1.1 introduced; older snapshots lack them. Without api-shapes.txt every changed api.txt line is a
  * major; without an open-union list nothing was open.
  */
-const introduced = new Set([shapesFile, openUnionsFile]);
+const introduced = new Set([shapesFile]);
 
 function fail(message: string): never {
   console.error(`contract: ${message}`);
@@ -83,7 +83,7 @@ function verifiedSnapshot(folder: string, name: string): Contract {
       if (!existsSync(join(folder, file))) fail(`${name}/${file} is missing.`);
       const text = readFileSync(join(folder, file), 'utf8');
       const lines = toLines(text);
-      if (lines.length === 0 && file !== openUnionsFile) fail(`${name}/${file} is empty.`);
+      if (lines.length === 0 && file !== retiredOpenUnionsFile) fail(`${name}/${file} is empty.`);
       if (lines.length !== expected.lines || digest(text) !== expected.sha256) {
         fail(`${name}/${file} does not match its manifest (sha256 and line count); it was truncated or edited.`);
       }

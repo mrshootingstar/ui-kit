@@ -2,6 +2,11 @@
 
 All notable changes to this kit. Versions follow semantic versioning.
 
+## 9.3.0
+
+- Button: new `secondary` variant, a filled button in the secondary colour, stronger than `tonal`, for a second brand colour on a hero or landing action (#102). Tokens `--kit-comp-button-secondary-container` and `--kit-comp-button-secondary-label`.
+- Contract gate: additions are a minor at most. Any string-literal union may gain members, and any plain object type may gain optional members, in a minor; the `@openUnion` registry (`open-unions.txt`) is retired. Removals, narrowing, new required members and changed signatures stay majors. Code that switches exhaustively over a kit union needs a `default` branch.
+
 ## 9.2.0 (2026-12-02)
 
 - `ChoiceTileGroup.Tile`: optional `isExpanded` and `controls`, rendered as `aria-expanded` and `aria-controls` on the tile button, for a tile that shows or hides more content, such as "Other" revealing a text field. Tiles without them render as before. The gate classifies this as a minor (#101, consumer-e).

@@ -70,12 +70,12 @@ check compiles. `pnpm contract` (part of `pnpm check` and `pnpm release`) fails 
 is stale, when `contract/history/` has no released snapshot to compare with, when the version step is too small for
 the change, or when a changed token value is not named in the version's CHANGELOG entry.
 
-A changed existing type is a major, with two bounded exceptions that may arrive in a minor: new
-optional props on a component's props type, and new members of a string-literal union listed in
-`contract/open-unions.txt` (none yet). So code that enumerates props or open-union members
+Additions arrive in minors: new optional props or members on a kit type, and new members of a
+kit union (such as a new Button variant). So code that enumerates props or union members
 exhaustively, such as `Record<keyof ButtonProps, …>`, a `satisfies` object listing every prop, or
-an exhaustive `switch` over an open union, is outside the compatibility promise and may stop
-compiling after a minor. Everything else that changes waits for a major.
+an exhaustive `switch` over `ButtonVariant`, is outside the compatibility promise and may stop
+compiling after a minor; give such a switch a `default` branch. Removals, narrowed types, new
+required props and changed callbacks wait for a major.
 
 ## Import order
 

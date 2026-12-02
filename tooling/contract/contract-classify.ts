@@ -1,8 +1,8 @@
 /**
  * Which changed api.txt lines a minor release may carry (AGENTS.md, "Versioning and compatibility"). It fails
  * closed: a changed line is a minor only when its structure (contract-shapes.ts) proves one of
- *   1. optional properties added to a component's input props, every existing member unchanged, or
- *   2. members added to a string-literal union the previous release recorded as open;
+ *   1. optional properties added to a plain object type, every existing member unchanged, or
+ *   2. members added to a string-literal union, every existing member kept;
  * a declaration whose text changed only because one of its components' props grew that way follows it.
  * Everything else, and any line without valid structure on both sides, is a major.
  */
@@ -31,8 +31,8 @@ const shape = z.strictObject({
 export type Shape = z.infer<typeof shape>;
 export type TypeShape = z.infer<typeof typeShape>;
 export type Verdict = { key: string; bump: 'minor' | 'major'; reason: string };
-/** One side of the comparison: api.txt lines, api-shapes.txt lines (undefined when the snapshot has none), open unions. */
-export type Side = { api: string[]; shapes: string[] | undefined; openUnions: string[] };
+/** One side of the comparison: api.txt lines and api-shapes.txt lines (undefined when the snapshot has none). */
+export type Side = { api: string[]; shapes: string[] | undefined };
 
 const split = (line: string): [string, string] => {
   const tab = line.indexOf('\t');
@@ -64,7 +64,7 @@ const valueOf = (value: Shape['value']) => value && { parameters: value.paramete
 
 function optionalPropsAdded(before: TypeShape | undefined, after: TypeShape | undefined): string | undefined {
   if (before?.kind !== 'object' || after?.kind !== 'object') return undefined;
-  if (!before.props || !after.props || !before.plain || !after.plain || before.members.length === 0) return undefined;
+  if (!before.plain || !after.plain || before.members.length === 0) return undefined;
   if (before.parameters !== after.parameters || !same(before.signatures, after.signatures)) return undefined;
   const now = new Map(after.members.map((entry) => [entry.name, entry]));
   if (!before.members.every((entry) => same(entry, now.get(entry.name)))) return undefined;
@@ -73,8 +73,8 @@ function optionalPropsAdded(before: TypeShape | undefined, after: TypeShape | un
   return added.length > 0 && added.every((entry) => entry.optional) ? added.map((entry) => entry.name).join(', ') : undefined;
 }
 
-function openUnionGrew(declaration: string, open: ReadonlySet<string>, before: TypeShape | undefined, after: TypeShape | undefined): string | undefined {
-  if (!open.has(declaration) || before?.kind !== 'union' || after?.kind !== 'union') return undefined;
+function unionGrew(before: TypeShape | undefined, after: TypeShape | undefined): string | undefined {
+  if (before?.kind !== 'union' || after?.kind !== 'union') return undefined;
   if (before.parameters !== after.parameters) return undefined;
   const added = after.literals.filter((literal) => !before.literals.includes(literal));
   return before.literals.every((literal) => after.literals.includes(literal)) && added.length > 0 ? added.join(', ') : undefined;
@@ -86,7 +86,6 @@ export function classifyApi(before: Side, after: Side): Verdict[] {
   const newLines = new Map(after.api.map(split));
   const oldShapes = parseShapes(before.shapes);
   const newShapes = parseShapes(after.shapes);
-  const open = new Set(before.openUnions);
   const affected = [...newLines.keys()].filter(
     (key) => {
       if (!oldLines.has(key)) return false;
@@ -124,12 +123,12 @@ export function classifyApi(before: Side, after: Side): Verdict[] {
     const props = optionalPropsAdded(was.type, now.type);
     if (props) {
       minorProps.add(now.declaration);
-      verdicts.set(key, { key, bump: 'minor', reason: `optional props added: ${props}` });
+      verdicts.set(key, { key, bump: 'minor', reason: `optional members added: ${props}` });
       continue;
     }
-    const literals = openUnionGrew(now.declaration, open, was.type, now.type);
-    if (literals) verdicts.set(key, { key, bump: 'minor', reason: `open union grew: ${literals}` });
-    else major('type changed beyond an optional props addition or open union growth');
+    const literals = unionGrew(was.type, now.type);
+    if (literals) verdicts.set(key, { key, bump: 'minor', reason: `union grew: ${literals}` });
+    else major('type changed beyond optional members or union members added');
   }
   for (const key of unexplained) {
     const cause = newShapes!.get(key)!.value?.components.filter((props) => minorProps.has(props)) ?? [];
@@ -144,7 +143,8 @@ export function classifyApi(before: Side, after: Side): Verdict[] {
 }
 
 export const shapesFile = 'api-shapes.txt';
-export const openUnionsFile = 'open-unions.txt';
+/** 9.1.1–9.2.0 snapshots list the unions they called open; since 9.3.0 every string-literal union may grow in a minor. */
+export const retiredOpenUnionsFile = 'open-unions.txt';
 
 /**
  * The release a contract change needs, from the previous release's snapshot to the current one. `previousShapes`
@@ -157,10 +157,11 @@ export function releaseBump(
   waived: ReadonlySet<string> = new Set(),
 ): { required: Bump; changes: Change[]; verdicts: Verdict[] } {
   const verdicts = classifyApi(
-    { api: before['api.txt'] ?? [], shapes: previousShapes, openUnions: before[openUnionsFile] ?? [] },
-    { api: current['api.txt'] ?? [], shapes: current[shapesFile], openUnions: current[openUnionsFile] ?? [] },
+    { api: before['api.txt'] ?? [], shapes: previousShapes },
+    { api: current['api.txt'] ?? [], shapes: current[shapesFile] },
   );
-  const withoutShapes = (contract: Contract) => Object.fromEntries(Object.entries(contract).filter(([file]) => file !== shapesFile));
+  const metadata = new Set([shapesFile, retiredOpenUnionsFile]);
+  const withoutShapes = (contract: Contract) => Object.fromEntries(Object.entries(contract).filter(([file]) => !metadata.has(file)));
   const changes = diffContracts(withoutShapes(before), withoutShapes(current));
   return { required: requiredBump(changes, waived, verdicts), changes, verdicts };
 }

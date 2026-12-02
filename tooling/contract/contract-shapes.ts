@@ -209,8 +209,6 @@ function jsxElementType(program: ts.Program, checker: ts.TypeChecker, from: stri
 export type Structure = {
   /** api.txt key, tab, the shape as JSON: one line per declaration or type-entry export the kit declares. */
   shapes: string[];
-  /** Declaration keys of string-literal unions tagged `@openUnion`. */
-  openUnions: string[];
   /** Declaration files with syntax or type errors; their shapes cannot be trusted. */
   broken: string[];
 };
@@ -248,17 +246,12 @@ export function readStructure(root: string, files: DeclarationFiles, typeEntries
   );
 
   const shapes: [string, Shape][] = [];
-  const openUnions: string[] = [];
   for (const { file, source } of sources) {
     for (const statement of source.statements) {
       for (const symbol of statementSymbols(checker, statement)) {
         const shape = shapeOf(reader, symbol, source, props);
         if (!shape) continue;
         shapes.push([`${file}#${symbol.name}`, shape]);
-        if (ts.getJSDocTags(statement).some((tag) => tag.tagName.text === 'openUnion')) {
-          if (shape.type?.kind !== 'union') throw new Error(`contract: ${file}#${symbol.name} is tagged @openUnion but is not a union of string literals`);
-          openUnions.push(shape.declaration);
-        }
       }
     }
   }
@@ -273,7 +266,6 @@ export function readStructure(root: string, files: DeclarationFiles, typeEntries
     .map(({ file }) => file);
   return {
     shapes: [...new Map(shapes)].map(([key, shape]) => `${key}\t${JSON.stringify(shape)}`).sort(),
-    openUnions: [...new Set(openUnions)].sort(),
     broken: broken.sort(),
   };
 }

@@ -43,6 +43,11 @@
     --_kit-button-outline: var(--kit-comp-button-tonal-edge-color);
   }
 
+  .kit-button[data-variant="secondary"] {
+    --_kit-button-container: var(--kit-comp-button-secondary-container);
+    --_kit-button-label: var(--kit-comp-button-secondary-label);
+  }
+
   .kit-button[data-variant="danger"] {
     --_kit-button-container: var(--kit-comp-button-danger-container);
     --_kit-button-label: var(--kit-comp-button-danger-label);
@@ -99,7 +104,7 @@
     cursor: default;
   }
 
-  .kit-button[data-disabled]:is([data-variant="filled"], [data-variant="tonal"], [data-variant="danger"]) {
+  .kit-button[data-disabled]:is([data-variant="filled"], [data-variant="tonal"], [data-variant="secondary"], [data-variant="danger"]) {
     --_kit-button-container: color-mix(in srgb, var(--kit-comp-button-disabled-container) var(--kit-sys-state-disabled-container), transparent);
   }
 

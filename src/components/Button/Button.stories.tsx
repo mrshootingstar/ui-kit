@@ -4,18 +4,18 @@ import { Icon } from '../../stories/icons';
 import { StateHooks as StateHooksMatrix } from '../../stories/StateHooks';
 import { Button, type ButtonActionProps, type ButtonVariant } from './Button';
 
-const variants: ButtonVariant[] = ['filled', 'tonal', 'danger', 'outlined', 'text'];
+const variants: ButtonVariant[] = ['filled', 'tonal', 'secondary', 'danger', 'outlined', 'text'];
 
 const docs = `
 Action or navigation. Renders a React Aria \`Button\`, or a React Aria \`Link\` when \`href\` is set.
 
-**Props:** \`variant\` (\`filled\` | \`tonal\` | \`danger\` for destructive actions | \`outlined\` | \`text\`), \`size\` (\`default\` | \`large\`: 56px tall for one heavy action per screen, same house corner), \`iconStart\`, \`iconEnd\`, \`isPending\` (actions only), \`href\` (link form), \`className\`, \`aria-current\` (both forms, such as \`page\` while the reader is on the page the button opens), \`aria-description\` (both forms: read after the name as the accessible description and never shown; written as a hidden element referenced by \`aria-describedby\`, after any of the caller's, rather than as the ARIA 1.3 attribute, so every browser and screen reader reads it), and every React Aria Button or Link prop. \`preventFocusOnPress\` keeps focus where it is when the action is pressed, for toolbars beside a text editor.
+**Props:** \`variant\` (\`filled\` | \`tonal\` | \`secondary\` (filled in the secondary colour) | \`danger\` for destructive actions | \`outlined\` | \`text\`), \`size\` (\`default\` | \`large\`: 56px tall for one heavy action per screen, same house corner), \`iconStart\`, \`iconEnd\`, \`isPending\` (actions only), \`href\` (link form), \`className\`, \`aria-current\` (both forms, such as \`page\` while the reader is on the page the button opens), \`aria-description\` (both forms: read after the name as the accessible description and never shown; written as a hidden element referenced by \`aria-describedby\`, after any of the caller's, rather than as the ARIA 1.3 attribute, so every browser and screen reader reads it), and every React Aria Button or Link prop. \`preventFocusOnPress\` keeps focus where it is when the action is pressed, for toolbars beside a text editor.
 
 **Classes:** \`kit-button\`, \`kit-button__label\`, \`kit-button__icon\`, \`kit-spinner\`.
 
 **State hooks:** \`[data-variant]\`, \`[data-size]\`, \`[data-hovered]\`, \`[data-focus-visible]\`, \`[data-pressed]\`, \`[data-disabled]\`, \`[data-pending]\`.
 
-**Custom properties:** \`--kit-comp-button-filled-container\`, \`--kit-comp-button-filled-label\`, \`--kit-comp-button-tonal-container\`, \`--kit-comp-button-tonal-label\`, \`--kit-comp-button-danger-container\`, \`--kit-comp-button-danger-label\`, \`--kit-comp-button-outlined-outline\`, \`--kit-comp-button-outlined-outline-width\`, \`--kit-comp-button-outlined-label\`, \`--kit-comp-button-text-label\`, \`--kit-comp-button-disabled-container\`, \`--kit-comp-button-disabled-label\`, \`--kit-comp-button-shape\`, \`--kit-comp-button-padding-inline\`, \`--kit-comp-button-padding-inline-text\`, \`--kit-comp-button-gap\`, \`--kit-comp-button-icon-size\`, \`--kit-comp-button-label-font\`, \`--kit-comp-button-label-size\`, \`--kit-comp-button-label-line-height\`, \`--kit-comp-button-label-weight\`, \`--kit-comp-button-label-tracking\`, \`--kit-comp-button-large-height\`, \`--kit-comp-button-large-padding-inline\`, \`--kit-comp-button-large-padding-inline-text\`, \`--kit-comp-button-large-gap\`, \`--kit-comp-button-large-icon-size\`, \`--kit-comp-button-large-label-font\`, \`--kit-comp-button-large-label-size\`, \`--kit-comp-button-large-label-line-height\`, \`--kit-comp-button-large-label-weight\`, \`--kit-comp-button-large-label-tracking\`, \`--kit-comp-spinner-*\`. Shared: \`--kit-sys-target-min\`, \`--kit-sys-density-scale\`, \`--kit-sys-focus-*\`, \`--kit-sys-state-*\` (\`--kit-sys-state-disabled-outline-style\` draws the disabled edge).
+**Custom properties:** \`--kit-comp-button-filled-container\`, \`--kit-comp-button-filled-label\`, \`--kit-comp-button-tonal-container\`, \`--kit-comp-button-tonal-label\`, \`--kit-comp-button-secondary-container\`, \`--kit-comp-button-secondary-label\`, \`--kit-comp-button-danger-container\`, \`--kit-comp-button-danger-label\`, \`--kit-comp-button-outlined-outline\`, \`--kit-comp-button-outlined-outline-width\`, \`--kit-comp-button-outlined-label\`, \`--kit-comp-button-text-label\`, \`--kit-comp-button-disabled-container\`, \`--kit-comp-button-disabled-label\`, \`--kit-comp-button-shape\`, \`--kit-comp-button-padding-inline\`, \`--kit-comp-button-padding-inline-text\`, \`--kit-comp-button-gap\`, \`--kit-comp-button-icon-size\`, \`--kit-comp-button-label-font\`, \`--kit-comp-button-label-size\`, \`--kit-comp-button-label-line-height\`, \`--kit-comp-button-label-weight\`, \`--kit-comp-button-label-tracking\`, \`--kit-comp-button-large-height\`, \`--kit-comp-button-large-padding-inline\`, \`--kit-comp-button-large-padding-inline-text\`, \`--kit-comp-button-large-gap\`, \`--kit-comp-button-large-icon-size\`, \`--kit-comp-button-large-label-font\`, \`--kit-comp-button-large-label-size\`, \`--kit-comp-button-large-label-line-height\`, \`--kit-comp-button-large-label-weight\`, \`--kit-comp-button-large-label-tracking\`, \`--kit-comp-spinner-*\`. Shared: \`--kit-sys-target-min\`, \`--kit-sys-density-scale\`, \`--kit-sys-focus-*\`, \`--kit-sys-state-*\` (\`--kit-sys-state-disabled-outline-style\` draws the disabled edge).
 `;
 
 const meta = {
@@ -39,6 +39,8 @@ export const Filled: Story = {
 };
 
 export const Tonal: Story = { args: { variant: 'tonal' } };
+
+export const Secondary: Story = { args: { variant: 'secondary' } };
 
 export const Danger: Story = { args: { variant: 'danger', children: 'Delete' } };
 

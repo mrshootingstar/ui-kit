@@ -69,6 +69,8 @@
 --kit-comp-button-outlined-outline-width @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-border-thin)
 --kit-comp-button-padding-inline @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-space-300)
 --kit-comp-button-padding-inline-text @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-space-150)
+--kit-comp-button-secondary-container @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-secondary)
+--kit-comp-button-secondary-label @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-on-secondary)
 --kit-comp-button-shape @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-shape-corner)
 --kit-comp-button-text-label @ .kit-callout__action	var(--_kit-callout-label)
 --kit-comp-button-text-label @ .kit-card[data-variant="inverse"]:not([data-selected], [data-disabled]) .kit-card__content	var(--kit-comp-card-inverse-action)

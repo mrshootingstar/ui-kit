@@ -150,8 +150,6 @@ per file; a line is a key, or a key and a value:
   whether it is component input props (the first parameter type of a component that an entry
   exports, or of one of its parts such as `ChoiceTileGroup.Tile`, found by structure, never by
   name). It is metadata for the bump classifier, not contract lines of its own;
-- `open-unions.txt`: the string-literal unions whose members may grow in a minor, each tagged
-  `@openUnion` in its source. Empty for now;
 - `history/v<version>/`: the snapshot of each release. `pnpm release` adds it on the branch when
   it tags; v0.3.0 was extracted from a read-only worktree of its tag. Every snapshot folder has
   a `manifest.json` with each file's sha256 and line count.
@@ -167,7 +165,7 @@ is updated. Only add to it.
   missing or any file it lists is missing, empty, truncated or edited (it fails closed; git tags
   are not consulted);
 - the version in `package.json` is too small a step from the newest snapshot in history for what
-  changed since: a removed key, any change to `open-unions.txt`, or a changed line in any file but
+  changed since: a removed key, or a changed line in any file but
   `token-values.txt` needs a major, except the changed `api.txt` lines classified as minor below;
   a new key at least a minor; a changed token value at least a patch;
 - a token value changed and the CHANGELOG entry for the version does not name the token;
@@ -175,30 +173,33 @@ is updated. Only add to it.
   "Dependency" line; `pnpm check` type-checks `contract/usage.tsx` first, and any type change
   the new version brings still counts on its own.
 
-Any change to an existing declaration counts as breaking, even a widened type, unless the gate
-proves one of two additions from the structure in `api-shapes.txt` of both releases:
-1. **Optional props added.** A component input props type (an interface, a type literal, or an
+Additions are a minor at most (the owner's ruling of 2026-12-02). A changed existing declaration
+is a minor when the gate proves from the structure in `api-shapes.txt` of both releases that it
+only grew:
+1. **Optional members added.** A plain object type (an interface, a type literal, or an
    intersection of type literals and named types; never a mapped or conditional type) keeps every
    member exactly (name, optionality, readonly, resolved type), its signatures and its type
    parameters, and adds only optional properties. A component or entry export whose text changed
-   only because such props grew (the destructured parameter, say) follows that verdict.
-2. **Open union growth.** A string-literal union that the previous release's `open-unions.txt`
-   lists keeps every member and only adds members. Opening a union (adding it to
-   `open-unions.txt`) is itself a major, so a union is never opened and grown in one release.
+   only because its props grew that way follows that verdict.
+2. **Union members added.** A string-literal union (a variant, size or tone list, say) keeps every
+   member and adds members.
 
-Everything else is a major: removing even an optional prop, a readonly flip, a changed callback
-or return type, a member added to a union that isn't open, a changed mapped or conditional type,
-an optional prop added to an object type no component takes, and any changed line without valid
-structure on both sides (missing or malformed metadata). Every changed line (declarations and
-each entry point's resolved export) gets its own verdict; apart from the props link above, one
-passing line never excuses another. `pnpm contract` prints each verdict with its reason when the version step is too small.
-`contract/usage.tsx` stays the backstop. The promise is bounded accordingly: code that enumerates
-props or open-union members exhaustively (`Record<keyof Props, …>`, `satisfies` objects listing
-every prop, exhaustive switches over an open union) is outside it (README).
+Everything else is a major, because it can break a consumer: removing anything, even an optional
+prop or a union member, a readonly flip, a required member added, a changed callback or return
+type, a changed mapped or conditional type, and any changed line without valid structure on both
+sides (missing or malformed metadata). Every changed line (declarations and each entry point's
+resolved export) gets its own verdict; apart from the props link above, one passing line never
+excuses another. `pnpm contract` prints each verdict with its reason when the version step is too
+small. `contract/usage.tsx` stays the backstop. The promise is bounded accordingly: code that
+enumerates props or union members exhaustively (`Record<keyof Props, …>`, `satisfies` objects
+listing every prop, exhaustive switches over a kit union) is outside it (README). A value whose
+text spells out a union (the icon `paths` and `iconNames`) still changes as a value, so a new icon
+stays a major until that is reshaped.
 
 Snapshots from before 9.1.1 have no `api-shapes.txt`: against one of them every changed `api.txt`
-line counts as a major, as before. A snapshot without `open-unions.txt` had nothing open. Released
-snapshots are never edited. Visual diffs join the gate in 0.4.
+line counts as a major, as before. Snapshots 9.1.1–9.2.0 also hold an `open-unions.txt` from the
+retired open-union rule; the gate ignores it. Released snapshots are never edited. Visual diffs
+join the gate in 0.4.
 
 ## Roadmap (in order; each step ships and is used before the next)
 

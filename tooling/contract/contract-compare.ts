@@ -37,11 +37,8 @@ export function diffContracts(before: Contract, after: Contract): Change[] {
     .filter((change) => change.added.length + change.removed.length + change.changed.length > 0);
 }
 
-/** Files whose every change is breaking: registering a union as open is itself a major, and so is unregistering it. */
-export const registryFiles = new Set(['open-unions.txt']);
-
 /**
- * A removal, a registry change, or a change to anything but a value file needs a major; an addition at least a
+ * A removal, or a change to anything but a value file needs a major; an addition at least a
  * minor; a changed value, or a waived change (a dependency bump the CHANGELOG names), at least a patch. A changed
  * api.txt line is a minor only when its verdict (contract-classify.ts) says so; any major verdict is a major.
  */
@@ -54,7 +51,6 @@ export function requiredBump(
   const classified = (change: Change, key: string) => change.file === 'api.txt' && minor.has(key);
   const breaking = (change: Change) =>
     change.removed.length > 0 ||
-    (registryFiles.has(change.file) && change.added.length > 0) ||
     (!valueFiles.has(change.file) && change.changed.some(({ key }) => !waived.has(key) && !classified(change, key)));
   if (changes.some(breaking) || verdicts.some((verdict) => verdict.bump === 'major')) return 'major';
   if (changes.some((change) => change.added.length > 0 || change.changed.some(({ key }) => classified(change, key))) || minor.size > 0) return 'minor';

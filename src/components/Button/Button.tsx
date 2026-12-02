@@ -7,7 +7,8 @@ import {
 } from 'react-aria-components';
 import { cx, Spinner, useHiddenDescription } from '../../internal';
 
-export type ButtonVariant = 'filled' | 'tonal' | 'danger' | 'outlined' | 'text';
+/** `secondary` is a filled button in the secondary colour, for a second brand colour stronger than `tonal`. */
+export type ButtonVariant = 'filled' | 'tonal' | 'secondary' | 'danger' | 'outlined' | 'text';
 
 /** `large` is the Material 3 Expressive medium size (56px tall) for one heavy action per screen, with the house corner. */
 export type ButtonSize = 'default' | 'large';

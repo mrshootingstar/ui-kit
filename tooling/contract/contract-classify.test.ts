@@ -1,13 +1,13 @@
 // @vitest-environment node
 /**
- * Planted cases of the bump gate (the board decision of 2026-12-02): each builds a small kit before and after one
+ * Planted cases of the bump gate (additions are a minor at most, the owner's ruling of 2026-12-02): each builds a small kit before and after one
  * change, extracts both contracts with the real extractor, and asserts the release the gate demands.
  */
 import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
-import { classifyApi, openUnionsFile, parseShapes, releaseBump, shapesFile } from './contract-classify.ts';
+import { classifyApi, parseShapes, releaseBump, retiredOpenUnionsFile, shapesFile } from './contract-classify.ts';
 import { bumpAllows, type Contract } from './contract-compare.ts';
 import { readContract } from './contract-extract.ts';
 
@@ -48,7 +48,7 @@ afterAll(() => roots.forEach((root) => rmSync(root, { recursive: true, force: tr
 
 
 const base = {
-  tone: "/** @openUnion */\nexport type Tone = 'calm' | 'loud';",
+  tone: "export type Tone = 'calm' | 'loud';",
   size: "export type Size = 'small' | 'large';",
   inner: 'type Inner = { a: string };',
   widgetProps: `export type WidgetProps = {
@@ -87,8 +87,8 @@ describe('the gate demands a major for', () => {
     ['an existing prop widened from string to string | number', { widgetProps: base.widgetProps.replace('note?: string', 'note?: string | number') }],
     ['a callback parameter widened', { widgetProps: base.widgetProps.replace('(id: string)', '(id: string | number)') }],
     ['a required prop added', { widgetProps: base.widgetProps.replace('label: string;', 'label: string;\n  extra: string;') }],
-    ['a member removed from an open union', { tone: "/** @openUnion */\nexport type Tone = 'calm';" }],
-    ['a member added to a union that is not open', { size: "export type Size = 'small' | 'medium' | 'large';" }],
+    ['a member removed from a union', { tone: "export type Tone = 'calm';" }],
+    ['a member renamed in a union', { size: "export type Size = 'small' | 'big';" }],
     ['a changed mapped type, even one that only adds optional members to props', { flags: "export type Flags = { [K in 'a' | 'b' | 'c']?: boolean };" }],
     ['a changed conditional type', { conditional: "export type Kind<T> = T extends string ? 'text' : 'binary';" }],
     ['a readonly flip', { widgetProps: base.widgetProps.replace('readonly code?', 'code?') }],
@@ -98,18 +98,12 @@ describe('the gate demands a major for', () => {
       widgetProps: base.widgetProps.replace('label: string;', 'label: string;\n  hint?: string;'),
       widget: 'export function Widget(props: WidgetProps): JSX.Element | null { return props.label ? <span /> : null; }',
     }],
-    ['an optional prop added to an object type no component takes', { options: 'export type Options = { name: string; age?: number };' }],
+    ['a required member added to an object type no component takes', { options: 'export type Options = { name: string; age: number };' }],
   ];
   it.each(cases)('%s', (_, change) => {
     const { required, verdicts } = gate(change);
     expect(required).toBe('major');
     expect(verdicts.some(({ bump }) => bump === 'major')).toBe(true);
-  });
-
-  it('a union registered open in the release it grows, and registering alone', () => {
-    const closed = kit(source({ ...base, tone: "export type Tone = 'calm' | 'loud';" }));
-    expect(gate({ tone: "/** @openUnion */\nexport type Tone = 'calm' | 'loud' | 'soft';" }, closed).required).toBe('major');
-    expect(gate({}, closed).required).toBe('major');
   });
 });
 
@@ -125,12 +119,21 @@ describe('the gate allows a minor, and refuses a patch, for', () => {
     ]);
   });
 
-  it('a member added to a union the previous release recorded as open', () => {
-    expect(before[openUnionsFile]).toEqual(['widgets.d.ts#Tone']);
-    const { required, verdicts } = gate({ tone: "/** @openUnion */\nexport type Tone = 'calm' | 'loud' | 'soft';" });
+  it.each([
+    ['a member added to a union a prop takes', { tone: "export type Tone = 'calm' | 'loud' | 'soft';" }],
+    ['a member added to another union', { size: "export type Size = 'small' | 'medium' | 'large';" }],
+    ['an optional member added to an object type no component takes', { options: 'export type Options = { name: string; age?: number };' }],
+  ] as [string, Partial<Parts>][])('%s', (_, change) => {
+    const { required, verdicts } = gate(change);
     expect(required).toBe('minor');
     expect(bumpAllows('patch', required)).toBe(false);
+    expect(verdicts.length).toBeGreaterThan(0);
     expect(verdicts.every(({ bump }) => bump === 'minor')).toBe(true);
+  });
+
+  it('a 9.1.1–9.2.0 snapshot that still lists open unions', () => {
+    const old = { ...before, [retiredOpenUnionsFile]: [] };
+    expect(releaseBump(old, before, old[shapesFile]).required).toBe('none');
   });
 });
 
@@ -155,21 +158,18 @@ describe('classification metadata', () => {
   it('counts every changed line as major against a snapshot from before the metadata', () => {
     const old = { ...before };
     delete old[shapesFile];
-    delete old[openUnionsFile];
     expect(releaseBump(old, grown, old[shapesFile]).required).toBe('major');
     // Unchanged lines stay unchanged: only the metadata itself is new.
-    const closed = kit(source({ ...base, tone: "export type Tone = 'calm' | 'loud';" }));
-    const closedOld = { ...closed };
-    delete closedOld[shapesFile];
-    delete closedOld[openUnionsFile];
-    expect(releaseBump(closedOld, closed, closedOld[shapesFile]).required).toBe('none');
+    const unchanged = { ...before };
+    delete unchanged[shapesFile];
+    expect(releaseBump(unchanged, before, unchanged[shapesFile]).required).toBe('none');
   });
 
   it('classifies a text-only change of a component only when its props grew', () => {
     const api = ['widgets.d.ts#Item\tdeclare function Item(props: ItemProps): JSX.Element;'];
     const renamed = ['widgets.d.ts#Item\tdeclare function Item(input: ItemProps): JSX.Element;'];
     const shapes = ['widgets.d.ts#Item\t{"declaration":"widgets.d.ts#Item","value":{"parameters":"","text":"(_: ItemProps) => JSX.Element","components":["widgets.d.ts#ItemProps"]}}'];
-    expect(classifyApi({ api, shapes, openUnions: [] }, { api: renamed, shapes, openUnions: [] })).toEqual([
+    expect(classifyApi({ api, shapes }, { api: renamed, shapes })).toEqual([
       { key: 'widgets.d.ts#Item', bump: 'major', reason: 'text changed with no classified cause' },
     ]);
   });

@@ -11,7 +11,7 @@ describe('Button', () => {
     expect(button).toHaveAttribute('data-variant', 'filled');
   });
 
-  it.each(['filled', 'tonal', 'danger', 'outlined', 'text'] as const)('exposes the %s variant as a data hook', (variant) => {
+  it.each(['filled', 'tonal', 'secondary', 'danger', 'outlined', 'text'] as const)('exposes the %s variant as a data hook', (variant) => {
     render(<Button variant={variant}>Save</Button>);
     expect(screen.getByRole('button')).toHaveAttribute('data-variant', variant);
   });

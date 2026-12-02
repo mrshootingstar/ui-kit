@@ -896,6 +896,16 @@
             "$value": "transparent"
           }
         },
+        "secondary": {
+          "container": {
+            "$type": "color",
+            "$value": "{sys.color.secondary}"
+          },
+          "label": {
+            "$type": "color",
+            "$value": "{sys.color.on-secondary}"
+          }
+        },
         "danger": {
           "container": {
             "$type": "color",

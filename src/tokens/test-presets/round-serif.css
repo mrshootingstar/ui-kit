@@ -306,6 +306,8 @@
     --kit-comp-button-filled-label: var(--kit-sys-color-on-primary);
     --kit-comp-button-tonal-container: var(--kit-sys-color-secondary-container);
     --kit-comp-button-tonal-label: var(--kit-sys-color-on-secondary-container);
+    --kit-comp-button-secondary-container: var(--kit-sys-color-secondary);
+    --kit-comp-button-secondary-label: var(--kit-sys-color-on-secondary);
     --kit-comp-button-danger-container: var(--kit-sys-color-error);
     --kit-comp-button-danger-label: var(--kit-sys-color-on-error);
     --kit-comp-button-outlined-outline: var(--kit-sys-color-outline);

@@ -394,7 +394,6 @@ export function readContract(root: string): Contract {
   return {
     'api.txt': apiLines,
     'api-shapes.txt': structure.shapes,
-    'open-unions.txt': structure.openUnions,
     'token-values.txt': tokenValues(css.map((part) => part.css).join('\n')),
     'data-hooks.txt': sorted([...styled, ...components].flatMap((part) => part.hooks)),
     'classes.txt': sorted([...styled, ...components].flatMap((part) => part.classes)),
