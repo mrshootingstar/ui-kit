@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { labelFitFloor, labelFitScale } from './labelFit';
+import { labelFit, labelFitFloor, labelFitScale } from './labelFit';
 
 describe('labelFitScale', () => {
   it('is 1 when every word fits', () => {
@@ -35,5 +35,28 @@ describe('labelFitFloor', () => {
   it('is 1 when the root size is unknown', () => {
     expect(labelFitFloor(Number.NaN)).toBe(1);
     expect(labelFitFloor(0)).toBe(1);
+  });
+});
+
+describe('labelFit', () => {
+  it('shows the labels while the widest word fits at the floor', () => {
+    expect(labelFit(80, [40, 120], 0.5)).toEqual({ scale: 0.666, hidden: false });
+    expect(labelFit(60, [120], 0.5)).toEqual({ scale: 0.5, hidden: false });
+  });
+
+  it('hides every label when the widest word does not fit even at the floor', () => {
+    expect(labelFit(40, [30, 104], 0.5)).toEqual({ scale: 0.5, hidden: true });
+    // At 100% text (a phone zoomed to 200%) the floor is 1: no shrinking, so a word wider than its share hides the row.
+    expect(labelFit(40, [30, 52], 1)).toEqual({ scale: 1, hidden: true });
+  });
+
+  it('never shrinks to fit when the floor is above 1, and hides only on a word wider than the room', () => {
+    expect(labelFit(40, [40], 1.25)).toEqual({ scale: 1, hidden: false });
+    expect(labelFit(40, [41], 1.25)).toEqual({ scale: 1, hidden: true });
+  });
+
+  it('shows the labels before there is anything to measure', () => {
+    expect(labelFit(0, [120], 0.5)).toEqual({ scale: 1, hidden: false });
+    expect(labelFit(40, [], 0.5)).toEqual({ scale: 1, hidden: false });
   });
 });

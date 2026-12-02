@@ -9,13 +9,13 @@ import { NavigationBar, NavigationRail, type Destination } from './Navigation';
 const docs = `
 Top destinations of an app: \`NavigationBar\` along the bottom of a compact screen, \`NavigationRail\` down the side of a wide one. A \`nav\` landmark with a list of React Aria \`Link\`s; the current destination is \`aria-current="page"\` and shows a filled indicator and a bolder label as well as its colour. Router agnostic: real links by default, \`onNavigate(id)\` for client routing (modified clicks keep the browser's behaviour), or an app-wide React Aria \`RouterProvider\`.
 
-**Long labels on the bar:** labels break only between words. When a single word is wider than its share (large text on a phone), the bar shrinks all its labels by one factor until the widest word fits, but never below their size at 100% text; a word that still does not fit is hyphenated where the browser can, else broken. The rail grows with the text size and never shrinks its labels.
+**Long labels on the bar:** labels break only between words. When a single word is wider than its share (large text on a phone), the bar shrinks all its labels by one factor until the widest word fits, but never below their size at 100% text; when even that size cannot fit the widest word (five destinations on a phone zoomed to 200%), the bar hides all its labels together and shows icons only, never a mix; each label stays its link's accessible name, the current destination keeps its filled indicator, and targets never fall below 24px. The rail grows with the text size and never shrinks or hides its labels.
 
 **Props:** \`label\` (required, the landmark's name), \`items\` (\`{ id, label, icon, href, badge?, description? }[]\`; \`description\` is read after the name as the link's accessible description and never shown, through a hidden element referenced by \`aria-describedby\`, and leaves the name alone; \`badge\` is \`{ count?, label }\`: a count, capped at 999+, or a dot without one, on the icon, with \`label\` read after the destination's name, such as "Messages, 4 unread"), \`current\` (an id), \`onNavigate\`, \`footer\` (one more destination of the same shape, drawn after the list with the same look: pinned to the foot of the rail below a rule, or as the bar's trailing share after a rule; current when \`current\` is its id and routed like the items, inside the landmark but outside the list, so the list counts only the main destinations; last in focus order; its \`id\` and \`href\` must differ from every item's; on the bar it takes one of the three to five shares), \`className\`; \`NavigationRail\` also takes \`header\`, content above the destinations (a wordmark or a menu button) on the rail's container and padding, first in focus order and never a destination.
 
 **Classes:** \`kit-navigation\`, \`kit-navigation__header\`, \`kit-navigation__list\`, \`kit-navigation__entry\`, \`kit-navigation__item\`, \`kit-navigation__indicator\`, \`kit-navigation__badge\` (\`[data-dot]\` without a count), \`kit-navigation__label\`, \`kit-navigation__footer\` (holds the footer's \`kit-navigation__item\`; its rule is \`::before\`). A kit \`Avatar\` as an icon is drawn at the icon size.
 
-**State hooks:** root \`[data-layout]\` (\`bar\` | \`rail\`); item \`[data-current]\`, \`[data-hovered]\`, \`[data-pressed]\`, \`[data-focus-visible]\`.
+**State hooks:** root \`[data-layout]\` (\`bar\` | \`rail\`), \`[data-labels="hidden"]\` (the bar shows icons only); item \`[data-current]\`, \`[data-hovered]\`, \`[data-pressed]\`, \`[data-focus-visible]\`.
 
 **Custom properties:** \`--kit-comp-navigation-container\`, \`--kit-comp-navigation-label\`, \`--kit-comp-navigation-icon\`, \`--kit-comp-navigation-current-indicator\`, \`--kit-comp-navigation-current-icon\`, \`--kit-comp-navigation-current-label\`, \`--kit-comp-navigation-current-weight\`, \`--kit-comp-navigation-shape\`, \`--kit-comp-navigation-indicator-width\`, \`--kit-comp-navigation-indicator-height\`, \`--kit-comp-navigation-icon-size\`, \`--kit-comp-navigation-gap\`, \`--kit-comp-navigation-item-padding-block\`, \`--kit-comp-navigation-bar-padding-block\`, \`--kit-comp-navigation-rail-width\`, \`--kit-comp-navigation-rail-gap\`, \`--kit-comp-navigation-rail-padding-block\`, \`--kit-comp-navigation-footer-divider\`, \`--kit-comp-navigation-footer-divider-width\`, \`--kit-comp-navigation-footer-divider-inset\`, \`--kit-comp-navigation-label-*\`, \`--kit-comp-navigation-badge-container\`, \`--kit-comp-navigation-badge-label\`, \`--kit-comp-navigation-badge-dot-size\`, \`--kit-comp-navigation-badge-height\`, \`--kit-comp-navigation-badge-padding-inline\`, \`--kit-comp-navigation-badge-*\` (type).
 `;
@@ -60,7 +60,7 @@ const fiveLong: Destination[] = [
   { id: 'locations', label: 'Locations', icon: <Icon name="home" />, href: '#locations' },
 ];
 
-/** Five long labels; the visual suite opens it at phone width with 200% text, where labels wrap inside their share. */
+/** Five long labels; the visual suite opens it at phone width with 200% text, where they shrink to fit their shares or, when even that fails, the bar shows icons only. */
 export const BarFiveLong: Story = { args: { items: fiveLong, current: 'schedule' }, render: (args) => <NavigationBar {...args} /> };
 
 const fiveWords: Destination[] = [
@@ -111,6 +111,34 @@ export const BarAt200PercentText: Story = {
     await expect(labels).toHaveLength(5);
     await waitFor(() => {
       for (const label of labels) for (const { word, lines } of linesOfWords(label)) expect(lines, word).toBeLessThanOrEqual(1);
+    });
+  },
+};
+
+const fiveEightLetter: Destination[] = [
+  { id: 'overview', label: 'Overview', icon: <Icon name="home" />, href: '#overview' },
+  { id: 'bookings', label: 'Bookings', icon: <Icon name="menuBook" />, href: '#bookings' },
+  { id: 'messages', label: 'Messages', icon: <Icon name="search" />, href: '#messages' },
+  { id: 'calendar', label: 'Calendar', icon: <Icon name="settings" />, href: '#calendar' },
+  { id: 'settings', label: 'Settings', icon: <Icon name="person" />, href: '#settings' },
+];
+
+/**
+ * Five eight-letter labels in 201px, a phone zoomed to 200%: no word fits a share even at the 100%
+ * text size, so the bar shows icons only, every label still the link's name, and keeps 24px targets.
+ */
+export const BarNarrowPhone: Story = {
+  args: { items: fiveEightLetter, current: 'bookings' },
+  parameters: { layout: 'fullscreen' },
+  decorators: [(Story) => <div style={{ inlineSize: '201px', maxInlineSize: '100%' }}><Story /></div>],
+  render: (args) => <NavigationBar {...args} />,
+  play: async ({ canvasElement }) => {
+    const nav = within(canvasElement).getByRole('navigation', { name: 'Main' });
+    for (const { label } of fiveEightLetter) await expect(within(nav).getByRole('link', { name: label })).toBeInTheDocument();
+    await expect(within(nav).getByRole('link', { name: 'Bookings' })).toHaveAttribute('aria-current', 'page');
+    await waitFor(() => {
+      if (nav.dataset.labels === 'hidden') return;
+      for (const label of nav.querySelectorAll('.kit-navigation__label')) for (const { word, lines } of linesOfWords(label)) expect(lines, word).toBeLessThanOrEqual(1);
     });
   },
 };

@@ -108,7 +108,7 @@ function Navigation({ label, items, current, onNavigate, footer, className, ref,
   const fit = useLabelFit(browserWordMeasure, container, layout === 'bar' ? '.kit-navigation__label' : undefined, all.map((destination) => destination.label).join('\n'));
   const style = {
     ...(footer === undefined ? undefined : { '--_kit-navigation-count': items.length }),
-    ...(fit < 1 ? { '--_kit-navigation-label-fit': fit } : undefined),
+    ...(fit.scale < 1 ? { '--_kit-navigation-label-fit': fit.scale } : undefined),
   } as CSSProperties;
   const setRef = useCallback(
     (node: HTMLElement | null) => {
@@ -118,7 +118,7 @@ function Navigation({ label, items, current, onNavigate, footer, className, ref,
     [ref],
   );
   return (
-    <nav ref={setRef} aria-label={label} className={cx('kit-navigation', className)} data-layout={layout} style={style}>
+    <nav ref={setRef} aria-label={label} className={cx('kit-navigation', className)} data-layout={layout} data-labels={fit.hidden ? 'hidden' : undefined} style={style}>
       {header !== undefined && <div className="kit-navigation__header">{header}</div>}
       {onNavigate ? (
         <RouterProvider

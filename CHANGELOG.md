@@ -2,6 +2,16 @@
 
 All notable changes to this kit. Versions follow semantic versioning.
 
+## 9.1.0 (2026-12-02)
+
+A fix, with one new state hook, so the next release is at least a minor.
+
+- NavigationBar fits a phone zoomed to 200% (a 201px window) (#100, consumer-e).
+  - When even the 100% text size can't fit a share's widest word, the bar hides all its labels together and shows icons only, never a mix. Each label stays its link's accessible name, and the current destination keeps its filled indicator. No label breaks inside a word any more. New hook: `[data-labels="hidden"]` on the bar.
+  - A share narrower than 48px lets its target shrink to the 24px floor, so the bar no longer outgrows the window and clips its last item. Icons shrink with the indicator.
+  - Bar items get a small inline padding (4px, at most 5% of a share), so labels that fill their shares no longer touch. At 200% text this shrinks labels a little more.
+  - At 100% text on a normal phone nothing changes.
+
 ## 9.0.0 (2026-12-02)
 
 Upgrade note: `ComboBoxProps` gains an optional prop and `IconName` gains `search` and `globe`. The gate counts both as a major. Code only breaks if it switches exhaustively over `IconName`. Otherwise no change is needed.

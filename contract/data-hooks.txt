@@ -301,6 +301,8 @@ NativeSelect emits data-native="true"
 NativeSelect emits data-required
 NativeSelect emits data-required="true"
 Navigation emits data-dot=""
+Navigation emits data-labels
+Navigation emits data-labels="hidden"
 Navigation emits data-layout
 Navigation emits data-layout="bar"
 Navigation emits data-layout="rail"
@@ -308,6 +310,8 @@ Navigation styles data-current
 Navigation styles data-dot
 Navigation styles data-focus-visible
 Navigation styles data-hovered
+Navigation styles data-labels
+Navigation styles data-labels="hidden"
 Navigation styles data-layout
 Navigation styles data-layout="bar"
 Navigation styles data-layout="rail"

@@ -48,6 +48,28 @@ describe('NavigationBar label fit', () => {
     expect(fit()).toBe('0.5');
   });
 
+  it('hides every label together when a word does not fit even at the 100% text size, and shows them again when it does', () => {
+    render(<NavigationBar label="Main" items={items} current="calendar" />);
+    const nav = screen.getByRole('navigation');
+    measure({ availableWidth: 40, wordWidths: [52, 44], rootFontSize: 16 });
+    expect(nav).toHaveAttribute('data-labels', 'hidden');
+    expect(fit()).toBe('');
+    expect(screen.getByRole('link', { name: 'Calendar' })).toHaveAttribute('aria-current', 'page');
+    expect(screen.getByRole('link', { name: 'Profile' })).toBeInTheDocument();
+    measure({ availableWidth: 60, wordWidths: [52, 44], rootFontSize: 16 });
+    expect(nav).not.toHaveAttribute('data-labels');
+  });
+
+  it('keeps the shrunk scale while the labels are hidden, so the next measure reads the same widths', () => {
+    render(<NavigationBar label="Main" items={items} current="calendar" />);
+    measure({ availableWidth: 40, wordWidths: [208], rootFontSize: 32 });
+    expect(fit()).toBe('0.5');
+    expect(screen.getByRole('navigation')).toHaveAttribute('data-labels', 'hidden');
+    measure({ availableWidth: 40, wordWidths: [104], rootFontSize: 32 });
+    expect(fit()).toBe('0.5');
+    expect(screen.getByRole('navigation')).toHaveAttribute('data-labels', 'hidden');
+  });
+
   it('keeps the footer share alongside the fit', () => {
     render(<NavigationBar label="Main" items={items.slice(0, 1)} footer={items[1]} current="calendar" />);
     measure({ availableWidth: 80, wordWidths: [128], rootFontSize: 32 });
@@ -62,5 +84,6 @@ describe('NavigationRail label fit', () => {
     words.watched = [];
     render(<NavigationRail label="Main" items={items} current="calendar" />);
     expect(words.watched).toEqual([]);
+    expect(screen.getByRole('navigation')).not.toHaveAttribute('data-labels');
   });
 });

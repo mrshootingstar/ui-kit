@@ -115,6 +115,64 @@ for (const story of ['bar-five-long', 'bar-footer-long']) {
   });
 }
 
+for (const text of ['100%', '200%']) {
+  test(`navigation bar in a 201px phone (200% zoom) at ${text} text: icons only, nothing clipped or overlapping, every destination named`, async ({ page }) => {
+    await page.setViewportSize({ width: 201, height: 437 });
+    await page.goto('/iframe.html?id=components-navigation--bar-narrow-phone&viewMode=story&globals=mode:light;contrast:medium');
+    await page.addStyleTag({ content: `html { font-size: ${text} !important; }` });
+    const nav = page.getByRole('navigation', { name: 'Main' });
+    for (const name of ['Overview', 'Bookings', 'Messages', 'Calendar', 'Settings']) await expect(nav.getByRole('link', { name })).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    await expect(nav).toHaveAttribute('data-labels', 'hidden');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(201);
+    const boxes = await page.locator('.kit-navigation__item, .kit-navigation__indicator').evaluateAll((nodes) =>
+      nodes.map((node) => ({ item: node.classList.contains('kit-navigation__item'), ...(node.getBoundingClientRect().toJSON() as DOMRect) })),
+    );
+    const items = boxes.filter((box) => box.item);
+    expect(items).toHaveLength(5);
+    for (const [i, box] of items.entries()) {
+      expect(box.width).toBeGreaterThanOrEqual(24);
+      expect(box.height).toBeGreaterThanOrEqual(24);
+      expect(box.left).toBeGreaterThanOrEqual(-0.5);
+      expect(box.right).toBeLessThanOrEqual(201.5);
+      if (i > 0) expect(box.left).toBeGreaterThanOrEqual(items[i - 1]!.right - 0.5);
+    }
+    // Each icon's indicator stays inside its own target, so no icon is clipped or runs into a neighbour.
+    for (const [i, indicator] of boxes.filter((box) => !box.item).entries()) {
+      expect(indicator.left).toBeGreaterThanOrEqual(items[i]!.left - 0.5);
+      expect(indicator.right).toBeLessThanOrEqual(items[i]!.right + 0.5);
+    }
+    // No label is drawn, so none can break inside a word or be clipped mid-word on screen.
+    const drawn = await page.locator('.kit-navigation__label').evaluateAll((nodes) => nodes.map((node) => node.getBoundingClientRect().width));
+    for (const width of drawn) expect(width).toBeLessThanOrEqual(1);
+  });
+}
+
+test('navigation bar in a 360px phone keeps its labels at 100% and 200% text, each word on one line', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 640 });
+  await page.goto('/iframe.html?id=components-navigation--bar-narrow-phone&viewMode=story&globals=mode:light;contrast:medium');
+  await page.addStyleTag({ content: '#storybook-root > div { inline-size: 360px !important; }' });
+  for (const text of ['100%', '200%']) {
+    await page.evaluate((size) => document.documentElement.style.setProperty('font-size', size, 'important'), text);
+    await page.evaluate(() => document.fonts.ready);
+    const nav = page.getByRole('navigation', { name: 'Main' });
+    await expect(nav).not.toHaveAttribute('data-labels');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
+    const lines = () =>
+      page.locator('.kit-navigation__label').evaluateAll((labels) =>
+        labels.map((label) => {
+          const range = document.createRange();
+          range.selectNodeContents(label);
+          return new Set([...range.getClientRects()].filter((rect) => rect.width > 0).map((rect) => Math.round(rect.top))).size;
+        }),
+      );
+    await expect.poll(lines, { message: text }).toEqual([1, 1, 1, 1, 1]);
+    // Neighbouring labels never touch.
+    const spans = await page.locator('.kit-navigation__label').evaluateAll((labels) => labels.map((label) => label.getBoundingClientRect().toJSON() as DOMRect));
+    for (let i = 1; i < spans.length; i++) expect(spans[i]!.left - spans[i - 1]!.right, text).toBeGreaterThanOrEqual(4);
+  }
+});
+
 test('dialog at 200% text on a phone: stays inside the window with every action reachable', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/iframe.html?id=components-dialog--long-content&viewMode=story&globals=mode:light;contrast:medium');

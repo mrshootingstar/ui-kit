@@ -186,14 +186,24 @@
     outline-offset: calc(-1 * var(--kit-sys-focus-width));
   }
 
-  .kit-navigation[data-layout="bar"] .kit-navigation__indicator {
+  /*
+   * A share narrower than the house target (a phone at 200% zoom) still keeps the target floor. The
+   * inline padding keeps a gap between neighbouring labels and icons when they fill their shares; a
+   * share's fraction caps it, so large text does not take the room its labels need.
+   */
+  .kit-navigation[data-layout="bar"] .kit-navigation__item {
+    min-inline-size: max(var(--kit-sys-target-floor), min(100%, var(--kit-sys-target-min)));
+    padding-inline: min(var(--kit-sys-space-050), 5%);
+  }
+
+  .kit-navigation[data-layout="bar"] :is(.kit-navigation__indicator, .kit-navigation__indicator > :is(svg, .kit-icon, .kit-avatar)) {
     max-inline-size: 100%;
   }
 
   /*
    * Labels break only between words. The bar sets --_kit-navigation-label-fit (below 1, never below
-   * the 100% text size) so its widest word fits one line; a word that still does not fit falls back
-   * to a hyphen where the browser hyphenates, else a break inside it.
+   * the 100% text size) so its widest word fits one line. When even that size cannot fit it, the bar
+   * hides every label (below); the break-word fallback only covers the frame before the first measure.
    */
   .kit-navigation[data-layout="bar"] .kit-navigation__label {
     --_kit-navigation-label-size: calc(var(--kit-comp-navigation-label-size) * var(--_kit-navigation-label-fit, 1));
@@ -204,5 +214,15 @@
     letter-spacing: calc(var(--kit-comp-navigation-label-tracking) * var(--_kit-navigation-label-fit, 1));
     overflow-wrap: break-word;
     hyphens: auto;
+  }
+
+  /* Icons only: the widest word does not fit even at the 100% text size. Every label stays its link's name; clipped, never display: none. */
+  .kit-navigation[data-layout="bar"][data-labels="hidden"] .kit-navigation__label {
+    position: absolute;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    inline-size: var(--kit-sys-border-thin);
+    block-size: var(--kit-sys-border-thin);
   }
 }
