@@ -1,0 +1,252 @@
+@layer kit;
+
+/*
+ * The kit's three accessibility fallbacks: the only built-in sizes in core, a documented exception to
+ * the no-literal rule. They take effect only where no token file supplies a value, so a project's
+ * tokens always decide the look.
+ * 1. Target floor: targets stay at least 24px square.
+ * 2. Focus: keyboard focus always draws a visible ring.
+ * 3. Reduced motion: kit animations and transitions stop when the person asks for less motion.
+ */
+/* stylelint-disable unit-disallowed-list, color-no-hex -- the documented fallbacks above */
+@layer kit {
+  @property --kit-sys-target-floor {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 24px;
+  }
+
+  @property --kit-sys-target-min {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 24px;
+  }
+
+  @property --kit-sys-focus-width {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 2px;
+  }
+
+  @property --kit-sys-focus-offset {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 2px;
+  }
+
+  @property --kit-sys-focus-color {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: #000;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :where([class^="kit-"], [class*=" kit-"]),
+    :where([class^="kit-"], [class*=" kit-"])::before,
+    :where([class^="kit-"], [class*=" kit-"])::after {
+      /* Important in a layer: a person's motion setting outranks any styling. */
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+    }
+  }
+}
+/* stylelint-enable unit-disallowed-list, color-no-hex */
+
+@layer kit {
+  .kit-spinner {
+    flex: none;
+    box-sizing: border-box;
+    inline-size: var(--kit-comp-spinner-size);
+    block-size: var(--kit-comp-spinner-size);
+    border: var(--kit-comp-spinner-width) solid currentcolor;
+    border-inline-end-color: transparent;
+    border-radius: var(--kit-comp-spinner-progress-dot-shape);
+    animation: kit-spin var(--kit-comp-spinner-period) linear infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .kit-spinner {
+      animation: none;
+    }
+  }
+
+  @keyframes kit-spin {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+}
+
+@layer kit {
+  .kit-button {
+    --_kit-button-container: transparent;
+    --_kit-button-label: var(--kit-comp-button-text-label);
+    --_kit-button-state: transparent;
+    --_kit-button-outline: transparent;
+    --_kit-button-padding: var(--kit-comp-button-padding-inline);
+
+    display: inline-flex;
+    gap: var(--kit-comp-button-gap);
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-inline-size: max(var(--kit-sys-target-min), var(--kit-sys-target-floor));
+    min-block-size: max(var(--kit-sys-target-min), var(--kit-sys-target-floor));
+    padding-block: 0;
+    padding-inline: calc(var(--_kit-button-padding) + var(--kit-sys-density-scale) * var(--kit-sys-density-step));
+    border: var(--kit-comp-button-outlined-outline-width) solid var(--_kit-button-outline);
+    border-radius: var(--kit-comp-button-shape);
+    outline: none;
+    background-color: var(--_kit-button-container);
+    background-image: linear-gradient(var(--_kit-button-state), var(--_kit-button-state));
+    color: var(--_kit-button-label);
+    font-family: var(--kit-comp-button-label-font);
+    font-size: var(--kit-comp-button-label-size);
+    font-weight: var(--kit-comp-button-label-weight);
+    line-height: var(--kit-comp-button-label-line-height);
+    letter-spacing: var(--kit-comp-button-label-tracking);
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color var(--kit-sys-motion-duration-short) var(--kit-sys-motion-easing-standard);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .kit-button[data-variant="filled"] {
+    --_kit-button-container: var(--kit-comp-button-filled-container);
+    --_kit-button-label: var(--kit-comp-button-filled-label);
+  }
+
+  .kit-button[data-variant="tonal"] {
+    --_kit-button-container: var(--kit-comp-button-tonal-container);
+    --_kit-button-label: var(--kit-comp-button-tonal-label);
+    --_kit-button-outline: var(--kit-comp-button-tonal-edge-color);
+  }
+
+  .kit-button[data-variant="danger"] {
+    --_kit-button-container: var(--kit-comp-button-danger-container);
+    --_kit-button-label: var(--kit-comp-button-danger-label);
+  }
+
+  .kit-button[data-variant="outlined"] {
+    --_kit-button-label: var(--kit-comp-button-outlined-label);
+    --_kit-button-outline: var(--kit-comp-button-outlined-outline);
+  }
+
+  .kit-button[data-variant="text"] {
+    --_kit-button-label: var(--kit-comp-button-text-label);
+    --_kit-button-padding: var(--kit-comp-button-padding-inline-text);
+  }
+
+  .kit-button[data-size="large"] {
+    --_kit-button-padding: var(--kit-comp-button-large-padding-inline);
+
+    gap: var(--kit-comp-button-large-gap);
+    min-block-size: max(var(--kit-comp-button-large-height, var(--kit-sys-target-floor)), var(--kit-sys-target-min), var(--kit-sys-target-floor));
+    font-family: var(--kit-comp-button-large-label-font);
+    font-stretch: var(--kit-comp-button-large-label-width);
+    font-size: var(--kit-comp-button-large-label-size);
+    font-weight: var(--kit-comp-button-large-label-weight);
+    line-height: var(--kit-comp-button-large-label-line-height);
+    letter-spacing: var(--kit-comp-button-large-label-tracking);
+  }
+
+  .kit-button[data-size="large"][data-variant="text"] {
+    --_kit-button-padding: var(--kit-comp-button-large-padding-inline-text);
+  }
+
+  .kit-button[data-hovered] {
+    --_kit-button-state: color-mix(in srgb, var(--_kit-button-label) var(--kit-sys-state-hover), transparent);
+  }
+
+  .kit-button[data-focus-visible] {
+    --_kit-button-state: color-mix(in srgb, var(--_kit-button-label) var(--kit-sys-state-focus), transparent);
+
+    outline: var(--kit-sys-focus-width) solid var(--kit-sys-focus-color);
+    outline-offset: var(--kit-sys-focus-offset);
+  }
+
+  .kit-button[data-pressed] {
+    --_kit-button-state: color-mix(in srgb, var(--_kit-button-label) var(--kit-sys-state-pressed), transparent);
+  }
+
+  .kit-button[data-disabled] {
+    --_kit-button-label: color-mix(in srgb, var(--kit-comp-button-disabled-label) var(--kit-sys-state-disabled-content), transparent);
+    --_kit-button-state: transparent;
+    --_kit-button-outline: var(--_kit-button-label);
+
+    border-style: var(--kit-sys-state-disabled-outline-style);
+    cursor: default;
+  }
+
+  .kit-button[data-disabled]:is([data-variant="filled"], [data-variant="tonal"], [data-variant="danger"]) {
+    --_kit-button-container: color-mix(in srgb, var(--kit-comp-button-disabled-container) var(--kit-sys-state-disabled-container), transparent);
+  }
+
+  .kit-button[data-pending] {
+    cursor: progress;
+  }
+
+  .kit-button__icon {
+    display: inline-flex;
+    flex: none;
+    inline-size: var(--kit-comp-button-icon-size);
+    block-size: var(--kit-comp-button-icon-size);
+  }
+
+  .kit-button__icon > :is(svg, .kit-icon) {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .kit-button[data-size="large"] .kit-button__icon {
+    inline-size: var(--kit-comp-button-large-icon-size);
+    block-size: var(--kit-comp-button-large-icon-size);
+  }
+}
+
+@layer kit {
+  .kit-snackbar {
+    position: fixed;
+    inset-block-end: var(--kit-comp-snackbar-margin);
+    inset-inline-start: var(--kit-comp-snackbar-margin);
+    z-index: var(--kit-comp-snackbar-layer);
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    max-inline-size: min(var(--kit-comp-snackbar-max-width), calc(100% - 2 * var(--kit-comp-snackbar-margin)));
+    pointer-events: none;
+  }
+
+  .kit-snackbar[data-open] {
+    --kit-comp-button-text-label: var(--kit-comp-snackbar-action);
+    --kit-sys-focus-color: var(--kit-comp-snackbar-action);
+
+    gap: var(--kit-comp-snackbar-gap);
+    min-block-size: max(var(--kit-comp-snackbar-min-height, var(--kit-sys-target-floor)), var(--kit-sys-target-min), var(--kit-sys-target-floor));
+    padding-inline: var(--kit-comp-snackbar-padding-inline) var(--kit-comp-snackbar-padding-inline-end);
+    border-radius: var(--kit-comp-snackbar-shape);
+    background-color: var(--kit-comp-snackbar-container);
+    box-shadow: var(--kit-comp-snackbar-elevation);
+    color: var(--kit-comp-snackbar-label);
+    pointer-events: auto;
+  }
+
+  .kit-snackbar__text {
+    flex: 1;
+    padding-block: var(--kit-comp-snackbar-padding-block);
+    font-family: var(--kit-comp-snackbar-label-font);
+    font-size: var(--kit-comp-snackbar-label-size);
+    line-height: var(--kit-comp-snackbar-label-line-height);
+    letter-spacing: var(--kit-comp-snackbar-label-tracking);
+  }
+
+  .kit-snackbar__action,
+  .kit-snackbar__close {
+    flex: none;
+  }
+
+  .kit-snackbar__close {
+    --kit-comp-button-text-label: var(--kit-comp-snackbar-close);
+  }
+}
