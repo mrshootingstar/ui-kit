@@ -12,7 +12,7 @@ note.
 | consumer-b | `v0.5.0` | migrating from another M3 library |
 | consumer-c | `v0.5.0` | Next.js App Router on Workers; scheme on its own scope attribute |
 | consumer-d | `v8.2.0` | Capacitor app; #95 and #96 verified in a real browser (2026-11-30) |
-| consumer-e | `v7.0.0` (`v8.2.0` queued) | new React + Capacitor client |
+| consumer-e | `v9.0.0` | new React + Capacitor client |
 | consumer-g | `v3.0.1` | new React 19 + Vite client; npm |
 | consumer-h | not installed yet (will start at `v8.2.0`) | new React 19 + Vite console on Workers |
 
