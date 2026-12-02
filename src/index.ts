@@ -9,6 +9,7 @@ export * from './components/Card';
 export * from './components/Checkbox';
 export * from './components/Chip';
 export * from './components/ChoiceList';
+export * from './components/ChoiceTileGroup';
 export * from './components/CircularProgress';
 export * from './components/CodeBlock';
 export * from './components/ColorSwatches';

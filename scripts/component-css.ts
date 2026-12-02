@@ -23,6 +23,7 @@ export const componentCss: Record<string, string[]> = {
   Checkbox: [fallbacks, mark, own('Checkbox')],
   Chip: [fallbacks, mark, own('Chip')],
   ChoiceList: [fallbacks, own('ChoiceList')],
+  ChoiceTileGroup: [fallbacks, mark, spinner, own('ChoiceTileGroup')],
   CircularProgress: [fallbacks, own('CircularProgress')],
   CodeBlock: [fallbacks, spinner, own('Button'), own('CodeBlock')],
   ColorSwatches: [fallbacks, mark, own('ColorSwatches')],

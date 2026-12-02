@@ -49,6 +49,15 @@ export const Default: Story = {
   },
 };
 
+/** \`menuTrigger="focus"\`: the list shows as soon as the field gets focus, before anything is typed. */
+export const OpenOnFocus: Story = {
+  args: { menuTrigger: 'focus', allowsCustomValue: true },
+  play: async ({ canvasElement }) => {
+    await userEvent.click(within(canvasElement).getByRole('combobox', { name: /Fruit/ }));
+    await expect(await within(canvasElement.ownerDocument.body).findByRole('listbox')).toBeInTheDocument();
+  },
+};
+
 export const WithValue: Story = { args: { defaultSelectedKey: 'pear' } };
 
 export const WithDescription: Story = { args: { description: 'Start typing to see suggestions.' } };

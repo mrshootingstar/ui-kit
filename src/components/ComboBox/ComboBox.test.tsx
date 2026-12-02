@@ -1,5 +1,6 @@
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { Dialog, Modal, ModalOverlay } from 'react-aria-components';
 import { describe, expect, it, vi } from 'vitest';
 import { ComboBox, type ComboBoxProps } from './ComboBox';
 
@@ -99,6 +100,53 @@ describe('ComboBox', () => {
     );
     expect(screen.getByRole('status')).toBe(status);
     expect(status).toBeEmptyDOMElement();
+  });
+
+  it('keeps the status region readable behind its own list only while the list is open', async () => {
+    const user = userEvent.setup();
+    render(<Fruits />);
+    const status = screen.getByRole('status');
+    expect(status).not.toHaveAttribute('data-live-announcer');
+    await user.type(screen.getByRole('combobox'), 'a');
+    expect(status).toHaveAttribute('data-live-announcer', 'true');
+    await user.keyboard('{Escape}');
+    expect(status).not.toHaveAttribute('data-live-announcer');
+  });
+
+  it('is hidden with the rest of a form when a modal opens over it', () => {
+    render(
+      <>
+        <div data-testid="form" style={{ overflowY: 'auto', maxBlockSize: 200 }}>
+          <Fruits />
+        </div>
+        <ModalOverlay isOpen>
+          <Modal>
+            <Dialog role="alertdialog" aria-label="Confirm">
+              Sure?
+            </Dialog>
+          </Modal>
+        </ModalOverlay>
+      </>,
+    );
+    const form = screen.getByTestId('form');
+    expect(form.closest('[aria-hidden="true"], [inert]')).not.toBeNull();
+    expect(screen.queryByRole('status')).toBeNull();
+  });
+
+  it('opens the list on focus with menuTrigger focus', async () => {
+    const user = userEvent.setup();
+    render(<Fruits menuTrigger="focus" />);
+    await user.tab();
+    expect(screen.getByRole('combobox')).toHaveFocus();
+    expect(await screen.findByRole('listbox')).toBeInTheDocument();
+    expect(screen.getAllByRole('option')).toHaveLength(3);
+  });
+
+  it('waits for typing by default', async () => {
+    const user = userEvent.setup();
+    render(<Fruits />);
+    await user.tab();
+    expect(screen.queryByRole('listbox')).toBeNull();
   });
 
   it('keeps typed text with allowsCustomValue', async () => {

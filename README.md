@@ -9,14 +9,14 @@ cascade layers. See [AGENTS.md](AGENTS.md) for goals, rules and the roadmap.
 | Group | Components |
 | --- | --- |
 | Actions | `Button` (filled, tonal, danger, outlined, text; icons; link form; pending), `IconButton` (standard, tonal; label shown as a tooltip), `ConnectedButtonGroup` (single or multiple), `Chip` (filter, assist, link; `status` for a non-interactive state), `Fab` (extended: icon and label), `Toolbar` (one tab stop, arrow keys between tools) |
-| Fields | `TextField` (prefix, trailing action), `TextArea`, `Select` (listbox, or `native` for the platform picker), `ComboBox` (suggestions, sections, custom values, async), `ColorSwatches`, `Checkbox`, `RadioGroup`, `Switch`, `Slider` |
+| Fields | `TextField` (prefix, trailing action), `TextArea`, `Select` (listbox, or `native` for the platform picker), `ComboBox` (suggestions, sections, custom values, async), `ColorSwatches`, `Checkbox`, `RadioGroup`, `ChoiceTileGroup` (one-tap single choice as a grid of icon tiles, two or three columns by container width), `Switch`, `Slider` |
 | Text and status | `Link` (`isExternal` for a new-tab link), `Badge` (neutral, success, warning, error), `Icon` (sizes your own glyph; `ui-kit/icons` adds a few Material Symbols paths), `LinearProgress` (determinate, indeterminate) |
 | Containers | `Card` (filled, outlined; optional primary action), `List` and `ListItem`, `Disclosure` |
 | Overlays and feedback | `Dialog` (dialog, alert dialog), `Sheet` (bottom sheet on phones, side sheet on wider windows), `SnackbarHost` and `useSnackbar`, `Menu` |
 | Navigation | `NavigationBar`, `NavigationRail`, `TopAppBar`, `LargeTopAppBar` (large title, collapses on scroll), `Tabs` (panels), `TabLinks` (a tab row of page links), `TileGrid` (a grid of small tiles for an overview of many items, in sections) |
 | Layout | `Grid` (12 columns), `PageSection` |
 
-Collection parts hang off their parent: `Select.Item`, `Select.Option` (native mode), `RadioGroup.Item`,
+Collection parts hang off their parent: `Select.Item`, `Select.Option` (native mode), `RadioGroup.Item`, `ChoiceTileGroup.Tile`,
 `ConnectedButtonGroup.Item`, `Menu.Item`, `Menu.Section`, `ComboBox.Item`, `ComboBox.Section`, `Tabs.List`, `Tabs.Tab`, `Tabs.Panel`, `TileGrid.Tile`, `TileGrid.Section`, `Grid.Item`, `Dialog.Trigger`, `Sheet.Trigger`, `Toolbar.Separator`. Each
 component's story lists its props, classes, state hooks and custom properties. The unstyled
 React Aria Components are re-exported from `ui-kit/headless`; that entry deliberately exposes
@@ -117,9 +117,9 @@ import { Button } from 'ui-kit/core'; // the components, no CSS
   import 'ui-kit/presets/m3-expressive/Switch.css';
   ```
 - Icons are always `ReactNode` props; bring any icon set. `ui-kit/icons` holds the path data of
-  a few Material Symbols that sit beside kit components (check, close, cloud_off, error,
-  event_available, event_busy, mail, place, refresh, sms, star, verified; Apache-2.0, see
-  LICENSES.md), with a typed lookup:
+  a few Material Symbols that sit beside kit components (check, circle, close, cloud_off, error,
+  event_available, event_busy, globe, help, lock, mail, place, refresh, search, sms, star, sync,
+  sync_problem, undo, verified, warning; Apache-2.0, see LICENSES.md), with a typed lookup:
 
   ```tsx
   import { Icon } from 'ui-kit';

@@ -38,12 +38,15 @@ const showEverything = () => true;
 /**
  * Always mounted, so screen readers announce loading and no-results as they change; empty otherwise.
  * `data-live-announcer` is React Aria's marker that keeps it readable while the open list hides the rest.
+ * It is set only while the list is open: React Aria never hides a marked element, so a modal opened over
+ * a form holding a closed field could not hide the form as a whole.
  */
 function Status({ isLoading, loadingText, emptyText }: { isLoading?: boolean; loadingText: ReactNode; emptyText: ReactNode }) {
   const state = useContext(ComboBoxStateContext);
-  const isEmpty = Boolean(state?.isOpen) && state?.collection.size === 0;
+  const isOpen = Boolean(state?.isOpen);
+  const isEmpty = isOpen && state?.collection.size === 0;
   return (
-    <span role="status" className="kit-combo-box__status" data-live-announcer="true">
+    <span role="status" className="kit-combo-box__status" data-live-announcer={isOpen ? 'true' : undefined}>
       {isLoading ? loadingText : isEmpty ? emptyText : null}
     </span>
   );
@@ -76,6 +79,12 @@ export type ComboBoxProps = FieldNaming &
      * item as given, for results the caller filters itself, such as a remote search.
      */
     filter?: 'contains' | 'none';
+    /**
+     * What opens the list besides the button and ArrowDown: `input` (React Aria's default) when the
+     * person types, `focus` as soon as the field gets focus, such as for a short list of saved entries,
+     * and `manual` only through the button or the keyboard.
+     */
+    menuTrigger?: 'input' | 'focus' | 'manual';
     /** Results are on their way: a spinner shows in the field and, with no items yet, `loadingText` in the list. */
     isLoading?: boolean;
     /** Shown in the open list while loading with no items yet; translate it with the rest of the UI. */

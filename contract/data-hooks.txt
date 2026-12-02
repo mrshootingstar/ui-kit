@@ -147,6 +147,16 @@ ChoiceList styles data-mark="right"
 ChoiceList styles data-mark="selected"
 ChoiceList styles data-mark="wrong"
 ChoiceList styles data-pressed
+ChoiceTileGroup emits data-busy={isBusy || undefined}
+ChoiceTileGroup emits data-disabled={isDisabled || undefined}
+ChoiceTileGroup emits data-disabled={locked || undefined}
+ChoiceTileGroup emits data-selected={selected || undefined}
+ChoiceTileGroup styles data-busy
+ChoiceTileGroup styles data-disabled
+ChoiceTileGroup styles data-focus-visible
+ChoiceTileGroup styles data-hovered
+ChoiceTileGroup styles data-pressed
+ChoiceTileGroup styles data-selected
 CircularProgress emits data-indeterminate={rest.isIndeterminate || undefined}
 CircularProgress styles data-indeterminate
 CodeBlock styles data-highlighted
@@ -161,6 +171,7 @@ ColorSwatches styles data-focus-visible
 ColorSwatches styles data-hovered
 ColorSwatches styles data-pressed
 ColorSwatches styles data-selected
+ComboBox emits data-live-announcer
 ComboBox emits data-live-announcer="true"
 ComboBox emits data-loading={isLoading || undefined}
 ComboBox styles data-disabled

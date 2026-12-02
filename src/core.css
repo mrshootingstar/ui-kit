@@ -30,6 +30,7 @@
 @import "./components/Disclosure/Disclosure.css";
 @import "./components/ExpandableList/ExpandableList.css";
 @import "./components/ChoiceList/ChoiceList.css";
+@import "./components/ChoiceTileGroup/ChoiceTileGroup.css";
 @import "./components/Dialog/Dialog.css";
 @import "./components/Sheet/Sheet.css";
 @import "./components/Snackbar/Snackbar.css";

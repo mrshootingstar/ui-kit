@@ -14,6 +14,10 @@ ChoiceList.marks	{}
 ChoiceList.rightLabel	'Right answer'
 ChoiceList.selectedLabel	'Your answer'
 ChoiceList.wrongLabel	'Wrong answer'
+ChoiceTileGroup.Tile.isBusy	false
+ChoiceTileGroup.Tile.isDisabled	false
+ChoiceTileGroup.defaultValue	null
+ChoiceTileGroup.isDisabled	false
 CircularProgress.percentage	0
 CodeBlock.copiedLabel	'Copied'
 CodeBlock.copyLabel	'Copy'

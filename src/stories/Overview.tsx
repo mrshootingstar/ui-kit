@@ -26,6 +26,7 @@ import { DataTable, type DataTableColumn } from '../components/DataTable';
 import { Dialog } from '../components/Dialog';
 import { Disclosure } from '../components/Disclosure';
 import { ChoiceList, ChoiceListItem } from '../components/ChoiceList';
+import { ChoiceTileGroup } from '../components/ChoiceTileGroup';
 import { ExpandableList, ExpandableListItem } from '../components/ExpandableList';
 import { Grid } from '../components/Grid';
 import { Icon } from './icons';
@@ -687,6 +688,22 @@ export function Overview({ title = 'UI kit overview' }: { title?: string }) {
               <ChoiceListItem id="second">Another answer</ChoiceListItem>
             </ChoiceList>
           </div>
+        </Group>
+        <Group label="Choice tiles">
+          <ChoiceTileGroup label="Who can see this?" defaultValue="members">
+            <ChoiceTileGroup.Tile id="everyone" icon={<Icon name="search" />} isBusy>
+              People who search for it
+            </ChoiceTileGroup.Tile>
+            <ChoiceTileGroup.Tile id="members" icon={<Icon name="person" />}>
+              Members
+            </ChoiceTileGroup.Tile>
+            <ChoiceTileGroup.Tile id="home" icon={<Icon name="home" />}>
+              Only my household
+            </ChoiceTileGroup.Tile>
+            <ChoiceTileGroup.Tile id="nobody" icon={<Icon name="visibilityOff" />} isDisabled>
+              Nobody
+            </ChoiceTileGroup.Tile>
+          </ChoiceTileGroup>
         </Group>
         <Group label="Press target">
           <div className="kit-showcase__stage">

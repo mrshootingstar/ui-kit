@@ -54,6 +54,13 @@ kit-choice-list-item__mark
 kit-choice-list-item__mark-label
 kit-choice-list-item__marker
 kit-choice-list-item__marker-separator
+kit-choice-tile
+kit-choice-tile-group
+kit-choice-tile-group__tiles
+kit-choice-tile__button
+kit-choice-tile__check
+kit-choice-tile__icon
+kit-choice-tile__label
 kit-circular-progress
 kit-circular-progress__indicator
 kit-circular-progress__svg

@@ -1016,3 +1016,39 @@ export function Consumer810() {
     </>
   );
 }
+
+// ---- Added in 8.3.0: ComboBox menuTrigger ----
+import { ComboBox as ComboBox830, type ComboBoxProps as ComboBoxProps830 } from '../src/index.ts';
+
+export const comboBoxMenuTriggers: NonNullable<ComboBoxProps830['menuTrigger']>[] = ['input', 'focus', 'manual'];
+
+export function Consumer830ComboBox() {
+  return (
+    <ComboBox830 label="Company" menuTrigger="focus" allowsCustomValue filter="none">
+      <ComboBox830.Item id="a">A</ComboBox830.Item>
+    </ComboBox830>
+  );
+}
+
+// ---- Added in 8.3.0: ChoiceTileGroup, search and globe icons ----
+import { ChoiceTileGroup, type ChoiceTileGroupProps, type ChoiceTileProps } from '../src/index.ts';
+import { iconPath as iconPath830, type IconName as IconName830 } from '../src/icons.ts';
+
+export const choiceTileGroupProps: ChoiceTileGroupProps = {
+  label: 'Who can see this?', value: null, defaultValue: 'a', onChange: (id: string) => void id, isDisabled: false, children: null,
+  className: 'consumer', ref: createRef<HTMLDivElement>(),
+};
+export const choiceTileProps: ChoiceTileProps = {
+  id: 'a', children: 'Everyone', icon: <span />, isDisabled: false, isBusy: false, className: 'consumer', ref: createRef<HTMLLIElement>(),
+};
+export const newIcons830: IconName830[] = ['search', 'globe'];
+export const newIconPaths830: string[] = newIcons830.map((name) => iconPath830(name));
+
+export function Consumer830ChoiceTiles() {
+  return (
+    <ChoiceTileGroup {...choiceTileGroupProps}>
+      <ChoiceTileGroup.Tile {...choiceTileProps} />
+      <ChoiceTileGroup.Tile id="b">Members</ChoiceTileGroup.Tile>
+    </ChoiceTileGroup>
+  );
+}

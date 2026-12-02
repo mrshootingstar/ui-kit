@@ -2,6 +2,15 @@
 
 All notable changes to this kit. Versions follow semantic versioning.
 
+## 9.0.0 (2026-12-02)
+
+Upgrade note: `ComboBoxProps` gains an optional prop and `IconName` gains `search` and `globe`. The gate counts both as a major. Code only breaks if it switches exhaustively over `IconName`. Otherwise no change is needed.
+
+- ChoiceTileGroup, `ChoiceTileGroup.Tile`: one-tap single choice as a grid of equal-height tiles, for a question with about four to eight answers. Each tile has a decorative `icon` centred above a centred label that wraps between words. A container query sets two columns, three from 30rem of container width, and one below 18rem, which a phone reaches only at large text sizes. Rows take the tallest tile's height, and tiles grow with the text, which never shrinks. Like ChoiceList it is a named list of buttons with `aria-pressed`, so a press answers at once; radios would answer as the arrow keys move. States: chosen (secondary container, solid outline, bolder label and a check mark), `isBusy` (a spinner in the icon slot, `aria-busy`, React Aria's pending button) and `isDisabled` per tile or for the group (dashed edge, a quieter but readable label, still focusable). Exports `ChoiceTileGroupProps`, `ChoiceTileProps`; classes `kit-choice-tile-group*`, `kit-choice-tile*`; hooks `[data-selected]`, `[data-disabled]`, `[data-busy]`; tokens `comp.choice-tile-group.*`; `ui-kit/css/ChoiceTileGroup.css` (#99, consumer-e).
+- Icons: `search` and `globe` (the Material Symbols `public` glyph), from Material Symbols like the rest (#99, consumer-e).
+- ComboBox: `menuTrigger` (`'input' | 'focus' | 'manual'`, React Aria's, default `input`). `focus` opens the list as soon as the field gets focus, before anything is typed, such as for a short list of saved entries. `manual` opens it only through the button or the keyboard (#98, consumer-d).
+- ComboBox: its status region carries React Aria's `data-live-announcer` marker only while the list is open. A modal opened over a form that holds a closed ComboBox now hides the form as a whole, so the form's scroll container is no longer left exposed (axe `scrollable-region-focusable`) and the status region is no longer read behind the modal (#97, consumer-d).
+
 ## 8.2.0
 
 Three fixes. Nothing changes in the public API. It's a minor only because two internal port types join the type declarations.
