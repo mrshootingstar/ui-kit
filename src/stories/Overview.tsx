@@ -53,7 +53,7 @@ import { Toolbar } from '../components/Toolbar';
 import { StateHooks } from './StateHooks';
 import { iconPath, iconViewBox } from '../icons';
 
-const buttonVariants: ButtonVariant[] = ['filled', 'tonal', 'danger', 'outlined', 'text'];
+const buttonVariants: ButtonVariant[] = ['filled', 'tonal', 'secondary', 'danger', 'outlined', 'text'];
 const iconButtonVariants: IconButtonVariant[] = ['standard', 'tonal', 'filled', 'outlined'];
 
 const destinations: Destination[] = [
