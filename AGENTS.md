@@ -5,10 +5,12 @@ adopt it and still own its look and feel. This file is the brief; read it before
 
 ## Privacy (hard rule)
 
-This repo must never contain private data:
+This repo is public: everything committed or tagged here is published. It must never contain private data:
 - no personal names, emails, account IDs, keys or tokens;
 - no names, URLs, content or screenshots from the projects that consume it;
 - no copied application code that hasn't been made generic.
+
+History before 8.2.0, every issue and the issue templates live in the private repo `ui-kit-archive`. Never push the archive's branches or tags here; the local `archive` remote fetches no tags. Push only `main` and the release tag being shipped.
 
 Examples, stories and fixtures use neutral placeholder content. Commit metadata uses the
 neutral author configured in this repo. If you are unsure whether something is private, leave
@@ -91,7 +93,7 @@ it out and ask.
     `LICENSES.md`;
   - material derived from Apache-2.0 sources keeps its licence and NOTICE;
   - fonts are self-hosted under the OFL, with their licence files.
-  - The repo stays private for now; the owner decides on a public licence later.
+  - The repo is public with no licence (all rights reserved; `package.json` stays `UNLICENSED`), by the owner's decision of 2026-12-01.
 
 ## Versioning and compatibility
 

@@ -18,7 +18,7 @@ note.
 
 ## Requests and bugs
 
-File them as GitHub issues with the Kit request or Kit bug template, signed with the consumer id
-above. The kit's maintainer triages them, sets the release milestone and closes each issue from
+File them as GitHub issues in the private repo `ui-kit-archive` (this public repo has issues turned
+off), with the Kit request or Kit bug template, signed with the consumer id above. The kit's maintainer triages them, sets the release milestone and closes each issue from
 the commit that ships it.
 

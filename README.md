@@ -50,6 +50,8 @@ timing are pure functions of state and time with golden tests.
 pnpm add "github:<owner>/ui-kit#v1.0.0"
 ```
 
+The repo is public, so installs need no token, including CI and hosted builds.
+
 Pin the exact tag. React 19 is a peer dependency; React Aria Components comes with the kit.
 The tag must contain the built `dist/` folder (see "Release" below). Add your project to
 [CONSUMERS.md](CONSUMERS.md) by a neutral id.
