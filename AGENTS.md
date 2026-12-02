@@ -112,6 +112,8 @@ it is not a habit.
 **Rules:**
 - **Patch:** fixes only.
 - **Minor:** additions only, such as new exports, optional props, new variants and new tokens.
+  The gate accepts a changed existing declaration in a minor only in the two cases it can prove
+  (see "Enforcement"); anything else that changes waits for a major.
 - **Major:** anything else in the contract, such as a removal, rename, type narrowing, new
   required prop, token or hook change, or an intentional visual change that is not a bug fix.
 - **0.x follows the same rules:** a minor never breaks; a breaking change waits for the next
@@ -142,6 +144,14 @@ per file; a line is a key, or a key and a value:
 - `classes.txt`, `presets.txt`;
 - `token-values.txt`: every `--kit-*` value, keyed by property and the selector it is declared
   under;
+- `api-shapes.txt`: the structure behind `api.txt`, read by the compiler from the emitted `.d.ts`
+  files, for every declaration and type-entry export the kit itself declares: its members with
+  optionality, readonly and resolved types, union members, signatures, type parameters, and
+  whether it is component input props (the first parameter type of a component that an entry
+  exports, or of one of its parts such as `ChoiceTileGroup.Tile`, found by structure, never by
+  name). It is metadata for the bump classifier, not contract lines of its own;
+- `open-unions.txt`: the string-literal unions whose members may grow in a minor, each tagged
+  `@openUnion` in its source. Empty for now;
 - `history/v<version>/`: the snapshot of each release. `pnpm release` adds it on the branch when
   it tags; v0.3.0 was extracted from a read-only worktree of its tag. Every snapshot folder has
   a `manifest.json` with each file's sha256 and line count.
@@ -157,15 +167,38 @@ is updated. Only add to it.
   missing or any file it lists is missing, empty, truncated or edited (it fails closed; git tags
   are not consulted);
 - the version in `package.json` is too small a step from the newest snapshot in history for what
-  changed since: a removed key, or a changed line in any file but `token-values.txt`, needs a
-  major; a new key at least a minor; a changed token value at least a patch;
+  changed since: a removed key, any change to `open-unions.txt`, or a changed line in any file but
+  `token-values.txt` needs a major, except the changed `api.txt` lines classified as minor below;
+  a new key at least a minor; a changed token value at least a patch;
 - a token value changed and the CHANGELOG entry for the version does not name the token;
 - a pinned dependency's version changed, unless the version's CHANGELOG entry names it on a
   "Dependency" line; `pnpm check` type-checks `contract/usage.tsx` first, and any type change
   the new version brings still counts on its own.
 
-Any change to an existing declaration counts as breaking, even a widened type; only wholly new
-declarations and exports count as additions. Visual diffs join the gate in 0.4.
+Any change to an existing declaration counts as breaking, even a widened type, unless the gate
+proves one of two additions from the structure in `api-shapes.txt` of both releases:
+1. **Optional props added.** A component input props type (an interface, a type literal, or an
+   intersection of type literals and named types; never a mapped or conditional type) keeps every
+   member exactly (name, optionality, readonly, resolved type), its signatures and its type
+   parameters, and adds only optional properties. A component or entry export whose text changed
+   only because such props grew (the destructured parameter, say) follows that verdict.
+2. **Open union growth.** A string-literal union that the previous release's `open-unions.txt`
+   lists keeps every member and only adds members. Opening a union (adding it to
+   `open-unions.txt`) is itself a major, so a union is never opened and grown in one release.
+
+Everything else is a major: removing even an optional prop, a readonly flip, a changed callback
+or return type, a member added to a union that isn't open, a changed mapped or conditional type,
+an optional prop added to an object type no component takes, and any changed line without valid
+structure on both sides (missing or malformed metadata). Every changed line (declarations and
+each entry point's resolved export) gets its own verdict; apart from the props link above, one
+passing line never excuses another. `pnpm contract` prints each verdict with its reason when the version step is too small.
+`contract/usage.tsx` stays the backstop. The promise is bounded accordingly: code that enumerates
+props or open-union members exhaustively (`Record<keyof Props, …>`, `satisfies` objects listing
+every prop, exhaustive switches over an open union) is outside it (README).
+
+Snapshots from before 9.1.1 have no `api-shapes.txt`: against one of them every changed `api.txt`
+line counts as a major, as before. A snapshot without `open-unions.txt` had nothing open. Released
+snapshots are never edited. Visual diffs join the gate in 0.4.
 
 ## Roadmap (in order; each step ships and is used before the next)
 

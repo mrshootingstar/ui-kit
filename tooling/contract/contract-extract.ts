@@ -3,6 +3,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { basename, dirname, join, posix, relative, resolve } from 'node:path';
 import ts from 'typescript';
 import type { Contract } from './contract-compare.ts';
+import { declarationFilesOf, readStructure, typeEntriesOf, type DeclarationFiles } from './contract-shapes.ts';
 
 const sorted = (lines: Iterable<string>) => [...new Set(lines)].sort();
 const oneLine = (text: string) => text.replace(/\s+/g, ' ').trim();
@@ -135,11 +136,9 @@ function resolvedType(checker: ts.TypeChecker, exported: ts.Symbol, entry: ts.So
  * The API of every code entry in package.json `exports`: each declaration (imports included) of the
  * emitted .d.ts files the type entries reach, keyed `file#name`; each type entry's exports with their
  * full resolved types, external re-exports included; each runtime entry's exported values.
- * Any change to a line is breaking.
+ * A changed line is breaking unless contract-classify.ts proves it an addition.
  */
-function api(root: string, built: ts.Program, entries: EntryPoint[]): string[] {
-  const declarations = new Map<string, string>();
-  built.emit(undefined, (file, text) => declarations.set(resolve(file), text));
+function api(root: string, built: ts.Program, entries: EntryPoint[], declarations: Map<string, string>): string[] {
   const src = resolve(root, 'src');
   const dts = (file: string) => resolve(root, file).replace(/\.tsx?$/, '.d.ts');
 
@@ -373,8 +372,29 @@ export function readContract(root: string): Contract {
     if (!source) throw new Error(`contract: cannot read ${relative(root, file)}`);
     return componentContract(basename(file, '.tsx'), source, valuesOf);
   });
+  const declarations = new Map<string, string>();
+  built.emit(undefined, (file, text) => declarations.set(resolve(file), text));
+  const packageLines = sorted([
+    ...entryMappings(manifest.exports ?? {}).map((line) => `entry ${line}`),
+    ...Object.entries(manifest.peerDependencies ?? {}).map(([name, range]) => `peer ${name}\t${range}`),
+    ...Object.entries(manifest.dependencies ?? {}).map(([name, version]) => {
+      if (!/^\d+\.\d+\.\d+$/.test(version)) throw new Error(`contract: pin ${name} to an exact version, not "${version}"`);
+      return `dependency ${name}\t${version}`;
+    }),
+  ]);
+  const apiLines = api(root, built, entries, declarations);
+  // Only the declaration files api.txt covers: those the type entries reach.
+  const reached = declarationFilesOf(apiLines);
+  const src = resolve(root, 'src');
+  const emitted: DeclarationFiles = new Map(
+    [...declarations].map(([file, text]) => [relative(src, file).split('\\').join('/'), text] as const).filter(([file]) => reached.has(file)),
+  );
+  const structure = readStructure(root, emitted, typeEntriesOf(packageLines));
+  if (structure.broken.length > 0) throw new Error(`contract: the emitted declarations do not type-check: ${structure.broken.join(', ')}`);
   return {
-    'api.txt': api(root, built, entries),
+    'api.txt': apiLines,
+    'api-shapes.txt': structure.shapes,
+    'open-unions.txt': structure.openUnions,
     'token-values.txt': tokenValues(css.map((part) => part.css).join('\n')),
     'data-hooks.txt': sorted([...styled, ...components].flatMap((part) => part.hooks)),
     'classes.txt': sorted([...styled, ...components].flatMap((part) => part.classes)),
@@ -384,13 +404,6 @@ export function readContract(root: string): Contract {
         .filter((file) => file.endsWith('.json'))
         .map((file) => basename(file, '.json')),
     ),
-    'package.txt': sorted([
-      ...entryMappings(manifest.exports ?? {}).map((line) => `entry ${line}`),
-      ...Object.entries(manifest.peerDependencies ?? {}).map(([name, range]) => `peer ${name}\t${range}`),
-      ...Object.entries(manifest.dependencies ?? {}).map(([name, version]) => {
-        if (!/^\d+\.\d+\.\d+$/.test(version)) throw new Error(`contract: pin ${name} to an exact version, not "${version}"`);
-        return `dependency ${name}\t${version}`;
-      }),
-    ]),
+    'package.txt': packageLines,
   };
 }

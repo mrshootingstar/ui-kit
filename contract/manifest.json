@@ -3,6 +3,14 @@
     "sha256": "547920ecb660ab7472930443a993646030f7b41848c5275c6aee1c5dc49b6d54",
     "lines": 2118
   },
+  "api-shapes.txt": {
+    "sha256": "7a8469d6dc6f93b3ac899c9c17bd514dcfac83d7c156a455adc4fb9bbcb7fe23",
+    "lines": 718
+  },
+  "open-unions.txt": {
+    "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "lines": 0
+  },
   "token-values.txt": {
     "sha256": "1c920b91f6b3a23cf80f0711f7c05b1bfa599d2017e3e16ec4f0f9433abd36ac",
     "lines": 1868
