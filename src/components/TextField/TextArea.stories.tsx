@@ -9,9 +9,9 @@ type Labelled = Extract<TextAreaProps, { label: ReactNode }>;
 const docs = `
 A filled, multi-line text field. It shares the TextField look and its tokens.
 
-**Props:** \`label\`, or \`aria-labelledby\` or \`aria-label\` when the label sits outside the field (no label is drawn inside the container then; one of the three is required), \`description\`, \`error\`, \`placeholder\`, \`rows\` (default 3), \`requiredLabel\`, \`autoCapitalize\`, \`autoCorrect\`, \`spellCheck\` (forwarded to the native control, for code and name entry), \`className\`, \`value\`, \`defaultValue\`, \`onChange\`, \`isRequired\`, \`isDisabled\`, \`isInvalid\`, \`validate\`, \`name\`.
+**Props:** \`label\`, or \`aria-labelledby\` or \`aria-label\` when the label sits outside the field (no label is drawn inside the container then; one of the three is required), \`description\`, \`error\`, \`placeholder\`, \`rows\` (default 3; with \`autoGrow\`, the fewest lines), \`autoGrow\` (grow with the text, or with the placeholder while empty, instead of scrolling; no resize grip), \`maxRows\` (with \`autoGrow\`, the most lines before it scrolls), \`requiredLabel\`, \`autoCapitalize\`, \`autoCorrect\`, \`spellCheck\` (forwarded to the native control, for code and name entry), \`className\`, \`value\`, \`defaultValue\`, \`onChange\`, \`isRequired\`, \`isDisabled\`, \`isInvalid\`, \`validate\`, \`name\`.
 
-**Classes:** \`kit-text-area\`, \`kit-text-area__container\`, \`kit-text-area__label\`, \`kit-text-area__required\`, \`kit-text-area__input\`, \`kit-text-area__description\`, \`kit-text-area__error\`; shared field classes \`kit-field\`, \`kit-field__container\`, \`kit-field__label\`, \`kit-field__required\`, \`kit-field__description\`, \`kit-field__error\`.
+**Classes:** \`kit-text-area\`, \`kit-text-area__container\`, \`kit-text-area__label\`, \`kit-text-area__required\`, \`kit-text-area__input\`, \`kit-text-area__grow\` and \`kit-text-area__mirror\` (with \`autoGrow\`), \`kit-text-area__description\`, \`kit-text-area__error\`; shared field classes \`kit-field\`, \`kit-field__container\`, \`kit-field__label\`, \`kit-field__required\`, \`kit-field__description\`, \`kit-field__error\`.
 
 **State hooks:** on the root \`[data-invalid]\`, \`[data-disabled]\`, \`[data-readonly]\`, \`[data-required]\`; on the text area \`[data-focused]\`, \`[data-focus-visible]\`, \`[data-hovered]\`.
 
@@ -56,6 +56,25 @@ export const Disabled: Story = { args: { isDisabled: true, defaultValue: 'Locked
 export const ReadOnly: Story = { args: { isReadOnly: true, defaultValue: 'Read-only note' } };
 
 export const Rows: Story = { args: { rows: 6, label: 'Longer note' } };
+
+export const AutoGrow: Story = {
+  args: {
+    label: 'Note',
+    rows: 2,
+    autoGrow: true,
+    placeholder: 'Anything the next person should know: where the key is, which plants need shade, and what to do if the soil is dry.',
+  },
+};
+
+export const AutoGrowCapped: Story = {
+  args: {
+    label: 'Note',
+    rows: 2,
+    maxRows: 4,
+    autoGrow: true,
+    defaultValue: 'Line one\nLine two\nLine three\nLine four\nLine five\nLine six',
+  },
+};
 
 export const OutsideLabel: Story = {
   render: () => (

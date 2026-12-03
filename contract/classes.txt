@@ -334,8 +334,10 @@ kit-text-area
 kit-text-area__container
 kit-text-area__description
 kit-text-area__error
+kit-text-area__grow
 kit-text-area__input
 kit-text-area__label
+kit-text-area__mirror
 kit-text-area__required
 kit-text-field
 kit-text-field__container

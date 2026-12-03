@@ -1,7 +1,8 @@
 /**
  * Which changed api.txt lines a minor release may carry (AGENTS.md, "Versioning and compatibility"). It fails
  * closed: a changed line is a minor only when its structure (contract-shapes.ts) proves one of
- *   1. optional properties added to a plain object type, every existing member unchanged, or
+ *   1. optional properties added to a plain object type, every existing member unchanged (also when the type is a
+ *      literal intersected with unchanged named types, such as a union of naming props, compared as text), or
  *   2. members added to a string-literal union, every existing member kept, including a value typed as an array of
  *      one (written out, or through an alias whose own structure is that union);
  * a declaration whose text changed only because one of its components' props grew that way follows it. A removed
@@ -76,6 +77,54 @@ function optionalPropsAdded(before: TypeShape | undefined, after: TypeShape | un
   return added.length > 0 && added.every((entry) => entry.optional) ? added.map((entry) => entry.name).join(', ') : undefined;
 }
 
+/** Splits text at `separator` where no bracket is open; `=>` is an arrow, not a closing angle. */
+function topLevel(text: string, separator: string): string[] | undefined {
+  const parts: string[] = [];
+  let depth = 0;
+  let start = 0;
+  for (let index = 0; index < text.length; index += 1) {
+    const char = text[index]!;
+    if ('({[<'.includes(char)) depth += 1;
+    else if (')}]'.includes(char) || (char === '>' && text[index - 1] !== '=')) depth -= 1;
+    if (depth < 0) return undefined;
+    if (depth === 0 && text.startsWith(separator, index)) {
+      parts.push(text.slice(start, index));
+      start = index + separator.length;
+    }
+  }
+  if (depth !== 0) return undefined;
+  parts.push(text.slice(start));
+  return parts.map((part) => part.trim()).filter((part) => part !== '');
+}
+
+/** `{ members } & Named & Named`: the literal's member texts and the named types after it, or undefined. */
+function literalAndNamed(text: string): { members: string[]; named: string } | undefined {
+  const parts = topLevel(text, ' & ');
+  if (!parts || parts.length < 2) return undefined;
+  const [literal, ...named] = parts;
+  if (!literal!.startsWith('{ ') || !literal!.endsWith(' }') || !named.every((part) => /^(?:import\("[^"]+"\)\.)?[A-Za-z_$][\w$.]*$/.test(part))) return undefined;
+  const members = topLevel(literal!.slice(1, -1), ';');
+  return members && { members, named: named.join(' & ') };
+}
+
+const memberName = (member: string) => topLevel(member, ':')?.[0];
+
+/**
+ * Rule 1 for a type the compiler leaves as text because a named part is a union (`{ … } & FieldNaming`): the
+ * named parts are the same, every member of the literal is kept letter for letter, and only optional members are added.
+ */
+function optionalMembersAddedBeside(before: TypeShape | undefined, after: TypeShape | undefined): string | undefined {
+  if (before?.kind !== 'other' || after?.kind !== 'other' || before.parameters !== after.parameters) return undefined;
+  const was = literalAndNamed(before.text);
+  const now = literalAndNamed(after.text);
+  if (!was || !now || was.named !== now.named || was.members.length === 0) return undefined;
+  if (!was.members.every((member) => now.members.includes(member))) return undefined;
+  const added = now.members.filter((member) => !was.members.includes(member));
+  const names = added.map(memberName);
+  if (added.length === 0 || !names.every((name) => name?.endsWith('?') && !name.startsWith('readonly ') && !name.startsWith('['))) return undefined;
+  return names.map((name) => name!.slice(0, -1)).join(', ');
+}
+
 function unionGrew(before: TypeShape | undefined, after: TypeShape | undefined): string | undefined {
   if (before?.kind !== 'union' || after?.kind !== 'union') return undefined;
   if (before.parameters !== after.parameters) return undefined;
@@ -147,7 +196,7 @@ export function classifyApi(before: Side, after: Side): Verdict[] {
       if (oldLines.get(key) !== newLines.get(key)) unexplained.push(key);
       continue;
     }
-    const props = optionalPropsAdded(was.type, now.type);
+    const props = optionalPropsAdded(was.type, now.type) ?? optionalMembersAddedBeside(was.type, now.type);
     if (props) {
       minorProps.add(now.declaration);
       verdicts.set(key, { key, bump: 'minor', reason: `optional members added: ${props}` });

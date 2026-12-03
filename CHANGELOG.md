@@ -2,6 +2,11 @@
 
 All notable changes to this kit. Versions follow semantic versioning.
 
+## 9.6.0
+
+- `TextArea`: optional `autoGrow` makes the field grow with its text, or with its placeholder while empty, instead of scrolling, so nothing is cut off at large text sizes or in narrow columns; `rows` is then the fewest lines and optional `maxRows` the most before it scrolls. A hidden copy of the text sizes the field, so it works in every browser without measuring; the resize grip is off while it grows. New classes `kit-text-area__grow` and `kit-text-area__mirror` (#108, consumer-e).
+- Contract gate: optional props added beside a naming union (`{ … } & FieldNaming`, as every labelled field's props are) are now a minor, as for any other props type.
+
 ## 9.5.0
 
 - `ui-kit/icons`: `expand_more` and `expand_less`, the downward and upward chevrons for a control that opens a menu or more content (#106, consumer-a). They are Material Symbols' `keyboard_arrow_down` and `keyboard_arrow_up` glyphs. `IconName` is now written out as a union; its members are unchanged apart from the two new ones.

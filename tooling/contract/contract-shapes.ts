@@ -81,12 +81,13 @@ function isComponent(reader: Reader, signature: ts.Signature): boolean {
   return checker.isTypeAssignableTo(checker.getNonNullableType(returned), jsxElement);
 }
 
-/** The declaration key of a component's first parameter type, when it is a named kit object type. */
+/** The declaration key of a component's first parameter type, when it is a named kit type (an object, or an alias of a union of them). */
 function propsKey(reader: Reader, signature: ts.Signature): string | undefined {
   const { checker } = reader;
   const parameter = signature.parameters[0]!;
   const type = checker.getNonNullableType(checker.getTypeOfSymbol(parameter));
-  if (type.isUnion() || !(type.flags & ts.TypeFlags.Object || type.isIntersection())) return undefined;
+  // A named props type that resolves to a union (naming props intersected with the rest, say) is still the props.
+  if (!type.aliasSymbol && (type.isUnion() || !(type.flags & ts.TypeFlags.Object || type.isIntersection()))) return undefined;
   const own = type.getSymbol();
   const symbol = type.aliasSymbol ?? (own && own.flags & ts.SymbolFlags.Interface ? own : undefined);
   const declaration = symbol?.declarations?.[0];

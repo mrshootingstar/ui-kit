@@ -75,6 +75,7 @@ StackedMeter.formatLine	defaultLine
 StackedMeter.showLine	false
 TabLinks.variant	'primary'
 Tabs.variant	'primary'
+TextArea.autoGrow	false
 TextArea.requiredLabel	'required'
 TextArea.rows	3
 TextField.requiredLabel	'required'

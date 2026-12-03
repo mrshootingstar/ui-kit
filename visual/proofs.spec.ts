@@ -279,6 +279,31 @@ for (const [id, column] of [['components-calendar--min-and-max', 274], ['compone
   });
 }
 
+test('text area with autoGrow at 200% text in a phone column: the placeholder and typed lines are never cut off, maxRows caps it', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/iframe.html?id=components-textarea--auto-grow&viewMode=story&globals=mode:light;contrast:medium');
+  await page.addStyleTag({ content: 'html { font-size: 200% !important; } #storybook-root { inline-size: 338px; }' });
+  const area = page.getByRole('textbox');
+  await expect(area).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  const fits = () => area.evaluate((node) => {
+    const mirror = node.parentElement!.querySelector('.kit-text-area__mirror')!.getBoundingClientRect();
+    return { clipped: node.scrollHeight > node.clientHeight + 1, lines: Math.round(node.clientHeight / parseFloat(getComputedStyle(node).lineHeight)), mirror: Math.round(mirror.height) };
+  });
+  const empty = await fits();
+  expect(empty.clipped).toBe(false);
+  expect(empty.lines).toBeGreaterThan(2);
+  await area.fill('One\nTwo\nThree\nFour\nFive\nSix\nSeven\nEight\nNine\nTen');
+  const typed = await fits();
+  expect(typed.clipped).toBe(false);
+  expect(typed.lines).toBeGreaterThanOrEqual(10);
+
+  await page.goto('/iframe.html?id=components-textarea--auto-grow-capped&viewMode=story&globals=mode:light;contrast:medium');
+  await page.addStyleTag({ content: 'html { font-size: 200% !important; } #storybook-root { inline-size: 338px; }' });
+  const capped = await page.getByRole('textbox').evaluate((node) => Math.round(node.clientHeight / parseFloat(getComputedStyle(node).lineHeight)));
+  expect(capped).toBe(4);
+});
+
 test('large top app bar: collapses once the band scrolls away and reopens at the top', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/iframe.html?id=components-largetopappbar--collapse-on-scroll&viewMode=story&globals=mode:light;contrast:medium');

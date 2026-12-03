@@ -143,6 +143,37 @@
     resize: vertical;
   }
 
+  /*
+   * autoGrow: the text area and a hidden copy of its text share one grid cell, so the cell, and the area
+   * with it, is as tall as the copy, never fewer than `rows` lines and, with maxRows, never more.
+   */
+  .kit-text-area__grow {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .kit-text-area__grow > .kit-text-area__input,
+  .kit-text-area__mirror {
+    grid-area: 1 / 1;
+    max-block-size: calc(var(--_kit-text-area-max-rows, infinity) * 1lh);
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+  }
+
+  .kit-text-area__grow > .kit-text-area__input {
+    overflow-y: auto;
+    resize: none;
+  }
+
+  .kit-text-area__mirror {
+    overflow: hidden;
+    visibility: hidden;
+    font-family: var(--kit-comp-text-field-input-font);
+    font-size: var(--kit-comp-text-field-input-size);
+    line-height: var(--kit-comp-text-field-input-line-height);
+    letter-spacing: var(--kit-comp-text-field-input-tracking);
+  }
+
   .kit-field[data-disabled] :is(.kit-text-field__input, .kit-text-area__input, .kit-text-field__prefix) {
     color: color-mix(in srgb, var(--kit-comp-text-field-disabled) var(--kit-sys-state-disabled-content), transparent);
   }

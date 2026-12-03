@@ -179,8 +179,11 @@ only grew:
 1. **Optional members added.** A plain object type (an interface, a type literal, or an
    intersection of type literals and named types; never a mapped or conditional type) keeps every
    member exactly (name, optionality, readonly, resolved type), its signatures and its type
-   parameters, and adds only optional properties. A component or entry export whose text changed
-   only because its props grew that way follows that verdict.
+   parameters, and adds only optional properties. A props type the compiler can only print as text,
+   because a named part is a union (`{ … } & FieldNaming`, say), counts when its named parts are the
+   same and its literal keeps every member letter for letter and adds only optional, non-readonly
+   ones. A component or entry export whose text changed only because its props grew that way
+   follows that verdict.
 2. **Union members added.** A string-literal union (a variant, size or tone list, say) keeps every
    member and adds members. So may a value typed as an array of one, its union written out or
    named by an alias declared in the same file (such as `iconNames: IconName[]`).

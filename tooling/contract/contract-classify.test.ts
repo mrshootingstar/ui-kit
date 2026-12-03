@@ -65,6 +65,9 @@ const base = {
   options: 'export type Options = { name: string };',
   flags: "export type Flags = { [K in 'a' | 'b']?: boolean };",
   conditional: "export type Kind<T> = T extends string ? 'text' : 'other';",
+  naming: "type Naming = { label: string; title?: undefined } | { label?: undefined; title: string };",
+  noteProps: 'export type NoteProps = { rows?: number; onEdit?: (text: string) => void } & Naming;',
+  note: 'export function Note({ rows }: NoteProps): JSX.Element { return <p>{rows}</p>; }',
   names: "const table = { a: 'x', b: 'y' } as const;\nexport type Name = keyof typeof table;\nexport const names = Object.keys(table) as Name[];",
 };
 const listed = (names: string) =>
@@ -104,6 +107,12 @@ describe('the gate demands a major for', () => {
     ['a required member added to an object type no component takes', { options: 'export type Options = { name: string; age: number };' }],
     ['a name dropped while a derived list becomes an alias list', { names: listed('b c') }],
     ['a list of a union turned into a list of strings', { names: "const table: Record<string, string> = { a: 'x', b: 'y' };\nexport type Name = 'a' | 'b';\nexport const names = Object.keys(table);" }],
+    ['a required member added beside a naming union', { noteProps: 'export type NoteProps = { rows?: number; onEdit?: (text: string) => void; size: number } & Naming;' }],
+    ['a member changed beside a naming union', { noteProps: 'export type NoteProps = { rows?: number | string; onEdit?: (text: string) => void } & Naming;' }],
+    ['a named part added beside a naming union', { noteProps: 'export type NoteProps = { rows?: number; onEdit?: (text: string) => void } & Naming & Options;' }],
+    ['a component destructuring a new prop its props never gained', { note: 'export function Note({ rows, ...rest }: NoteProps & { grow?: boolean }): JSX.Element { return <p>{rows}{String(rest.grow)}</p>; }' }],
+    ['a member removed beside a naming union', { noteProps: 'export type NoteProps = { rows?: number } & Naming;' }],
+    ['a readonly optional member added beside a naming union', { noteProps: 'export type NoteProps = { rows?: number; onEdit?: (text: string) => void; readonly tag?: string } & Naming;' }],
   ];
   it.each(cases)('%s', (_, change) => {
     const { required, verdicts } = gate(change);
@@ -136,6 +145,11 @@ describe('the gate allows a minor, and refuses a patch, for', () => {
     ['a member added to a union a prop takes', { tone: "export type Tone = 'calm' | 'loud' | 'soft';" }],
     ['a member added to another union', { size: "export type Size = 'small' | 'medium' | 'large';" }],
     ['an optional member added to an object type no component takes', { options: 'export type Options = { name: string; age?: number };' }],
+    ['optional members added beside a naming union, the component destructuring them following', {
+      noteProps: 'export type NoteProps = { rows?: number; onEdit?: (text: string) => void; grow?: boolean } & Naming;',
+      note: 'export function Note({ rows, grow }: NoteProps): JSX.Element { return <p>{rows}{String(grow)}</p>; }',
+    }],
+    ['optional members added beside a naming union', { noteProps: 'export type NoteProps = { rows?: number; onEdit?: (text: string) => void; grow?: boolean; maxRows?: number } & Naming;' }],
     ['the derived list rewritten as an alias union with a name added, its internal table dropped', { names: listed('a b c') }],
   ] as [string, Partial<Parts>][])('%s', (_, change) => {
     const { required, verdicts } = gate(change);

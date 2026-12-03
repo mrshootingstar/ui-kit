@@ -1086,3 +1086,12 @@ export function Consumer950ListGrid() {
     </Grid>
   );
 }
+
+// ---- Added in 9.6.0: TextArea autoGrow and maxRows ----
+import { TextArea as TextArea960, type TextAreaProps as TextAreaProps960 } from '../src/index.ts';
+
+export const textAreaGrows960: TextAreaProps960 = { label: 'Note', rows: 2, autoGrow: true, maxRows: 6 };
+
+export function Consumer960TextAreaGrows() {
+  return <TextArea960 {...textAreaGrows960} />;
+}
