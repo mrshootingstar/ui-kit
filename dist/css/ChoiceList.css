@@ -1,0 +1,253 @@
+@layer kit;
+
+/*
+ * The kit's three accessibility fallbacks: the only built-in sizes in core, a documented exception to
+ * the no-literal rule. They take effect only where no token file supplies a value, so a project's
+ * tokens always decide the look.
+ * 1. Target floor: targets stay at least 24px square.
+ * 2. Focus: keyboard focus always draws a visible ring.
+ * 3. Reduced motion: kit animations and transitions stop when the person asks for less motion.
+ */
+/* stylelint-disable unit-disallowed-list, color-no-hex -- the documented fallbacks above */
+@layer kit {
+  @property --kit-sys-target-floor {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 24px;
+  }
+
+  @property --kit-sys-target-min {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 24px;
+  }
+
+  @property --kit-sys-focus-width {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 2px;
+  }
+
+  @property --kit-sys-focus-offset {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 2px;
+  }
+
+  @property --kit-sys-focus-color {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: #000;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :where([class^="kit-"], [class*=" kit-"]),
+    :where([class^="kit-"], [class*=" kit-"])::before,
+    :where([class^="kit-"], [class*=" kit-"])::after {
+      /* Important in a layer: a person's motion setting outranks any styling. */
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+    }
+  }
+}
+/* stylelint-enable unit-disallowed-list, color-no-hex */
+
+@layer kit {
+  .kit-choice-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--kit-comp-choice-list-gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .kit-choice-list-item {
+    --_kit-choice-list-container: var(--kit-comp-choice-list-container);
+    --_kit-choice-list-label: var(--kit-comp-choice-list-label);
+
+    display: block;
+  }
+
+  .kit-choice-list-item[data-disabled] {
+    --_kit-choice-list-label: var(--kit-comp-choice-list-locked-label);
+  }
+
+  .kit-choice-list-item[data-mark="selected"] {
+    --_kit-choice-list-container: var(--kit-comp-choice-list-selected-container);
+    --_kit-choice-list-label: var(--kit-comp-choice-list-selected-label);
+  }
+
+  .kit-choice-list-item[data-mark="right"] {
+    --_kit-choice-list-container: var(--kit-comp-choice-list-right-container);
+    --_kit-choice-list-label: var(--kit-comp-choice-list-right-label);
+  }
+
+  .kit-choice-list-item[data-mark="wrong"] {
+    --_kit-choice-list-container: var(--kit-comp-choice-list-wrong-container);
+    --_kit-choice-list-label: var(--kit-comp-choice-list-wrong-label);
+  }
+
+  .kit-choice-list-item__button {
+    --_kit-choice-list-state: transparent;
+
+    position: relative;
+    display: flex;
+    gap: var(--kit-comp-choice-list-content-gap);
+    align-items: center;
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-block-size: max(var(--kit-comp-choice-list-min-height, var(--kit-sys-target-floor)), var(--kit-sys-target-min), var(--kit-sys-target-floor));
+    margin: 0;
+    padding-block: calc(var(--kit-comp-choice-list-padding-block) + var(--kit-sys-density-scale) * var(--kit-sys-density-step) / 2);
+    padding-inline: var(--kit-comp-choice-list-padding-inline);
+    border: none;
+    border-radius: var(--kit-comp-choice-list-shape);
+    outline: none;
+    background-color: var(--_kit-choice-list-container);
+    background-image: linear-gradient(var(--_kit-choice-list-state), var(--_kit-choice-list-state));
+    color: var(--_kit-choice-list-label); /* The state layer mixes the row's label colour, not the browser's button colour. */
+    font-family: var(--kit-comp-choice-list-label-font);
+    font-size: var(--kit-comp-choice-list-label-size);
+    font-weight: var(--kit-comp-choice-list-label-weight);
+    line-height: var(--kit-comp-choice-list-label-line-height);
+    letter-spacing: var(--kit-comp-choice-list-label-tracking);
+    text-align: start;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .kit-choice-list-item[data-mark] .kit-choice-list-item__button {
+    font-weight: var(--kit-comp-choice-list-marked-weight);
+  }
+
+  .kit-choice-list-item:not([data-disabled]) .kit-choice-list-item__button[data-hovered] {
+    --_kit-choice-list-state: color-mix(in srgb, currentcolor var(--kit-sys-state-hover), transparent);
+  }
+
+  .kit-choice-list-item:not([data-disabled]) .kit-choice-list-item__button[data-pressed] {
+    --_kit-choice-list-state: color-mix(in srgb, currentcolor var(--kit-sys-state-pressed), transparent);
+  }
+
+  /* Locked: a dashed shape cue as well as the quieter label; marked rows keep their colours so they stay readable. */
+  .kit-choice-list-item[data-disabled] .kit-choice-list-item__button {
+    outline: var(--kit-sys-border-thin) var(--kit-sys-state-disabled-outline-style) currentcolor;
+    outline-offset: calc(-1 * var(--kit-sys-border-thin));
+    cursor: default;
+  }
+
+  /* After the locked cue, so a locked choice still shows the focus ring when a reader reviews it. */
+  .kit-choice-list-item .kit-choice-list-item__button[data-focus-visible] {
+    --_kit-choice-list-state: color-mix(in srgb, currentcolor var(--kit-sys-state-focus), transparent);
+
+    outline: var(--kit-sys-focus-width) solid var(--kit-sys-focus-color);
+    outline-offset: var(--kit-sys-focus-offset);
+  }
+
+  .kit-choice-list-item__label {
+    flex: 1;
+    min-inline-size: 0;
+  }
+
+  /* With a marker: the marker sits on the baseline of the label's first line, however far the label wraps. */
+  .kit-choice-list-item__content {
+    display: flex;
+    flex: 1;
+    gap: var(--kit-comp-choice-list-content-gap);
+    align-items: first baseline;
+    min-inline-size: 0;
+  }
+
+  /* A fixed-width outlined key in the row's label colour, so it stays readable on every mark's container.
+     A block, not a flex box, so its separator stays inline and the name reads "A, Stop" rather than "A , Stop" in Chrome. */
+  .kit-choice-list-item__marker {
+    display: block;
+    flex: none;
+    box-sizing: border-box;
+    min-inline-size: var(--kit-comp-choice-list-marker-box-size);
+    padding-block: calc((var(--kit-comp-choice-list-marker-box-size) - var(--kit-comp-choice-list-marker-label-line-height)) / 2 - var(--kit-comp-choice-list-marker-outline));
+    padding-inline: var(--kit-comp-choice-list-marker-padding-inline);
+    border: var(--kit-comp-choice-list-marker-outline) solid currentcolor;
+    border-radius: var(--kit-comp-choice-list-marker-shape);
+    font-family: var(--kit-comp-choice-list-marker-label-font);
+    font-size: var(--kit-comp-choice-list-marker-label-size);
+    font-weight: var(--kit-comp-choice-list-marker-label-weight);
+    line-height: var(--kit-comp-choice-list-marker-label-line-height);
+    letter-spacing: var(--kit-comp-choice-list-marker-label-tracking);
+    text-align: center;
+    overflow-wrap: normal;
+  }
+
+  /* Read by screen readers only, and kept inline: an out-of-flow or inline-block span would add a space before the comma. */
+  .kit-choice-list-item__marker-separator {
+    /* stylelint-disable-next-line kit/font-tokens -- hides the separator in flow; a theme has no size to set here. */
+    font-size: 0;
+    line-height: 0;
+  }
+
+  /* Read by screen readers only: clipped to nothing, never display: none. */
+  .kit-choice-list-item__mark-label {
+    position: absolute;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    inline-size: var(--kit-sys-border-thin);
+    block-size: var(--kit-sys-border-thin);
+  }
+
+  /* The mark's box is kept on every row, so the text never reflows when the marks appear. */
+  .kit-choice-list-item__mark {
+    position: relative;
+    flex: none;
+    box-sizing: border-box;
+    inline-size: var(--kit-comp-choice-list-mark-size);
+    block-size: var(--kit-comp-choice-list-mark-size);
+  }
+
+  .kit-choice-list-item__mark::before,
+  .kit-choice-list-item__mark::after {
+    position: absolute;
+    box-sizing: border-box;
+  }
+
+  /* Drawn with physical sides so the marks never mirror in right-to-left text. */
+  .kit-choice-list-item:is([data-mark="right"], [data-mark="selected"]) .kit-choice-list-item__mark::before {
+    top: 12%;
+    left: 36%;
+    width: 30%;
+    height: 58%;
+    border-right: var(--kit-comp-choice-list-mark-stroke) solid currentcolor;
+    border-bottom: var(--kit-comp-choice-list-mark-stroke) solid currentcolor;
+    content: "";
+    transform: rotate(45deg);
+  }
+
+  .kit-choice-list-item[data-mark="wrong"] .kit-choice-list-item__mark::before,
+  .kit-choice-list-item[data-mark="wrong"] .kit-choice-list-item__mark::after {
+    top: calc(50% - var(--kit-comp-choice-list-mark-stroke) / 2);
+    right: 16%;
+    left: 16%;
+    height: var(--kit-comp-choice-list-mark-stroke);
+    background-color: currentcolor;
+    content: "";
+    transform: rotate(45deg);
+  }
+
+  .kit-choice-list-item[data-mark="wrong"] .kit-choice-list-item__mark::after {
+    transform: rotate(-45deg);
+  }
+
+  /* A right mark that appears after mount grows and fades in; the kit's motion fallback stops it under reduced motion. */
+  .kit-choice-list-item[data-emphasized] .kit-choice-list-item__mark {
+    animation: kit-choice-list-mark-emphasis var(--kit-comp-choice-list-mark-emphasis-duration) var(--kit-comp-choice-list-mark-emphasis-easing) both;
+  }
+
+  @keyframes kit-choice-list-mark-emphasis {
+    from {
+      opacity: 0;
+      scale: 0.4;
+    }
+  }
+}
