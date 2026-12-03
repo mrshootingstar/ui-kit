@@ -33,12 +33,14 @@
    */
   @container kit-calendar (inline-size < 20rem) {
     .kit-calendar > * {
-      --_kit-calendar-inset: 4px;
-      --_kit-calendar-cell-gap: 2px;
+      --_kit-calendar-inset: calc(4 * var(--kit-sys-border-thin));
+      --_kit-calendar-cell-gap: calc(2 * var(--kit-sys-border-thin));
     }
 
     .kit-calendar .kit-calendar__cell {
-      font-size: min(var(--kit-comp-calendar-cell-size), calc((100cqi - 24px) / 7 / 1.4));
+      --_kit-calendar-cell-size: min(var(--kit-comp-calendar-cell-size), calc((100cqi - 24 * var(--kit-sys-border-thin)) / 7 / 1.4));
+
+      font-size: var(--_kit-calendar-cell-size);
       letter-spacing: 0;
     }
   }
