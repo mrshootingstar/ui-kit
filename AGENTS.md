@@ -59,7 +59,7 @@ it out and ask.
    are at least 24×24 CSS px, reached by padding; projects can raise the size through a token.
    Keyboard focus is always visible, nothing is conveyed by colour alone, and motion respects
    reduced-motion.
-6. **Layout primitives.** A responsive 12-column grid and a page-section primitive (labels and
+6. **Layout primitives.** A responsive 4/8/12-column grid (Material's window classes) and a page-section primitive (labels and
    titles above content, flush-left text, one reading order). Layout places content; components
    own their own look.
 
@@ -182,7 +182,8 @@ only grew:
    parameters, and adds only optional properties. A component or entry export whose text changed
    only because its props grew that way follows that verdict.
 2. **Union members added.** A string-literal union (a variant, size or tone list, say) keeps every
-   member and adds members.
+   member and adds members. So may a value typed as an array of one, its union written out or
+   named by an alias declared in the same file (such as `iconNames: IconName[]`).
 
 Everything else is a major, because it can break a consumer: removing anything, even an optional
 prop or a union member, a readonly flip, a required member added, a changed callback or return
@@ -192,9 +193,11 @@ resolved export) gets its own verdict; apart from the props link above, one pass
 excuses another. `pnpm contract` prints each verdict with its reason when the version step is too
 small. `contract/usage.tsx` stays the backstop. The promise is bounded accordingly: code that
 enumerates props or union members exhaustively (`Record<keyof Props, …>`, `satisfies` objects
-listing every prop, exhaustive switches over a kit union) is outside it (README). A value whose
-text spells out a union (the icon `paths` and `iconNames`) still changes as a value, so a new icon
-stays a major until that is reshaped.
+listing every prop, exhaustive switches over a kit union) is outside it (README). Removing a
+declaration the `.d.ts` never exported (an internal table or helper type) is not a change by
+itself: whatever used it shows on the exported lines, which are judged as above. A new icon is a
+name added to `IconName` and its path to the internal table, so it is a minor; an internal table
+whose type spells out its contents would still change as a value and need a major.
 
 Snapshots from before 9.1.1 have no `api-shapes.txt`: against one of them every changed `api.txt`
 line counts as a major, as before. Snapshots 9.1.1–9.2.0 also hold an `open-unions.txt` from the

@@ -45,6 +45,9 @@ Divider.orientation	'horizontal'
 ExpandableListItem.current	false
 FileDrop.multiple	false
 Grid.Item.span	12
+Grid.Item.spanCompact	4
+Grid.Item.spanMedium	8
+Grid.as	'div'
 IconButton.variant	'standard'
 LargeTopAppBar.headingLevel	1
 LinearProgress.percentage	0

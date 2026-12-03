@@ -65,7 +65,10 @@ const base = {
   options: 'export type Options = { name: string };',
   flags: "export type Flags = { [K in 'a' | 'b']?: boolean };",
   conditional: "export type Kind<T> = T extends string ? 'text' : 'other';",
+  names: "const table = { a: 'x', b: 'y' } as const;\nexport type Name = keyof typeof table;\nexport const names = Object.keys(table) as Name[];",
 };
+const listed = (names: string) =>
+  `export type Name = ${names.split(' ').map((name) => `'${name}'`).join(' | ')};\nconst table: Record<Name, string> = { ${names.split(' ').map((name) => `${name}: '${name}'`).join(', ')} };\nexport const names = Object.keys(table) as Name[];`;
 type Parts = typeof base;
 
 const source = (parts: Parts) => `import type { JSX } from 'react';
@@ -99,11 +102,21 @@ describe('the gate demands a major for', () => {
       widget: 'export function Widget(props: WidgetProps): JSX.Element | null { return props.label ? <span /> : null; }',
     }],
     ['a required member added to an object type no component takes', { options: 'export type Options = { name: string; age: number };' }],
+    ['a name dropped while a derived list becomes an alias list', { names: listed('b c') }],
+    ['a list of a union turned into a list of strings', { names: "const table: Record<string, string> = { a: 'x', b: 'y' };\nexport type Name = 'a' | 'b';\nexport const names = Object.keys(table);" }],
   ];
   it.each(cases)('%s', (_, change) => {
     const { required, verdicts } = gate(change);
     expect(required).toBe('major');
     expect(verdicts.some(({ bump }) => bump === 'major')).toBe(true);
+  });
+});
+
+describe('the gate also demands a major for', () => {
+  it('an exported declaration removed', () => expect(gate({ options: '' }).required).toBe('major'));
+  it('a name added to a list derived from an internal table, whose own text then changes', () => {
+    const grown = "const table = { a: 'x', b: 'y', c: 'z' } as const;\nexport type Name = keyof typeof table;\nexport const names = Object.keys(table) as Name[];";
+    expect(gate({ names: grown }).required).toBe('major');
   });
 });
 
@@ -123,12 +136,20 @@ describe('the gate allows a minor, and refuses a patch, for', () => {
     ['a member added to a union a prop takes', { tone: "export type Tone = 'calm' | 'loud' | 'soft';" }],
     ['a member added to another union', { size: "export type Size = 'small' | 'medium' | 'large';" }],
     ['an optional member added to an object type no component takes', { options: 'export type Options = { name: string; age?: number };' }],
+    ['the derived list rewritten as an alias union with a name added, its internal table dropped', { names: listed('a b c') }],
   ] as [string, Partial<Parts>][])('%s', (_, change) => {
     const { required, verdicts } = gate(change);
     expect(required).toBe('minor');
     expect(bumpAllows('patch', required)).toBe(false);
     expect(verdicts.length).toBeGreaterThan(0);
     expect(verdicts.every(({ bump }) => bump === 'minor')).toBe(true);
+  });
+
+  it('a name added to an alias list later touches only the union', () => {
+    const reshaped = kit(source({ ...base, names: listed('a b c') }));
+    const { required, verdicts } = releaseBump(reshaped, kit(source({ ...base, names: listed('a b c d') })), reshaped[shapesFile]);
+    expect(required).toBe('minor');
+    expect(verdicts.every(({ key }) => key.endsWith('Name'))).toBe(true);
   });
 
   it('a 9.1.1–9.2.0 snapshot that still lists open unions', () => {

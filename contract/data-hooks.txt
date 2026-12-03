@@ -239,6 +239,8 @@ Fab styles data-hovered
 Fab styles data-pressed
 FileDrop styles data-drop-target
 FileDrop styles data-focus-visible
+Grid emits data-span-compact={spanCompact}
+Grid emits data-span-medium={spanMedium}
 Grid emits data-span={span}
 Grid styles data-comfort
 IconButton emits data-variant

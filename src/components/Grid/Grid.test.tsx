@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { readFileSync } from 'node:fs';
+import { createRef } from 'react';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { Grid } from './Grid';
@@ -17,7 +18,36 @@ describe('Grid', () => {
     expect(first).toHaveTextContent('First');
     expect(first).toHaveAttribute('data-span', '8');
     expect(second).toHaveAttribute('data-span', '12');
+    expect(second).toHaveAttribute('data-span-medium', '8');
+    expect(second).toHaveAttribute('data-span-compact', '4');
     expect(screen.getByText('Second')).toBeInTheDocument();
+  });
+
+  it('renders as a list whose items are list items, the ref on the box inside each', () => {
+    const box = createRef<HTMLDivElement>();
+    render(
+      <Grid as="ol">
+        <Grid.Item span={6} spanMedium={4} spanCompact={2} ref={box}>
+          Step one
+        </Grid.Item>
+        <Grid.Item>Step two</Grid.Item>
+      </Grid>,
+    );
+    const list = screen.getByRole('list');
+    expect(list.tagName).toBe('OL');
+    const items = screen.getAllByRole('listitem');
+    expect(items).toHaveLength(2);
+    expect(items[0]).toHaveClass('kit-grid__item');
+    expect(items[0]).toHaveAttribute('data-span-medium', '4');
+    expect(items[0]).toHaveAttribute('data-span-compact', '2');
+    expect(box.current).toBe(items[0]!.firstElementChild);
+    expect(box.current).toHaveClass('kit-grid__content');
+  });
+
+  it('uses 4 columns when compact, 8 from 552px and 12 from 760px, and one under comfort', () => {
+    const css = readFileSync(join(import.meta.dirname, 'Grid.css'), 'utf8');
+    expect(css).toMatch(/\.kit-grid__track:not\(\[data-comfort\] \*\) \{\s*grid-template-columns: repeat\(4/);
+    expect(css).toMatch(/@container kit-grid \(width >= 552px\) \{\s*\.kit-grid__track:not\(\[data-comfort\] \*\) \{\s*grid-template-columns: repeat\(8/);
   });
 
   it('uses 12 columns only from 760px of container width and never under comfort', () => {

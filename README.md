@@ -14,7 +14,7 @@ cascade layers. See [AGENTS.md](AGENTS.md) for goals, rules and the roadmap.
 | Containers | `Card` (filled, outlined; optional primary action), `List` and `ListItem`, `Disclosure` |
 | Overlays and feedback | `Dialog` (dialog, alert dialog), `Sheet` (bottom sheet on phones, side sheet on wider windows), `SnackbarHost` and `useSnackbar`, `Menu` |
 | Navigation | `NavigationBar`, `NavigationRail`, `TopAppBar`, `LargeTopAppBar` (large title, collapses on scroll), `Tabs` (panels), `TabLinks` (a tab row of page links), `TileGrid` (a grid of small tiles for an overview of many items, in sections) |
-| Layout | `Grid` (12 columns), `PageSection` |
+| Layout | `Grid` (4, 8 or 12 columns by the grid's width, as Material's window classes; spans per class; `as="ul"`/`"ol"` for a list), `PageSection` |
 
 Collection parts hang off their parent: `Select.Item`, `Select.Option` (native mode), `RadioGroup.Item`, `ChoiceTileGroup.Tile`,
 `ConnectedButtonGroup.Item`, `Menu.Item`, `Menu.Section`, `ComboBox.Item`, `ComboBox.Section`, `Tabs.List`, `Tabs.Tab`, `Tabs.Panel`, `TileGrid.Tile`, `TileGrid.Section`, `Grid.Item`, `Dialog.Trigger`, `Sheet.Trigger`, `Toolbar.Separator`. Each
@@ -71,7 +71,7 @@ is stale, when `contract/history/` has no released snapshot to compare with, whe
 the change, or when a changed token value is not named in the version's CHANGELOG entry.
 
 Additions arrive in minors: new optional props or members on a kit type, and new members of a
-kit union (such as a new Button variant). So code that enumerates props or union members
+kit union (such as a new Button variant, or a new icon in `IconName` and `iconNames`). So code that enumerates props or union members
 exhaustively, such as `Record<keyof ButtonProps, …>`, a `satisfies` object listing every prop, or
 an exhaustive `switch` over `ButtonVariant`, is outside the compatibility promise and may stop
 compiling after a minor; give such a switch a `default` branch. Removals, narrowed types, new
@@ -125,7 +125,7 @@ import { Button } from 'ui-kit/core'; // the components, no CSS
   ```
 - Icons are always `ReactNode` props; bring any icon set. `ui-kit/icons` holds the path data of
   a few Material Symbols that sit beside kit components (check, circle, close, cloud_off, error,
-  event_available, event_busy, globe, help, lock, mail, place, refresh, search, sms, star, sync,
+  event_available, event_busy, expand_less, expand_more, globe, help, lock, mail, place, refresh, search, sms, star, sync,
   sync_problem, undo, verified, warning; Apache-2.0, see LICENSES.md), with a typed lookup:
 
   ```tsx

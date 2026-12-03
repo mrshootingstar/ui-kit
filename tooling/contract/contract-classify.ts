@@ -2,8 +2,11 @@
  * Which changed api.txt lines a minor release may carry (AGENTS.md, "Versioning and compatibility"). It fails
  * closed: a changed line is a minor only when its structure (contract-shapes.ts) proves one of
  *   1. optional properties added to a plain object type, every existing member unchanged, or
- *   2. members added to a string-literal union, every existing member kept;
- * a declaration whose text changed only because one of its components' props grew that way follows it.
+ *   2. members added to a string-literal union, every existing member kept, including a value typed as an array of
+ *      one (written out, or through an alias whose own structure is that union);
+ * a declaration whose text changed only because one of its components' props grew that way follows it. A removed
+ * declaration the .d.ts never exported (or an empty `export {};`) is not a change by itself: what used it shows on
+ * the exported lines.
  * Everything else, and any line without valid structure on both sides, is a major.
  */
 import { z } from 'zod';
@@ -80,6 +83,28 @@ function unionGrew(before: TypeShape | undefined, after: TypeShape | undefined):
   return before.literals.every((literal) => after.literals.includes(literal)) && added.length > 0 ? added.join(', ') : undefined;
 }
 
+const literalList = /^\((?:"[^"\\]*" \| )*"[^"\\]*"\)\[\]$|^"[^"\\]*"\[\]$/;
+const aliasList = /^(?:import\("\.\/([\w./-]+)"\)\.)?(\w+)\[\]$/;
+
+/** The members of a value typed as a string-literal array, or undefined when it is anything else. */
+function listLiterals(value: Shape['value'], declaration: string, shapes: Map<string, Shape> | undefined): string[] | undefined {
+  if (!value || value.parameters !== '') return undefined;
+  if (literalList.test(value.text)) return [...value.text.matchAll(/"([^"\\]*)"/g)].map((match) => match[1]!);
+  const [, module, alias] = aliasList.exec(value.text) ?? [];
+  const file = declaration.slice(0, declaration.indexOf('#'));
+  const sameFile = module === undefined || file === `${module}.d.ts` || file.endsWith(`/${module}.d.ts`);
+  const type = alias && sameFile ? shapes?.get(`${file}#${alias}`)?.type : undefined;
+  return type?.kind === 'union' && type.parameters === '' ? type.literals : undefined;
+}
+
+function listGrew(was: Shape, now: Shape, oldShapes: Map<string, Shape>, newShapes: Map<string, Shape>): string | undefined {
+  if (!same(was.value?.components, now.value?.components) || !same(was.type, now.type)) return undefined;
+  const before = listLiterals(was.value, was.declaration, oldShapes);
+  const after = listLiterals(now.value, now.declaration, newShapes);
+  if (!before || !after || !before.every((literal) => after.includes(literal))) return undefined;
+  return after.filter((literal) => !before.includes(literal)).join(', ') || 'none (same members, written another way)';
+}
+
 /** A verdict for every api.txt key on both sides whose line or structure changed; removed and added keys are left to the diff. */
 export function classifyApi(before: Side, after: Side): Verdict[] {
   const oldLines = new Map(before.api.map(split));
@@ -113,7 +138,9 @@ export function classifyApi(before: Side, after: Side): Verdict[] {
       continue;
     }
     if (!same(valueOf(was.value), valueOf(now.value))) {
-      major('value or signature changed');
+      const listed = listGrew(was, now, oldShapes!, newShapes!);
+      if (listed) verdicts.set(key, { key, bump: 'minor', reason: `list union grew: ${listed}` });
+      else major('value or signature changed');
       continue;
     }
     if (same(withoutProps(was.type), withoutProps(now.type))) {
@@ -162,6 +189,12 @@ export function releaseBump(
   );
   const metadata = new Set([shapesFile, retiredOpenUnionsFile]);
   const withoutShapes = (contract: Contract) => Object.fromEntries(Object.entries(contract).filter(([file]) => !metadata.has(file)));
-  const changes = diffContracts(withoutShapes(before), withoutShapes(current));
+  const internal = (line: string) => {
+    const text = line.slice(line.indexOf('\t') + 1);
+    return !line.startsWith('entry ') && (!text.startsWith('export ') || text === 'export {};');
+  };
+  const changes = diffContracts(withoutShapes(before), withoutShapes(current))
+    .map((change) => (change.file === 'api.txt' ? { ...change, removed: change.removed.filter((line) => !internal(line)) } : change))
+    .filter((change) => change.added.length + change.removed.length + change.changed.length > 0);
   return { required: requiredBump(changes, waived, verdicts), changes, verdicts };
 }

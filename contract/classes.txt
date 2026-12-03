@@ -192,6 +192,7 @@ kit-file-drop__action
 kit-file-drop__label
 kit-file-drop__overlay
 kit-grid
+kit-grid__content
 kit-grid__item
 kit-grid__track
 kit-icon

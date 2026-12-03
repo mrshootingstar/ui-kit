@@ -2,6 +2,12 @@
 
 All notable changes to this kit. Versions follow semantic versioning.
 
+## 9.5.0
+
+- `ui-kit/icons`: `expand_more` and `expand_less`, the downward and upward chevrons for a control that opens a menu or more content (#106, consumer-a). They are Material Symbols' `keyboard_arrow_down` and `keyboard_arrow_up` glyphs. `IconName` is now written out as a union; its members are unchanged apart from the two new ones.
+- `Grid`: 4 columns on a compact grid, 8 from 552px of its own width (medium) and 12 from 760px (expanded), following Material's window classes. `Grid.Item` gains optional `spanMedium` (1–8) and `spanCompact` (1–4); each defaults to the full width, so existing grids lay out as before. `as="ul"` or `as="ol"` renders the grid as a list with each item a list item (the item's `ref` is then the `kit-grid__content` box inside it). New types `GridMediumSpan`, `GridCompactSpan` and `GridElement`, hooks `data-span-medium` and `data-span-compact`, and class `kit-grid__content` (#107, consumer-a).
+- Contract gate: a value typed as an array of a string-literal union (written out, or through an alias in the same file) may gain members in a minor, and removing a declaration the `.d.ts` never exported is not a change by itself. So a new icon is now a minor.
+
 ## 9.4.1
 
 - Calendar family at large text in a narrow column: day figures leave clear space between neighbours, so the dashed strikes of adjacent past days no longer run together (#105). Bug fix; figures shrink slightly sooner (two digits get 1.5em of a column, was 1.4em).

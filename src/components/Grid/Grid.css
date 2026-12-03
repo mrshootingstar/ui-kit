@@ -7,6 +7,9 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: var(--kit-comp-grid-row-gap) var(--kit-comp-grid-column-gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
 
   .kit-grid__item {
@@ -14,7 +17,35 @@
     min-inline-size: 0;
   }
 
-  /* Container queries cannot read custom properties, so the stacking width is written here once. */
+  /* In a list grid the item is the list item and this box, filling it, carries the item's ref. */
+  .kit-grid__content {
+    block-size: 100%;
+  }
+
+  /*
+   * Material's window classes, as widths of the grid itself: compact (4 columns), medium from 552px (600px less
+   * 24px margins, 8 columns) and expanded from 760px (840px less 40px margins, 12 columns). Container queries
+   * cannot read custom properties, so the widths are written here once.
+   */
+  .kit-grid__track:not([data-comfort] *) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .kit-grid__item:not([data-comfort] *) {
+    grid-column: span var(--_kit-grid-span-compact, 4);
+  }
+
+  /* stylelint-disable-next-line unit-disallowed-list */
+  @container kit-grid (width >= 552px) {
+    .kit-grid__track:not([data-comfort] *) {
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+    }
+
+    .kit-grid__item:not([data-comfort] *) {
+      grid-column: span var(--_kit-grid-span-medium, 8);
+    }
+  }
+
   /* stylelint-disable-next-line unit-disallowed-list */
   @container kit-grid (width >= 760px) {
     .kit-grid__track:not([data-comfort] *) {

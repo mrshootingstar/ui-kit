@@ -1064,3 +1064,25 @@ export function Consumer920ChoiceTileReveals() {
     </ChoiceTileGroup>
   );
 }
+
+// ---- Added in 9.5.0: expand icons, Grid as a list with medium and compact spans ----
+import {
+  type GridCompactSpan as GridCompactSpan950,
+  type GridElement as GridElement950,
+  type GridItemProps as GridItemProps950,
+  type GridMediumSpan as GridMediumSpan950,
+} from '../src/index.ts';
+
+export const expandIcons950: IconName830[] = ['expand_more', 'expand_less'];
+export const gridElements950: GridElement950[] = ['div', 'ul', 'ol'];
+export const gridMediumSpans950: GridMediumSpan950[] = [1, 2, 3, 4, 5, 6, 7, 8];
+export const gridCompactSpans950: GridCompactSpan950[] = [1, 2, 3, 4];
+export const gridItemByClass950: GridItemProps950 = { ...gridItemProps, spanMedium: 4, spanCompact: 2 };
+
+export function Consumer950ListGrid() {
+  return (
+    <Grid as="ul" className="consumer" ref={createRef<HTMLDivElement>()}>
+      <Grid.Item {...gridItemByClass950} />
+    </Grid>
+  );
+}
