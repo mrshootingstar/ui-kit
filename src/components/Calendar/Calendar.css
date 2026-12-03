@@ -251,12 +251,12 @@
   }
 
   /*
-   * Days that can't be picked share one plain look: faint and struck through, no tile edge, so none reads
-   * as a choice (#103). Outside-month days that are in range stay muted context without the strike.
+   * Days that can't be picked share one plain look: faint and struck through in the disabled line style
+   * (dashed, where unavailable days are struck solid), no tile edge, so none reads as a choice (#103). Outside-month days that are in range stay muted context without the strike.
    */
   .kit-calendar__cell[data-disabled] {
     color: color-mix(in srgb, var(--kit-comp-calendar-disabled) var(--kit-sys-state-disabled-content), transparent);
-    text-decoration: line-through;
+    text-decoration: line-through var(--kit-sys-state-disabled-outline-style);
     cursor: default;
   }
 
@@ -274,7 +274,7 @@
   /* A neighbouring month's day past minValue or maxValue looks like an in-month one past it (#94). */
   .kit-calendar__cell[data-outside-month][data-out-of-range] {
     color: color-mix(in srgb, var(--kit-comp-calendar-disabled) var(--kit-sys-state-disabled-content), transparent);
-    text-decoration: line-through;
+    text-decoration: line-through var(--kit-sys-state-disabled-outline-style);
   }
 
   .kit-calendar__note {

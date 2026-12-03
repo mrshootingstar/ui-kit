@@ -5,7 +5,7 @@ All notable changes to this kit. Versions follow semantic versioning.
 ## 9.4.0
 
 - Calendar family (Calendar, RangeCalendar, MonthGrid, the picker popovers): fits a narrow column at large text (#104). Below 20rem wide (200% text in a phone column, say) the side padding and day gaps become fixed hairlines and the day figures shrink only as far as two digits need to fit a column; below 16rem the weekday row uses narrow names (one letter in English). Days stay at least 24px targets. At a full phone width, 200% text keeps its full size.
-- Calendar family: days that can't be picked (outside `minValue`/`maxValue`, and a neighbouring month's day past them) are faint and struck through, without the dashed tile edge, and the paging button with no month to go to drops its edge too, so none reads as a choice (#103). Bug fix: the edge made them look selectable.
+- Calendar family: days that can't be picked (outside `minValue`/`maxValue`, and a neighbouring month's day past them) are faint and struck through in the disabled line style (dashed; unavailable days stay struck solid), without the dashed tile edge, and the paging button with no month to go to drops its edge too, so none reads as a choice (#103). Bug fix: the edge made them look selectable.
 - New classes `kit-calendar__weekday-short` and `kit-calendar__weekday-narrow` inside each weekday cell.
 
 ## 9.3.0

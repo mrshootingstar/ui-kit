@@ -8,7 +8,7 @@ An inline month calendar where people tap days (React Aria \`Calendar\` with mul
 
 Days, months and ranges are ISO strings (\`YYYY-MM-DD\`, \`{ start, end }\`); no React Aria date types reach the contract. Arrow keys move by day and week, Page Up and Page Down by month, Home and End to the week's ends, Enter or Space picks. Unavailable days stay visible and focusable; \`unavailableReason(day)\` and \`describeDay(day)\` fill a polite note line under the grid for the focused day, which a screen reader hears (a cell's accessible name cannot take a description).
 
-**Not colour alone:** chosen days add a heavier figure and a bar under it to their fill; today has an outline; unavailable days are struck through; disabled days (outside \`minValue\`/\`maxValue\`) are faint and struck through, like the paging button with no month to go to, which loses its edge; strong bands a heavier figure; focus the kit focus ring.
+**Not colour alone:** chosen days add a heavier figure and a bar under it to their fill; today has an outline; unavailable days are struck through; disabled days (outside \`minValue\`/\`maxValue\`) are faint with a dashed strike (unavailable days are struck solid), like the paging button with no month to go to, which loses its edge; strong bands a heavier figure; focus the kit focus ring.
 
 **Narrow and large text:** in a calendar narrower than 20rem (as at 200% text in a phone column) the side padding and day gaps shrink to fixed hairlines and day figures shrink only as far as two digits need to fit a column; below 16rem the weekday row uses narrow names (one letter in English).
 
