@@ -253,11 +253,11 @@ for (const id of ['components-tabs--scrolling', 'components-tabs--links', 'compo
   });
 }
 
-for (const id of ['components-calendar--min-and-max', 'components-calendar--range-empty']) {
-  test(`${id} at 200% text in a 274px column: days and weekdays never overlap, days stay 24px targets`, async ({ page }) => {
+for (const [id, column] of [['components-calendar--min-and-max', 274], ['components-calendar--range-empty', 274], ['components-calendar--min-and-max', 338]] as const) {
+  test(`${id} at 200% text in a ${column}px column: days and weekdays never overlap or crowd, days stay 24px targets`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(`/iframe.html?id=${id}&viewMode=story&globals=mode:light;contrast:medium`);
-    await page.addStyleTag({ content: 'html { font-size: 200% !important; } #storybook-root { inline-size: 274px; }' });
+    await page.addStyleTag({ content: `html { font-size: 200% !important; } #storybook-root { inline-size: ${column}px; }` });
     await expect(page.locator('.kit-calendar__cell').first()).toBeVisible();
     await page.evaluate(() => document.fonts.ready);
     await noSideways(page, 390);
@@ -271,9 +271,11 @@ for (const id of ['components-calendar--min-and-max', 'components-calendar--rang
         const box = cell.getBoundingClientRect();
         return date.left >= box.left - 0.5 && date.right <= box.right + 0.5 && box.width >= 24 && box.height >= 24;
       });
-      return { dates: clash(boxes('.kit-calendar__date')), weekdays: clash(boxes('.kit-calendar__weekday span')), fits };
+      const dates = boxes('.kit-calendar__date');
+      const crowded = dates.some((a) => dates.some((b) => Math.abs(a.top - b.top) < 1 && b.left > a.left && b.left - a.right < 6));
+      return { dates: clash(dates), crowded, weekdays: clash(boxes('.kit-calendar__weekday span')), fits };
     });
-    expect(overlaps).toEqual({ dates: false, weekdays: false, fits: true });
+    expect(overlaps).toEqual({ dates: false, crowded: false, weekdays: false, fits: true });
   });
 }
 

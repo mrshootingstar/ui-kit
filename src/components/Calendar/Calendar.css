@@ -29,7 +29,8 @@
 
   /*
    * Too narrow for the text: hairline padding and gaps, and day figures no wider than a seventh of the
-   * calendar allows (two digits take about 1.35em), so they shrink only when nothing else is left to give.
+   * calendar allows (two digits take about 1.35em; 1.5em leaves clear space between neighbours, so the
+   * struck figures of past days never run together), so they shrink only when nothing else is left to give.
    */
   @container kit-calendar (inline-size < 20rem) {
     .kit-calendar > * {
@@ -38,7 +39,7 @@
     }
 
     .kit-calendar .kit-calendar__cell {
-      --_kit-calendar-cell-size: min(var(--kit-comp-calendar-cell-size), calc((100cqi - 24 * var(--kit-sys-border-thin)) / 7 / 1.4));
+      --_kit-calendar-cell-size: min(var(--kit-comp-calendar-cell-size), calc((100cqi - 24 * var(--kit-sys-border-thin)) / 7 / 1.5));
 
       font-size: var(--_kit-calendar-cell-size);
       letter-spacing: 0;

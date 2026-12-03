@@ -2,6 +2,10 @@
 
 All notable changes to this kit. Versions follow semantic versioning.
 
+## 9.4.1
+
+- Calendar family at large text in a narrow column: day figures leave clear space between neighbours, so the dashed strikes of adjacent past days no longer run together (#105). Bug fix; figures shrink slightly sooner (two digits get 1.5em of a column, was 1.4em).
+
 ## 9.4.0
 
 - Calendar family (Calendar, RangeCalendar, MonthGrid, the picker popovers): fits a narrow column at large text (#104). Below 20rem wide (200% text in a phone column, say) the side padding and day gaps become fixed hairlines and the day figures shrink only as far as two digits need to fit a column; below 16rem the weekday row uses narrow names (one letter in English). Days stay at least 24px targets. At a full phone width, 200% text keeps its full size.
