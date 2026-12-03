@@ -1,4 +1,4 @@
-import { DateFormatter } from '@internationalized/date';
+import { CalendarDate, DateFormatter } from '@internationalized/date';
 import { useContext, useMemo, type ReactNode } from 'react';
 import {
   CalendarCell,
@@ -37,7 +37,7 @@ function useNarrowWeekdays(): ReadonlyMap<string, string> {
   return useMemo(() => {
     const short = new DateFormatter(locale, { weekday: 'short', timeZone: 'UTC' });
     const narrow = new DateFormatter(locale, { weekday: 'narrow', timeZone: 'UTC' });
-    const days = Array.from({ length: 7 }, (_, index) => new Date(Date.UTC(2026, 0, 4 + index)));
+    const days = Array.from({ length: 7 }, (_, index) => new CalendarDate(2026, 1, 4 + index).toDate('UTC'));
     return new Map(days.map((day) => [short.format(day), narrow.format(day)]));
   }, [locale]);
 }
