@@ -1,4 +1,5 @@
-import { useContext, type ReactNode } from 'react';
+import { DateFormatter } from '@internationalized/date';
+import { useContext, useMemo, type ReactNode } from 'react';
 import {
   CalendarCell,
   CalendarGrid,
@@ -8,6 +9,7 @@ import {
   CalendarStateContext,
   Heading,
   RangeCalendarStateContext,
+  useLocale,
 } from 'react-aria-components';
 import { IconButton } from '../IconButton';
 import { Mark } from '../../internal';
@@ -29,6 +31,17 @@ export type DayLook = {
 
 type Props = { look: DayLook; previousLabel: string; nextLabel: string };
 
+/** Each short weekday name of the locale with its narrow name, for the weekday row in a tight calendar. */
+function useNarrowWeekdays(): ReadonlyMap<string, string> {
+  const { locale } = useLocale();
+  return useMemo(() => {
+    const short = new DateFormatter(locale, { weekday: 'short', timeZone: 'UTC' });
+    const narrow = new DateFormatter(locale, { weekday: 'narrow', timeZone: 'UTC' });
+    const days = Array.from({ length: 7 }, (_, index) => new Date(Date.UTC(2026, 0, 4 + index)));
+    return new Map(days.map((day) => [short.format(day), narrow.format(day)]));
+  }, [locale]);
+}
+
 /**
  * The one month view of the calendar family: a heading with month paging, the weekday row, the day
  * cells and a polite note line for the focused day. It renders inside a React Aria Calendar or
@@ -40,6 +53,7 @@ export function CalendarMonth({ look, previousLabel, nextLabel }: Props) {
   const state = single ?? range;
   /** The first day of a range that is still waiting for its end. */
   const anchor = range?.anchorDate ?? null;
+  const narrow = useNarrowWeekdays();
   const note = state?.isFocused ? noteFor(dayOf(state.focusedDate), look.unavailableReason, look.describeDay) : '';
 
   return (
@@ -53,7 +67,12 @@ export function CalendarMonth({ look, previousLabel, nextLabel }: Props) {
       </div>
       <CalendarGrid className="kit-calendar__grid" weekdayStyle="short">
         <CalendarGridHeader className="kit-calendar__weekdays">
-          {(weekday) => <CalendarHeaderCell className="kit-calendar__weekday">{weekday}</CalendarHeaderCell>}
+          {(weekday) => (
+            <CalendarHeaderCell className="kit-calendar__weekday">
+              <span className="kit-calendar__weekday-short">{weekday}</span>
+              <span className="kit-calendar__weekday-narrow">{narrow.get(weekday) ?? weekday}</span>
+            </CalendarHeaderCell>
+          )}
         </CalendarGridHeader>
         <CalendarGridBody className="kit-calendar__body">
           {(date) => {

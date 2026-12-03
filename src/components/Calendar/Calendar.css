@@ -9,10 +9,38 @@
     box-sizing: border-box;
     inline-size: calc(var(--_kit-calendar-target) * 7 + var(--kit-comp-calendar-cell-gap) * 8 + var(--kit-comp-calendar-padding) * 2);
     max-inline-size: 100%;
-    padding: var(--kit-comp-calendar-padding);
+    padding-block: var(--kit-comp-calendar-padding);
+    container: kit-calendar / inline-size;
     border-radius: var(--kit-comp-calendar-shape);
     background-color: var(--kit-comp-calendar-container);
     color: var(--kit-comp-calendar-cell-label);
+  }
+
+  /*
+   * The side padding and the day gaps live on the children, so a calendar too narrow for its text (200%
+   * text in a phone column, say) can give them up for fixed hairlines instead of growing with the text.
+   */
+  .kit-calendar > * {
+    --_kit-calendar-inset: var(--kit-comp-calendar-padding);
+    --_kit-calendar-cell-gap: var(--kit-comp-calendar-cell-gap);
+
+    margin-inline: var(--_kit-calendar-inset);
+  }
+
+  /*
+   * Too narrow for the text: hairline padding and gaps, and day figures no wider than a seventh of the
+   * calendar allows (two digits take about 1.35em), so they shrink only when nothing else is left to give.
+   */
+  @container kit-calendar (inline-size < 20rem) {
+    .kit-calendar > * {
+      --_kit-calendar-inset: 4px;
+      --_kit-calendar-cell-gap: 2px;
+    }
+
+    .kit-calendar .kit-calendar__cell {
+      font-size: min(var(--kit-comp-calendar-cell-size), calc((100cqi - 24px) / 7 / 1.4));
+      letter-spacing: 0;
+    }
   }
 
   .kit-calendar__header {
@@ -57,9 +85,9 @@
   }
 
   .kit-calendar__grid {
-    inline-size: 100%;
+    inline-size: calc(100% - 2 * var(--_kit-calendar-inset));
     border-collapse: separate;
-    border-spacing: var(--kit-comp-calendar-cell-gap);
+    border-spacing: var(--_kit-calendar-cell-gap);
     table-layout: fixed;
   }
 
@@ -72,6 +100,21 @@
     line-height: var(--kit-comp-calendar-weekday-line-height);
     letter-spacing: var(--kit-comp-calendar-weekday-tracking);
     text-align: center;
+  }
+
+  /* Short weekday names, narrow ones (one letter in English) when the columns are too tight for them. */
+  .kit-calendar__weekday-narrow {
+    display: none;
+  }
+
+  @container kit-calendar (inline-size < 16rem) {
+    .kit-calendar__weekday-short {
+      display: none;
+    }
+
+    .kit-calendar__weekday-narrow {
+      display: inline;
+    }
   }
 
   /* The day tile is the pointer and keyboard target; its border carries the today marker. */
@@ -146,7 +189,7 @@
    * heavier figure and the bar, so the range never rests on colour.
    */
   .kit-calendar[data-range] .kit-calendar__grid {
-    border-spacing: 0 var(--kit-comp-calendar-cell-gap);
+    border-spacing: 0 var(--_kit-calendar-cell-gap);
   }
 
   .kit-calendar[data-range] td:first-child {
@@ -205,22 +248,31 @@
     cursor: default;
   }
 
+  /*
+   * Days that can't be picked share one plain look: faint and struck through, no tile edge, so none reads
+   * as a choice (#103). Outside-month days that are in range stay muted context without the strike.
+   */
   .kit-calendar__cell[data-disabled] {
-    outline: var(--kit-sys-border-thin) var(--kit-sys-state-disabled-outline-style) currentcolor;
-    outline-offset: calc(-1 * var(--kit-sys-border-thin));
     color: color-mix(in srgb, var(--kit-comp-calendar-disabled) var(--kit-sys-state-disabled-content), transparent);
+    text-decoration: line-through;
     cursor: default;
   }
 
-  /* Days of the neighbouring months are context, not choices: muted, without the disabled edge. */
-  .kit-calendar__cell[data-outside-month] {
+  /* The month paging buttons, when there is no month to go to: the same plain look, a faint mark, no edge. */
+  .kit-calendar__paging .kit-icon-button[data-disabled] {
     outline: none;
-    color: var(--kit-comp-calendar-outside-label);
   }
 
-  /* A neighbouring month's day past minValue or maxValue keeps the disabled edge, like in-month ones (#94). */
+  /* Days of the neighbouring months are context, not choices: muted, without the strike. */
+  .kit-calendar__cell[data-outside-month] {
+    color: var(--kit-comp-calendar-outside-label);
+    text-decoration: none;
+  }
+
+  /* A neighbouring month's day past minValue or maxValue looks like an in-month one past it (#94). */
   .kit-calendar__cell[data-outside-month][data-out-of-range] {
-    outline: var(--kit-sys-border-thin) var(--kit-sys-state-disabled-outline-style) currentcolor;
+    color: color-mix(in srgb, var(--kit-comp-calendar-disabled) var(--kit-sys-state-disabled-content), transparent);
+    text-decoration: line-through;
   }
 
   .kit-calendar__note {

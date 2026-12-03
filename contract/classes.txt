@@ -26,6 +26,8 @@ kit-calendar__paging
 kit-calendar__previous
 kit-calendar__previous-mark
 kit-calendar__weekday
+kit-calendar__weekday-narrow
+kit-calendar__weekday-short
 kit-calendar__weekdays
 kit-callout
 kit-callout__action

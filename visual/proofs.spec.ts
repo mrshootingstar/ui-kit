@@ -253,6 +253,30 @@ for (const id of ['components-tabs--scrolling', 'components-tabs--links', 'compo
   });
 }
 
+for (const id of ['components-calendar--min-and-max', 'components-calendar--range-empty']) {
+  test(`${id} at 200% text in a 274px column: days and weekdays never overlap, days stay 24px targets`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(`/iframe.html?id=${id}&viewMode=story&globals=mode:light;contrast:medium`);
+    await page.addStyleTag({ content: 'html { font-size: 200% !important; } #storybook-root { inline-size: 274px; }' });
+    await expect(page.locator('.kit-calendar__cell').first()).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    await noSideways(page, 390);
+    const overlaps = await page.evaluate(() => {
+      const boxes = (selector: string) =>
+        [...document.querySelectorAll<HTMLElement>(selector)].filter((node) => node.offsetParent !== null).map((node) => node.getBoundingClientRect());
+      const clash = (rects: DOMRect[]) =>
+        rects.some((a, i) => rects.some((b, j) => j > i && a.left < b.right - 0.5 && b.left < a.right - 0.5 && a.top < b.bottom - 0.5 && b.top < a.bottom - 0.5));
+      const fits = [...document.querySelectorAll<HTMLElement>('.kit-calendar__cell')].every((cell) => {
+        const date = cell.querySelector('.kit-calendar__date')!.getBoundingClientRect();
+        const box = cell.getBoundingClientRect();
+        return date.left >= box.left - 0.5 && date.right <= box.right + 0.5 && box.width >= 24 && box.height >= 24;
+      });
+      return { dates: clash(boxes('.kit-calendar__date')), weekdays: clash(boxes('.kit-calendar__weekday span')), fits };
+    });
+    expect(overlaps).toEqual({ dates: false, weekdays: false, fits: true });
+  });
+}
+
 test('large top app bar: collapses once the band scrolls away and reopens at the top', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/iframe.html?id=components-largetopappbar--collapse-on-scroll&viewMode=story&globals=mode:light;contrast:medium');
