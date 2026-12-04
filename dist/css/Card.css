@@ -1,0 +1,188 @@
+@layer kit;
+
+/*
+ * The kit's three accessibility fallbacks: the only built-in sizes in core, a documented exception to
+ * the no-literal rule. They take effect only where no token file supplies a value, so a project's
+ * tokens always decide the look.
+ * 1. Target floor: targets stay at least 24px square.
+ * 2. Focus: keyboard focus always draws a visible ring.
+ * 3. Reduced motion: kit animations and transitions stop when the person asks for less motion.
+ */
+/* stylelint-disable unit-disallowed-list, color-no-hex -- the documented fallbacks above */
+@layer kit {
+  @property --kit-sys-target-floor {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 24px;
+  }
+
+  @property --kit-sys-target-min {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 24px;
+  }
+
+  @property --kit-sys-focus-width {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 2px;
+  }
+
+  @property --kit-sys-focus-offset {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 2px;
+  }
+
+  @property --kit-sys-focus-color {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: #000;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :where([class^="kit-"], [class*=" kit-"]),
+    :where([class^="kit-"], [class*=" kit-"])::before,
+    :where([class^="kit-"], [class*=" kit-"])::after {
+      /* Important in a layer: a person's motion setting outranks any styling. */
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+    }
+  }
+}
+/* stylelint-enable unit-disallowed-list, color-no-hex */
+
+@layer kit {
+  .kit-card {
+    --_kit-card-container: var(--kit-comp-card-filled-container);
+    --_kit-card-outline: transparent;
+    --_kit-card-label: var(--kit-comp-card-label);
+
+    position: relative;
+    box-sizing: border-box;
+    padding: calc(var(--kit-comp-card-padding) + var(--kit-sys-density-scale) * var(--kit-sys-density-step));
+    border: var(--kit-comp-card-outline-width) solid var(--_kit-card-outline);
+    border-radius: var(--kit-comp-card-shape);
+    background-color: var(--_kit-card-container);
+    color: var(--_kit-card-label);
+  }
+
+  .kit-card[data-variant="outlined"] {
+    --_kit-card-container: var(--kit-comp-card-outlined-container);
+    --_kit-card-outline: var(--kit-comp-card-outlined-outline);
+  }
+
+  .kit-card[data-variant="secondary"] {
+    --_kit-card-container: var(--kit-comp-card-secondary-container);
+    --_kit-card-label: var(--kit-comp-card-secondary-label);
+  }
+
+  .kit-card[data-variant="tertiary"] {
+    --_kit-card-container: var(--kit-comp-card-tertiary-container);
+    --_kit-card-label: var(--kit-comp-card-tertiary-label);
+  }
+
+  .kit-card[data-variant="inverse"] {
+    --_kit-card-container: var(--kit-comp-card-inverse-container);
+    --_kit-card-label: var(--kit-comp-card-inverse-label);
+  }
+
+  /* Selected: the selected container plus a check mark, so it differs by more than colour. */
+  .kit-card[data-selected] {
+    --_kit-card-container: var(--kit-comp-card-selected-container);
+    --_kit-card-label: var(--kit-comp-card-selected-label);
+  }
+
+  /* Disabled: the disabled fill and a dashed edge; the content keeps its ink so it stays readable. */
+  .kit-card[data-disabled] {
+    --_kit-card-container: color-mix(in srgb, var(--kit-comp-card-disabled-container) var(--kit-sys-state-disabled-container), transparent);
+    --_kit-card-outline: color-mix(in srgb, var(--kit-comp-card-disabled-outline) var(--kit-sys-state-disabled-content), transparent);
+    --_kit-card-label: var(--kit-comp-card-label);
+
+    border-style: var(--kit-sys-state-disabled-outline-style);
+  }
+
+  /* The primary action covers the card; the content sits above it but lets presses through. */
+  .kit-card__action {
+    --_kit-card-state: transparent;
+
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: var(--kit-comp-card-shape);
+    outline: none;
+    background-color: var(--_kit-card-state);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .kit-card__action[data-hovered] {
+    --_kit-card-state: color-mix(in srgb, var(--_kit-card-label) var(--kit-sys-state-hover), transparent);
+  }
+
+  .kit-card__action[data-pressed] {
+    --_kit-card-state: color-mix(in srgb, var(--_kit-card-label) var(--kit-sys-state-pressed), transparent);
+  }
+
+  .kit-card__action[data-focus-visible] {
+    --_kit-card-state: color-mix(in srgb, var(--_kit-card-label) var(--kit-sys-state-focus), transparent);
+
+    outline: var(--kit-sys-focus-width) solid var(--kit-sys-focus-color);
+    outline-offset: var(--kit-sys-focus-offset);
+  }
+
+  .kit-card__action[data-disabled] {
+    cursor: default;
+  }
+
+  .kit-card__check {
+    position: absolute;
+    inset-block-start: calc(var(--kit-comp-card-padding) + var(--kit-sys-density-scale) * var(--kit-sys-density-step));
+    inset-inline-end: calc(var(--kit-comp-card-padding) + var(--kit-sys-density-scale) * var(--kit-sys-density-step));
+    color: var(--kit-comp-card-selected-mark);
+    pointer-events: none;
+  }
+
+  .kit-card__content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--kit-comp-card-gap);
+  }
+
+  /* A selectable card always keeps room for the mark, so choosing it never reflows the content. */
+  .kit-card[data-selectable] .kit-card__content {
+    padding-inline-end: calc(var(--kit-comp-mark-size) + var(--kit-comp-card-gap));
+  }
+
+  .kit-card[data-actionable] .kit-card__content {
+    pointer-events: none;
+  }
+
+  .kit-card[data-actionable] .kit-card__content :is(a, button, input, select, textarea, label, [tabindex]) {
+    pointer-events: auto;
+  }
+
+  /* Kit links and actions inside an inverse card read the inverse roles through their own tokens. */
+  .kit-card[data-variant="inverse"]:not([data-selected], [data-disabled]) .kit-card__content {
+    --kit-comp-link-label: var(--kit-comp-card-inverse-action);
+    --kit-comp-link-current-label: var(--kit-comp-card-inverse-label);
+    --kit-comp-link-disabled: var(--kit-comp-card-inverse-label);
+    --kit-comp-button-filled-container: var(--kit-comp-card-inverse-action);
+    --kit-comp-button-filled-label: var(--kit-comp-card-inverse-container);
+    --kit-comp-button-outlined-label: var(--kit-comp-card-inverse-action);
+    --kit-comp-button-text-label: var(--kit-comp-card-inverse-action);
+    --kit-comp-button-disabled-container: var(--kit-comp-card-inverse-label);
+    --kit-comp-button-disabled-label: var(--kit-comp-card-inverse-label);
+    --kit-comp-icon-button-standard-icon: var(--kit-comp-card-inverse-label);
+    --kit-comp-icon-button-outlined-icon: var(--kit-comp-card-inverse-label);
+    --kit-comp-icon-button-filled-container: var(--kit-comp-card-inverse-action);
+    --kit-comp-icon-button-filled-icon: var(--kit-comp-card-inverse-container);
+    --kit-comp-icon-button-disabled-container: var(--kit-comp-card-inverse-label);
+    --kit-comp-icon-button-disabled-icon: var(--kit-comp-card-inverse-label);
+    --kit-sys-focus-color: var(--kit-comp-card-inverse-action);
+  }
+}

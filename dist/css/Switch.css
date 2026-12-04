@@ -1,0 +1,210 @@
+@layer kit;
+
+/*
+ * The kit's three accessibility fallbacks: the only built-in sizes in core, a documented exception to
+ * the no-literal rule. They take effect only where no token file supplies a value, so a project's
+ * tokens always decide the look.
+ * 1. Target floor: targets stay at least 24px square.
+ * 2. Focus: keyboard focus always draws a visible ring.
+ * 3. Reduced motion: kit animations and transitions stop when the person asks for less motion.
+ */
+/* stylelint-disable unit-disallowed-list, color-no-hex -- the documented fallbacks above */
+@layer kit {
+  @property --kit-sys-target-floor {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 24px;
+  }
+
+  @property --kit-sys-target-min {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 24px;
+  }
+
+  @property --kit-sys-focus-width {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 2px;
+  }
+
+  @property --kit-sys-focus-offset {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 2px;
+  }
+
+  @property --kit-sys-focus-color {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: #000;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :where([class^="kit-"], [class*=" kit-"]),
+    :where([class^="kit-"], [class*=" kit-"])::before,
+    :where([class^="kit-"], [class*=" kit-"])::after {
+      /* Important in a layer: a person's motion setting outranks any styling. */
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+    }
+  }
+}
+/* stylelint-enable unit-disallowed-list, color-no-hex */
+
+@layer kit {
+  .kit-mark {
+    position: relative;
+    display: inline-block;
+    flex: none;
+    box-sizing: border-box;
+    inline-size: var(--kit-comp-mark-size);
+    block-size: var(--kit-comp-mark-size);
+  }
+
+  .kit-mark::before {
+    position: absolute;
+    box-sizing: border-box;
+    content: "";
+  }
+
+  /* Drawn with physical sides so the marks never mirror in right-to-left text. */
+  .kit-mark[data-mark="check"]::before {
+    top: 12%;
+    left: 36%;
+    width: 30%;
+    height: 58%;
+    border-right: var(--kit-comp-mark-stroke) solid currentcolor;
+    border-bottom: var(--kit-comp-mark-stroke) solid currentcolor;
+    transform: rotate(45deg);
+  }
+
+  .kit-mark[data-mark="dash"]::before {
+    top: calc(50% - var(--kit-comp-mark-stroke) / 2);
+    right: 20%;
+    left: 20%;
+    height: var(--kit-comp-mark-stroke);
+    background-color: currentcolor;
+  }
+
+  .kit-mark[data-mark="chevron"]::before {
+    top: 22%;
+    left: 32%;
+    width: 36%;
+    height: 36%;
+    border-right: var(--kit-comp-mark-stroke) solid currentcolor;
+    border-bottom: var(--kit-comp-mark-stroke) solid currentcolor;
+    transform: rotate(45deg);
+  }
+
+  .kit-mark__glyph {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+}
+
+@layer kit {
+  .kit-switch {
+    --_kit-switch-track: var(--kit-comp-switch-track);
+    --_kit-switch-outline: var(--kit-comp-switch-outline);
+    --_kit-switch-handle: var(--kit-comp-switch-handle);
+    --_kit-switch-handle-size: var(--kit-comp-switch-handle-size);
+    --_kit-switch-state: transparent;
+
+    display: inline-flex;
+    gap: var(--kit-comp-switch-gap);
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
+    min-block-size: max(var(--kit-sys-target-min), var(--kit-sys-target-floor));
+    min-inline-size: max(var(--kit-sys-target-min), var(--kit-sys-target-floor));
+    color: var(--kit-comp-switch-label);
+    font-family: var(--kit-comp-switch-label-font);
+    font-size: var(--kit-comp-switch-label-size);
+    line-height: var(--kit-comp-switch-label-line-height);
+    letter-spacing: var(--kit-comp-switch-label-tracking);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .kit-switch__track {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    box-sizing: border-box;
+
+    /* Without tokens the track keeps a size, so its focus ring shows. */
+    inline-size: var(--kit-comp-switch-track-width, calc(var(--kit-sys-target-floor) * 2));
+    block-size: var(--kit-comp-switch-track-height, var(--kit-sys-target-floor));
+    padding-inline: calc((var(--kit-comp-switch-track-height) - var(--_kit-switch-handle-size)) / 2 - var(--kit-comp-switch-outline-width));
+    border: var(--kit-comp-switch-outline-width) solid var(--_kit-switch-outline);
+    border-radius: var(--kit-comp-switch-shape);
+    background-color: var(--_kit-switch-track);
+    background-image: linear-gradient(var(--_kit-switch-state), var(--_kit-switch-state));
+  }
+
+  .kit-switch__handle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--_kit-switch-handle-size);
+    block-size: var(--_kit-switch-handle-size);
+    border-radius: var(--kit-comp-switch-shape);
+    background-color: var(--_kit-switch-handle);
+    color: var(--kit-comp-switch-selected-icon);
+    transition:
+      inline-size var(--kit-sys-motion-duration-short) var(--kit-sys-motion-easing-standard),
+      block-size var(--kit-sys-motion-duration-short) var(--kit-sys-motion-easing-standard),
+      margin var(--kit-sys-motion-duration-short) var(--kit-sys-motion-easing-standard);
+  }
+
+  .kit-switch__icon {
+    inline-size: var(--kit-comp-switch-icon-size);
+    block-size: var(--kit-comp-switch-icon-size);
+  }
+
+  .kit-switch[data-selected] {
+    --_kit-switch-track: var(--kit-comp-switch-selected-track);
+    --_kit-switch-outline: var(--kit-comp-switch-selected-track);
+    --_kit-switch-handle: var(--kit-comp-switch-selected-handle);
+    --_kit-switch-handle-size: var(--kit-comp-switch-selected-handle-size);
+  }
+
+  .kit-switch[data-selected] .kit-switch__handle {
+    margin-inline-start: auto;
+  }
+
+  .kit-switch[data-pressed] {
+    --_kit-switch-handle-size: var(--kit-comp-switch-pressed-handle-size);
+  }
+
+  .kit-switch[data-hovered] {
+    --_kit-switch-state: color-mix(in srgb, var(--kit-comp-switch-label) var(--kit-sys-state-hover), transparent);
+  }
+
+  .kit-switch[data-focus-visible] .kit-switch__track {
+    outline: var(--kit-sys-focus-width) solid var(--kit-sys-focus-color);
+    outline-offset: var(--kit-sys-focus-offset);
+  }
+
+  .kit-switch[data-disabled] {
+    --_kit-switch-track: color-mix(in srgb, var(--kit-comp-switch-disabled) var(--kit-sys-state-disabled-container), transparent);
+    --_kit-switch-outline: color-mix(in srgb, var(--kit-comp-switch-disabled) var(--kit-sys-state-disabled-container), transparent);
+    --_kit-switch-handle: color-mix(in srgb, var(--kit-comp-switch-disabled) var(--kit-sys-state-disabled-content), transparent);
+    --_kit-switch-state: transparent;
+
+    color: color-mix(in srgb, var(--kit-comp-switch-disabled) var(--kit-sys-state-disabled-content), transparent);
+    cursor: default;
+  }
+
+  .kit-switch[data-disabled] .kit-switch__track {
+    border-style: var(--kit-sys-state-disabled-outline-style);
+    border-color: color-mix(in srgb, var(--kit-comp-switch-disabled) var(--kit-sys-state-disabled-content), transparent);
+  }
+
+  .kit-switch[data-disabled][data-selected] {
+    --_kit-switch-handle: var(--kit-comp-switch-disabled-selected-handle);
+  }
+}
