@@ -1095,3 +1095,6 @@ export const textAreaGrows960: TextAreaProps960 = { label: 'Note', rows: 2, auto
 export function Consumer960TextAreaGrows() {
   return <TextArea960 {...textAreaGrows960} />;
 }
+
+// ---- Added in 9.7.0: navigation and media icons ----
+export const navigationIcons970: IconName830[] = ['arrow_back', 'arrow_forward', 'chevron_right', 'menu_book', 'bar_chart', 'person', 'play_arrow', 'pause'];

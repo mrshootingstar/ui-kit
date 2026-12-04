@@ -2,6 +2,10 @@
 
 All notable changes to this kit. Versions follow semantic versioning.
 
+## 9.7.0
+
+- `ui-kit/icons`: `arrow_back`, `arrow_forward`, `chevron_right`, `menu_book`, `bar_chart`, `person`, `play_arrow` and `pause`, for back and next actions, list rows that open a page, navigation destinations and a media control (#109, consumer-a). Copied unmodified from Material Symbols 0.47.1, like the rest.
+
 ## 9.6.0
 
 - `TextArea`: optional `autoGrow` makes the field grow with its text, or with its placeholder while empty, instead of scrolling, so nothing is cut off at large text sizes or in narrow columns; `rows` is then the fewest lines and optional `maxRows` the most before it scrolls. A hidden copy of the text sizes the field, so it works in every browser without measuring; the resize grip is off while it grows. New classes `kit-text-area__grow` and `kit-text-area__mirror` (#108, consumer-e).

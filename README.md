@@ -124,9 +124,10 @@ import { Button } from 'ui-kit/core'; // the components, no CSS
   import 'ui-kit/presets/m3-expressive/Switch.css';
   ```
 - Icons are always `ReactNode` props; bring any icon set. `ui-kit/icons` holds the path data of
-  a few Material Symbols that sit beside kit components (check, circle, close, cloud_off, error,
-  event_available, event_busy, expand_less, expand_more, globe, help, lock, mail, place, refresh, search, sms, star, sync,
-  sync_problem, undo, verified, warning; Apache-2.0, see LICENSES.md), with a typed lookup:
+  a few Material Symbols that sit beside kit components (arrow_back, arrow_forward, bar_chart,
+  check, chevron_right, circle, close, cloud_off, error, event_available, event_busy, expand_less,
+  expand_more, globe, help, lock, mail, menu_book, pause, person, place, play_arrow, refresh,
+  search, sms, star, sync, sync_problem, undo, verified, warning; Apache-2.0, see LICENSES.md), with a typed lookup:
 
   ```tsx
   import { Icon } from 'ui-kit';

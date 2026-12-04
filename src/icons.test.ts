@@ -4,7 +4,7 @@ import { iconNames, iconPath, iconViewBox, type IconName } from './icons';
 describe('ui-kit/icons', () => {
   it('ships exactly the requested Material Symbols glyphs', () => {
     expect(iconNames).toEqual([
-      'check', 'circle', 'close', 'cloud_off', 'error', 'event_available', 'event_busy', 'expand_less', 'expand_more', 'globe', 'help', 'lock', 'mail', 'place', 'refresh', 'search', 'sms', 'star', 'sync', 'sync_problem', 'undo', 'verified', 'warning',
+      'arrow_back', 'arrow_forward', 'bar_chart', 'check', 'chevron_right', 'circle', 'close', 'cloud_off', 'error', 'event_available', 'event_busy', 'expand_less', 'expand_more', 'globe', 'help', 'lock', 'mail', 'menu_book', 'pause', 'person', 'place', 'play_arrow', 'refresh', 'search', 'sms', 'star', 'sync', 'sync_problem', 'undo', 'verified', 'warning',
     ] satisfies IconName[]);
   });
 
