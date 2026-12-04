@@ -8,7 +8,7 @@ note.
 
 | Consumer | Pinned tag | Notes |
 | --- | --- | --- |
-| consumer-a | `v0.4.0` (adoption branch, not merged) | first adopter |
+| consumer-a | `v9.7.0` (feature worktree, not merged) | first adopter |
 | consumer-b | `v0.5.0` | migrating from another M3 library |
 | consumer-c | `v0.5.0` | Next.js App Router on Workers; scheme on its own scope attribute |
 | consumer-d | `v8.2.0` | Capacitor app; #95 and #96 verified in a real browser (2026-11-30) |
