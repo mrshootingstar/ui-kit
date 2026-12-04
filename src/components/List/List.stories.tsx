@@ -60,3 +60,18 @@ export const Actionable: Story = {
     await expect(canvas.getByRole('link', { name: 'Reference' })).toHaveAttribute('href', '#reference');
   },
 };
+
+/** Settings rows: a one-word label beside short trailing text, the shape that must wrap rather than overlap at large text. */
+export const SettingsRows: Story = {
+  args: { label: 'Settings' },
+  render: (args) => {
+    const onPress = fn();
+    return (
+      <List {...args}>
+        <ListItem leading={<Icon name="person" />} label="Notifications" trailing="Change" action={{ label: 'Notifications: change', onPress }} />
+        <ListItem leading={<Icon name="menuBook" />} label="Language" trailing="English (United Kingdom)" action={{ label: 'Language: change', onPress }} />
+        <ListItem leading={<Icon name="checkCircle" />} label="Accessibility" trailing={<Badge label="On" status="success" />} action={{ label: 'Accessibility', onPress }} />
+      </List>
+    );
+  },
+};

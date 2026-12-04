@@ -2,6 +2,10 @@
 
 All notable changes to this kit. Versions follow semantic versioning.
 
+## 9.7.1
+
+- `ListItem`: at large text the label and trailing text wrap inside their own columns instead of overlapping or pushing the page sideways (#111, consumer-a). A word wider than its column breaks; trailing text shrinks and wraps, aligned to the end, and takes at most 40% of the row. Bug fix; rows that fit look as before.
+
 ## 9.7.0
 
 - `ui-kit/icons`: `arrow_back`, `arrow_forward`, `chevron_right`, `menu_book`, `bar_chart`, `person`, `play_arrow` and `pause`, for back and next actions, list rows that open a page, navigation destinations and a media control (#109, consumer-a). Copied unmodified from Material Symbols 0.47.1, like the rest.

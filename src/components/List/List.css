@@ -84,11 +84,16 @@
     color: inherit;
   }
 
+  /*
+   * At large text the columns wrap rather than overlap (#111): a word wider than its column breaks, and the
+   * trailing text shrinks and wraps too, never past 40% of the row, so the label keeps most of it.
+   */
   .kit-list-item__text {
     display: flex;
     flex: 1;
     flex-direction: column;
     min-inline-size: 0;
+    overflow-wrap: anywhere;
   }
 
   .kit-list-item__overline,
@@ -130,7 +135,11 @@
   }
 
   .kit-list-item__trailing {
-    flex: none;
+    flex: 0 1 auto;
+    min-inline-size: 0;
+    max-inline-size: 40%;
+    overflow-wrap: anywhere;
+    text-align: end;
   }
 
   .kit-list-figure {

@@ -304,6 +304,27 @@ test('text area with autoGrow at 200% text in a phone column: the placeholder an
   expect(capped).toBe(4);
 });
 
+test('list rows at 200% text on a phone: label, supporting and trailing text wrap inside their own columns, never overlap', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/iframe.html?id=components-list--settings-rows&viewMode=story&globals=mode:light;contrast:medium');
+  await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+  await expect(page.locator('.kit-list-item').first()).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  await noSideways(page, 390);
+  const rows = await page.locator('.kit-list-item__row').evaluateAll((nodes) =>
+    nodes.map((row) => {
+      const parts = [...row.children] as HTMLElement[];
+      const boxes = parts.map((part) => part.getBoundingClientRect());
+      const apart = boxes.every((a, i) => boxes.every((b, j) => j <= i || a.right <= b.left + 0.5 || b.right <= a.left + 0.5));
+      const lines = [...row.querySelectorAll<HTMLElement>('.kit-list-item__label, .kit-list-item__trailing')];
+      const contained = lines.every((line) => line.scrollWidth <= line.clientWidth + 1);
+      const inside = boxes.every((box) => box.right <= row.getBoundingClientRect().right + 0.5);
+      return { apart, contained, inside };
+    }),
+  );
+  for (const row of rows) expect(row).toEqual({ apart: true, contained: true, inside: true });
+});
+
 test('large top app bar: collapses once the band scrolls away and reopens at the top', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/iframe.html?id=components-largetopappbar--collapse-on-scroll&viewMode=story&globals=mode:light;contrast:medium');
