@@ -157,6 +157,7 @@
     --kit-comp-month-grid-cell-min-height: 5.5rem;
     --kit-comp-month-grid-marks-glyph-size: 0.5rem;
     --kit-comp-month-grid-marks-icon-size: 0.875rem;
+    --kit-comp-month-grid-marks-repeat-size: 0.875rem;
     --kit-comp-month-grid-preview-max-width: 16rem;
     --kit-comp-card-empty-outline-style: dashed;
     --kit-comp-checkbox-box-size: 1.125rem;
@@ -176,6 +177,7 @@
     --kit-comp-data-table-reveal-max-width: 32rem;
     --kit-comp-data-table-reveal-delay: 500ms;
     --kit-comp-data-table-current-row-edge-width: 0.25rem;
+    --kit-comp-data-table-card-figure-min: 5.5rem; /** The narrowest a label-over-figure pair goes before the pairs wrap to fewer columns. */
     --kit-comp-dialog-scrim-opacity: 32%;
     --kit-comp-dialog-layer: 100;
     --kit-comp-dialog-max-width: 35rem;
@@ -224,6 +226,7 @@
     --kit-comp-stacked-meter-dot-size: 0.125rem;
     --kit-comp-stacked-meter-dot-spacing: 0.375rem;
     --kit-comp-stacked-meter-key-size: 0.75rem;
+    --kit-comp-steps-glyph-size: 1rem;
     --kit-comp-switch-track-width: 3.25rem;
     --kit-comp-switch-track-height: 2rem;
     --kit-comp-switch-handle-size: 1rem;
@@ -401,6 +404,8 @@
     --kit-comp-month-grid-marks-success: var(--kit-sys-color-success);
     --kit-comp-month-grid-marks-warning: var(--kit-sys-color-warning);
     --kit-comp-month-grid-marks-error: var(--kit-sys-color-error);
+    --kit-comp-month-grid-marks-projected-outline: var(--kit-sys-color-outline);
+    --kit-comp-month-grid-marks-projected-label: var(--kit-sys-color-on-surface-variant);
     --kit-comp-month-grid-preview-container: var(--kit-sys-color-surface-container-highest);
     --kit-comp-month-grid-preview-label: var(--kit-sys-color-on-surface);
     --kit-comp-callout-neutral-container: var(--kit-sys-color-surface-container-high);
@@ -481,6 +486,8 @@
     --kit-comp-chip-status-primary-label: var(--kit-sys-color-on-primary-container);
     --kit-comp-chip-status-tertiary-container: var(--kit-sys-color-tertiary-container);
     --kit-comp-chip-status-tertiary-label: var(--kit-sys-color-on-tertiary-container);
+    --kit-comp-chip-status-projected-outline: var(--kit-sys-color-outline);
+    --kit-comp-chip-status-projected-label: var(--kit-sys-color-on-surface-variant);
     --kit-comp-choice-list-container: var(--kit-sys-color-surface-container-high);
     --kit-comp-choice-list-label: var(--kit-sys-color-on-surface);
     --kit-comp-choice-list-locked-label: var(--kit-sys-color-on-surface-variant);
@@ -590,6 +597,20 @@
     --kit-comp-data-table-footer-size: var(--kit-sys-typescale-body-medium-size);
     --kit-comp-data-table-footer-line-height: var(--kit-sys-typescale-body-medium-line-height);
     --kit-comp-data-table-footer-tracking: var(--kit-sys-typescale-body-medium-tracking);
+    --kit-comp-data-table-card-container: var(--kit-sys-color-surface-container-lowest);
+    --kit-comp-data-table-card-title: var(--kit-sys-color-on-surface);
+    --kit-comp-data-table-card-title-size: var(--kit-sys-typescale-title-medium-size);
+    --kit-comp-data-table-card-title-line-height: var(--kit-sys-typescale-title-medium-line-height);
+    --kit-comp-data-table-card-title-tracking: var(--kit-sys-typescale-title-medium-tracking);
+    --kit-comp-data-table-card-label: var(--kit-sys-color-on-surface-variant);
+    --kit-comp-data-table-card-label-size: var(--kit-sys-typescale-label-medium-size);
+    --kit-comp-data-table-card-label-line-height: var(--kit-sys-typescale-label-medium-line-height);
+    --kit-comp-data-table-card-label-tracking: var(--kit-sys-typescale-label-medium-tracking);
+    --kit-comp-data-table-card-figure-size: var(--kit-sys-typescale-title-medium-size);
+    --kit-comp-data-table-card-figure-line-height: var(--kit-sys-typescale-title-medium-line-height);
+    --kit-comp-data-table-card-figure-tracking: var(--kit-sys-typescale-title-medium-tracking);
+    --kit-comp-data-table-sorted-figure-container: var(--kit-sys-color-secondary-container);
+    --kit-comp-data-table-sorted-figure-label: var(--kit-sys-color-on-secondary-container);
     --kit-comp-dialog-container: var(--kit-sys-color-surface-container-high);
     --kit-comp-dialog-title: var(--kit-sys-color-on-surface);
     --kit-comp-dialog-supporting: var(--kit-sys-color-on-surface-variant);
@@ -829,6 +850,19 @@
     --kit-comp-stacked-meter-line-size: var(--kit-sys-typescale-body-small-size);
     --kit-comp-stacked-meter-line-line-height: var(--kit-sys-typescale-body-small-line-height);
     --kit-comp-stacked-meter-line-tracking: var(--kit-sys-typescale-body-small-tracking);
+    --kit-comp-steps-done-container: var(--kit-sys-color-primary);
+    --kit-comp-steps-done-mark: var(--kit-sys-color-on-primary);
+    --kit-comp-steps-current-ring: var(--kit-sys-color-primary);
+    --kit-comp-steps-upcoming-ring: var(--kit-sys-color-outline);
+    --kit-comp-steps-label: var(--kit-sys-color-on-surface);
+    --kit-comp-steps-upcoming-label: var(--kit-sys-color-on-surface-variant);
+    --kit-comp-steps-detail: var(--kit-sys-color-on-surface-variant);
+    --kit-comp-steps-label-size: var(--kit-sys-typescale-label-large-size);
+    --kit-comp-steps-label-line-height: var(--kit-sys-typescale-label-large-line-height);
+    --kit-comp-steps-label-tracking: var(--kit-sys-typescale-label-large-tracking);
+    --kit-comp-steps-detail-size: var(--kit-sys-typescale-body-small-size);
+    --kit-comp-steps-detail-line-height: var(--kit-sys-typescale-body-small-line-height);
+    --kit-comp-steps-detail-tracking: var(--kit-sys-typescale-body-small-tracking);
     --kit-comp-switch-outline-width: var(--kit-sys-border-thick);
     --kit-comp-switch-track: var(--kit-sys-color-surface-container-highest);
     --kit-comp-switch-outline: var(--kit-sys-color-outline);
@@ -982,6 +1016,7 @@
     --kit-comp-month-grid-today-label: var(--kit-comp-calendar-cell-label); /** Today's text and item colour, paired with today-container. */
     --kit-comp-month-grid-items-gap: var(--kit-sys-space-050);
     --kit-comp-month-grid-marks-gap: var(--kit-sys-space-050);
+    --kit-comp-month-grid-marks-projected-shape: var(--kit-sys-shape-corner);
     --kit-comp-month-grid-preview-elevation: var(--kit-sys-elevation-level2);
     --kit-comp-month-grid-preview-padding: var(--kit-sys-space-100);
     --kit-comp-callout-shape: var(--kit-sys-shape-corner);
@@ -1058,6 +1093,16 @@
     --kit-comp-data-table-reveal-elevation: var(--kit-sys-elevation-level2);
     --kit-comp-data-table-footer-gap: var(--kit-sys-space-100);
     --kit-comp-data-table-footer-weight: var(--kit-sys-typescale-body-medium-weight);
+    --kit-comp-data-table-cards-gap: var(--kit-sys-space-100);
+    --kit-comp-data-table-cards-padding: var(--kit-sys-space-100);
+    --kit-comp-data-table-card-shape: var(--kit-sys-shape-corner);
+    --kit-comp-data-table-card-padding: var(--kit-sys-space-200);
+    --kit-comp-data-table-card-gap: var(--kit-sys-space-100);
+    --kit-comp-data-table-card-title-weight: var(--kit-sys-typescale-title-medium-weight);
+    --kit-comp-data-table-card-label-weight: var(--kit-sys-typescale-label-medium-weight);
+    --kit-comp-data-table-card-figure-padding: var(--kit-sys-space-100);
+    --kit-comp-data-table-card-figure-shape: var(--kit-sys-shape-corner);
+    --kit-comp-data-table-card-figure-weight: var(--kit-sys-typescale-title-medium-weight);
     --kit-comp-dialog-elevation: var(--kit-sys-elevation-level3);
     --kit-comp-dialog-shape: var(--kit-sys-shape-corner);
     --kit-comp-dialog-margin: var(--kit-sys-space-300);
@@ -1198,6 +1243,11 @@
     --kit-comp-stacked-meter-line-gap: var(--kit-sys-space-050);
     --kit-comp-stacked-meter-line-weight: var(--kit-sys-typescale-body-small-weight);
     --kit-comp-stacked-meter-key-gap: var(--kit-sys-space-050);
+    --kit-comp-steps-gap: var(--kit-sys-space-150); /** Between steps, and between rows when the track wraps. */
+    --kit-comp-steps-item-gap: var(--kit-sys-space-050);
+    --kit-comp-steps-step-marker-shape: var(--kit-sys-shape-round-step-marker);
+    --kit-comp-steps-label-weight: var(--kit-sys-typescale-label-large-weight);
+    --kit-comp-steps-detail-weight: var(--kit-sys-typescale-body-small-weight);
     --kit-comp-switch-shape: var(--kit-sys-shape-round-switch);
     --kit-comp-switch-gap: var(--kit-sys-space-200);
     --kit-comp-tabs-indicator-shape: var(--kit-sys-shape-bar);
@@ -1267,6 +1317,9 @@
     --kit-comp-data-table-header-font: var(--kit-sys-typescale-title-small-font);
     --kit-comp-data-table-cell-font: var(--kit-sys-typescale-body-medium-font);
     --kit-comp-data-table-footer-font: var(--kit-sys-typescale-body-medium-font);
+    --kit-comp-data-table-card-title-font: var(--kit-sys-typescale-title-medium-font);
+    --kit-comp-data-table-card-label-font: var(--kit-sys-typescale-label-medium-font);
+    --kit-comp-data-table-card-figure-font: var(--kit-sys-typescale-title-medium-font);
     --kit-comp-dialog-title-font: var(--kit-sys-typescale-headline-small-font);
     --kit-comp-dialog-supporting-font: var(--kit-sys-typescale-body-medium-font);
     --kit-comp-disclosure-title-font: var(--kit-sys-typescale-title-medium-font);
@@ -1298,6 +1351,8 @@
     --kit-comp-slider-label-font: var(--kit-sys-typescale-body-large-font);
     --kit-comp-snackbar-label-font: var(--kit-sys-typescale-body-medium-font);
     --kit-comp-stacked-meter-line-font: var(--kit-sys-typescale-body-small-font);
+    --kit-comp-steps-label-font: var(--kit-sys-typescale-label-large-font);
+    --kit-comp-steps-detail-font: var(--kit-sys-typescale-body-small-font);
     --kit-comp-switch-label-font: var(--kit-sys-typescale-body-large-font);
     --kit-comp-tabs-count-font: var(--kit-sys-typescale-label-small-font);
     --kit-comp-tabs-label-font: var(--kit-sys-typescale-title-small-font);

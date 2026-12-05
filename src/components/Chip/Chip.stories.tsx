@@ -6,7 +6,7 @@ import { Icon } from '../../stories/icons';
 import { Chip } from './Chip';
 
 const docs = `
-A compact filter, action or link, or a status. \`kind="status"\` is not interactive (a \`span\`, no target row): it shows a state as an icon and a word in a status role's colours (\`status\`: \`neutral\` | \`success\` | \`warning\` | \`error\`), or a tag that is not a state, such as a feature or the current item, in a brand role's container (\`primary\` | \`tertiary\`), apart from filter and assist chips. \`kind="filter"\` is a React Aria \`ToggleButton\` that shows a check mark while selected; \`kind="assist"\` a \`Button\`; \`kind="link"\` a \`Link\` with a required \`href\`. The visible chip sits inside a target-height row.
+A compact filter, action or link, or a status. \`kind="status"\` is not interactive (a \`span\`, no target row): it shows a state as an icon and a word in a status role's colours (\`status\`: \`neutral\` | \`success\` | \`warning\` | \`error\`), or a tag that is not a state, such as a feature or the current item, in a brand role's container (\`primary\` | \`tertiary\`), or something planned but not yet real, such as an upcoming date, with a dashed outline and no fill (\`projected\`), apart from filter and assist chips. \`kind="filter"\` is a React Aria \`ToggleButton\` that shows a check mark while selected; \`kind="assist"\` a \`Button\`; \`kind="link"\` a \`Link\` with a required \`href\`. The visible chip sits inside a target-height row.
 
 **Props:** \`kind\` (\`filter\` | \`assist\` | \`link\` | \`status\`), \`status\` and \`icon\` for status, \`iconStart\`, \`iconEnd\`, \`className\`, \`isSelected\`, \`defaultSelected\`, \`onChange\` for filter; \`onPress\` for assist; \`href\`, \`target\` for link; \`isDisabled\`.
 
@@ -14,7 +14,7 @@ A compact filter, action or link, or a status. \`kind="status"\` is not interact
 
 **State hooks:** \`[data-kind]\`, \`[data-status]\` (status chips), \`[data-selected]\`, \`[data-hovered]\`, \`[data-pressed]\`, \`[data-focus-visible]\`, \`[data-disabled]\`.
 
-**Custom properties:** \`--kit-comp-chip-container\` (an unchosen chip's fill; \`transparent\` by default, set a surface-container tier for chips on a tinted page), \`--kit-comp-chip-height\`, \`--kit-comp-chip-padding-inline\`, \`--kit-comp-chip-gap\`, \`--kit-comp-chip-icon-size\`, \`--kit-comp-chip-outline\`, \`--kit-comp-chip-outline-width\`, \`--kit-comp-chip-label\`, \`--kit-comp-chip-icon\`, \`--kit-comp-chip-selected-container\`, \`--kit-comp-chip-selected-label\`, \`--kit-comp-chip-disabled\`, \`--kit-comp-chip-shape\`, \`--kit-comp-chip-label-*\`, \`--kit-comp-chip-status-icon-size\`, \`--kit-comp-chip-status-{neutral,success,warning,error,primary,tertiary}-container\`, \`--kit-comp-chip-status-{neutral,success,warning,error,primary,tertiary}-label\`. Shared: \`--kit-sys-target-min\`, \`--kit-sys-focus-*\`, \`--kit-sys-state-*\`.
+**Custom properties:** \`--kit-comp-chip-container\` (an unchosen chip's fill; \`transparent\` by default, set a surface-container tier for chips on a tinted page), \`--kit-comp-chip-height\`, \`--kit-comp-chip-padding-inline\`, \`--kit-comp-chip-gap\`, \`--kit-comp-chip-icon-size\`, \`--kit-comp-chip-outline\`, \`--kit-comp-chip-outline-width\`, \`--kit-comp-chip-label\`, \`--kit-comp-chip-icon\`, \`--kit-comp-chip-selected-container\`, \`--kit-comp-chip-selected-label\`, \`--kit-comp-chip-disabled\`, \`--kit-comp-chip-shape\`, \`--kit-comp-chip-label-*\`, \`--kit-comp-chip-status-icon-size\`, \`--kit-comp-chip-status-{neutral,success,warning,error,primary,tertiary}-container\`, \`--kit-comp-chip-status-{neutral,success,warning,error,primary,tertiary}-label\`, \`--kit-comp-chip-status-projected-outline\`, \`--kit-comp-chip-status-projected-label\`. Shared: \`--kit-sys-target-min\`, \`--kit-sys-focus-*\`, \`--kit-sys-state-*\`.
 `;
 
 const meta = {
@@ -115,6 +115,20 @@ export const Status: Story = {
     await expect(canvas.queryByRole('button')).toBeNull();
     await expect(canvas.getByText('Free on your dates').closest('.kit-chip')).toHaveAttribute('data-status', 'success');
   },
+};
+
+/** \`status="projected"\`: upcoming dates that are planned but not yet real, by a dashed outline and the words. */
+export const Projected: Story = {
+  render: () => (
+    <div className="kit-showcase__row">
+      <Chip kind="status" status="projected">
+        Next: Wed 9 Dec
+      </Chip>
+      <Chip kind="status" status="projected">
+        Then: Wed 16 Dec
+      </Chip>
+    </div>
+  ),
 };
 
 /** \`status="primary"\` and \`"tertiary"\`: tags that are not a state, in a brand role's container. */

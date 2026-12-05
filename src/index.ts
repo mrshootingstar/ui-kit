@@ -42,6 +42,7 @@ export * from './components/Select';
 export * from './components/Slider';
 export * from './components/Snackbar';
 export * from './components/StackedMeter';
+export * from './components/Steps';
 export * from './components/Switch';
 export * from './components/Tabs';
 export * from './components/TextField';

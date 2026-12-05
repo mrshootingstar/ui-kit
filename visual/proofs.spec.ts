@@ -567,6 +567,115 @@ for (const [width, oneRow] of [[390, true], [300, false]] as const) {
   });
 }
 
+for (const scale of [1, 2]) {
+  test(`data table auto layout in a 390px window at ${scale * 100}% text: one card per row, the sorted figure first and filled, the card is its link, no sideways scroll`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 900 });
+    await page.goto('/iframe.html?id=components-datatable--stacked-when-narrow&viewMode=story&globals=mode:light;contrast:medium');
+    if (scale === 2) await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+    const cards = page.getByRole('list', { name: 'Accounts' }).getByRole('listitem');
+    await expect(cards).toHaveCount(6);
+    await expect(page.getByRole('grid')).toHaveCount(0);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+    const first = cards.first();
+    await first.scrollIntoViewIfNeeded();
+    const look = await first.evaluate((card) => {
+      const box = card.getBoundingClientRect();
+      const probeY = Math.min(box.bottom, window.innerHeight) - 4;
+      const figures = [...card.querySelectorAll('.kit-data-table__card-figure')];
+      const hit = document.elementFromPoint(box.right - 4, probeY);
+      return {
+        height: box.height,
+        overflow: [...card.querySelectorAll('dd, dt')].some((node) => node.getBoundingClientRect().right > box.right + 0.5),
+        firstSorted: figures[0]?.hasAttribute('data-sorted'),
+        firstFill: getComputedStyle(figures[0]!).backgroundColor,
+        otherFill: getComputedStyle(figures[1]!).backgroundColor,
+        hitIsLink: Boolean(hit?.closest('.kit-data-table__card-link')) || hit === card.querySelector('.kit-data-table__card-link'),
+      };
+    });
+    expect(look.height).toBeGreaterThanOrEqual(48);
+    expect(look.overflow).toBe(false);
+    expect(look.firstSorted).toBe(true);
+    expect(look.firstFill).not.toBe(look.otherFill);
+    expect(look.hitIsLink).toBe(true);
+    // The current card keeps its sorted figure apart from its own fill.
+    const current = await page.locator('.kit-data-table__card[data-current]').evaluate((card) => ({
+      card: getComputedStyle(card).backgroundColor,
+      sorted: getComputedStyle(card.querySelector('[data-sorted]')!).backgroundColor,
+    }));
+    expect(current.sorted).not.toBe(current.card);
+    await page.addScriptTag({ path: axePath });
+    expect(await runAxe(page, '.kit-data-table')).toEqual([]);
+  });
+}
+
+test('data table auto layout in a 1200px window: the table, no cards', async ({ page }) => {
+  await page.setViewportSize({ width: 1200, height: 900 });
+  await page.goto('/iframe.html?id=components-datatable--stacked-when-narrow&viewMode=story&globals=mode:light;contrast:medium');
+  await expect(page.getByRole('grid', { name: 'Accounts' })).toBeVisible();
+  await expect(page.locator('.kit-data-table__cards')).toBeHidden();
+});
+
+for (const scale of [1, 2]) {
+  test(`steps in a 220px row at ${scale * 100}% text: wraps between steps, each glyph beside its label, distinct glyph per state, no axe violations`, async ({ page }) => {
+    await page.goto('/iframe.html?id=components-steps--narrow&viewMode=story&globals=mode:light;contrast:medium');
+    if (scale === 2) await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+    const list = page.getByRole('list', { name: 'Reminders' });
+    await expect(list).toBeVisible();
+    const look = await list.evaluate((node) => {
+      const row = node.getBoundingClientRect();
+      const items = [...node.querySelectorAll('.kit-steps__item')].map((item) => {
+        const glyph = item.querySelector('.kit-steps__glyph')!;
+        const label = item.querySelector('.kit-steps__label')!.getBoundingClientRect();
+        const box = glyph.getBoundingClientRect();
+        const style = getComputedStyle(glyph);
+        return { inside: item.getBoundingClientRect().right <= row.right + 0.5, beside: box.top < label.bottom && box.bottom > label.top, top: Math.round(item.getBoundingClientRect().top), shape: `${style.borderTopWidth} ${style.backgroundColor}` };
+      });
+      return { items, rows: new Set(items.map((item) => item.top)).size };
+    });
+    for (const item of look.items) {
+      expect(item.inside).toBe(true);
+      expect(item.beside).toBe(true);
+    }
+    expect(look.rows).toBeGreaterThan(1);
+    expect(new Set(look.items.slice(1, 4).map((item) => item.shape)).size).toBe(3);
+    await page.addScriptTag({ path: axePath });
+    expect(await runAxe(page, '.kit-steps')).toEqual([]);
+  });
+}
+
+test('day marks with repeats and planned occurrences: a repeat glyph after the text, planned marks dashed with no status glyph, a thin ring when collapsed', async ({ page }) => {
+  await page.setViewportSize({ width: 1200, height: 900 });
+  await page.goto('/iframe.html?id=components-monthgrid--with-repeats-and-projected&viewMode=story&globals=mode:light;contrast:medium');
+  const projected = page.locator('.kit-day-marks__item[data-projected]').first();
+  await expect(projected).toBeVisible();
+  const wide = await projected.evaluate((node) => ({ border: getComputedStyle(node).borderTopStyle, glyph: getComputedStyle(node.querySelector('.kit-day-marks__glyph')!).display }));
+  expect(wide).toEqual({ border: 'dashed', glyph: 'none' });
+  const repeat = page.locator('.kit-day-marks__item:not([data-projected]) .kit-day-marks__repeat').first();
+  await expect(repeat).toBeVisible();
+  expect(await repeat.evaluate((node) => node.previousElementSibling?.classList.contains('kit-day-marks__text'))).toBe(true);
+  await page.addScriptTag({ path: axePath });
+  expect(await runAxe(page, '.kit-month-grid')).toEqual([]);
+  await page.setViewportSize({ width: 390, height: 900 });
+  await expect(page.locator('.kit-day-marks__text').first()).toBeHidden();
+  const collapsed = await page.locator('.kit-day-marks__item[data-projected] .kit-day-marks__glyph').first().evaluate((node) => {
+    const style = getComputedStyle(node);
+    const neutral = document.querySelector('.kit-day-marks__item[data-status="neutral"]:not([data-projected]) .kit-day-marks__glyph');
+    return { display: style.display, width: style.borderTopWidth, neutralWidth: neutral ? getComputedStyle(neutral).borderTopWidth : null };
+  });
+  expect(collapsed.display).not.toBe('none');
+  if (collapsed.neutralWidth) expect(collapsed.width).not.toBe(collapsed.neutralWidth);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+});
+
+test('projected chip: a dashed outline and no fill, readable, no axe violations', async ({ page }) => {
+  await page.goto('/iframe.html?id=components-chip--projected&viewMode=story&globals=mode:light;contrast:medium');
+  const chip = page.locator('.kit-chip[data-status="projected"] .kit-chip__container').first();
+  await expect(chip).toBeVisible();
+  expect(await chip.evaluate((node) => ({ style: getComputedStyle(node).borderTopStyle, fill: getComputedStyle(node).backgroundColor }))).toEqual({ style: 'dashed', fill: 'rgba(0, 0, 0, 0)' });
+  await page.addScriptTag({ path: axePath });
+  expect(await runAxe(page, '.kit-showcase__row')).toEqual([]);
+});
+
 test('navigation footer menu button: drawn like the link footer, opens its menu above the bar', async ({ page }) => {
   await page.setViewportSize({ width: 412, height: 800 });
   const measure = () =>

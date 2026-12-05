@@ -2,6 +2,14 @@
 
 All notable changes to this kit. Versions follow semantic versioning.
 
+## 9.20.0
+
+- `DataTable`: optional `layout`: `table` (default), `stacked` (one card per row in a list) or `auto` (cards while the table's own width is under 40rem, so larger text stacks sooner; the breakpoint is fixed because CSS cannot query a custom property). A column's optional `stackedRole` (`title` | `line` | `figure` | `hidden`) places it on the card; by default the first column is the title, other text columns are lines and numeric columns are label-over-figure pairs. With `rowHref` the title is the card's one link, stretched over the card. The sorted column's figure comes first on a filled container, and its label is followed by a hidden "sorted ascending" or "sorted descending" (optional `sortLabels`). The current row's card gets `aria-current`, the selected tier and a start-edge bar. Cards have no header, so a stacked table is sorted by the caller's own control. New types `DataTableLayout`, `DataTableStackedRole`, `DataTableSortLabels`; root hook `[data-layout]`; tokens `--kit-comp-data-table-cards-*`, `-card-*`, `-sorted-figure-*` (#142, consumer-h).
+- `Steps`: new component, a compact non-interactive track of checkpoints in one line that wraps: done (a filled tick), current (a thick ring, `aria-current="step"`, with an optional `detail` such as its date) and upcoming (a thin ring). An ordered list; each state is also a word read after the label (`stateLabels`, "done", "next" and "later" by default). Tokens `--kit-comp-steps-*` (#143, consumer-h).
+- `DayMarks`: a mark's optional `repeats` draws a repeat glyph after its text; optional `projected` marks a planned occurrence that is not yet real with a dashed outline in place of the status glyph, in lower emphasis, and collapses to a thin ring. Say "repeats" and "planned" in `describeDay`. Hook `[data-projected]`, tokens `--kit-comp-month-grid-marks-repeat-size`, `-projected-outline`, `-projected-label`, `-projected-shape` (#144, consumer-h).
+- `Chip`: new status `projected` for something planned but not yet real, such as an upcoming date: a dashed outline, no fill, on-surface-variant text. Tokens `--kit-comp-chip-status-projected-outline`, `-projected-label` (#144, consumer-h).
+- `ui-kit/icons`: new glyphs `repeat` and `monitoring`. Material Symbols has no `insights` glyph (that name is from the older Material Icons set); `monitoring` is its closest chart glyph, and `bar_chart` was already in the set (#145, consumer-h).
+
 ## 9.19.0
 
 - `Dialog`: in a window at least 30rem tall, the title and the actions stay in view and only the content scrolls, as in M3's scrolling dialogs, with a divider at each edge that has content scrolled past it (tokens `--kit-comp-dialog-divider`, `--kit-comp-dialog-divider-width`). A shorter window, such as a phone at 200% text, still scrolls the whole dialog, so the fixed parts never crowd the content out. CSS only, no new props (#140, consumer-h).

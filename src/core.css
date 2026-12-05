@@ -39,6 +39,7 @@
 @import "./components/Navigation/Navigation.css";
 @import "./components/LinearProgress/LinearProgress.css";
 @import "./components/StackedMeter/StackedMeter.css";
+@import "./components/Steps/Steps.css";
 @import "./components/Divider/Divider.css";
 @import "./components/Callout/Callout.css";
 @import "./components/Banner/Banner.css";

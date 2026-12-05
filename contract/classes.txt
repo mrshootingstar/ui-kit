@@ -118,6 +118,13 @@ kit-connected-button__check
 kit-connected-button__label
 kit-data-table
 kit-data-table__body
+kit-data-table__card
+kit-data-table__card-fields
+kit-data-table__card-figure
+kit-data-table__card-line
+kit-data-table__card-link
+kit-data-table__card-title
+kit-data-table__cards
 kit-data-table__cell
 kit-data-table__column
 kit-data-table__column-content
@@ -170,6 +177,7 @@ kit-day-marks__glyph
 kit-day-marks__icon
 kit-day-marks__item
 kit-day-marks__more
+kit-day-marks__repeat
 kit-day-marks__text
 kit-dialog
 kit-dialog__actions
@@ -349,6 +357,13 @@ kit-stacked-meter__description
 kit-stacked-meter__key
 kit-stacked-meter__line
 kit-stacked-meter__segment
+kit-steps
+kit-steps__detail
+kit-steps__glyph
+kit-steps__head
+kit-steps__item
+kit-steps__label
+kit-steps__mark
 kit-switch
 kit-switch__handle
 kit-switch__icon

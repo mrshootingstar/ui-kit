@@ -137,6 +137,15 @@
     color: var(--kit-comp-chip-status-tertiary-label);
   }
 
+  /* Planned, not yet real: told apart by its dashed outline and by its word, not by colour alone. */
+  .kit-chip[data-kind="status"][data-status="projected"] .kit-chip__container {
+    --_kit-chip-container: transparent;
+    --_kit-chip-outline: var(--kit-comp-chip-status-projected-outline);
+
+    border-style: dashed;
+    color: var(--kit-comp-chip-status-projected-label);
+  }
+
   .kit-chip[data-kind="status"] .kit-chip__icon {
     inline-size: var(--kit-comp-chip-status-icon-size);
     block-size: var(--kit-comp-chip-status-icon-size);

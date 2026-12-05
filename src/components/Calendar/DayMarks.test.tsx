@@ -43,4 +43,14 @@ describe('DayMarks', () => {
     expect(css).toMatch(/\[data-status="success"\] \.kit-day-marks__glyph \{[^}]*background-color/);
     expect(css).toMatch(/\[data-status="draft"\] \.kit-day-marks__glyph \{[^}]*background-image: linear-gradient/);
   });
+
+  it('draws a repeat glyph after the text and marks planned occurrences', () => {
+    const { container } = render(<DayMarks items={[{ text: '9:00', repeats: true }, { text: '10:00', projected: true }]} />);
+    const [first, second] = container.querySelectorAll('.kit-day-marks__item');
+    expect(first!.lastElementChild).toHaveClass('kit-day-marks__repeat');
+    expect(first).not.toHaveAttribute('data-projected');
+    expect(second).toHaveAttribute('data-projected', 'true');
+    expect(second!.querySelector('.kit-day-marks__repeat')).toBeNull();
+    expect(container.textContent).toBe('');
+  });
 });

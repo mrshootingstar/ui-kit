@@ -1,0 +1,27 @@
+{
+  "comp": {
+    "steps": {
+      "gap": { "$type": "dimension", "$value": "{sys.space.150}", "$description": "Between steps, and between rows when the track wraps." },
+      "item-gap": { "$type": "dimension", "$value": "{sys.space.050}" },
+      "glyph-size": { "$type": "dimension", "$value": "1rem" },
+      "step-marker-shape": { "$type": "dimension", "$value": "{sys.shape.round.step-marker}" },
+      "done-container": { "$type": "color", "$value": "{sys.color.primary}" },
+      "done-mark": { "$type": "color", "$value": "{sys.color.on-primary}" },
+      "current-ring": { "$type": "color", "$value": "{sys.color.primary}" },
+      "upcoming-ring": { "$type": "color", "$value": "{sys.color.outline}" },
+      "label": { "$type": "color", "$value": "{sys.color.on-surface}" },
+      "upcoming-label": { "$type": "color", "$value": "{sys.color.on-surface-variant}" },
+      "detail": { "$type": "color", "$value": "{sys.color.on-surface-variant}" },
+      "label-font": { "$type": "fontFamily", "$value": "{sys.typescale.label-large.font}" },
+      "label-size": { "$type": "dimension", "$value": "{sys.typescale.label-large.size}" },
+      "label-weight": { "$type": "fontWeight", "$value": "{sys.typescale.label-large.weight}" },
+      "label-line-height": { "$type": "dimension", "$value": "{sys.typescale.label-large.line-height}" },
+      "label-tracking": { "$type": "dimension", "$value": "{sys.typescale.label-large.tracking}" },
+      "detail-font": { "$type": "fontFamily", "$value": "{sys.typescale.body-small.font}" },
+      "detail-size": { "$type": "dimension", "$value": "{sys.typescale.body-small.size}" },
+      "detail-weight": { "$type": "fontWeight", "$value": "{sys.typescale.body-small.weight}" },
+      "detail-line-height": { "$type": "dimension", "$value": "{sys.typescale.body-small.line-height}" },
+      "detail-tracking": { "$type": "dimension", "$value": "{sys.typescale.body-small.tracking}" }
+    }
+  }
+}

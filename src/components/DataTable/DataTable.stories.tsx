@@ -6,9 +6,9 @@ import { DataTable, type DataTableColumn, type DataTableProps, type DataTableSor
 const docs = `
 Dense records in rows and columns on React Aria \`Table\`. The header sits on a surface-container tier, rows are split by a divider, and numeric columns use tabular figures aligned to the end. Arrow keys move between rows and cells; Home and End jump to the ends. The table scrolls sideways inside its own region, so the page never does, even at 200% text.
 
-**Props:** \`caption\` (required; the table's accessible name), \`columns\`, \`rows\` (the current page), \`getRowId(row)\` (default: the row's position), \`rowHref(row)\`, \`currentRowId\` (an id from \`getRowId\`), \`sortDescriptor\` (\`{ column, direction }\`), \`onSortChange(sort)\`, \`pagination\`, \`className\`, \`ref\`.
+**Props:** \`caption\` (required; the table's accessible name), \`columns\`, \`rows\` (the current page), \`getRowId(row)\` (default: the row's position), \`rowHref(row)\`, \`currentRowId\` (an id from \`getRowId\`), \`sortDescriptor\` (\`{ column, direction }\`), \`onSortChange(sort)\`, \`pagination\`, \`layout\` (\`table\` | \`stacked\` | \`auto\`), \`sortLabels\`, \`className\`, \`ref\`.
 
-**Columns:** \`{ key, header, align?, numeric?, truncate?, sortable?, render?(row) }\`. A cell shows \`row[key]\` unless \`render\` is given; format numbers and dates before passing them. \`align\` is \`start\` | \`end\` (default \`end\` for \`numeric\`, else \`start\`). The first column is the row header.
+**Columns:** \`{ key, header, align?, numeric?, truncate?, sortable?, render?(row), stackedRole? }\`. A cell shows \`row[key]\` unless \`render\` is given; format numbers and dates before passing them. \`align\` is \`start\` | \`end\` (default \`end\` for \`numeric\`, else \`start\`). The first column is the row header.
 
 **Sorting:** controlled by the caller; the kit never sorts data. A \`sortable\` header sorts on press or Enter and reports \`onSortChange({ column, direction })\`; the sorted header shows a direction mark and a bolder label as well as its colour, and carries \`aria-sort\`.
 
@@ -17,6 +17,8 @@ Dense records in rows and columns on React Aria \`Table\`. The header sits on a 
 **Current row:** \`currentRowId\` marks the reader's current record (the one they are working in): the row gets \`aria-current="true"\` and \`[data-current]\`, the selected-row container tier with its on-container label colour, and a start-edge bar in secondary (on the inline start, so it flips in right-to-left). It is a marker only, not a selection.
 
 **Truncation:** \`truncate\` cuts the cell to one line with an ellipsis. The full text shows over the cell on hover (after a short delay) and at once when the cell has keyboard focus (arrow right into a row). The cell's own text stays whole in the DOM, so screen readers hear it all; the visible copy is \`aria-hidden\`. The kit \`Tooltip\` is not used because grid cells take focus from the table's keyboard navigation rather than from a focusable trigger, and a \`title\` attribute never appears on keyboard focus.
+
+**Stacked layout:** \`layout="stacked"\` shows each row as a card in a list; \`layout="auto"\` does so while the table's own width is under 40rem (640px at default text, so larger text stacks sooner) and shows the table above it. A column's \`stackedRole\` places it: \`title\` (the first column by default; the card's one link with \`rowHref\`, stretched over the whole card), \`line\` (other text columns: label then text), \`figure\` (numeric columns: a label over a tabular number, in columns that wrap) or \`hidden\`. The sorted column's figure comes first on a filled container, and its label is followed by a hidden "sorted ascending" or "sorted descending" (\`sortLabels\`, translate it). Cards have no header, so sort a stacked table with a control of your own. The current row's card gets \`aria-current\` on its title, the selected tier and a start-edge bar. Classes \`kit-data-table__cards\`, \`kit-data-table__card\`, \`kit-data-table__card-title\`, \`kit-data-table__card-link\`, \`kit-data-table__card-fields\`, \`kit-data-table__card-line\`, \`kit-data-table__card-figure\`; hooks root \`[data-layout]\`, card \`[data-current]\`, \`[data-link]\`, figure \`[data-sorted]\`; tokens \`--kit-comp-data-table-cards-*\`, \`--kit-comp-data-table-card-*\`, \`--kit-comp-data-table-sorted-figure-*\`.
 
 **Pagination:** \`{ page (from 1), pageSize, total, onPageChange(page), previousLabel?, nextLabel?, rangeLabel?({ start, end, total }) }\`. The footer shows the range (default "1–50 of 1,318", numbers formatted for the locale and announced politely when they change) and previous and next IconButtons, disabled at the ends. Defaults: \`previousLabel\` "Previous page", \`nextLabel\` "Next page"; translate them with the rest of the UI.
 
@@ -177,4 +179,53 @@ export const CurrentRow: Story = {
     await expect(row).toHaveAttribute('aria-current', 'true');
     await expect(canvas.getAllByRole('row').filter((item) => item.hasAttribute('aria-current'))).toHaveLength(1);
   },
+};
+
+type Account = { id: string; name: string; handle: string; stage: string; posts: number; reach: number; views: number; likes: number; comments: number; shares: number; saves: number };
+
+const stages = ['Active', 'Paused', 'New'];
+const accounts: Account[] = Array.from({ length: 6 }, (_, index) => ({
+  id: `account-${index + 1}`,
+  name: `${titles[index % titles.length]} ${index + 1}`,
+  handle: `@example${index + 1}`,
+  stage: stages[index % stages.length]!,
+  posts: 12 + index * 3,
+  reach: 4200 - index * 310,
+  views: 9100 - index * 640,
+  likes: 820 - index * 57,
+  comments: 96 - index * 7,
+  shares: 41 - index * 3,
+  saves: 63 - index * 5,
+}));
+const count = new Intl.NumberFormat('en-US');
+const figure = (key: keyof Account, header: string): DataTableColumn<Account> => ({ key, header, numeric: true, sortable: true, render: (row) => count.format(row[key] as number) });
+const accountColumns: DataTableColumn<Account>[] = [
+  { key: 'name', header: 'Name', sortable: true },
+  { key: 'handle', header: 'Account' },
+  { key: 'stage', header: 'Stage' },
+  figure('posts', 'Posts'),
+  figure('reach', 'Reach'),
+  figure('views', 'Views'),
+  figure('likes', 'Likes'),
+  figure('comments', 'Comments'),
+  figure('shares', 'Shares'),
+  figure('saves', 'Saves'),
+];
+
+/** \`layout="auto"\`: a table on a wide screen, one card per row under 40rem; the sorted figure leads each card. */
+export const StackedWhenNarrow: Story = {
+  parameters: { wide: true },
+  render: () => (
+    <DataTable
+      caption="Accounts"
+      columns={accountColumns}
+      rows={accounts}
+      getRowId={(row) => row.id}
+      rowHref={(row) => `#${row.id}`}
+      currentRowId="account-2"
+      sortDescriptor={{ column: 'views', direction: 'descending' }}
+      onSortChange={() => {}}
+      layout="auto"
+    />
+  ),
 };

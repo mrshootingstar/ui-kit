@@ -63,6 +63,7 @@ export const componentCss: Record<string, string[]> = {
   Slider: [fallbacks, own('Slider')],
   Snackbar: [fallbacks, spinner, own('Button'), own('Snackbar')],
   StackedMeter: [fallbacks, own('StackedMeter')],
+  Steps: [fallbacks, mark, own('Steps')],
   Switch: [fallbacks, mark, own('Switch')],
   Tabs: [fallbacks, own('Tabs')],
   TextArea: [fallbacks, field],

@@ -11,6 +11,8 @@ import {
 } from 'react-aria-components';
 import { IconButton } from '../IconButton';
 import { cx, Mark } from '../../internal';
+import { Stacked } from './Stacked';
+import type { DataTableLayout, DataTableSortLabels, DataTableStackedRole } from './types';
 
 export type DataTableAlign = 'start' | 'end';
 
@@ -28,9 +30,13 @@ export type DataTableColumn<T> = {
   sortable?: boolean;
   /** Custom cell content. */
   render?: (row: T) => ReactNode;
+  /** The column's place on a stacked card; see `DataTableStackedRole`. */
+  stackedRole?: DataTableStackedRole;
 };
 
 export type DataTableSort = { column: string; direction: 'ascending' | 'descending' };
+
+export type { DataTableLayout, DataTableSortLabels, DataTableStackedRole } from './types';
 
 /** The numbers of a page range, already formatted for the locale. */
 export type DataTableRange = { start: string; end: string; total: string };
@@ -66,11 +72,16 @@ export type DataTableProps<T extends object> = {
   onSortChange?: (sort: DataTableSort) => void;
   /** Shows a footer with the range and previous and next buttons. */
   pagination?: DataTablePagination;
+  /** `table` by default; `stacked` cards; `auto` cards while the table is under 40rem wide. */
+  layout?: DataTableLayout;
+  /** Read after the sorted figure's label on a card: "sorted ascending" and "sorted descending" by default. */
+  sortLabels?: DataTableSortLabels;
   className?: string;
   ref?: Ref<HTMLDivElement>;
 };
 
 const defaultRange = ({ start, end, total }: DataTableRange) => `${start}–${end} of ${total}`;
+const defaultSortLabels: DataTableSortLabels = { ascending: 'sorted ascending', descending: 'sorted descending' };
 
 /**
  * React Aria's Row passes no `aria-*` attributes through, so the current row renders its own element.
@@ -122,7 +133,9 @@ function Footer({ page, pageSize, total, onPageChange, previousLabel = 'Previous
 /**
  * Dense records in rows and columns, one page at a time. Arrow keys move between rows and cells;
  * with `rowHref`, Enter or a press opens the row's detail view. Sorting and paging stay with the
- * caller. The table scrolls sideways inside its own region, never the page.
+ * caller. The table scrolls sideways inside its own region, never the page. With `layout="stacked"` (or
+ * `auto` on a narrow table) each row is a card in a list: its title, lines and label-over-figure pairs; there
+ * is no header, so a stacked table is sorted by a control of the caller's.
  */
 export function DataTable<T extends object>({
   caption,
@@ -134,11 +147,28 @@ export function DataTable<T extends object>({
   sortDescriptor,
   onSortChange,
   pagination,
+  layout = 'table',
+  sortLabels = defaultSortLabels,
   className,
   ref,
 }: DataTableProps<T>) {
+  const idOf = (row: T, index: number) => (getRowId ? getRowId(row) : index);
   return (
-    <div ref={ref} className={cx('kit-data-table', className)}>
+    <div ref={ref} className={cx('kit-data-table', className)} data-layout={layout}>
+      {layout !== 'table' && (
+        <Stacked
+          caption={caption}
+          columns={columns}
+          rows={rows}
+          idOf={idOf}
+          contentOf={contentOf}
+          rowHref={rowHref}
+          currentRowId={currentRowId}
+          sortDescriptor={sortDescriptor}
+          sortLabels={sortLabels}
+        />
+      )}
+      {layout !== 'stacked' && (
       <div className="kit-data-table__scroller">
         <Table
           aria-label={caption}
@@ -165,7 +195,7 @@ export function DataTable<T extends object>({
           </TableHeader>
           <TableBody className="kit-data-table__body">
             {rows.map((row, rowIndex) => {
-              const id = getRowId ? getRowId(row) : rowIndex;
+              const id = idOf(row, rowIndex);
               const isCurrent = currentRowId !== undefined && id === currentRowId;
               return (
                 <Row
@@ -207,6 +237,7 @@ export function DataTable<T extends object>({
           </TableBody>
         </Table>
       </div>
+      )}
       {pagination && <Footer {...pagination} />}
     </div>
   );

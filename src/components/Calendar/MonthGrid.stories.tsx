@@ -14,7 +14,7 @@ A month view that shows the caller's content in each day cell, not a day picker:
 
 **Header:** \`header="none"\` drops the month heading and paging buttons for a page whose own header names and pages the month (\`month\`, \`onMonthChange\`); the grid keeps its name and Page Up/Down still page. Root hook \`[data-header]\`.
 
-**Day marks:** \`DayMarks\` is a ready cell content for \`renderDay\`: \`items\` (\`{ text, icon?, status? }\`, status \`neutral\` | \`draft\` | \`success\` | \`warning\` | \`error\`), \`max\` (3) and \`more(hidden)\` ("+N"). Each status has its own glyph shape (ring, half-filled ring, dot, triangle, square) beside its colour. In a month grid narrower than 36rem (a phone, or large text) the marks collapse to a row of glyphs and the count. Classes \`kit-day-marks*\`, hook \`[data-status]\`, tokens \`--kit-comp-month-grid-marks-*\`.
+**Day marks:** \`DayMarks\` is a ready cell content for \`renderDay\`: \`items\` (\`{ text, icon?, status?, repeats?, projected? }\`, status \`neutral\` | \`draft\` | \`success\` | \`warning\` | \`error\`), \`max\` (3) and \`more(hidden)\` ("+N"). Each status has its own glyph shape (ring, half-filled ring, dot, triangle, square) beside its colour. In a month grid narrower than 36rem (a phone, or large text) the marks collapse to a row of glyphs and the count. \`repeats\` draws a repeat glyph after the text; \`projected\` (a planned occurrence, not yet real) draws a dashed outline in place of the status glyph, in lower emphasis, and collapses to a thin ring. Say "repeats" and "planned" in \`describeDay\`. Classes \`kit-day-marks*\`, hooks \`[data-status]\`, \`[data-projected]\`, tokens \`--kit-comp-month-grid-marks-*\`.
 
 **Props:** \`aria-label\` or \`aria-labelledby\`, \`month\` / \`defaultMonth\` (\`YYYY-MM\`), \`onMonthChange(month)\`, \`selected\` / \`defaultSelected\` (ISO day), \`onSelect(day)\`, \`renderDay\`, \`describeDay\`, \`preview\`, \`today\`, \`firstDayOfWeek\`, \`minValue\`, \`maxValue\`, \`isDisabled\`, \`previousLabel\`, \`nextLabel\`, \`className\`, \`ref\`.
 
@@ -125,6 +125,17 @@ export const WithDayMarks: Story = {
     renderDay: (day: string) => {
       const list = items[day];
       return list ? <DayMarks items={list.map((item, index) => ({ text: item.time, icon: index === 0 ? mail : undefined, status: statuses[(index + Number(day.slice(-2))) % statuses.length] }))} max={3} /> : <></>;
+    },
+  },
+};
+
+/** Recurring items carry a repeat glyph; later occurrences that are only planned are dashed and have no status glyph. */
+export const WithRepeatsAndProjected: Story = {
+  args: {
+    renderDay: (day: string) => {
+      const list = items[day];
+      const later = Number(day.slice(-2)) > 20;
+      return list ? <DayMarks items={list.map((item, index) => ({ text: item.time, status: later ? undefined : statuses[index % 3], repeats: index === 0, projected: later }))} max={3} /> : <></>;
     },
   },
 };

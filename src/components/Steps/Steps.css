@@ -1,0 +1,85 @@
+@layer kit {
+  .kit-steps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--kit-comp-steps-gap);
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .kit-steps__item {
+    --_kit-steps-ring: var(--kit-comp-steps-upcoming-ring);
+
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: var(--kit-comp-steps-item-gap);
+    align-items: center;
+    min-inline-size: 0;
+    color: var(--kit-comp-steps-upcoming-label);
+    font-family: var(--kit-comp-steps-label-font);
+    font-size: var(--kit-comp-steps-label-size);
+    font-weight: var(--kit-comp-steps-label-weight);
+    line-height: var(--kit-comp-steps-label-line-height);
+    letter-spacing: var(--kit-comp-steps-label-tracking);
+  }
+
+  .kit-steps__item:is([data-state="done"], [data-state="current"]) {
+    color: var(--kit-comp-steps-label);
+  }
+
+  .kit-steps__item[data-state="current"] {
+    --_kit-steps-ring: var(--kit-comp-steps-current-ring);
+  }
+
+  /* The glyph and its label never part; a long label wraps beside its glyph, and the detail wraps after it. */
+  .kit-steps__head {
+    display: inline-flex;
+    gap: var(--kit-comp-steps-item-gap);
+    align-items: center;
+    min-inline-size: 0;
+  }
+
+  .kit-steps__label {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  /* Upcoming: a thin ring. Current: a thick ring. Done: a filled disc with a tick. */
+  .kit-steps__glyph {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    inline-size: var(--kit-comp-steps-glyph-size);
+    block-size: var(--kit-comp-steps-glyph-size);
+    border: var(--kit-sys-border-thin) solid var(--_kit-steps-ring);
+    border-radius: var(--kit-comp-steps-step-marker-shape);
+  }
+
+  .kit-steps__item[data-state="current"] .kit-steps__glyph {
+    border-width: var(--kit-sys-border-thick);
+  }
+
+  .kit-steps__item[data-state="done"] .kit-steps__glyph {
+    border: none;
+    background-color: var(--kit-comp-steps-done-container);
+    color: var(--kit-comp-steps-done-mark);
+  }
+
+  .kit-steps__mark {
+    inline-size: 75%;
+    block-size: 75%;
+  }
+
+  .kit-steps__detail {
+    color: var(--kit-comp-steps-detail);
+    font-family: var(--kit-comp-steps-detail-font);
+    font-size: var(--kit-comp-steps-detail-size);
+    font-weight: var(--kit-comp-steps-detail-weight);
+    line-height: var(--kit-comp-steps-detail-line-height);
+    letter-spacing: var(--kit-comp-steps-detail-tracking);
+  }
+}

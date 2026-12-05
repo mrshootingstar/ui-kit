@@ -32,8 +32,11 @@ export type LinkChipProps = Shared & {
   ref?: Ref<HTMLAnchorElement>;
 };
 
-/** `primary` and `tertiary` are tags, not states: a current item or a feature, in a brand role's colours. */
-export type ChipStatus = 'neutral' | 'success' | 'warning' | 'error' | 'primary' | 'tertiary';
+/**
+ * `primary` and `tertiary` are tags, not states: a current item or a feature, in a brand role's colours.
+ * `projected` is something planned but not yet real, such as an upcoming date: a dashed outline, no fill.
+ */
+export type ChipStatus = 'neutral' | 'success' | 'warning' | 'error' | 'primary' | 'tertiary' | 'projected';
 
 /** A status chip: not interactive; it shows a state as an icon and a word in a status role's colours. */
 export type StatusChipProps = {

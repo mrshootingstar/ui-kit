@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { iconPath, iconViewBox } from '../../icons';
 import { cx } from '../../internal';
 
 /**
@@ -13,6 +14,13 @@ export type DayMark = {
   /** A small decorative icon before the text, such as the item's channel. */
   icon?: ReactNode;
   status?: DayMarkStatus;
+  /** A recurring item: a repeat glyph after the text. Say "repeats" in `describeDay`. */
+  repeats?: boolean;
+  /**
+   * A planned occurrence that is not yet a real item: a dashed outline in place of the status glyph, in
+   * lower emphasis. Collapsed to glyphs, it is a thin ring. Say "planned" in `describeDay`.
+   */
+  projected?: boolean;
 };
 
 export type DayMarksProps = {
@@ -39,10 +47,15 @@ export function DayMarks({ items, max = 3, more = plus, className }: DayMarksPro
   return (
     <span className={cx('kit-day-marks', className)}>
       {shown.map((item, index) => (
-        <span key={index} className="kit-day-marks__item" data-status={item.status ?? 'neutral'}>
+        <span key={index} className="kit-day-marks__item" data-status={item.status ?? 'neutral'} data-projected={item.projected || undefined}>
           <span className="kit-day-marks__glyph" />
           {item.icon != null && <span className="kit-day-marks__icon">{item.icon}</span>}
           <span className="kit-day-marks__text" data-text={item.text} />
+          {item.repeats && (
+            <svg className="kit-day-marks__repeat" viewBox={iconViewBox} fill="currentColor" aria-hidden="true" focusable="false">
+              <path d={iconPath('repeat')} />
+            </svg>
+          )}
         </span>
       ))}
       {hidden > 0 && <span className="kit-day-marks__more" data-text={more(hidden)} />}

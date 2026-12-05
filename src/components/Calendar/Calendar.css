@@ -684,6 +684,24 @@
     clip-path: none;
   }
 
+  /* A planned occurrence: a dashed outline in place of the status glyph, in lower emphasis. */
+  .kit-day-marks__item[data-projected] {
+    padding-inline: var(--kit-comp-month-grid-marks-gap);
+    border: var(--kit-sys-border-thin) dashed var(--kit-comp-month-grid-marks-projected-outline);
+    border-radius: var(--kit-comp-month-grid-marks-projected-shape);
+    color: var(--kit-comp-month-grid-marks-projected-label);
+  }
+
+  .kit-day-marks__item[data-projected] .kit-day-marks__glyph {
+    display: none;
+  }
+
+  .kit-day-marks__repeat {
+    flex: none;
+    inline-size: var(--kit-comp-month-grid-marks-repeat-size);
+    block-size: var(--kit-comp-month-grid-marks-repeat-size);
+  }
+
   .kit-day-marks__icon {
     display: inline-flex;
     flex: none;
@@ -721,8 +739,23 @@
     }
 
     .kit-day-marks__icon,
-    .kit-day-marks__text {
+    .kit-day-marks__text,
+    .kit-day-marks__repeat {
       display: none;
+    }
+
+    /* Collapsed, a planned occurrence is a thin ring in the outline colour: no status, just a placeholder. */
+    .kit-day-marks__item[data-projected] {
+      padding: 0;
+      border: none;
+    }
+
+    .kit-day-marks__item[data-projected] .kit-day-marks__glyph {
+      display: block;
+      border-width: var(--kit-sys-border-thin);
+      border-color: var(--kit-comp-month-grid-marks-projected-outline);
+      background: none;
+      clip-path: circle(50%);
     }
   }
 }

@@ -1288,3 +1288,49 @@ import { Checkbox as Checkbox9190 } from '../src/index.ts';
 export function Consumer9190() {
   return <Checkbox9190 description="Scheduled posts go out at their time.">Post automatically</Checkbox9190>;
 }
+
+// 9.20.0: DataTable stacked layout, Steps, DayMarks repeats and projected, Chip projected (#142 to #145).
+import {
+  Chip as Chip9200,
+  DataTable as DataTable9200,
+  DayMarks as DayMarks9200,
+  Steps as Steps9200,
+  type ChipStatus as ChipStatus9200,
+  type DataTableLayout as DataTableLayout9200,
+  type DataTableSortLabels as DataTableSortLabels9200,
+  type DataTableStackedRole as DataTableStackedRole9200,
+  type StepItem as StepItem9200,
+  type StepState as StepState9200,
+  type StepStateLabels as StepStateLabels9200,
+  type StepsProps as StepsProps9200,
+} from '../src/index.ts';
+import type { IconName as IconName9200 } from '../src/icons.ts';
+
+export const layouts9200: DataTableLayout9200[] = ['table', 'stacked', 'auto'];
+export const roles9200: DataTableStackedRole9200[] = ['title', 'line', 'figure', 'hidden'];
+export const sortLabels9200: DataTableSortLabels9200 = { ascending: 'up', descending: 'down' };
+export const stepStates9200: StepState9200[] = ['done', 'current', 'upcoming'];
+export const stepLabels9200: StepStateLabels9200 = { done: 'done', current: 'next', upcoming: 'later' };
+export const steps9200: StepItem9200[] = [{ id: 'a', label: 'After 1 hour', state: 'done', detail: 'Mon' }];
+export const stepsProps9200: Pick<StepsProps9200, 'label'> = { label: 'Reminders' };
+export const chipProjected9200: ChipStatus9200 = 'projected';
+export const icons9200: IconName9200[] = ['repeat', 'monitoring'];
+
+export function Consumer9200() {
+  return (
+    <>
+      <DataTable9200
+        caption="Rows"
+        columns={[{ key: 'n', header: 'N', numeric: true, stackedRole: 'figure' }]}
+        rows={[{ n: 1 }]}
+        layout="auto"
+        sortLabels={sortLabels9200}
+      />
+      <Steps9200 label="Reminders" items={steps9200} stateLabels={stepLabels9200} />
+      <DayMarks9200 items={[{ text: '9:00', repeats: true }, { text: '10:00', projected: true }]} />
+      <Chip9200 kind="status" status="projected">
+        Next
+      </Chip9200>
+    </>
+  );
+}

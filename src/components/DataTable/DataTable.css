@@ -206,6 +206,164 @@
     }
   }
 
+  /* Stacked: one card per row in a list. Auto: cards while the table's own width is under 40rem. */
+  .kit-data-table__cards {
+    display: flex;
+    flex-direction: column;
+    gap: var(--kit-comp-data-table-cards-gap);
+    margin: 0;
+    padding: var(--kit-comp-data-table-cards-padding);
+    list-style: none;
+  }
+
+  .kit-data-table[data-layout="auto"] {
+    container: kit-data-table / inline-size;
+  }
+
+  .kit-data-table[data-layout="auto"] > .kit-data-table__cards {
+    display: none;
+  }
+
+  @container kit-data-table (inline-size < 40rem) {
+    .kit-data-table[data-layout="auto"] > .kit-data-table__cards {
+      display: flex;
+    }
+
+    .kit-data-table[data-layout="auto"] > .kit-data-table__scroller {
+      display: none;
+    }
+  }
+
+  .kit-data-table__card {
+    --_kit-data-table-state: transparent;
+
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--kit-comp-data-table-card-gap);
+    box-sizing: border-box;
+    min-block-size: max(var(--kit-sys-target-min), var(--kit-sys-target-floor));
+    padding: var(--kit-comp-data-table-card-padding);
+    border-radius: var(--kit-comp-data-table-card-shape);
+    background-color: var(--kit-comp-data-table-card-container);
+    background-image: linear-gradient(var(--_kit-data-table-state), var(--_kit-data-table-state));
+    color: var(--kit-comp-data-table-cell-label);
+    font-family: var(--kit-comp-data-table-cell-font);
+    font-size: var(--kit-comp-data-table-cell-size);
+    font-weight: var(--kit-comp-data-table-cell-weight);
+    line-height: var(--kit-comp-data-table-cell-line-height);
+    letter-spacing: var(--kit-comp-data-table-cell-tracking);
+    overflow-wrap: anywhere;
+  }
+
+  /* The current record: the selected tier plus a start-edge bar, as on a table row. */
+  .kit-data-table__card[data-current] {
+    border-inline-start: var(--kit-comp-data-table-current-row-edge-width) solid var(--kit-comp-data-table-current-row-edge);
+    background-color: var(--kit-comp-data-table-current-row-container);
+    color: var(--kit-comp-data-table-current-row-label);
+  }
+
+  .kit-data-table__card[data-link]:hover {
+    --_kit-data-table-state: color-mix(in srgb, currentcolor var(--kit-sys-state-hover), transparent);
+  }
+
+  .kit-data-table__card-title {
+    color: inherit;
+    font-family: var(--kit-comp-data-table-card-title-font);
+    font-size: var(--kit-comp-data-table-card-title-size);
+    font-weight: var(--kit-comp-data-table-card-title-weight);
+    line-height: var(--kit-comp-data-table-card-title-line-height);
+    letter-spacing: var(--kit-comp-data-table-card-title-tracking);
+    text-decoration: none;
+  }
+
+  /* The title is the card's one link; its box stretches over the whole card, so the card is the target. */
+  .kit-data-table__card-link {
+    outline: none;
+    cursor: pointer;
+  }
+
+  .kit-data-table__card-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: var(--kit-comp-data-table-card-shape);
+  }
+
+  .kit-data-table__card-link[data-focus-visible]::after {
+    outline: var(--kit-sys-focus-width) solid var(--kit-sys-focus-color);
+    outline-offset: var(--kit-sys-focus-offset);
+    border-radius: var(--kit-comp-data-table-card-shape);
+  }
+
+  .kit-data-table__card-fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(var(--kit-comp-data-table-card-figure-min), 1fr));
+    gap: var(--kit-comp-data-table-card-gap);
+    margin: 0;
+  }
+
+  .kit-data-table__card-fields dt,
+  .kit-data-table__card-fields dd {
+    margin: 0;
+  }
+
+  .kit-data-table__card-fields dt {
+    color: var(--kit-comp-data-table-card-label);
+    font-family: var(--kit-comp-data-table-card-label-font);
+    font-size: var(--kit-comp-data-table-card-label-size);
+    font-weight: var(--kit-comp-data-table-card-label-weight);
+    line-height: var(--kit-comp-data-table-card-label-line-height);
+    letter-spacing: var(--kit-comp-data-table-card-label-tracking);
+  }
+
+  /* A line: its label then its text, across the card. */
+  .kit-data-table__card-line {
+    display: flex;
+    flex-wrap: wrap;
+    grid-column: 1 / -1;
+    column-gap: var(--kit-comp-data-table-card-gap);
+    align-items: baseline;
+  }
+
+  /* A figure: its label over a tabular number. */
+  .kit-data-table__card-figure {
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+  }
+
+  .kit-data-table__card-figure dd {
+    font-family: var(--kit-comp-data-table-card-figure-font);
+    font-size: var(--kit-comp-data-table-card-figure-size);
+    font-weight: var(--kit-comp-data-table-card-figure-weight);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--kit-comp-data-table-card-figure-line-height);
+    letter-spacing: var(--kit-comp-data-table-card-figure-tracking);
+  }
+
+  /* The sorted figure leads the pairs on its own fill. */
+  .kit-data-table__card-figure[data-sorted] {
+    padding-inline: var(--kit-comp-data-table-card-figure-padding);
+    border-radius: var(--kit-comp-data-table-card-figure-shape);
+    background-color: var(--kit-comp-data-table-sorted-figure-container);
+    color: var(--kit-comp-data-table-sorted-figure-label);
+  }
+
+  .kit-data-table__card-figure[data-sorted] dt {
+    color: inherit;
+  }
+
+  /* On the current card, whose fill is the selected tier, the labels take its ink and the sorted figure the card's own fill. */
+  .kit-data-table__card[data-current] .kit-data-table__card-fields dt {
+    color: inherit;
+  }
+
+  .kit-data-table__card[data-current] .kit-data-table__card-figure[data-sorted] {
+    background-color: var(--kit-comp-data-table-card-container);
+    color: var(--kit-comp-data-table-cell-label);
+  }
+
   .kit-data-table__footer {
     display: flex;
     flex-wrap: wrap;

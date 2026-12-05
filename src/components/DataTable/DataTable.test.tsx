@@ -121,4 +121,56 @@ describe('DataTable', () => {
     expect(other).not.toHaveAttribute('aria-current');
     expect(other).not.toHaveAttribute('data-current');
   });
+
+  describe('stacked layout', () => {
+    type Account = { id: string; name: string; stage: string; posts: number; views: number; secret: string };
+    const rows: Account[] = [
+      { id: 'a', name: 'First', stage: 'Active', posts: 3, views: 90, secret: 'x' },
+      { id: 'b', name: 'Second', stage: 'New', posts: 5, views: 40, secret: 'y' },
+    ];
+    const stackedColumns: DataTableColumn<Account>[] = [
+      { key: 'name', header: 'Name' },
+      { key: 'stage', header: 'Stage' },
+      { key: 'posts', header: 'Posts', numeric: true },
+      { key: 'views', header: 'Views', numeric: true },
+      { key: 'secret', header: 'Secret', stackedRole: 'hidden' },
+    ];
+
+    it('lists one card per row: a title link, lines, then figures with the sorted one first and named', () => {
+      render(
+        <DataTable
+          caption="Accounts"
+          columns={stackedColumns}
+          rows={rows}
+          getRowId={(row) => row.id}
+          rowHref={(row) => `/accounts/${row.id}`}
+          currentRowId="b"
+          sortDescriptor={{ column: 'views', direction: 'descending' }}
+          layout="stacked"
+        />,
+      );
+      expect(screen.queryByRole('grid')).toBeNull();
+      const list = screen.getByRole('list', { name: 'Accounts' });
+      const cards = within(list).getAllByRole('listitem');
+      expect(cards).toHaveLength(2);
+      expect(within(cards[0]!).getByRole('link', { name: 'First' })).toHaveAttribute('href', '/accounts/a');
+      expect(within(cards[1]!).getByRole('link', { name: 'Second' })).toHaveAttribute('aria-current', 'true');
+      const labels = Array.from(cards[0]!.querySelectorAll('dt'), (node) => node.textContent);
+      expect(labels).toEqual(['Stage', 'Views, sorted descending', 'Posts']);
+      expect(cards[0]!.querySelector('[data-sorted]')).toHaveTextContent('90');
+      expect(cards[0]).not.toHaveTextContent('x');
+    });
+
+    it('renders both layouts for auto, so a container query picks one', () => {
+      const { container } = render(<DataTable caption="Accounts" columns={stackedColumns} rows={rows} layout="auto" />);
+      expect(container.firstElementChild).toHaveAttribute('data-layout', 'auto');
+      expect(container.querySelector('.kit-data-table__cards')).not.toBeNull();
+      expect(container.querySelector('.kit-data-table__scroller')).not.toBeNull();
+    });
+
+    it('keeps the table alone by default', () => {
+      const { container } = render(<DataTable caption="Accounts" columns={stackedColumns} rows={rows} />);
+      expect(container.querySelector('.kit-data-table__cards')).toBeNull();
+    });
+  });
 });

@@ -32,7 +32,9 @@
       "status-primary-container": { "$type": "color", "$value": "{sys.color.primary-container}" },
       "status-primary-label": { "$type": "color", "$value": "{sys.color.on-primary-container}" },
       "status-tertiary-container": { "$type": "color", "$value": "{sys.color.tertiary-container}" },
-      "status-tertiary-label": { "$type": "color", "$value": "{sys.color.on-tertiary-container}" }
+      "status-tertiary-label": { "$type": "color", "$value": "{sys.color.on-tertiary-container}" },
+      "status-projected-outline": { "$type": "color", "$value": "{sys.color.outline}" },
+      "status-projected-label": { "$type": "color", "$value": "{sys.color.on-surface-variant}" }
     }
   }
 }
