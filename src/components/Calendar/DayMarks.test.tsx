@@ -41,5 +41,6 @@ describe('DayMarks', () => {
     expect(css).toMatch(/\[data-status="warning"\] \.kit-day-marks__glyph \{[^}]*clip-path: polygon/);
     expect(css).toMatch(/\[data-status="error"\] \.kit-day-marks__glyph \{[^}]*clip-path: none/);
     expect(css).toMatch(/\[data-status="success"\] \.kit-day-marks__glyph \{[^}]*background-color/);
+    expect(css).toMatch(/\[data-status="draft"\] \.kit-day-marks__glyph \{[^}]*background-image: linear-gradient/);
   });
 });

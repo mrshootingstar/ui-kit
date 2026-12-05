@@ -664,6 +664,11 @@
     clip-path: circle(50%);
   }
 
+  /* Draft: the neutral ring, half filled, so an unfinished item differs by shape even as a bare glyph. */
+  .kit-day-marks__item[data-status="draft"] .kit-day-marks__glyph {
+    background-image: linear-gradient(to right, var(--_kit-day-marks-status) 50%, transparent 50%);
+  }
+
   .kit-day-marks__item[data-status="success"] .kit-day-marks__glyph {
     background-color: var(--_kit-day-marks-status);
   }

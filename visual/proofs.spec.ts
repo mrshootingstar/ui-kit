@@ -268,12 +268,13 @@ test('day marks on a wide month grid: a glyph, an icon and the text per mark, an
     Object.fromEntries(
       nodes.map((node) => {
         const glyph = getComputedStyle(node.querySelector('.kit-day-marks__glyph')!);
-        return [node.getAttribute('data-status'), `${glyph.clipPath} ${glyph.backgroundColor === 'rgba(0, 0, 0, 0)' ? 'hollow' : 'filled'}`];
+        const fill = glyph.backgroundColor !== 'rgba(0, 0, 0, 0)' ? 'filled' : glyph.backgroundImage !== 'none' ? 'half' : 'hollow';
+        return [node.getAttribute('data-status'), `${glyph.clipPath} ${fill}`];
       }),
     ),
   );
-  expect(Object.keys(shapes).sort()).toEqual(['error', 'neutral', 'success', 'warning']);
-  expect(new Set(Object.values(shapes)).size).toBe(4);
+  expect(Object.keys(shapes).sort()).toEqual(['draft', 'error', 'neutral', 'success', 'warning']);
+  expect(new Set(Object.values(shapes)).size).toBe(5);
 });
 
 for (const scale of [1, 2]) {

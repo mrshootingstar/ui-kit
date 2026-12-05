@@ -1272,3 +1272,12 @@ export function Consumer9170() {
     </ConnectedButtonGroup9170>
   );
 }
+
+// 9.18.0: DayMarks draft status (#139).
+import { DayMarks as DayMarks9180, type DayMarkStatus as DayMarkStatus9180 } from '../src/index.ts';
+
+export const dayMarkDraft9180: DayMarkStatus9180 = 'draft';
+
+export function Consumer9180() {
+  return <DayMarks9180 items={[{ text: '9:00', status: 'draft' }]} />;
+}

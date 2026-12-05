@@ -71,7 +71,7 @@ components/Calendar/DateTimePicker.d.ts#DateTimePickerVariant	export type DateTi
 components/Calendar/DateTimePicker.d.ts#import type { CalendarFirstDay } from './Calendar';	import type { CalendarFirstDay } from './Calendar';
 components/Calendar/DateTimePicker.d.ts#import type { DateFieldBaseProps } from './DateField';	import type { DateFieldBaseProps } from './DateField';
 components/Calendar/DayMarks.d.ts#DayMark	export type DayMark = { text: string; icon?: ReactNode; status?: DayMarkStatus; };
-components/Calendar/DayMarks.d.ts#DayMarkStatus	export type DayMarkStatus = 'neutral' | 'success' | 'warning' | 'error';
+components/Calendar/DayMarks.d.ts#DayMarkStatus	export type DayMarkStatus = 'neutral' | 'draft' | 'success' | 'warning' | 'error';
 components/Calendar/DayMarks.d.ts#DayMarks	export declare function DayMarks({ items, max, more, className }: DayMarksProps): import("react").JSX.Element;
 components/Calendar/DayMarks.d.ts#DayMarksProps	export type DayMarksProps = { items: readonly DayMark[]; max?: number; more?: (hidden: number) => string; className?: string; };
 components/Calendar/DayMarks.d.ts#import type { ReactNode } from 'react';	import type { ReactNode } from 'react';
@@ -701,7 +701,7 @@ entry . types exports DateTimePickerProps	type: { value?: null | string; default
 entry . types exports DateTimePickerSize	type: "compact" | "default"
 entry . types exports DateTimePickerVariant	type: "display" | "field"
 entry . types exports DayMark	type: { text: string; icon?: import("react").ReactNode; status?: import(".").DayMarkStatus; } { icon?: import("react").ReactNode; status?: import(".").DayMarkStatus | undefined; text: string }
-entry . types exports DayMarkStatus	type: "error" | "neutral" | "success" | "warning"
+entry . types exports DayMarkStatus	type: "draft" | "error" | "neutral" | "success" | "warning"
 entry . types exports DayMarks	value: ({ items, max, more, className }: import(".").DayMarksProps) => import("react").JSX.Element
 entry . types exports DayMarksProps	type: { items: readonly import(".").DayMark[]; max?: number; more?: (hidden: number) => string; className?: string; } { className?: string | undefined; items: readonly import(".").DayMark[]; max?: number | undefined; more?: ((hidden: number) => string) | undefined }
 entry . types exports DayRange	type: { start: string; end: string; } { end: string; start: string }
@@ -998,7 +998,7 @@ entry ./core types exports DateTimePickerProps	type: { value?: null | string; de
 entry ./core types exports DateTimePickerSize	type: "compact" | "default"
 entry ./core types exports DateTimePickerVariant	type: "display" | "field"
 entry ./core types exports DayMark	type: { text: string; icon?: import("react").ReactNode; status?: import("./index").DayMarkStatus; } { icon?: import("react").ReactNode; status?: import("./index").DayMarkStatus | undefined; text: string }
-entry ./core types exports DayMarkStatus	type: "error" | "neutral" | "success" | "warning"
+entry ./core types exports DayMarkStatus	type: "draft" | "error" | "neutral" | "success" | "warning"
 entry ./core types exports DayMarks	value: ({ items, max, more, className }: import("./index").DayMarksProps) => import("react").JSX.Element
 entry ./core types exports DayMarksProps	type: { items: readonly import("./index").DayMark[]; max?: number; more?: (hidden: number) => string; className?: string; } { className?: string | undefined; items: readonly import("./index").DayMark[]; max?: number | undefined; more?: ((hidden: number) => string) | undefined }
 entry ./core types exports DayRange	type: { start: string; end: string; } { end: string; start: string }

@@ -2,6 +2,10 @@
 
 All notable changes to this kit. Versions follow semantic versioning.
 
+## 9.18.0
+
+- `DayMarks`: new status `draft`, for an unfinished item planned for the day: the neutral ring, half filled, so it differs from a waiting item by shape even when the marks collapse to bare glyphs on a narrow grid. Same colour as `neutral` (token `--kit-comp-month-grid-marks-neutral`). `DayMarkStatus` gains `'draft'`; say "draft" in `describeDay` as before (#139, consumer-h).
+
 ## 9.17.1
 
 - `DateTimePicker` (display variant, `descriptionPlacement="inline"`): the space between the bar and the description is now an indent inside the description, clipped with it, so a description with no room leaves the bar the whole row. The grid's column gap used to take that space from the bar and wrap the figure. Bug fix (#137, consumer-h).

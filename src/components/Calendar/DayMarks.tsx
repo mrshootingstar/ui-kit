@@ -1,8 +1,11 @@
 import type { ReactNode } from 'react';
 import { cx } from '../../internal';
 
-/** A mark's status, shown by the glyph's shape as well as its colour: a ring, a dot, a triangle or a square. */
-export type DayMarkStatus = 'neutral' | 'success' | 'warning' | 'error';
+/**
+ * A mark's status, shown by the glyph's shape as well as its colour: a ring (neutral), a half-filled ring
+ * (draft, an unfinished item), a dot (success), a triangle (warning) or a square (error).
+ */
+export type DayMarkStatus = 'neutral' | 'draft' | 'success' | 'warning' | 'error';
 
 export type DayMark = {
   /** The short visible text, such as a time. */

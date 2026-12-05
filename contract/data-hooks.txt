@@ -59,6 +59,7 @@ Calendar styles data-selection-start
 Calendar styles data-size
 Calendar styles data-size="compact"
 Calendar styles data-status
+Calendar styles data-status="draft"
 Calendar styles data-status="error"
 Calendar styles data-status="success"
 Calendar styles data-status="warning"
@@ -245,6 +246,7 @@ DateTimePicker emits data-variant
 DateTimePicker emits data-variant="display"
 DateTimePicker emits data-variant="field"
 DayMarks emits data-status
+DayMarks emits data-status="draft"
 DayMarks emits data-status="error"
 DayMarks emits data-status="neutral"
 DayMarks emits data-status="success"

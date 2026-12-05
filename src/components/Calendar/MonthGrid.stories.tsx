@@ -14,7 +14,7 @@ A month view that shows the caller's content in each day cell, not a day picker:
 
 **Header:** \`header="none"\` drops the month heading and paging buttons for a page whose own header names and pages the month (\`month\`, \`onMonthChange\`); the grid keeps its name and Page Up/Down still page. Root hook \`[data-header]\`.
 
-**Day marks:** \`DayMarks\` is a ready cell content for \`renderDay\`: \`items\` (\`{ text, icon?, status? }\`, status \`neutral\` | \`success\` | \`warning\` | \`error\`), \`max\` (3) and \`more(hidden)\` ("+N"). Each status has its own glyph shape (ring, dot, triangle, square) beside its colour. In a month grid narrower than 36rem (a phone, or large text) the marks collapse to a row of glyphs and the count. Classes \`kit-day-marks*\`, hook \`[data-status]\`, tokens \`--kit-comp-month-grid-marks-*\`.
+**Day marks:** \`DayMarks\` is a ready cell content for \`renderDay\`: \`items\` (\`{ text, icon?, status? }\`, status \`neutral\` | \`draft\` | \`success\` | \`warning\` | \`error\`), \`max\` (3) and \`more(hidden)\` ("+N"). Each status has its own glyph shape (ring, half-filled ring, dot, triangle, square) beside its colour. In a month grid narrower than 36rem (a phone, or large text) the marks collapse to a row of glyphs and the count. Classes \`kit-day-marks*\`, hook \`[data-status]\`, tokens \`--kit-comp-month-grid-marks-*\`.
 
 **Props:** \`aria-label\` or \`aria-labelledby\`, \`month\` / \`defaultMonth\` (\`YYYY-MM\`), \`onMonthChange(month)\`, \`selected\` / \`defaultSelected\` (ISO day), \`onSelect(day)\`, \`renderDay\`, \`describeDay\`, \`preview\`, \`today\`, \`firstDayOfWeek\`, \`minValue\`, \`maxValue\`, \`isDisabled\`, \`previousLabel\`, \`nextLabel\`, \`className\`, \`ref\`.
 
@@ -113,7 +113,7 @@ export const Controlled: Story = { render: () => <ListDetail /> };
 
 export const Disabled: Story = { args: { isDisabled: true } };
 
-const statuses: DayMarkStatus[] = ['success', 'warning', 'error', 'neutral'];
+const statuses: DayMarkStatus[] = ['success', 'warning', 'error', 'neutral', 'draft'];
 const mail = (
   <svg viewBox={iconViewBox} fill="currentColor" aria-hidden="true">
     <path d={iconPath('mail')} />
