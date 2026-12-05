@@ -122,6 +122,23 @@
     background-color: var(--kit-sys-color-secondary-container);
   }
 
+  /* A sticky phone bar: one flexible control beside a fixed-width action. */
+  .kit-showcase__bar-row {
+    display: flex;
+    gap: var(--kit-sys-space-150);
+    align-items: center;
+  }
+
+  .kit-showcase__bar-row > :first-child {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+  }
+
+  .kit-showcase__bar-row > :last-child {
+    flex: none;
+    inline-size: 9.875rem;
+  }
+
   .kit-showcase__cell {
     box-sizing: border-box;
     block-size: 100%;

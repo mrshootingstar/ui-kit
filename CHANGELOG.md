@@ -2,6 +2,10 @@
 
 All notable changes to this kit. Versions follow semantic versioning.
 
+## 9.16.1
+
+- `DateTimePicker` (display variant, `descriptionPlacement="inline"`): in a tight row the description now shrinks to nothing instead of wrapping under the bar, so it never makes the bar taller (it was adding about 46px beside a fixed-width button on a phone). The popover still repeats the description. The same holds at 200% text, where it used to move under the bar. Bug fix (#135, consumer-h).
+
 ## 9.16.0
 
 - `DayMarks`: the mark texts and the count are drawn as CSS generated content, so a `MonthGrid` day using them passes axe's label-in-name check (the day's name is its date and `describeDay`). Screen readers still hear only `describeDay`. Bug fix (#134, consumer-h).

@@ -357,7 +357,7 @@ test('grid at 200% text in a 1100px window: the columns collapse as in a narrow 
 });
 
 for (const scale of [1, 2]) {
-  test(`date-time picker compact display bar with an inline description at ${scale * 100}% text in a 390px window: beside the bar within 72px at 100%, one line, the kit face`, async ({ page }) => {
+  test(`date-time picker compact display bar with an inline description at ${scale * 100}% text in a 390px window: beside the bar, within 72px at 100%, one line, the kit face`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 800 });
     await page.goto('/iframe.html?id=components-datetimepicker--display-compact-inline&viewMode=story&globals=mode:light;contrast:medium');
     if (scale === 2) await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
@@ -387,11 +387,9 @@ for (const scale of [1, 2]) {
     expect(look.font).toBe(look.face);
     expect(look.bar).toBeGreaterThanOrEqual(48);
     expect(look.descriptionLines).toBe(1);
-    // At 100% the reason sits beside the bar; at 200% it moves under the bar rather than shrinking to nothing.
-    if (scale === 1) {
-      expect(look.descriptionTop).toBeLessThan(look.barBottom);
-      expect(look.height).toBeLessThanOrEqual(72);
-    }
+    // The reason stays beside the bar, never wrapping under it, at any text size.
+    expect(look.descriptionTop).toBeLessThan(look.barBottom);
+    if (scale === 1) expect(look.height).toBeLessThanOrEqual(72);
   });
 }
 
@@ -511,6 +509,22 @@ test('media grid status chip: opaque, raised, on the picture, clear of the check
   expect(look.shadow).not.toBe('none');
   expect(look.inside).toBe(true);
   expect(look.clear).toBe(true);
+});
+
+test('date-time picker compact bar beside a 158px action in a 390px window: the description gives way instead of wrapping, so it never adds height', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 600 });
+  await page.goto('/iframe.html?id=components-datetimepicker--display-compact-in-row&viewMode=story&globals=mode:light;contrast:medium');
+  await expect(page.getByRole('button', { name: /^Post time / })).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  const look = await page.locator('.kit-showcase__bar-row').evaluate((row) => {
+    const root = row.querySelector('.kit-date-time-picker')!.getBoundingClientRect();
+    const description = row.querySelector('.kit-field__description')!.getBoundingClientRect();
+    const trigger = row.querySelector('.kit-date-time-picker__trigger')!.getBoundingClientRect();
+    return { root: root.height, trigger: trigger.height, descriptionTop: description.top, triggerBottom: trigger.bottom };
+  });
+  expect(look.root).toBeCloseTo(look.trigger, 0);
+  expect(look.descriptionTop).toBeLessThan(look.triggerBottom);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 });
 
 test('navigation footer menu button: drawn like the link footer, opens its menu above the bar', async ({ page }) => {

@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { ReactNode } from 'react';
 import { expect, fn, userEvent, within } from 'storybook/test';
+import { Button } from '../Button';
 import { DateTimePicker, type DateTimePickerProps } from './DateTimePicker';
 
 const docs = `
@@ -14,7 +15,7 @@ Values are ISO local date-times to the minute (\`YYYY-MM-DDTHH:mm\`), with no ti
 
 **Classes:** the DatePicker classes, plus \`kit-date-time-picker\`, \`kit-date-time-picker__label\`, \`kit-date-time-picker__bar\`, \`kit-date-time-picker__trigger\`, \`kit-date-time-picker__figure\` (\`[data-placeholder]\` while empty), \`kit-date-time-picker__time\`.
 
-**Compact bar:** on the display variant, \`size="compact"\` uses headline type on a slimmer bar (about 48px tall), and \`descriptionPlacement="inline"\` puts the description beside the bar on one line, cut off with an ellipsis; an error still goes below. Name it with \`aria-label\` or \`aria-labelledby\` to drop the drawn label: the button's name is then that name followed by the moment.
+**Compact bar:** on the display variant, \`size="compact"\` uses headline type on a slimmer bar (about 48px tall), and \`descriptionPlacement="inline"\` puts the description beside the bar on one line, cut off with an ellipsis; in a tight row it shrinks to nothing rather than wrapping under the bar (the popover repeats it). An error still goes below. Name it with \`aria-label\` or \`aria-labelledby\` to drop the drawn label: the button's name is then that name followed by the moment.
 
 **State hooks:** root \`[data-variant]\` (\`field\` | \`display\`), \`[data-size]\` (\`compact\`), \`[data-description]\` (\`inline\`) and the DatePicker hooks; trigger \`[data-hovered]\`, \`[data-pressed]\`, \`[data-focus-visible]\`, \`[data-disabled]\`.
 
@@ -83,4 +84,23 @@ export const DisplayCompactInline: Story = {
   play: async ({ canvasElement }) => {
     await expect(within(canvasElement).getByRole('button', { name: /^Post time / })).toBeVisible();
   },
+};
+
+/** A phone bar: the compact picker beside a fixed-width action; the description gives way rather than wrapping under the bar. */
+export const DisplayCompactInRow: Story = {
+  render: () => (
+    <div className="kit-showcase__bar-row">
+      <DateTimePicker
+        variant="display"
+        aria-label="Post time"
+        size="compact"
+        descriptionPlacement="inline"
+        defaultValue="2026-12-06T07:00"
+        hourCycle={12}
+        today="2026-12-01"
+        description="Los Angeles time"
+      />
+      <Button>Schedule post</Button>
+    </div>
+  ),
 };

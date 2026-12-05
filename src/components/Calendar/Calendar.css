@@ -569,32 +569,34 @@
     letter-spacing: var(--kit-comp-calendar-display-compact-figure-tracking);
   }
 
-  /* Inline description: beside the bar on one line, cut off with an ellipsis; an error still goes below. */
+  /*
+   * Inline description: beside the bar on one line, cut off with an ellipsis. A grid, so in a tight row
+   * the description shrinks to nothing rather than wrapping under the bar (it is repeated in the
+   * popover); a drawn label and an error take whole rows.
+   */
   .kit-date-time-picker[data-description="inline"] {
-    flex-flow: row wrap;
-    align-items: center;
+    display: grid;
+    grid-template-columns: minmax(0, max-content) minmax(0, 1fr);
     column-gap: var(--kit-comp-calendar-time-gap);
+    align-items: center;
   }
 
-  .kit-date-time-picker[data-description="inline"] > .kit-date-time-picker__label {
-    flex: 1 0 100%;
+  .kit-date-time-picker[data-description="inline"] > :is(.kit-date-time-picker__label, .kit-field__error) {
+    grid-column: 1 / -1;
   }
 
   .kit-date-time-picker[data-description="inline"] .kit-date-time-picker__bar {
-    flex: 0 1 auto;
+    grid-column: 1;
     min-inline-size: 0;
   }
 
   .kit-date-time-picker[data-description="inline"] > .kit-field__description {
-    flex: 1 1 0;
+    grid-column: 2;
     min-inline-size: 0;
+    padding-inline: 0;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-  }
-
-  .kit-date-time-picker[data-description="inline"] > .kit-field__error {
-    flex: 1 0 100%;
   }
 
   .kit-date-time-picker__trigger[data-hovered] {
