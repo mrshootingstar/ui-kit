@@ -1150,3 +1150,24 @@ export const fileDropPlacements9100: FileDropActionPlacement9100[] = ['start', '
 export function Consumer9100FileDropAtEnd() {
   return <FileDrop9100 label="Files" buttonLabel="Add" onFiles={() => undefined} actionPlacement="end" />;
 }
+
+// ---- Added in 9.11.0: DateTimePicker ----
+import { DateTimePicker as DateTimePicker9110, type DateTimePickerProps as DateTimePickerProps9110, type DateTimePickerVariant as DateTimePickerVariant9110 } from '../src/index.ts';
+
+export const dateTimeVariants9110: DateTimePickerVariant9110[] = ['field', 'display'];
+export const dateTimePicker9110: DateTimePickerProps9110 = {
+  label: 'When',
+  value: '2026-12-06T07:00',
+  onChange: (moment: string | null) => void moment,
+  minValue: '2026-12-01T00:00',
+  maxValue: '2027-12-01T00:00',
+  hourCycle: 12,
+  variant: 'display',
+  placeholder: 'Choose a time',
+  timeLabel: 'Time',
+  description: 'Times in Los Angeles time',
+};
+
+export function Consumer9110DateTimePicker() {
+  return <DateTimePicker9110 {...dateTimePicker9110} />;
+}

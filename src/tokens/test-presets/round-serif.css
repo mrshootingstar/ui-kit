@@ -364,6 +364,11 @@
     --kit-comp-calendar-segment-focus-container: var(--kit-sys-color-primary);
     --kit-comp-calendar-segment-focus-label: var(--kit-sys-color-on-primary);
     --kit-comp-calendar-segment-placeholder: var(--kit-sys-color-on-surface-variant);
+    --kit-comp-calendar-display-container: var(--kit-sys-color-primary-container);
+    --kit-comp-calendar-display-label: var(--kit-sys-color-on-primary-container);
+    --kit-comp-calendar-display-figure-size: var(--kit-sys-typescale-display-small-size);
+    --kit-comp-calendar-display-figure-line-height: var(--kit-sys-typescale-display-small-line-height);
+    --kit-comp-calendar-display-figure-tracking: var(--kit-sys-typescale-display-small-tracking);
     --kit-comp-month-grid-cell-container: var(--kit-sys-color-surface-container);
     --kit-comp-month-grid-outside-container: var(--kit-sys-color-surface-container-low);
     --kit-comp-month-grid-selected-container: var(--kit-sys-color-secondary-container);
@@ -908,6 +913,12 @@
     --kit-comp-calendar-range-shape: var(--kit-sys-shape-bar);
     --kit-comp-calendar-popover-elevation: var(--kit-sys-elevation-level2);
     --kit-comp-calendar-popover-offset: var(--kit-sys-space-050);
+    --kit-comp-calendar-display-shape: var(--kit-sys-shape-corner);
+    --kit-comp-calendar-display-padding-block: var(--kit-sys-space-200);
+    --kit-comp-calendar-display-padding-inline: var(--kit-sys-space-300);
+    --kit-comp-calendar-display-figure-width: var(--kit-sys-typescale-display-small-width);
+    --kit-comp-calendar-display-figure-weight: var(--kit-sys-typescale-display-small-weight);
+    --kit-comp-calendar-time-gap: var(--kit-sys-space-150);
     --kit-comp-month-grid-cell-padding: var(--kit-sys-space-050);
     --kit-comp-month-grid-items-gap: var(--kit-sys-space-050);
     --kit-comp-month-grid-preview-elevation: var(--kit-sys-elevation-level2);
@@ -1157,6 +1168,7 @@
     --kit-comp-calendar-weekday-font: var(--kit-sys-typescale-label-medium-font);
     --kit-comp-calendar-cell-font: var(--kit-sys-typescale-body-large-font);
     --kit-comp-calendar-note-font: var(--kit-sys-typescale-body-small-font);
+    --kit-comp-calendar-display-figure-font: var(--kit-sys-typescale-display-small-font);
     --kit-comp-month-grid-items-font: var(--kit-sys-typescale-label-small-font);
     --kit-comp-callout-title-font: var(--kit-sys-typescale-title-small-font);
     --kit-comp-callout-body-font: var(--kit-sys-typescale-body-medium-font);

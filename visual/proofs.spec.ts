@@ -115,6 +115,40 @@ for (const story of ['bar-five-long', 'bar-footer-long', 'bar-with-footer-menu']
   });
 }
 
+for (const story of ['display', 'display-open']) {
+  test(`date-time picker display at 200% text on a phone: a filled bar with a display-size figure that wraps inside it, nothing sideways (${story})`, async ({ page }) => {
+    await page.setViewportSize({ width: 412, height: 900 });
+    await page.goto(`/iframe.html?id=components-datetimepicker--${story}&viewMode=story&globals=mode:light;contrast:medium`);
+    await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+    await page.evaluate(() => document.fonts.ready);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(412);
+    const trigger = page.locator('.kit-date-time-picker__trigger');
+    const look = await trigger.evaluate((node) => {
+      const probe = document.createElement('span');
+      probe.style.fontSize = 'var(--kit-sys-typescale-display-small-size)';
+      document.body.append(probe);
+      const display = getComputedStyle(probe).fontSize;
+      probe.remove();
+      return { fill: getComputedStyle(node).backgroundColor, figure: getComputedStyle(node.querySelector('.kit-date-time-picker__figure')!).fontSize, display };
+    });
+    expect(look.fill).not.toBe('rgba(0, 0, 0, 0)');
+    expect(look.figure).toBe(look.display);
+    const [bar, figure] = await Promise.all([trigger.boundingBox(), page.locator('.kit-date-time-picker__figure').boundingBox()]);
+    expect(bar!.height).toBeGreaterThanOrEqual(48);
+    expect(figure!.x).toBeGreaterThanOrEqual(bar!.x);
+    expect(figure!.x + figure!.width).toBeLessThanOrEqual(bar!.x + bar!.width + 0.5);
+    expect(await page.locator('.kit-date-time-picker__figure').evaluate((node) => node.scrollWidth <= node.clientWidth + 1)).toBe(true);
+    if (story === 'display-open') {
+      const dialog = page.getByRole('dialog');
+      await expect(dialog.getByRole('group', { name: 'Time' })).toBeVisible();
+      const box = await dialog.boundingBox();
+      expect(box!.x).toBeGreaterThanOrEqual(0);
+      expect(box!.x + box!.width).toBeLessThanOrEqual(412.5);
+      expect(await dialog.evaluate((node) => node.scrollWidth <= node.clientWidth + 1)).toBe(true);
+    }
+  });
+}
+
 test('chip container token: an unchosen chip takes --kit-comp-chip-container, a chosen one keeps its selected fill', async ({ page }) => {
   await page.goto('/iframe.html?id=components-chip--filled-container&viewMode=story&globals=mode:light;contrast:medium');
   const fill = (name: string) =>

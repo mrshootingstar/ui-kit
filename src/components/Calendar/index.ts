@@ -6,3 +6,5 @@ export { DatePicker, DateRangePicker } from './DatePicker';
 export type { DatePickerProps, DateRangePickerProps, PartialDayRange } from './DatePicker';
 export { MonthGrid } from './MonthGrid';
 export type { MonthGridProps } from './MonthGrid';
+export { DateTimePicker } from './DateTimePicker';
+export type { DateTimePickerProps, DateTimePickerVariant } from './DateTimePicker';

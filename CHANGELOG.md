@@ -2,6 +2,12 @@
 
 All notable changes to this kit. Versions follow semantic versioning.
 
+## 9.11.0
+
+- `DateTimePicker`: one moment, a day and a time to the minute, as an ISO local date-time (`YYYY-MM-DDTHH:mm`), with `minValue`, `maxValue` and `hourCycle`. Its popover holds the month and a time field with keyboard entry, and stays open after a day is chosen so the time can follow; the description (such as the time zone) is repeated under the time field. `variant="field"` (the default) is the filled field with day and time segments; `variant="display"` shows the moment as the screen's lead figure, in display type on a filled bar that opens the picker, with `placeholder` while empty. New types `DateTimePickerProps` and `DateTimePickerVariant`, classes `kit-date-time-picker*`, hook `[data-variant]` and tokens `--kit-comp-calendar-display-*` and `--kit-comp-calendar-time-gap` (#116, consumer-h).
+- `DatePicker` and `DateRangePicker`: the calendar popover is never wider than the window, so at large text on a phone it uses the calendar's narrow layout instead of running off the screen. Bug fix.
+- Contract gate: a line that only gains or loses an `import("…").` qualifier is no longer a change.
+
 ## 9.10.0
 
 - `FileDrop`: optional `actionPlacement` (`'start'`, the default, or `'end'`) puts the file picker button after the wrapped content, in reading and focus order, so a whole editor card can take drops while its button follows the text. New type `FileDropActionPlacement` (#115, consumer-h).

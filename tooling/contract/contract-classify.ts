@@ -155,6 +155,9 @@ function listGrew(was: Shape, now: Shape, oldShapes: Map<string, Shape>, newShap
 }
 
 /** A verdict for every api.txt key on both sides whose line or structure changed; removed and added keys are left to the diff. */
+/** TypeScript prints a type `import("…").Name` or plain `Name` depending on what else is in scope; both mean the same. */
+const unqualified = (text: string) => text.replace(/import\("[^"]*"\)\./g, '');
+
 export function classifyApi(before: Side, after: Side): Verdict[] {
   const oldLines = new Map(before.api.map(split));
   const newLines = new Map(after.api.map(split));
@@ -163,7 +166,7 @@ export function classifyApi(before: Side, after: Side): Verdict[] {
   const affected = [...newLines.keys()].filter(
     (key) => {
       if (!oldLines.has(key)) return false;
-      if (oldLines.get(key) !== newLines.get(key)) return true;
+      if (unqualified(oldLines.get(key)!) !== unqualified(newLines.get(key)!)) return true;
       const was = oldShapes?.get(key);
       const now = newShapes?.get(key);
       // Structure changed behind unchanged text; with no previous structure only the text can tell.
@@ -243,7 +246,11 @@ export function releaseBump(
     return !line.startsWith('entry ') && (!text.startsWith('export ') || text === 'export {};');
   };
   const changes = diffContracts(withoutShapes(before), withoutShapes(current))
-    .map((change) => (change.file === 'api.txt' ? { ...change, removed: change.removed.filter((line) => !internal(line)) } : change))
+    .map((change) =>
+      change.file === 'api.txt'
+        ? { ...change, removed: change.removed.filter((line) => !internal(line)), changed: change.changed.filter(({ before: was, after: now }) => unqualified(was) !== unqualified(now)) }
+        : change,
+    )
     .filter((change) => change.added.length + change.removed.length + change.changed.length > 0);
   return { required: requiredBump(changes, waived, verdicts), changes, verdicts };
 }

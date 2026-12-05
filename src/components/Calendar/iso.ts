@@ -1,4 +1,4 @@
-import { parseDate, parseTime, toCalendarDate, type CalendarDate, type Time } from '@internationalized/date';
+import { parseDate, parseDateTime, parseTime, toCalendarDate, type CalendarDate, type CalendarDateTime, type Time } from '@internationalized/date';
 import { useState } from 'react';
 import type { DateValue, TimeValue } from 'react-aria-components';
 import type { DayClock } from '../../ports';
@@ -23,6 +23,12 @@ export const toTimeValue = (iso: string | null | undefined): Time | null | undef
 const pad = (part: number) => String(part).padStart(2, '0');
 
 export const timeOf = (value: TimeValue): string => `${pad(value.hour)}:${pad(value.minute)}`;
+
+/** A moment is a local date and time to the minute, ISO `YYYY-MM-DDTHH:mm`. */
+export const toMomentValue = (iso: string | null | undefined): CalendarDateTime | null | undefined =>
+  iso === undefined ? undefined : iso === null ? null : parseDateTime(iso);
+
+export const momentOf = (value: CalendarDateTime): string => `${dayOf(value)}T${timeOf(value)}`;
 
 /** The next minute on a `step` grid up or down from `minute`, wrapping within the hour. */
 export function stepMinute(minute: number, step: number, direction: 1 | -1): number {

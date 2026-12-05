@@ -468,7 +468,10 @@
     transform: rotate(0.5turn);
   }
 
+  /* Never wider than the window less React Aria's 12px edge padding, so the calendar's narrow mode applies at large text. */
   .kit-date-picker__popover {
+    /* stylelint-disable-next-line unit-disallowed-list */
+    max-inline-size: calc(100dvw - 2 * var(--kit-sys-space-150));
     border-radius: var(--kit-comp-calendar-shape);
     background-color: var(--kit-comp-calendar-popover-container);
     box-shadow: var(--kit-comp-calendar-popover-elevation);
@@ -489,5 +492,77 @@
 
   .kit-date-picker__popover[data-placement="top"] {
     margin-block-end: var(--kit-comp-calendar-popover-offset);
+  }
+
+  /* Date and time: the popover adds a time field under the month. */
+  .kit-date-time-picker__time {
+    padding-block-end: var(--kit-comp-calendar-padding);
+    padding-inline: var(--kit-comp-calendar-padding);
+    background-color: var(--kit-comp-calendar-popover-container);
+  }
+
+  .kit-date-time-picker[data-variant="display"] {
+    display: flex;
+    flex-direction: column;
+    gap: var(--kit-comp-text-field-gap);
+  }
+
+  /* The display variant: the moment as the screen's lead figure on a filled bar that opens the picker. */
+  .kit-date-time-picker__trigger {
+    --_kit-calendar-state: transparent;
+
+    display: flex;
+    gap: var(--kit-comp-calendar-time-gap);
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-block-size: max(var(--kit-sys-target-min), var(--kit-sys-target-floor));
+    margin: 0;
+    padding-block: var(--kit-comp-calendar-display-padding-block);
+    padding-inline: var(--kit-comp-calendar-display-padding-inline);
+    border: none;
+    border-radius: var(--kit-comp-calendar-display-shape);
+    outline: none;
+    background-color: var(--kit-comp-calendar-display-container);
+    background-image: linear-gradient(var(--_kit-calendar-state), var(--_kit-calendar-state));
+    color: var(--kit-comp-calendar-display-label);
+    text-align: start;
+    cursor: pointer;
+  }
+
+  .kit-date-time-picker__figure {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    font-family: var(--kit-comp-calendar-display-figure-font);
+    font-stretch: var(--kit-comp-calendar-display-figure-width);
+    font-size: var(--kit-comp-calendar-display-figure-size);
+    font-weight: var(--kit-comp-calendar-display-figure-weight);
+    line-height: var(--kit-comp-calendar-display-figure-line-height);
+    letter-spacing: var(--kit-comp-calendar-display-figure-tracking);
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+
+  .kit-date-time-picker__trigger[data-hovered] {
+    --_kit-calendar-state: color-mix(in srgb, currentcolor var(--kit-sys-state-hover), transparent);
+  }
+
+  .kit-date-time-picker__trigger[data-pressed] {
+    --_kit-calendar-state: color-mix(in srgb, currentcolor var(--kit-sys-state-pressed), transparent);
+  }
+
+  .kit-date-time-picker__trigger[data-focus-visible] {
+    outline: var(--kit-sys-focus-width) solid var(--kit-sys-focus-color);
+    outline-offset: var(--kit-sys-focus-offset);
+  }
+
+  /* Disabled differs by the shape cue as well as colour. */
+  .kit-date-time-picker__trigger[data-disabled] {
+    outline: var(--kit-sys-border-thin) var(--kit-sys-state-disabled-outline-style) currentcolor;
+    outline-offset: calc(-1 * var(--kit-sys-border-thin));
+    background-color: color-mix(in srgb, var(--kit-comp-calendar-disabled) var(--kit-sys-state-disabled-container), transparent);
+    color: color-mix(in srgb, var(--kit-comp-calendar-disabled) var(--kit-sys-state-disabled-content), transparent);
+    cursor: default;
   }
 }

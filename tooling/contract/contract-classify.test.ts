@@ -166,6 +166,19 @@ describe('the gate allows a minor, and refuses a patch, for', () => {
     expect(verdicts.every(({ key }) => key.endsWith('Name'))).toBe(true);
   });
 
+  it('a line that only gains or loses an import("…") qualifier is unchanged', () => {
+    const line = (type: string) => [`external lib Value\ttype: Day | ${type} | import("lib").Zoned`];
+    const was: Contract = { 'api.txt': line('import("lib").DayTime') };
+    const { required, verdicts } = releaseBump(was, { 'api.txt': line('DayTime') }, undefined);
+    expect(required).toBe('none');
+    expect(verdicts).toEqual([]);
+  });
+
+  it('a qualifier change beside a real change still demands a major', () => {
+    const was: Contract = { 'api.txt': ['external lib Value\ttype: Day | import("lib").DayTime'] };
+    expect(releaseBump(was, { 'api.txt': ['external lib Value\ttype: Day | DayTime | Week'] }, undefined).required).toBe('major');
+  });
+
   it('a 9.1.1–9.2.0 snapshot that still lists open unions', () => {
     const old: Contract = { ...before, [retiredOpenUnionsFile]: [] };
     expect(releaseBump(old, before, old[shapesFile]).required).toBe('none');

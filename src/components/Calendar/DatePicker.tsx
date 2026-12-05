@@ -1,31 +1,21 @@
 import { useContext, useEffect, useRef, type ReactNode } from 'react';
 import {
-  Button as AriaButton,
   Calendar as AriaCalendar,
   DatePicker as AriaDatePicker,
   DateRangePicker as AriaDateRangePicker,
   DateRangePickerStateContext,
-  Dialog,
-  Group,
-  Popover,
   RangeCalendar as AriaRangeCalendar,
   type DateValue,
 } from 'react-aria-components';
 import type { CalendarDate } from '@internationalized/date';
-import { cx, FieldLabel, FieldSupport, Mark, useMeasuredThemeBoundary, type FieldClasses } from '../../internal';
+import { cx, FieldSupport, useMeasuredThemeBoundary } from '../../internal';
 import { browserDayClock, browserThemeContainer } from '../../adapters';
 import type { CalendarFirstDay, DayRange } from './Calendar';
 import { CalendarMonth, type DayLook } from './CalendarMonth';
 import type { DateFieldBaseProps } from './DateField';
+import { pickerClasses, PickerField, PickerPopover } from './PickerParts';
 import { Segments } from './Segments';
 import { dayOf, toDay, toDayValue, useToday } from './iso';
-
-const pickerClasses: FieldClasses = {
-  label: 'kit-date-picker__label',
-  required: 'kit-date-picker__required',
-  description: 'kit-date-picker__description',
-  error: 'kit-date-picker__error',
-};
 
 /** Props both pickers share beside the field's own. */
 type PickerProps = DateFieldBaseProps & {
@@ -97,42 +87,6 @@ function PartialRange({ onPartialChange }: { onPartialChange: (range: PartialDay
 }
 
 const unavailable = (reason: PickerProps['unavailableReason']) => reason && ((date: DateValue) => Boolean(reason(dayOf(date))));
-
-/** The filled container with the segments and the button that opens the calendar. */
-function PickerField({ label, isRequired, requiredLabel, icon, calendarLabel, children }: {
-  label: ReactNode;
-  isRequired?: boolean;
-  requiredLabel: string;
-  icon: ReactNode;
-  calendarLabel: string;
-  children: ReactNode;
-}) {
-  return (
-    <Group className={cx('kit-date-picker__container', 'kit-field__container')}>
-      <div className="kit-date-picker__value">
-        {label !== undefined && (
-          <FieldLabel classes={pickerClasses} isRequired={isRequired} requiredLabel={requiredLabel}>
-            {label}
-          </FieldLabel>
-        )}
-        <div className="kit-date-picker__inputs">{children}</div>
-      </div>
-      <AriaButton className="kit-date-picker__button" aria-label={calendarLabel}>
-        {icon ?? <Mark kind="chevron" className="kit-date-picker__chevron" />}
-      </AriaButton>
-    </Group>
-  );
-}
-
-/** The calendar popover, portalled into the field's theme boundary once that is measured. */
-function PickerPopover({ boundary, isMeasured, children }: { boundary: Element | undefined; isMeasured: boolean; children: ReactNode }) {
-  if (!isMeasured) return null;
-  return (
-    <Popover className="kit-date-picker__popover" offset={0} placement="bottom start" UNSTABLE_portalContainer={boundary}>
-      <Dialog className="kit-date-picker__dialog">{children}</Dialog>
-    </Popover>
-  );
-}
 
 /** A filled date field with a calendar popover (React Aria `DatePicker`). Type the day, or pick it. */
 export function DatePicker({

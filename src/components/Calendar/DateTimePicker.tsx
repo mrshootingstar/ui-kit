@@ -1,0 +1,167 @@
+import { useContext, useId, type ReactNode } from 'react';
+import { Button as AriaButton, Calendar as AriaCalendar, DatePicker as AriaDatePicker, DatePickerStateContext, Group, useLocale } from 'react-aria-components';
+import { DateFormatter, type CalendarDateTime } from '@internationalized/date';
+import { cx, FieldLabel, FieldSupport, Mark, useMeasuredThemeBoundary } from '../../internal';
+import { browserDayClock, browserThemeContainer } from '../../adapters';
+import type { CalendarFirstDay } from './Calendar';
+import { CalendarMonth, type DayLook } from './CalendarMonth';
+import { TimeField } from './DateField';
+import type { DateFieldBaseProps } from './DateField';
+import { pickerClasses, PickerField, PickerPopover } from './PickerParts';
+import { Segments } from './Segments';
+import { momentOf, timeOf, toMomentValue, toTimeValue, useToday } from './iso';
+
+/** `field`: the filled field with day and time segments. `display`: the moment as a large figure on a filled bar. */
+export type DateTimePickerVariant = 'field' | 'display';
+
+export type DateTimePickerProps = DateFieldBaseProps & {
+  /** The moment, a local date and time to the minute (ISO `YYYY-MM-DDTHH:mm`); `null` when empty. */
+  value?: string | null;
+  defaultValue?: string | null;
+  onChange?: (moment: string | null) => void;
+  /** The earliest moment that can be chosen (ISO `YYYY-MM-DDTHH:mm`). */
+  minValue?: string;
+  /** The latest moment that can be chosen (ISO `YYYY-MM-DDTHH:mm`). */
+  maxValue?: string;
+  /** 12- or 24-hour entry and display; the locale decides when it is left out. */
+  hourCycle?: 12 | 24;
+  /** `field` (the default) or `display`, the moment as the screen's lead figure that opens the picker. */
+  variant?: DateTimePickerVariant;
+  /** The display figure's text while there is no value, such as "Choose a time"; translate it. */
+  placeholder?: string;
+  /** The ISO day drawn with the today marker; the platform's today when left out. */
+  today?: string;
+  firstDayOfWeek?: CalendarFirstDay;
+  isOpen?: boolean;
+  defaultOpen?: boolean;
+  onOpenChange?: (isOpen: boolean) => void;
+  /** Names the field variant's button that opens the picker; translate it with the rest of the UI. */
+  calendarLabel?: string;
+  /** Names the previous-month button; translate it. */
+  previousLabel?: string;
+  /** Names the next-month button; translate it. */
+  nextLabel?: string;
+  /** Labels the time field inside the picker; translate it. */
+  timeLabel?: string;
+};
+
+/** The time of the picker's pending value, typed in the popover under the month. */
+function PopoverTime({ label, hourCycle, description }: { label: string; hourCycle?: 12 | 24; description: ReactNode }) {
+  const state = useContext(DatePickerStateContext)!;
+  return (
+    <div className="kit-date-time-picker__time">
+      <TimeField
+        label={label}
+        hourCycle={hourCycle}
+        value={state.timeValue ? timeOf(state.timeValue) : null}
+        onChange={(time) => {
+          const next = toTimeValue(time);
+          if (next) state.setTimeValue(next);
+        }}
+        description={description}
+      />
+    </div>
+  );
+}
+
+/** The display variant's button: the moment in large type, formatted for the locale. */
+function DisplayTrigger({ placeholder, hourCycle, labelId }: { placeholder: string; hourCycle?: 12 | 24; labelId: string }) {
+  const state = useContext(DatePickerStateContext)!;
+  const { locale } = useLocale();
+  const figureId = useId();
+  const moment = state.value as CalendarDateTime | null;
+  const format = new DateFormatter(locale, {
+    weekday: 'short',
+    day: 'numeric',
+    month: 'short',
+    hour: 'numeric',
+    minute: '2-digit',
+    timeZone: 'UTC',
+    ...(hourCycle === undefined ? undefined : { hourCycle: hourCycle === 12 ? 'h12' : 'h23' }),
+  });
+  return (
+    <Group className="kit-date-time-picker__bar">
+      <AriaButton className="kit-date-time-picker__trigger" aria-labelledby={`${labelId} ${figureId}`}>
+        <span id={figureId} className="kit-date-time-picker__figure" data-placeholder={moment ? undefined : ''}>
+          {moment ? format.format(moment.toDate('UTC')) : placeholder}
+        </span>
+        <Mark kind="chevron" className="kit-date-picker__chevron" />
+      </AriaButton>
+    </Group>
+  );
+}
+
+/**
+ * One moment, a day and a time to the minute, with a month and a time field in its popover (React Aria
+ * `DatePicker` at minute granularity). `variant="display"` shows the moment as a large figure on a
+ * filled bar, the screen's lead figure, which opens the picker.
+ */
+export function DateTimePicker({
+  label,
+  description,
+  error,
+  value,
+  defaultValue,
+  onChange,
+  minValue,
+  maxValue,
+  hourCycle,
+  variant = 'field',
+  placeholder = 'Choose a date and time',
+  today,
+  firstDayOfWeek,
+  calendarLabel = 'Show calendar',
+  previousLabel = 'Previous month',
+  nextLabel = 'Next month',
+  timeLabel = 'Time',
+  isInvalid,
+  requiredLabel = 'required',
+  className,
+  ...rest
+}: DateTimePickerProps) {
+  const [anchorRef, boundary, isMeasured] = useMeasuredThemeBoundary<HTMLSpanElement>(browserThemeContainer);
+  const look: DayLook = { today: useToday(today, browserDayClock) };
+  const labelId = useId();
+  return (
+    <AriaDatePicker<CalendarDateTime>
+      {...rest}
+      granularity="minute"
+      hourCycle={hourCycle}
+      shouldCloseOnSelect={false}
+      value={toMomentValue(value)}
+      defaultValue={toMomentValue(defaultValue)}
+      onChange={onChange && ((moment) => onChange(moment ? momentOf(moment) : null))}
+      placeholderValue={toMomentValue(`${look.today}T00:00`)!}
+      minValue={toMomentValue(minValue)}
+      maxValue={toMomentValue(maxValue)}
+      isInvalid={isInvalid || Boolean(error) || undefined}
+      className={cx('kit-date-picker', 'kit-date-time-picker', 'kit-field', className)}
+      data-variant={variant}
+    >
+      <span ref={anchorRef} className="kit-date-picker__anchor" hidden />
+      {variant === 'display' ? (
+        <>
+          {label !== undefined && (
+            <span id={labelId} className="kit-date-time-picker__label">
+              <FieldLabel classes={pickerClasses} isRequired={rest.isRequired} requiredLabel={requiredLabel}>
+                {label}
+              </FieldLabel>
+            </span>
+          )}
+          <DisplayTrigger placeholder={placeholder} hourCycle={hourCycle} labelId={labelId} />
+        </>
+      ) : (
+        <PickerField label={label} isRequired={rest.isRequired} requiredLabel={requiredLabel} icon={undefined} calendarLabel={calendarLabel}>
+          <Segments />
+        </PickerField>
+      )}
+      <FieldSupport classes={pickerClasses} description={description} error={error} />
+      <PickerPopover boundary={boundary} isMeasured={isMeasured}>
+        <AriaCalendar<CalendarDateTime> firstDayOfWeek={firstDayOfWeek} className="kit-calendar">
+          <CalendarMonth look={look} previousLabel={previousLabel} nextLabel={nextLabel} />
+        </AriaCalendar>
+        <PopoverTime label={timeLabel} hourCycle={hourCycle} description={description} />
+      </PickerPopover>
+    </AriaDatePicker>
+  );
+}

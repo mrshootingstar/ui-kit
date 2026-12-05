@@ -39,6 +39,13 @@ DateRangePicker.calendarLabel	'Show calendar'
 DateRangePicker.nextLabel	'Next month'
 DateRangePicker.previousLabel	'Previous month'
 DateRangePicker.requiredLabel	'required'
+DateTimePicker.calendarLabel	'Show calendar'
+DateTimePicker.nextLabel	'Next month'
+DateTimePicker.placeholder	'Choose a date and time'
+DateTimePicker.previousLabel	'Previous month'
+DateTimePicker.requiredLabel	'required'
+DateTimePicker.timeLabel	'Time'
+DateTimePicker.variant	'field'
 Dialog.role	'dialog'
 Disclosure.headingLevel	3
 Divider.inset	false

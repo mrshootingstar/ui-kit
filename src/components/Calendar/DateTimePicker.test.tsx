@@ -1,0 +1,67 @@
+import { render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { describe, expect, it, vi } from 'vitest';
+import { DateTimePicker } from './DateTimePicker';
+
+describe('DateTimePicker field', () => {
+  it('shows day and time segments and reports the moment to the minute', async () => {
+    const onChange = vi.fn();
+    const user = userEvent.setup();
+    render(<DateTimePicker label="Starts" defaultValue="2026-12-06T07:00" onChange={onChange} hourCycle={24} today="2026-12-01" />);
+    const segments = screen.getAllByRole('spinbutton');
+    expect(segments.map((segment) => segment.getAttribute('data-type') ?? segment.dataset.type)).toEqual(expect.arrayContaining(['hour', 'minute']));
+    await user.click(screen.getByRole('button', { name: /Show calendar/ }));
+    const dialog = await screen.findByRole('dialog');
+    await user.click(within(dialog).getByRole('button', { name: /December 8, 2026/ }));
+    expect(onChange).toHaveBeenLastCalledWith('2026-12-08T07:00');
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
+  });
+
+  it('sets the time from the time field in the popover', async () => {
+    const onChange = vi.fn();
+    const user = userEvent.setup();
+    render(<DateTimePicker label="Starts" defaultValue="2026-12-06T07:00" onChange={onChange} hourCycle={24} defaultOpen timeLabel="At" />);
+    const dialog = await screen.findByRole('dialog');
+    const time = within(dialog).getByRole('group', { name: 'At' });
+    const [hour] = within(time).getAllByRole('spinbutton');
+    await user.click(hour!);
+    await user.keyboard('{ArrowUp}');
+    expect(onChange).toHaveBeenLastCalledWith('2026-12-06T08:00');
+  });
+});
+
+describe('DateTimePicker display', () => {
+  it('shows the moment as a figure on a button named by the label and the moment', () => {
+    render(<DateTimePicker variant="display" label="When" value="2026-12-06T07:00" hourCycle={12} description="Times in Los Angeles time" />);
+    expect(screen.queryAllByRole('spinbutton')).toHaveLength(0);
+    const button = screen.getByRole('button', { name: /^When .*Dec.*6.*7:00/ });
+    expect(button).toHaveClass('kit-date-time-picker__trigger');
+    expect(button.querySelector('.kit-date-time-picker__figure')).toHaveTextContent(/7:00\s?AM/);
+    expect(screen.getByText('Times in Los Angeles time')).toBeInTheDocument();
+  });
+
+  it('shows the placeholder while empty and opens the month and time field', async () => {
+    const user = userEvent.setup();
+    render(<DateTimePicker variant="display" label="When" placeholder="Pick a time" description="Times in Los Angeles time" />);
+    const button = screen.getByRole('button', { name: 'When Pick a time' });
+    await user.click(button);
+    const dialog = await screen.findByRole('dialog');
+    expect(dialog.querySelector('.kit-calendar')).not.toBeNull();
+    expect(within(dialog).getByRole('group', { name: 'Time' })).toBeInTheDocument();
+    expect(within(dialog).getByText('Times in Los Angeles time')).toBeInTheDocument();
+  });
+
+  it('commits the chosen day with the typed time', async () => {
+    const onChange = vi.fn();
+    const user = userEvent.setup();
+    render(<DateTimePicker variant="display" label="When" defaultValue="2026-12-06T07:00" hourCycle={24} onChange={onChange} defaultOpen />);
+    const dialog = await screen.findByRole('dialog');
+    await user.click(within(dialog).getByRole('button', { name: /December 9, 2026/ }));
+    expect(onChange).toHaveBeenLastCalledWith('2026-12-09T07:00');
+  });
+
+  it('is disabled with the field', () => {
+    render(<DateTimePicker variant="display" label="When" value="2026-12-06T07:00" isDisabled />);
+    expect(screen.getByRole('button', { name: /When/ })).toBeDisabled();
+  });
+});

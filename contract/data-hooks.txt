@@ -56,6 +56,8 @@ Calendar styles data-selection-end
 Calendar styles data-selection-start
 Calendar styles data-today
 Calendar styles data-unavailable
+Calendar styles data-variant
+Calendar styles data-variant="display"
 CalendarMonth emits data-anchor
 CalendarMonth emits data-anchor="true"
 CalendarMonth emits data-band
@@ -214,6 +216,11 @@ DataTable styles data-sort-direction
 DataTable styles data-sort-direction="ascending"
 DataTable styles data-truncate
 DatePicker emits data-range="true"
+DateTimePicker emits data-placeholder
+DateTimePicker emits data-placeholder=""
+DateTimePicker emits data-variant
+DateTimePicker emits data-variant="display"
+DateTimePicker emits data-variant="field"
 Dialog styles data-entering
 Dialog styles data-exiting
 Disclosure styles data-disabled

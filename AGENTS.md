@@ -200,7 +200,9 @@ listing every prop, exhaustive switches over a kit union) is outside it (README)
 declaration the `.d.ts` never exported (an internal table or helper type) is not a change by
 itself: whatever used it shows on the exported lines, which are judged as above. A new icon is a
 name added to `IconName` and its path to the internal table, so it is a minor; an internal table
-whose type spells out its contents would still change as a value and need a major.
+whose type spells out its contents would still change as a value and need a major. A line that
+only gains or loses an `import("…").` qualifier (TypeScript prints `CalendarDateTime` bare once a
+kit file imports it by name) is unchanged.
 
 Snapshots from before 9.1.1 have no `api-shapes.txt`: against one of them every changed `api.txt`
 line counts as a major, as before. Snapshots 9.1.1–9.2.0 also hold an `open-unions.txt` from the

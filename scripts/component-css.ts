@@ -32,6 +32,7 @@ export const componentCss: Record<string, string[]> = {
   DataTable: [fallbacks, mark, spinner, own('IconButton'), own('DataTable')],
   DateField: [fallbacks, field, own('Calendar')],
   DatePicker: [fallbacks, field, mark, spinner, own('IconButton'), own('Calendar')],
+  DateTimePicker: [fallbacks, field, mark, spinner, own('IconButton'), own('Calendar')],
   Dialog: [fallbacks, own('Dialog')],
   Disclosure: [fallbacks, mark, own('Disclosure')],
   Divider: [fallbacks, own('Divider')],

@@ -153,6 +153,12 @@ kit-date-picker__required
 kit-date-picker__separator
 kit-date-picker__value
 kit-date-range-picker
+kit-date-time-picker
+kit-date-time-picker__bar
+kit-date-time-picker__figure
+kit-date-time-picker__label
+kit-date-time-picker__time
+kit-date-time-picker__trigger
 kit-dialog
 kit-dialog__actions
 kit-dialog__anchor

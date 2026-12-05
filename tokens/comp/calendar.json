@@ -56,7 +56,19 @@
       "range-separator": { "$type": "color", "$value": "{sys.color.on-surface-variant}" },
       "segment-focus-container": { "$type": "color", "$value": "{sys.color.primary}" },
       "segment-focus-label": { "$type": "color", "$value": "{sys.color.on-primary}" },
-      "segment-placeholder": { "$type": "color", "$value": "{sys.color.on-surface-variant}" }
+      "segment-placeholder": { "$type": "color", "$value": "{sys.color.on-surface-variant}" },
+      "display-container": { "$type": "color", "$value": "{sys.color.primary-container}" },
+      "display-label": { "$type": "color", "$value": "{sys.color.on-primary-container}" },
+      "display-shape": { "$type": "dimension", "$value": "{sys.shape.corner}" },
+      "display-padding-block": { "$type": "dimension", "$value": "{sys.space.200}" },
+      "display-padding-inline": { "$type": "dimension", "$value": "{sys.space.300}" },
+      "display-figure-font": { "$type": "fontFamily", "$value": "{sys.typescale.display-small.font}" },
+      "display-figure-width": { "$type": "dimension", "$value": "{sys.typescale.display-small.width}" },
+      "display-figure-size": { "$type": "dimension", "$value": "{sys.typescale.display-small.size}" },
+      "display-figure-weight": { "$type": "fontWeight", "$value": "{sys.typescale.display-small.weight}" },
+      "display-figure-line-height": { "$type": "dimension", "$value": "{sys.typescale.display-small.line-height}" },
+      "display-figure-tracking": { "$type": "dimension", "$value": "{sys.typescale.display-small.tracking}" },
+      "time-gap": { "$type": "dimension", "$value": "{sys.space.150}" }
     },
     "month-grid": {
       "cell-min-height": { "$type": "dimension", "$value": "5.5rem" },
