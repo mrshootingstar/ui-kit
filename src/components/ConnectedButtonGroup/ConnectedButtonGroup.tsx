@@ -1,6 +1,6 @@
-import { useId, type ReactNode, type Ref } from 'react';
+import { useCallback, useId, useLayoutEffect, useState, type ReactNode, type Ref } from 'react';
 import { ToggleButton, ToggleButtonGroup, type Key } from 'react-aria-components';
-import { cx, Mark } from '../../internal';
+import { assignRef, cx, Mark } from '../../internal';
 
 export type ConnectedButtonGroupProps = {
   /** Names the group for assistive technology. */
@@ -9,6 +9,14 @@ export type ConnectedButtonGroupProps = {
   showLabel?: boolean;
   /** A hint drawn under the group and tied to it by `aria-describedby`. */
   description?: ReactNode;
+  /** Marks the choice as required: an asterisk after the drawn label, and `aria-required` on a single-choice group. */
+  isRequired?: boolean;
+  /** Text alternative for the required asterisk; translate it with the rest of the UI. */
+  requiredLabel?: string;
+  /** Draws the group in its error state; implied by `error`. */
+  isInvalid?: boolean;
+  /** An error line drawn under the group in place of the description and tied to it by `aria-describedby`. */
+  error?: ReactNode;
   /** `single` (the default) or `multiple`. */
   selectionMode?: 'single' | 'multiple';
   /** The chosen items' `id`s. */
@@ -35,15 +43,39 @@ function ConnectedButtonGroupRoot({
   label,
   showLabel,
   description,
+  isRequired,
+  requiredLabel = 'required',
+  isInvalid,
+  error,
   children,
   className,
   selectionMode = 'single',
   onSelectionChange,
+  ref,
   ...rest
 }: ConnectedButtonGroupProps) {
   const labelId = useId();
   const descriptionId = useId();
-  const hasDescription = Boolean(description);
+  const invalid = Boolean(isInvalid || error);
+  const support = invalid && error ? error : description;
+  const hasDescription = Boolean(support);
+  const single = selectionMode === 'single';
+  // React Aria's group drops aria-required and aria-invalid, which a radiogroup supports and a toolbar does not.
+  const [node, setNode] = useState<HTMLDivElement | null>(null);
+  const setRef = useCallback(
+    (element: HTMLDivElement | null) => {
+      setNode(element);
+      assignRef(ref, element);
+    },
+    [ref],
+  );
+  useLayoutEffect(() => {
+    if (!node) return;
+    for (const [name, on] of [['aria-required', single && Boolean(isRequired)], ['aria-invalid', single && invalid]] as const) {
+      if (on) node.setAttribute(name, 'true');
+      else node.removeAttribute(name);
+    }
+  }, [node, single, isRequired, invalid]);
   const group = (
     <ToggleButtonGroup
       {...rest}
@@ -52,23 +84,30 @@ function ConnectedButtonGroupRoot({
       aria-label={showLabel ? undefined : label}
       aria-labelledby={showLabel ? labelId : undefined}
       aria-describedby={hasDescription ? descriptionId : undefined}
+      ref={setRef}
       className={cx('kit-connected-button-group', className)}
     >
       {children}
     </ToggleButtonGroup>
   );
-  if (!showLabel && !hasDescription) return group;
+  if (!showLabel && !hasDescription && !invalid) return group;
   return (
-    <div className="kit-connected-button-group-field" data-disabled={rest.isDisabled || undefined}>
+    <div className="kit-connected-button-group-field" data-disabled={rest.isDisabled || undefined} data-invalid={invalid || undefined}>
       {showLabel && (
         <span id={labelId} className="kit-connected-button-group-field__label">
           {label}
+          {isRequired && ' '}
+          {isRequired && (
+            <span className="kit-field__required kit-connected-button-group-field__required" role="img" aria-label={requiredLabel}>
+              *
+            </span>
+          )}
         </span>
       )}
       {group}
       {hasDescription && (
-        <span id={descriptionId} className="kit-connected-button-group-field__description">
-          {description}
+        <span id={descriptionId} className={invalid && error ? 'kit-connected-button-group-field__error' : 'kit-connected-button-group-field__description'}>
+          {support}
         </span>
       )}
     </div>

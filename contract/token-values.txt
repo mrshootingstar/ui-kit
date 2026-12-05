@@ -195,6 +195,7 @@
 --kit-comp-checkbox-selected-container @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-primary)
 --kit-comp-checkbox-selected-mark @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-on-primary)
 --kit-comp-checkbox-shape @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-shape-corner)
+--kit-comp-chip-container @ :root	transparent
 --kit-comp-chip-disabled @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-on-surface)
 --kit-comp-chip-gap @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-space-100)
 --kit-comp-chip-height @ :root	2rem
@@ -347,6 +348,7 @@
 --kit-comp-connected-button-group-description-size @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-typescale-body-small-size)
 --kit-comp-connected-button-group-description-tracking @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-typescale-body-small-tracking)
 --kit-comp-connected-button-group-disabled @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-on-surface)
+--kit-comp-connected-button-group-error @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-error)
 --kit-comp-connected-button-group-field-gap @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-space-050)
 --kit-comp-connected-button-group-field-label @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-on-surface)
 --kit-comp-connected-button-group-field-label-font @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-typescale-label-large-font)

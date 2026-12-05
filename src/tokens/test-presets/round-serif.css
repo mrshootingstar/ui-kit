@@ -158,6 +158,7 @@
     --kit-comp-checkbox-box-size: 1.125rem;
     --kit-comp-chip-height: 2rem;
     --kit-comp-chip-icon-size: 1.125rem;
+    --kit-comp-chip-container: transparent;
     --kit-comp-chip-status-icon-size: 1.25rem;
     --kit-comp-choice-list-min-height: 3.5rem;
     --kit-comp-choice-tile-group-min-height: 7rem; /** The shortest tile, in rem so tiles grow with the text size; never below the target tokens. */
@@ -526,6 +527,7 @@
     --kit-comp-connected-button-group-description-size: var(--kit-sys-typescale-body-small-size);
     --kit-comp-connected-button-group-description-line-height: var(--kit-sys-typescale-body-small-line-height);
     --kit-comp-connected-button-group-description-tracking: var(--kit-sys-typescale-body-small-tracking);
+    --kit-comp-connected-button-group-error: var(--kit-sys-color-error);
     --kit-comp-data-table-container: var(--kit-sys-color-surface-container-low);
     --kit-comp-data-table-divider: var(--kit-sys-color-outline-variant);
     --kit-comp-data-table-divider-width: var(--kit-sys-border-thin);

@@ -98,3 +98,44 @@ describe('ConnectedButtonGroup', () => {
     expect(container.firstElementChild).toHaveClass('kit-connected-button-group');
   });
 });
+
+describe('ConnectedButtonGroup required and error', () => {
+  it('marks a required group with an asterisk named by requiredLabel and aria-required', () => {
+    render(<Period showLabel isRequired requiredLabel="needed" />);
+    const group = screen.getByRole('radiogroup', { name: 'Period needed' });
+    expect(group).toHaveAttribute('aria-required', 'true');
+    expect(screen.getByRole('img', { name: 'needed' })).toHaveClass('kit-field__required');
+  });
+
+  it('draws the error line in place of the description and ties it to the group', () => {
+    const { container } = render(<Period showLabel description="Pick one" error="Choose one." />);
+    const group = screen.getByRole('radiogroup', { name: 'Period' });
+    expect(group).toHaveAttribute('aria-invalid', 'true');
+    expect(group).toHaveAccessibleDescription('Choose one.');
+    expect(screen.queryByText('Pick one')).toBeNull();
+    expect(screen.getByText('Choose one.')).toHaveClass('kit-connected-button-group-field__error');
+    expect(container.firstElementChild).toHaveAttribute('data-invalid');
+  });
+
+  it('keeps the description when isInvalid has no error text', () => {
+    const { container } = render(<Period showLabel description="Pick one" isInvalid />);
+    expect(screen.getByRole('radiogroup')).toHaveAccessibleDescription('Pick one');
+    expect(container.firstElementChild).toHaveAttribute('data-invalid');
+  });
+
+  it('leaves aria-required and aria-invalid off a multiple-choice toolbar', () => {
+    render(<Period selectionMode="multiple" isRequired error="Choose some." />);
+    const group = screen.getByRole('toolbar');
+    expect(group).not.toHaveAttribute('aria-required');
+    expect(group).not.toHaveAttribute('aria-invalid');
+    expect(group).toHaveAccessibleDescription('Choose some.');
+  });
+
+  it('has neither state by default', () => {
+    render(<Period showLabel />);
+    const group = screen.getByRole('radiogroup');
+    expect(group).not.toHaveAttribute('aria-required');
+    expect(group).not.toHaveAttribute('aria-invalid');
+    expect(screen.queryByRole('img')).toBeNull();
+  });
+});

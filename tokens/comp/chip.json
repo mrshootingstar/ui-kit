@@ -5,6 +5,7 @@
       "padding-inline": { "$type": "dimension", "$value": "{sys.space.150}" },
       "gap": { "$type": "dimension", "$value": "{sys.space.100}" },
       "icon-size": { "$type": "dimension", "$value": "1.125rem" },
+      "container": { "$type": "color", "$value": "transparent" },
       "outline": { "$type": "color", "$value": "{sys.color.outline}" },
       "outline-width": { "$type": "dimension", "$value": "{sys.border.thin}" },
       "label": { "$type": "color", "$value": "{sys.color.on-surface-variant}" },

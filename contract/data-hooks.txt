@@ -187,9 +187,11 @@ ComboBox styles data-placement="top"
 ComboBox styles data-pressed
 ComboBox styles data-selected
 ConnectedButtonGroup emits data-disabled={rest.isDisabled || undefined}
+ConnectedButtonGroup emits data-invalid={invalid || undefined}
 ConnectedButtonGroup styles data-disabled
 ConnectedButtonGroup styles data-focus-visible
 ConnectedButtonGroup styles data-hovered
+ConnectedButtonGroup styles data-invalid
 ConnectedButtonGroup styles data-orientation
 ConnectedButtonGroup styles data-orientation="vertical"
 ConnectedButtonGroup styles data-pressed

@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, userEvent, within } from 'storybook/test';
 import { StateHooks } from '../../stories/StateHooks';
@@ -13,7 +14,7 @@ A compact filter, action or link, or a status. \`kind="status"\` is not interact
 
 **State hooks:** \`[data-kind]\`, \`[data-status]\` (status chips), \`[data-selected]\`, \`[data-hovered]\`, \`[data-pressed]\`, \`[data-focus-visible]\`, \`[data-disabled]\`.
 
-**Custom properties:** \`--kit-comp-chip-height\`, \`--kit-comp-chip-padding-inline\`, \`--kit-comp-chip-gap\`, \`--kit-comp-chip-icon-size\`, \`--kit-comp-chip-outline\`, \`--kit-comp-chip-outline-width\`, \`--kit-comp-chip-label\`, \`--kit-comp-chip-icon\`, \`--kit-comp-chip-selected-container\`, \`--kit-comp-chip-selected-label\`, \`--kit-comp-chip-disabled\`, \`--kit-comp-chip-shape\`, \`--kit-comp-chip-label-*\`, \`--kit-comp-chip-status-icon-size\`, \`--kit-comp-chip-status-{neutral,success,warning,error,primary,tertiary}-container\`, \`--kit-comp-chip-status-{neutral,success,warning,error,primary,tertiary}-label\`. Shared: \`--kit-sys-target-min\`, \`--kit-sys-focus-*\`, \`--kit-sys-state-*\`.
+**Custom properties:** \`--kit-comp-chip-container\` (an unchosen chip's fill; \`transparent\` by default, set a surface-container tier for chips on a tinted page), \`--kit-comp-chip-height\`, \`--kit-comp-chip-padding-inline\`, \`--kit-comp-chip-gap\`, \`--kit-comp-chip-icon-size\`, \`--kit-comp-chip-outline\`, \`--kit-comp-chip-outline-width\`, \`--kit-comp-chip-label\`, \`--kit-comp-chip-icon\`, \`--kit-comp-chip-selected-container\`, \`--kit-comp-chip-selected-label\`, \`--kit-comp-chip-disabled\`, \`--kit-comp-chip-shape\`, \`--kit-comp-chip-label-*\`, \`--kit-comp-chip-status-icon-size\`, \`--kit-comp-chip-status-{neutral,success,warning,error,primary,tertiary}-container\`, \`--kit-comp-chip-status-{neutral,success,warning,error,primary,tertiary}-label\`. Shared: \`--kit-sys-target-min\`, \`--kit-sys-focus-*\`, \`--kit-sys-state-*\`.
 `;
 
 const meta = {
@@ -35,6 +36,18 @@ export const Filter: Story = {
     await userEvent.click(chip);
     await expect(chip).toHaveAttribute('aria-pressed', 'true');
   },
+};
+
+/** \`--kit-comp-chip-container\` gives unchosen chips a surface-container fill, for chips on a tinted page. */
+export const FilledContainer: Story = {
+  render: () => (
+    <div style={{ '--kit-comp-chip-container': 'var(--kit-sys-color-surface-container-low)', display: 'flex', gap: 'var(--kit-sys-space-100)' } as CSSProperties}>
+      <Chip kind="filter">Unread</Chip>
+      <Chip kind="filter" defaultSelected>
+        Mine
+      </Chip>
+    </div>
+  ),
 };
 
 export const FilterSelected: Story = {

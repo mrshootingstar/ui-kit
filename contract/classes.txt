@@ -106,6 +106,7 @@ kit-connected-button
 kit-connected-button-group
 kit-connected-button-group-field
 kit-connected-button-group-field__description
+kit-connected-button-group-field__error
 kit-connected-button-group-field__label
 kit-connected-button__check
 kit-connected-button__label

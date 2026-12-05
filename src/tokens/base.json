@@ -1600,6 +1600,10 @@
           "$type": "dimension",
           "$value": "1.125rem"
         },
+        "container": {
+          "$type": "color",
+          "$value": "transparent"
+        },
         "outline": {
           "$type": "color",
           "$value": "{sys.color.outline}"
@@ -2299,6 +2303,10 @@
         "description-tracking": {
           "$type": "dimension",
           "$value": "{sys.typescale.body-small.tracking}"
+        },
+        "error": {
+          "$type": "color",
+          "$value": "{sys.color.error}"
         }
       },
       "data-table": {

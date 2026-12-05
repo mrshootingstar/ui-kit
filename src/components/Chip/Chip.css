@@ -22,7 +22,7 @@
   }
 
   .kit-chip__container {
-    --_kit-chip-container: transparent;
+    --_kit-chip-container: var(--kit-comp-chip-container);
     --_kit-chip-outline: var(--kit-comp-chip-outline);
     --_kit-chip-state: transparent;
 

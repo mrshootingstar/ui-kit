@@ -2,6 +2,11 @@
 
 All notable changes to this kit. Versions follow semantic versioning.
 
+## 9.9.0
+
+- `Chip`: new token `--kit-comp-chip-container`, the fill of an unchosen chip. It is `transparent` by default, so chips look as before; a theme sets a surface-container tier so chips on a tinted page are not painted the page colour (#113, consumer-h).
+- `ConnectedButtonGroup`: optional `isRequired` (an asterisk after the drawn label, named by `requiredLabel`, default "required"), `isInvalid` and `error` (the label, the error line and unchosen segments' outlines in the error colour; `error` replaces the description under the group and becomes its accessible description). A single-choice group (a radiogroup) also gets `aria-required` and `aria-invalid`. New hook `[data-invalid]` on the field, class `kit-connected-button-group-field__error` and token `--kit-comp-connected-button-group-error` (#114, consumer-h).
+
 ## 9.8.0
 
 - `NavigationBar` and `NavigationRail`: optional `footerMenu` turns the footer into a button that opens a kit `Menu` of commands, such as the reader's account with Sign out, and `onFooterAction` runs the chosen item's id (#112). The button keeps the destination look and target, is announced as a menu button with `aria-expanded`, is drawn pressed while its menu is open and is never current; the footer's `href` is then unused and `onNavigate` is not called. The menu opens above the bar when there is no room below. The per-component Navigation CSS now includes the Menu's CSS.

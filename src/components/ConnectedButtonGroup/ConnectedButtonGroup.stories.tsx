@@ -7,13 +7,13 @@ import { ConnectedButtonGroup } from './ConnectedButtonGroup';
 const docs = `
 Segmented choices (React Aria \`ToggleButtonGroup\` and \`ToggleButton\`), single by default or several with \`selectionMode="multiple"\`. A chosen segment shows a check mark as well as its fill. Arrow keys move between segments.
 
-**Props:** \`label\` (required, the group's accessible name), \`showLabel\` (draws \`label\` above the group in label-large and names the group by \`aria-labelledby\` instead of \`aria-label\`), \`description\` (a hint under the group, tied by \`aria-describedby\`), \`selectionMode\` (\`single\` | \`multiple\`), \`orientation\`, \`selectedKeys\`, \`defaultSelectedKeys\`, \`onSelectionChange\`, \`disallowEmptySelection\`, \`isDisabled\`, \`className\`. Segments are \`ConnectedButtonGroup.Item\` (\`id\`, \`isDisabled\`, \`className\`).
+**Props:** \`label\` (required, the group's accessible name), \`showLabel\` (draws \`label\` above the group in label-large and names the group by \`aria-labelledby\` instead of \`aria-label\`), \`description\` (a hint under the group, tied by \`aria-describedby\`), \`isRequired\` (an asterisk after the drawn label, named by \`requiredLabel\`, default "required"; and \`aria-required\` on a single-choice group), \`isInvalid\` and \`error\` (the error state: label, error line and unchosen outlines in the error colour; \`error\` replaces the description under the group and is its description; a single-choice group is \`aria-invalid\`), \`selectionMode\` (\`single\` | \`multiple\`), \`orientation\`, \`selectedKeys\`, \`defaultSelectedKeys\`, \`onSelectionChange\`, \`disallowEmptySelection\`, \`isDisabled\`, \`className\`. Segments are \`ConnectedButtonGroup.Item\` (\`id\`, \`isDisabled\`, \`className\`).
 
-**Classes:** \`kit-connected-button-group\`, \`kit-connected-button-group-field\` (the column around the group, drawn only with \`showLabel\` or \`description\`; \`className\` and \`ref\` stay on the group), \`kit-connected-button-group-field__label\`, \`kit-connected-button-group-field__description\`, \`kit-connected-button\`, \`kit-connected-button__check\`, \`kit-connected-button__label\`.
+**Classes:** \`kit-connected-button-group\`, \`kit-connected-button-group-field\` (the column around the group, drawn only with \`showLabel\`, \`description\` or the error state; \`className\` and \`ref\` stay on the group), \`kit-connected-button-group-field__label\`, \`kit-connected-button-group-field__description\`, \`kit-connected-button\`, \`kit-connected-button__check\`, \`kit-connected-button__label\`.
 
-**State hooks:** field \`[data-disabled]\`; group \`[data-orientation]\`, \`[data-disabled]\`; segment \`[data-selected]\`, \`[data-hovered]\`, \`[data-pressed]\`, \`[data-focus-visible]\`, \`[data-disabled]\`.
+**State hooks:** field \`[data-disabled]\`, \`[data-invalid]\`; group \`[data-orientation]\`, \`[data-disabled]\`; segment \`[data-selected]\`, \`[data-hovered]\`, \`[data-pressed]\`, \`[data-focus-visible]\`, \`[data-disabled]\`.
 
-**Custom properties:** \`--kit-comp-connected-button-group-gap\`, \`--kit-comp-connected-button-group-container\`, \`--kit-comp-connected-button-group-label\`, \`--kit-comp-connected-button-group-outline\`, \`--kit-comp-connected-button-group-outline-width\`, \`--kit-comp-connected-button-group-selected-container\`, \`--kit-comp-connected-button-group-selected-label\`, \`--kit-comp-connected-button-group-selected-edge-color\` (the selected item's edge; default the outline, set it on a scope where the selected fill sits too close to its surface), \`--kit-comp-connected-button-group-disabled\`, \`--kit-comp-connected-button-group-shape\`, \`--kit-comp-connected-button-group-padding-inline\`, \`--kit-comp-connected-button-group-icon-gap\`, \`--kit-comp-connected-button-group-icon-size\`, \`--kit-comp-connected-button-group-label-*\`, \`--kit-comp-connected-button-group-field-gap\`, \`--kit-comp-connected-button-group-field-label\`, \`--kit-comp-connected-button-group-field-label-*\`, \`--kit-comp-connected-button-group-description\`, \`--kit-comp-connected-button-group-description-*\`. Shared: \`--kit-sys-target-min\`, \`--kit-sys-density-scale\`, \`--kit-sys-state-disabled-outline-style\`.
+**Custom properties:** \`--kit-comp-connected-button-group-gap\`, \`--kit-comp-connected-button-group-error\`, \`--kit-comp-connected-button-group-container\`, \`--kit-comp-connected-button-group-label\`, \`--kit-comp-connected-button-group-outline\`, \`--kit-comp-connected-button-group-outline-width\`, \`--kit-comp-connected-button-group-selected-container\`, \`--kit-comp-connected-button-group-selected-label\`, \`--kit-comp-connected-button-group-selected-edge-color\` (the selected item's edge; default the outline, set it on a scope where the selected fill sits too close to its surface), \`--kit-comp-connected-button-group-disabled\`, \`--kit-comp-connected-button-group-shape\`, \`--kit-comp-connected-button-group-padding-inline\`, \`--kit-comp-connected-button-group-icon-gap\`, \`--kit-comp-connected-button-group-icon-size\`, \`--kit-comp-connected-button-group-label-*\`, \`--kit-comp-connected-button-group-field-gap\`, \`--kit-comp-connected-button-group-field-label\`, \`--kit-comp-connected-button-group-field-label-*\`, \`--kit-comp-connected-button-group-description\`, \`--kit-comp-connected-button-group-description-*\`. Shared: \`--kit-sys-target-min\`, \`--kit-sys-density-scale\`, \`--kit-sys-state-disabled-outline-style\`.
 `;
 
 const items = [
@@ -79,6 +79,29 @@ export const WithLabelAndDescription: Story = {
     const group = within(canvasElement).getByRole('radiogroup', { name: 'Theme' });
     await expect(group).toHaveAttribute('aria-labelledby');
     await expect(group).toHaveAccessibleDescription('System follows your device.');
+  },
+};
+
+/** A required choice with no default: the asterisk names "required"; after a failed submit, \`error\` replaces the hint. */
+export const RequiredWithError: Story = {
+  args: {
+    label: 'Who can see this',
+    showLabel: true,
+    isRequired: true,
+    orientation: 'vertical',
+    description: 'You can change it later.',
+    error: 'Choose one.',
+    children: [
+      <ConnectedButtonGroup.Item key="me" id="me">Only me</ConnectedButtonGroup.Item>,
+      <ConnectedButtonGroup.Item key="friends" id="friends">Friends</ConnectedButtonGroup.Item>,
+      <ConnectedButtonGroup.Item key="everyone" id="everyone">Everyone</ConnectedButtonGroup.Item>,
+    ],
+  },
+  play: async ({ canvasElement }) => {
+    const group = within(canvasElement).getByRole('radiogroup', { name: 'Who can see this required' });
+    await expect(group).toHaveAttribute('aria-required', 'true');
+    await expect(group).toHaveAttribute('aria-invalid', 'true');
+    await expect(group).toHaveAccessibleDescription('Choose one.');
   },
 };
 

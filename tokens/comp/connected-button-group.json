@@ -30,7 +30,8 @@
       "description-font": { "$type": "fontFamily", "$value": "{sys.typescale.body-small.font}" },
       "description-size": { "$type": "dimension", "$value": "{sys.typescale.body-small.size}" },
       "description-line-height": { "$type": "dimension", "$value": "{sys.typescale.body-small.line-height}" },
-      "description-tracking": { "$type": "dimension", "$value": "{sys.typescale.body-small.tracking}" }
+      "description-tracking": { "$type": "dimension", "$value": "{sys.typescale.body-small.tracking}" },
+      "error": { "$type": "color", "$value": "{sys.color.error}" }
     }
   }
 }

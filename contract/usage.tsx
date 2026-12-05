@@ -1121,3 +1121,23 @@ export function Consumer980AccountFooter() {
     </>
   );
 }
+
+// ---- Added in 9.9.0: ConnectedButtonGroup required and error states ----
+import { ConnectedButtonGroup as ConnectedButtonGroup990, type ConnectedButtonGroupProps as ConnectedButtonGroupProps990 } from '../src/index.ts';
+
+export const requiredChoice990: Omit<ConnectedButtonGroupProps990, 'children'> = {
+  label: 'Visibility',
+  showLabel: true,
+  isRequired: true,
+  requiredLabel: 'required',
+  isInvalid: true,
+  error: 'Choose one.',
+};
+
+export function Consumer990RequiredChoice() {
+  return (
+    <ConnectedButtonGroup990 {...requiredChoice990}>
+      <ConnectedButtonGroup990.Item id="me">Only me</ConnectedButtonGroup990.Item>
+    </ConnectedButtonGroup990>
+  );
+}

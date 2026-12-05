@@ -15,12 +15,17 @@
     letter-spacing: var(--kit-comp-connected-button-group-field-label-tracking);
   }
 
-  .kit-connected-button-group-field__description {
+  .kit-connected-button-group-field__description,
+  .kit-connected-button-group-field__error {
     color: var(--kit-comp-connected-button-group-description);
     font-family: var(--kit-comp-connected-button-group-description-font);
     font-size: var(--kit-comp-connected-button-group-description-size);
     line-height: var(--kit-comp-connected-button-group-description-line-height);
     letter-spacing: var(--kit-comp-connected-button-group-description-tracking);
+  }
+
+  .kit-connected-button-group-field[data-invalid] :is(.kit-connected-button-group-field__label, .kit-connected-button-group-field__error) {
+    color: var(--kit-comp-connected-button-group-error);
   }
 
   .kit-connected-button-group-field[data-disabled] :is(.kit-connected-button-group-field__label, .kit-connected-button-group-field__description) {
@@ -98,6 +103,10 @@
 
     border-style: var(--kit-sys-state-disabled-outline-style);
     cursor: default;
+  }
+
+  .kit-connected-button-group-field[data-invalid] .kit-connected-button:not([data-selected]) {
+    border-color: var(--kit-comp-connected-button-group-error);
   }
 
   .kit-connected-button__check {

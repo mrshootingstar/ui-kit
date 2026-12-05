@@ -115,6 +115,25 @@ for (const story of ['bar-five-long', 'bar-footer-long', 'bar-with-footer-menu']
   });
 }
 
+test('chip container token: an unchosen chip takes --kit-comp-chip-container, a chosen one keeps its selected fill', async ({ page }) => {
+  await page.goto('/iframe.html?id=components-chip--filled-container&viewMode=story&globals=mode:light;contrast:medium');
+  const fill = (name: string) =>
+    page.getByRole('button', { name }).evaluate((node) => {
+      const container = node.querySelector('.kit-chip__container') ?? node;
+      const probe = document.createElement('div');
+      probe.style.backgroundColor = 'var(--kit-sys-color-surface-container-low)';
+      document.body.append(probe);
+      const expected = getComputedStyle(probe).backgroundColor;
+      probe.remove();
+      return { actual: getComputedStyle(container).backgroundColor, expected };
+    });
+  const unread = await fill('Unread');
+  expect(unread.actual).toBe(unread.expected);
+  expect(unread.actual).not.toBe('rgba(0, 0, 0, 0)');
+  const mine = await fill('Mine');
+  expect(mine.actual).not.toBe(mine.expected);
+});
+
 test('navigation footer menu button: drawn like the link footer, opens its menu above the bar', async ({ page }) => {
   await page.setViewportSize({ width: 412, height: 800 });
   const measure = () =>
