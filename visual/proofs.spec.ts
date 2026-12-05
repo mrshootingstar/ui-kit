@@ -395,6 +395,29 @@ for (const scale of [1, 2]) {
   });
 }
 
+test('month grid today tokens: today takes the themed fill and ink, a selected today keeps the selected fill', async ({ page }) => {
+  const fills = async () =>
+    page.locator('.kit-calendar__cell:has(> .kit-calendar__date[data-today])').evaluate((cell) => {
+      const probe = (value: string) => {
+        const node = document.createElement('div');
+        node.style.backgroundColor = value;
+        cell.append(node);
+        const color = getComputedStyle(node).backgroundColor;
+        node.remove();
+        return color;
+      };
+      return { fill: getComputedStyle(cell).backgroundColor, ink: getComputedStyle(cell).color, tertiary: probe('var(--kit-sys-color-tertiary)'), onTertiary: probe('var(--kit-sys-color-on-tertiary)'), selected: probe('var(--kit-comp-month-grid-selected-container)') };
+    });
+  await page.goto('/iframe.html?id=components-monthgrid--today-filled&viewMode=story&globals=mode:light;contrast:medium');
+  await expect(page.locator('.kit-calendar__date[data-today]')).toBeVisible();
+  const today = await fills();
+  expect(today.fill).toBe(today.tertiary);
+  expect(today.ink).toBe(today.onTertiary);
+  await page.getByRole('button', { name: /November 20, 2026/ }).click();
+  const chosen = await fills();
+  expect(chosen.fill).toBe(chosen.selected);
+});
+
 test('navigation footer menu button: drawn like the link footer, opens its menu above the bar', async ({ page }) => {
   await page.setViewportSize({ width: 412, height: 800 });
   const measure = () =>

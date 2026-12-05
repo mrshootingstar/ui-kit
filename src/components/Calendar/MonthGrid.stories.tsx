@@ -20,7 +20,7 @@ A month view that shows the caller's content in each day cell, not a day picker:
 
 **State hooks:** root \`[data-preview-hidden]\`; cell and date hooks as in Calendar.
 
-**Custom properties:** \`--kit-comp-month-grid-cell-min-height\`, \`-cell-padding\`, \`-cell-container\`, \`-outside-container\`, \`-selected-container\`, \`-selected-label\`, \`-selected-indicator\`, \`-selected-indicator-width\`, \`-today-outline\`, \`-today-outline-width\`, \`-items-gap\`, \`-items-font\`, \`-items-size\`, \`-items-line-height\`, \`-items-tracking\`, \`-preview-container\`, \`-preview-label\`, \`-preview-elevation\`, \`-preview-padding\`, \`-preview-max-width\` (all \`--kit-comp-month-grid-…\`), and the \`--kit-comp-calendar-*\` properties of the shared month view.
+**Custom properties:** \`--kit-comp-month-grid-cell-min-height\`, \`-cell-padding\`, \`-cell-container\`, \`-outside-container\`, \`-selected-container\`, \`-selected-label\`, \`-selected-indicator\`, \`-selected-indicator-width\`, \`-today-outline\`, \`-today-outline-width\`, \`-today-container\`, \`-today-label\` (today's fill and ink, the plain cell by default; a selected today keeps the selected fill; day marks on today take the today ink), \`-items-gap\`, \`-items-font\`, \`-items-size\`, \`-items-line-height\`, \`-items-tracking\`, \`-preview-container\`, \`-preview-label\`, \`-preview-elevation\`, \`-preview-padding\`, \`-preview-max-width\` (all \`--kit-comp-month-grid-…\`), and the \`--kit-comp-calendar-*\` properties of the shared month view.
 `;
 
 type Item = { time: string; label: string };
@@ -125,4 +125,10 @@ export const WithDayMarks: Story = {
       return list ? <DayMarks items={list.map((item, index) => ({ text: item.time, icon: index === 0 ? mail : undefined, status: statuses[(index + Number(day.slice(-2))) % statuses.length] }))} max={3} /> : <></>;
     },
   },
+};
+
+/** Today on a strong fill, set by a theme through the today tokens; the selected day keeps its own fill. */
+export const TodayFilled: Story = {
+  args: { defaultSelected: '2026-11-25' },
+  decorators: [(Story) => <div className="kit-showcase__today-filled"><Story /></div>],
 };

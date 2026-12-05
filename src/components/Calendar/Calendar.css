@@ -309,6 +309,15 @@
     border-color: var(--kit-comp-month-grid-today-outline);
   }
 
+  /* Today's own fill and ink; a selected today keeps the selected fill, so selection still shows. */
+  .kit-month-grid .kit-calendar__cell:not([data-selected]):has(> .kit-calendar__date[data-today]) {
+    --kit-comp-month-grid-marks-label: var(--kit-comp-month-grid-today-label);
+    --kit-comp-month-grid-marks-more: var(--kit-comp-month-grid-today-label);
+
+    background-color: var(--kit-comp-month-grid-today-container);
+    color: var(--kit-comp-month-grid-today-label);
+  }
+
   .kit-month-grid .kit-calendar__cell[data-outside-month] {
     background-color: var(--kit-comp-month-grid-outside-container);
   }

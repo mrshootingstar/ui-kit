@@ -684,7 +684,9 @@
 --kit-comp-month-grid-marks-gap @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-space-050)
 --kit-comp-month-grid-marks-glyph-size @ :root	0.5rem
 --kit-comp-month-grid-marks-icon-size @ :root	0.875rem
+--kit-comp-month-grid-marks-label @ .kit-month-grid .kit-calendar__cell:not([data-selected]):has(> .kit-calendar__date[data-today])	var(--kit-comp-month-grid-today-label)
 --kit-comp-month-grid-marks-label @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-on-surface)
+--kit-comp-month-grid-marks-more @ .kit-month-grid .kit-calendar__cell:not([data-selected]):has(> .kit-calendar__date[data-today])	var(--kit-comp-month-grid-today-label)
 --kit-comp-month-grid-marks-more @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-on-surface-variant)
 --kit-comp-month-grid-marks-neutral @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-on-surface-variant)
 --kit-comp-month-grid-marks-success @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-success)
@@ -699,6 +701,8 @@
 --kit-comp-month-grid-selected-indicator @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-secondary)
 --kit-comp-month-grid-selected-indicator-width @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-border-thick)
 --kit-comp-month-grid-selected-label @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-on-secondary-container)
+--kit-comp-month-grid-today-container @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-comp-month-grid-cell-container)
+--kit-comp-month-grid-today-label @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-comp-calendar-cell-label)
 --kit-comp-month-grid-today-outline @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-primary)
 --kit-comp-month-grid-today-outline-width @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-border-thick)
 --kit-comp-navigation-badge-container @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-error)

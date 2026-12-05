@@ -107,6 +107,12 @@
     block-size: 100%;
   }
 
+  /* A theme marking today with a strong tertiary fill, through the month grid's today tokens. */
+  .kit-showcase__today-filled {
+    --kit-comp-month-grid-today-container: var(--kit-sys-color-tertiary);
+    --kit-comp-month-grid-today-label: var(--kit-sys-color-on-tertiary);
+  }
+
   .kit-showcase__cell {
     box-sizing: border-box;
     block-size: 100%;

@@ -1392,6 +1392,16 @@
           "$type": "dimension",
           "$value": "{sys.border.thick}"
         },
+        "today-container": {
+          "$type": "color",
+          "$value": "{comp.month-grid.cell-container}",
+          "$description": "Today's fill; the plain cell fill by default, so only the outline marks today. A selected today keeps the selected fill."
+        },
+        "today-label": {
+          "$type": "color",
+          "$value": "{comp.calendar.cell-label}",
+          "$description": "Today's text and item colour, paired with today-container."
+        },
         "items-gap": {
           "$type": "dimension",
           "$value": "{sys.space.050}"

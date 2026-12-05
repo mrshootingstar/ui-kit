@@ -964,6 +964,8 @@
     --kit-comp-calendar-display-compact-figure-weight: var(--kit-sys-typescale-headline-small-weight);
     --kit-comp-calendar-time-gap: var(--kit-sys-space-150);
     --kit-comp-month-grid-cell-padding: var(--kit-sys-space-050);
+    --kit-comp-month-grid-today-container: var(--kit-comp-month-grid-cell-container); /** Today's fill; the plain cell fill by default, so only the outline marks today. A selected today keeps the selected fill. */
+    --kit-comp-month-grid-today-label: var(--kit-comp-calendar-cell-label); /** Today's text and item colour, paired with today-container. */
     --kit-comp-month-grid-items-gap: var(--kit-sys-space-050);
     --kit-comp-month-grid-marks-gap: var(--kit-sys-space-050);
     --kit-comp-month-grid-preview-elevation: var(--kit-sys-elevation-level2);

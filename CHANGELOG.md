@@ -2,6 +2,10 @@
 
 All notable changes to this kit. Versions follow semantic versioning.
 
+## 9.15.0
+
+- `MonthGrid`: new tokens `--kit-comp-month-grid-today-container` and `--kit-comp-month-grid-today-label`, today's fill and ink, so a theme can mark today with a strong fill as well as the outline. The defaults are the plain cell's fill and ink, so today looks as before. A selected today keeps the selected fill, and `DayMarks` on today take the today ink (#127, consumer-h).
+
 ## 9.14.0
 
 - `DateTimePicker` (display variant): optional `size="compact"` puts the figure in headline type on a slimmer bar (about 48px), and `descriptionPlacement="inline"` puts the description beside the bar on one line, cut off with an ellipsis (an error still goes below), so the date, a reason and an action fit a 72px phone bar. With 200% text the description moves under the bar instead of shrinking to nothing. New types `DateTimePickerSize` and `DateTimePickerDescriptionPlacement`, root hooks `[data-size]` and `[data-description]`, tokens `--kit-comp-calendar-display-compact-*` (#123, consumer-h).
