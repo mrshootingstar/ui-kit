@@ -1,0 +1,109 @@
+Badge.status	'neutral'
+Button.size	'default'
+Button.variant	'filled'
+Calendar.nextLabel	'Next month'
+Calendar.previousLabel	'Previous month'
+Calendar.value	none
+Callout.status	'neutral'
+Card.variant	'filled'
+Chip.status	'neutral'
+ChoiceList.defaultValue	null
+ChoiceList.emphasizeRight	true
+ChoiceList.isDisabled	false
+ChoiceList.marks	{}
+ChoiceList.rightLabel	'Right answer'
+ChoiceList.selectedLabel	'Your answer'
+ChoiceList.wrongLabel	'Wrong answer'
+ChoiceTileGroup.Tile.isBusy	false
+ChoiceTileGroup.Tile.isDisabled	false
+ChoiceTileGroup.defaultValue	null
+ChoiceTileGroup.isDisabled	false
+CircularProgress.percentage	0
+CodeBlock.copiedLabel	'Copied'
+CodeBlock.copyLabel	'Copy'
+CodeBlock.wrap	false
+CodeBlockView.highlightLines	[]
+ComboBox.emptyText	'No results'
+ComboBox.filter	'contains'
+ComboBox.loadingText	'Loading…'
+ComboBox.openLabel	'Show suggestions'
+ComboBox.requiredLabel	'required'
+ConnectedButtonGroup.requiredLabel	'required'
+ConnectedButtonGroup.selectionMode	'single'
+DateField.requiredLabel	'required'
+DatePicker.calendarLabel	'Show calendar'
+DatePicker.nextLabel	'Next month'
+DatePicker.previousLabel	'Previous month'
+DatePicker.requiredLabel	'required'
+DateRangePicker.calendarLabel	'Show calendar'
+DateRangePicker.nextLabel	'Next month'
+DateRangePicker.previousLabel	'Previous month'
+DateRangePicker.requiredLabel	'required'
+DateTimePicker.calendarLabel	'Show calendar'
+DateTimePicker.descriptionPlacement	'below'
+DateTimePicker.nextLabel	'Next month'
+DateTimePicker.placeholder	'Choose a date and time'
+DateTimePicker.previousLabel	'Previous month'
+DateTimePicker.requiredLabel	'required'
+DateTimePicker.size	'default'
+DateTimePicker.timeLabel	'Time'
+DateTimePicker.variant	'field'
+DayMarks.max	3
+DayMarks.more	plus
+Dialog.role	'dialog'
+Disclosure.headingLevel	3
+Divider.inset	false
+Divider.orientation	'horizontal'
+ExpandableListItem.current	false
+FileDrop.actionPlacement	'start'
+FileDrop.multiple	false
+Grid.Item.rowSpan	1
+Grid.Item.rowSpanMedium	1
+Grid.Item.span	12
+Grid.Item.spanCompact	4
+Grid.Item.spanMedium	8
+Grid.as	'div'
+IconButton.variant	'standard'
+LargeTopAppBar.headingLevel	1
+LinearProgress.percentage	0
+Link.isExternal	false
+Link.newTabLabel	'opens in a new tab'
+List.ordered	false
+ListItem.current	false
+MediaGrid.Item.kind	'image'
+MediaGrid.defaultSelectedKeys	[]
+MediaGrid.disabledKeys	[]
+MediaGrid.selectionMode	'none'
+MediaGrid.showOrder	false
+MonthGrid.nextLabel	'Next month'
+MonthGrid.previousLabel	'Previous month'
+NativeSelect.requiredLabel	'required'
+OneTimeCodeField.defaultValue	''
+PageSection.headingLevel	2
+RadioGroup.requiredLabel	'required'
+RangeCalendar.nextLabel	'Next month'
+RangeCalendar.previousLabel	'Previous month'
+Rating.defaultValue	null
+Rating.max	5
+Rating.requiredLabel	'required'
+Rating.valueText	defaultValueText
+SearchField.clearLabel	'Clear search'
+Select.requiredLabel	'required'
+Sheet.isDismissable	true
+SnackbarHost.closeLabel	'Close'
+StackedMeter.formatLine	defaultLine
+StackedMeter.showLine	false
+TabLinks.variant	'primary'
+Tabs.variant	'primary'
+TextArea.autoGrow	false
+TextArea.requiredLabel	'required'
+TextArea.rows	3
+TextField.requiredLabel	'required'
+TileGrid.Tile.current	false
+TileGrid.Tile.next	false
+TimeField.defaultValue	null
+TimeField.requiredLabel	'required'
+Toolbar.orientation	'horizontal'
+Tooltip.placement	'top'
+TooltiplessIconButton.variant	'standard'
+TopAppBar.headingLevel	1
