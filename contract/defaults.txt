@@ -53,6 +53,8 @@ Divider.orientation	'horizontal'
 ExpandableListItem.current	false
 FileDrop.actionPlacement	'start'
 FileDrop.multiple	false
+Grid.Item.rowSpan	1
+Grid.Item.rowSpanMedium	1
 Grid.Item.span	12
 Grid.Item.spanCompact	4
 Grid.Item.spanMedium	8

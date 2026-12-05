@@ -43,6 +43,7 @@
 
     .kit-grid__item:not([data-comfort] *) {
       grid-column: span var(--_kit-grid-span-medium, 8);
+      grid-row: span var(--_kit-grid-row-span-medium, 1);
     }
   }
 
@@ -54,6 +55,7 @@
 
     .kit-grid__item:not([data-comfort] *) {
       grid-column: span var(--_kit-grid-span, 12);
+      grid-row: span var(--_kit-grid-row-span, 1);
     }
   }
 }

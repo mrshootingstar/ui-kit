@@ -21,6 +21,7 @@
     --kit-ref-shape-house: 4px;
     --kit-ref-shape-none: 0;
     --kit-ref-shape-full: 9999px;
+    --kit-ref-shape-tile: 12px;
     --kit-ref-motion-duration-short: 100ms;
     --kit-ref-motion-duration-medium: 250ms;
     --kit-ref-motion-duration-long: 500ms;
@@ -98,6 +99,7 @@
     --kit-comp-button-large-height: 3.5rem;
     --kit-comp-month-grid-cell-min-height: 5.5rem;
     --kit-comp-month-grid-preview-max-width: 16rem;
+    --kit-comp-card-empty-outline-style: dashed;
     --kit-comp-checkbox-box-size: 1.125rem;
     --kit-comp-chip-height: 2rem;
     --kit-comp-chip-icon-size: 1.125rem;
@@ -203,6 +205,7 @@
     --kit-sys-typescale-label-small-weight: var(--kit-ref-weight-medium);
     --kit-sys-shape-corner: var(--kit-ref-shape-house);
     --kit-sys-shape-bar: var(--kit-ref-shape-none);
+    --kit-sys-shape-tile: var(--kit-ref-shape-tile); /** The larger corner a card may opt into as a large content tile; only the card shape token may use it. */
     --kit-sys-shape-round-radio: var(--kit-ref-shape-full);
     --kit-sys-shape-round-avatar: var(--kit-ref-shape-full);
     --kit-sys-shape-round-switch: var(--kit-ref-shape-full);
@@ -360,6 +363,14 @@
     --kit-comp-card-selected-mark: var(--kit-sys-color-on-secondary-container);
     --kit-comp-card-disabled-container: var(--kit-sys-color-on-surface);
     --kit-comp-card-disabled-outline: var(--kit-sys-color-on-surface);
+    --kit-comp-card-empty-outline: var(--kit-sys-color-outline);
+    --kit-comp-card-empty-outline-width: var(--kit-sys-border-thick);
+    --kit-comp-card-empty-label: var(--kit-sys-color-on-surface);
+    --kit-comp-card-empty-mark: var(--kit-sys-color-primary);
+    --kit-comp-card-included-outline: var(--kit-sys-color-secondary);
+    --kit-comp-card-included-outline-width: var(--kit-sys-border-thick);
+    --kit-comp-card-badge-container: var(--kit-sys-color-secondary);
+    --kit-comp-card-badge-icon: var(--kit-sys-color-on-secondary);
     --kit-comp-checkbox-outline: var(--kit-sys-color-on-surface-variant);
     --kit-comp-checkbox-outline-width: var(--kit-sys-border-thick);
     --kit-comp-checkbox-selected-container: var(--kit-sys-color-primary);
@@ -876,6 +887,8 @@
     --kit-comp-callout-title-weight: var(--kit-sys-typescale-title-small-weight);
     --kit-comp-callout-body-weight: var(--kit-sys-typescale-body-medium-weight);
     --kit-comp-card-shape: var(--kit-sys-shape-corner);
+    --kit-comp-card-badge-size: var(--kit-sys-space-400);
+    --kit-comp-card-badge-shape: var(--kit-sys-shape-corner);
     --kit-comp-card-padding: var(--kit-sys-space-200);
     --kit-comp-card-gap: var(--kit-sys-space-100);
     --kit-comp-checkbox-shape: var(--kit-sys-shape-corner);

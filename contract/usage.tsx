@@ -1171,3 +1171,26 @@ export const dateTimePicker9110: DateTimePickerProps9110 = {
 export function Consumer9110DateTimePicker() {
   return <DateTimePicker9110 {...dateTimePicker9110} />;
 }
+
+// 9.12.0: Grid row spans, Card include and the tile corner (#117, #118, #119).
+import { Card as Card9120, Grid as Grid9120, type CardInclude as CardInclude9120, type GridRowSpan as GridRowSpan9120 } from '../src/index.ts';
+
+export const rowSpans9120: GridRowSpan9120[] = [1, 2, 3, 4, 5, 6];
+export const include9120: CardInclude9120 = {
+  isIncluded: false,
+  onIncludedChange: (isIncluded: boolean) => void isIncluded,
+  empty: 'Notes',
+  addLabel: 'Add Notes',
+  removeLabel: 'Remove Notes',
+  isDisabled: false,
+};
+
+export function Consumer9120Tiles() {
+  return (
+    <Grid9120>
+      <Grid9120.Item span={4} rowSpan={2} rowSpanMedium={2}>
+        <Card9120 include={include9120}>Notes</Card9120>
+      </Grid9120.Item>
+    </Grid9120>
+  );
+}

@@ -68,6 +68,9 @@
       },
       "full": {
         "$value": "9999px"
+      },
+      "tile": {
+        "$value": "12px"
       }
     },
     "motion": {

@@ -391,6 +391,11 @@
         "$type": "dimension",
         "$value": "{ref.shape.none}"
       },
+      "tile": {
+        "$type": "dimension",
+        "$description": "The larger corner a card may opt into as a large content tile; only the card shape token may use it.",
+        "$value": "{ref.shape.tile}"
+      },
       "round": {
         "radio": {
           "$type": "dimension",

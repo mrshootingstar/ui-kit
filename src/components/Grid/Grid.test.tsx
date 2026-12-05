@@ -44,6 +44,26 @@ describe('Grid', () => {
     expect(box.current).toHaveClass('kit-grid__content');
   });
 
+  it('spans rows on medium and expanded grids only when asked, and writes no hook for one row', () => {
+    const { container } = render(
+      <Grid>
+        <Grid.Item span={4} rowSpan={2} rowSpanMedium={3}>
+          Lead
+        </Grid.Item>
+        <Grid.Item span={8}>Beside</Grid.Item>
+      </Grid>,
+    );
+    const [lead, beside] = Array.from(container.querySelectorAll<HTMLElement>('.kit-grid__item'));
+    expect(lead).toHaveAttribute('data-row-span', '2');
+    expect(lead).toHaveAttribute('data-row-span-medium', '3');
+    expect(lead!.style.getPropertyValue('--_kit-grid-row-span')).toBe('2');
+    expect(beside).not.toHaveAttribute('data-row-span');
+    expect(beside).not.toHaveAttribute('data-row-span-medium');
+    const css = readFileSync(join(import.meta.dirname, 'Grid.css'), 'utf8');
+    expect(css).not.toMatch(/grid-auto-flow/);
+    expect(css).not.toMatch(/\.kit-grid__item:not\(\[data-comfort\] \*\) \{\s*grid-column: span var\(--_kit-grid-span-compact, 4\);\s*grid-row/);
+  });
+
   it('uses 4 columns when compact, 8 from 552px and 12 from 760px, and one under comfort', () => {
     const css = readFileSync(join(import.meta.dirname, 'Grid.css'), 'utf8');
     expect(css).toMatch(/\.kit-grid__track:not\(\[data-comfort\] \*\) \{\s*grid-template-columns: repeat\(4/);

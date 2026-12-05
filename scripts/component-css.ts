@@ -19,7 +19,7 @@ export const componentCss: Record<string, string[]> = {
   Button: [fallbacks, spinner, own('Button')],
   Calendar: [fallbacks, field, mark, spinner, own('IconButton'), own('Calendar')],
   Callout: [fallbacks, own('Callout')],
-  Card: [fallbacks, own('Card')],
+  Card: [fallbacks, mark, own('Card')],
   Checkbox: [fallbacks, mark, own('Checkbox')],
   Chip: [fallbacks, mark, own('Chip')],
   ChoiceList: [fallbacks, own('ChoiceList')],

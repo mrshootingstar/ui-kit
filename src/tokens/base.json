@@ -83,6 +83,9 @@
         },
         "full": {
           "$value": "9999px"
+        },
+        "tile": {
+          "$value": "12px"
         }
       },
       "motion": {
@@ -509,6 +512,11 @@
         "bar": {
           "$type": "dimension",
           "$value": "{ref.shape.none}"
+        },
+        "tile": {
+          "$type": "dimension",
+          "$description": "The larger corner a card may opt into as a large content tile; only the card shape token may use it.",
+          "$value": "{ref.shape.tile}"
         },
         "round": {
           "radio": {
@@ -1553,6 +1561,50 @@
           "$value": "{sys.color.on-surface}"
         },
         "shape": {
+          "$type": "dimension",
+          "$value": "{sys.shape.corner}"
+        },
+        "empty-outline": {
+          "$type": "color",
+          "$value": "{sys.color.outline}"
+        },
+        "empty-outline-width": {
+          "$type": "dimension",
+          "$value": "{sys.border.thick}"
+        },
+        "empty-outline-style": {
+          "$type": "string",
+          "$value": "dashed"
+        },
+        "empty-label": {
+          "$type": "color",
+          "$value": "{sys.color.on-surface}"
+        },
+        "empty-mark": {
+          "$type": "color",
+          "$value": "{sys.color.primary}"
+        },
+        "included-outline": {
+          "$type": "color",
+          "$value": "{sys.color.secondary}"
+        },
+        "included-outline-width": {
+          "$type": "dimension",
+          "$value": "{sys.border.thick}"
+        },
+        "badge-container": {
+          "$type": "color",
+          "$value": "{sys.color.secondary}"
+        },
+        "badge-icon": {
+          "$type": "color",
+          "$value": "{sys.color.on-secondary}"
+        },
+        "badge-size": {
+          "$type": "dimension",
+          "$value": "{sys.space.400}"
+        },
+        "badge-shape": {
           "$type": "dimension",
           "$value": "{sys.shape.corner}"
         },

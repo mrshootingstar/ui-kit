@@ -100,7 +100,16 @@
     align-items: flex-start;
   }
 
+  /* A card laid out as a large content tile takes the tile corner; its controls keep the house corner. */
+  .kit-showcase__tile {
+    --kit-comp-card-shape: var(--kit-sys-shape-tile);
+
+    block-size: 100%;
+  }
+
   .kit-showcase__cell {
+    box-sizing: border-box;
+    block-size: 100%;
     padding: var(--kit-sys-space-100);
     background-color: var(--kit-sys-color-surface-container-low);
   }

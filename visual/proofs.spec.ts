@@ -168,6 +168,93 @@ test('chip container token: an unchosen chip takes --kit-comp-chip-container, a 
   expect(mine.actual).not.toBe(mine.expected);
 });
 
+for (const [width, columns] of [[1100, 12], [700, 8]] as const) {
+  test(`grid row spans on a ${columns}-column grid: a tall item spans the rows of the items beside it, in DOM order`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/iframe.html?id=layout-grid--row-spans&viewMode=story&globals=mode:light;contrast:medium');
+    const items = page.locator('.kit-grid__item');
+    await expect(items).toHaveCount(4);
+    const boxes = await items.evaluateAll((nodes) => nodes.map((node) => node.getBoundingClientRect().toJSON() as DOMRect));
+    const [lead, wide, tall, below] = boxes as [DOMRect, DOMRect, DOMRect, DOMRect];
+    if (columns === 12) {
+      // lead | wide | tall in the first row; the second span 5 under wide, beside both tall items.
+      expect(wide.left).toBeGreaterThan(lead.right);
+      expect(tall.left).toBeGreaterThan(wide.right);
+      expect(below.left).toBeCloseTo(wide.left, 0);
+      expect(below.top).toBeGreaterThan(wide.bottom);
+      expect(lead.bottom).toBeCloseTo(below.bottom, 0);
+      expect(tall.bottom).toBeCloseTo(below.bottom, 0);
+    } else {
+      // lead takes the full width; then tall spans the rows of wide and the item below it.
+      expect(wide.top).toBeGreaterThan(lead.bottom);
+      expect(tall.left).toBeGreaterThan(wide.right);
+      expect(below.left).toBeCloseTo(wide.left, 0);
+      expect(tall.bottom).toBeCloseTo(below.bottom, 0);
+      expect(tall.top).toBeCloseTo(wide.top, 0);
+    }
+  });
+}
+
+test('grid row spans on a compact grid: every item takes one row, in DOM order', async ({ page }) => {
+  await page.setViewportSize({ width: 412, height: 800 });
+  await page.goto('/iframe.html?id=layout-grid--row-spans&viewMode=story&globals=mode:light;contrast:medium');
+  await expect(page.locator('.kit-grid__item')).toHaveCount(4);
+  const boxes = await page.locator('.kit-grid__item').evaluateAll((nodes) => nodes.map((node) => node.getBoundingClientRect().toJSON() as DOMRect));
+  const [lead, wide, tall, below] = boxes as [DOMRect, DOMRect, DOMRect, DOMRect];
+  // lead full width; wide | tall side by side in one row; the last item alone in the next row.
+  expect(wide.top).toBeGreaterThan(lead.bottom);
+  expect(tall.top).toBeCloseTo(wide.top, 0);
+  expect(tall.bottom).toBeCloseTo(wide.bottom, 0);
+  expect(below.top).toBeGreaterThan(tall.bottom);
+  expect(below.left).toBeCloseTo(wide.left, 0);
+});
+
+test('card include: an empty slot has no fill and a dashed edge; an included card a fill, a solid edge and a square check badge', async ({ page }) => {
+  await page.goto('/iframe.html?id=components-card--include-as-tiles&viewMode=story&globals=mode:light;contrast:medium');
+  await expect(page.getByRole('button', { name: 'Remove Notes' })).toBeVisible();
+  const look = (name: string) =>
+    page.getByRole('button', { name }).evaluate((node) => {
+      const card = node.closest('.kit-card')!;
+      const style = getComputedStyle(card);
+      const box = node.getBoundingClientRect();
+      return {
+        fill: style.backgroundColor,
+        edge: style.borderTopStyle,
+        edgeWidth: style.borderTopWidth,
+        corner: style.borderTopLeftRadius,
+        button: { width: box.width, height: box.height, corner: getComputedStyle(node).borderTopLeftRadius },
+        plus: Boolean(card.querySelector('.kit-card__plus')) && getComputedStyle(card.querySelector('.kit-card__plus')!, '::after').width !== 'auto',
+      };
+    });
+  const empty = await look('Add Photos');
+  expect(empty.fill).toBe('rgba(0, 0, 0, 0)');
+  expect(empty.edge).toBe('dashed');
+  expect(empty.edgeWidth).toBe('2px');
+  expect(empty.plus).toBe(true);
+  expect(empty.button.height).toBeGreaterThanOrEqual(48);
+  const included = await look('Remove Notes');
+  expect(included.fill).not.toBe('rgba(0, 0, 0, 0)');
+  expect(included.edge).toBe('solid');
+  expect(included.edgeWidth).toBe('2px');
+  // The tiles take the 12px tile corner; the badge inside keeps the 4px house corner and a 24px+ target.
+  expect(included.corner).toBe('12px');
+  expect(included.button.corner).toBe('4px');
+  expect(included.button.width).toBeGreaterThanOrEqual(24);
+  expect(included.button.height).toBeGreaterThanOrEqual(24);
+  // The badge sits inside the card's top end corner, clear of the content.
+  const [badge, card, content] = await Promise.all([
+    page.getByRole('button', { name: 'Remove Notes' }).boundingBox(),
+    page.locator('.kit-card[data-include="included"]').boundingBox(),
+    page.locator('.kit-card[data-include="included"] .kit-card__content').evaluate((node) => {
+      const box = node.getBoundingClientRect();
+      return { right: box.right - parseFloat(getComputedStyle(node).paddingRight) };
+    }),
+  ]);
+  expect(badge!.x + badge!.width).toBeLessThanOrEqual(card!.x + card!.width);
+  expect(badge!.y).toBeGreaterThanOrEqual(card!.y);
+  expect(content.right).toBeLessThanOrEqual(badge!.x);
+});
+
 test('navigation footer menu button: drawn like the link footer, opens its menu above the bar', async ({ page }) => {
   await page.setViewportSize({ width: 412, height: 800 });
   const measure = () =>

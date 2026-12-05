@@ -12,10 +12,10 @@ cascade layers. See [AGENTS.md](AGENTS.md) for goals, rules and the roadmap.
 | Fields | `TextField` (prefix, trailing action), `TextArea`, `Select` (listbox, or `native` for the platform picker), `ComboBox` (suggestions, sections, custom values, async), `ColorSwatches`, `Checkbox`, `RadioGroup`, `ChoiceTileGroup` (one-tap single choice as a grid of icon tiles, two or three columns by container width; a tile that reveals more, such as "Other" opening a text field, sets `isExpanded` and `controls`), `Switch`, `Slider` |
 | Dates and times | `Calendar`, `RangeCalendar`, `MonthGrid`, `DateField`, `TimeField`, `DatePicker`, `DateRangePicker`, `DateTimePicker` (a day and a time to the minute; a `display` variant shows the moment as a large figure) |
 | Text and status | `Link` (`isExternal` for a new-tab link), `Badge` (neutral, success, warning, error), `Icon` (sizes your own glyph; `ui-kit/icons` adds a few Material Symbols paths), `LinearProgress` (determinate, indeterminate) |
-| Containers | `Card` (filled, outlined; optional primary action), `List` and `ListItem`, `Disclosure` |
+| Containers | `Card` (filled, outlined; optional primary action, or an empty "add" slot that becomes an included card with a remove badge), `List` and `ListItem`, `Disclosure` |
 | Overlays and feedback | `Dialog` (dialog, alert dialog), `Sheet` (bottom sheet on phones, side sheet on wider windows), `SnackbarHost` and `useSnackbar`, `Menu` |
 | Navigation | `NavigationBar`, `NavigationRail` (an optional footer destination, or a footer menu such as the account), `TopAppBar`, `LargeTopAppBar` (large title, collapses on scroll), `Tabs` (panels), `TabLinks` (a tab row of page links), `TileGrid` (a grid of small tiles for an overview of many items, in sections) |
-| Layout | `Grid` (4, 8 or 12 columns by the grid's width, as Material's window classes; spans per class; `as="ul"`/`"ol"` for a list), `PageSection` |
+| Layout | `Grid` (4, 8 or 12 columns by the grid's width, as Material's window classes; spans per class, row spans on medium and wide grids; `as="ul"`/`"ol"` for a list), `PageSection` |
 
 Collection parts hang off their parent: `Select.Item`, `Select.Option` (native mode), `RadioGroup.Item`, `ChoiceTileGroup.Tile`,
 `ConnectedButtonGroup.Item`, `Menu.Item`, `Menu.Section`, `ComboBox.Item`, `ComboBox.Section`, `Tabs.List`, `Tabs.Tab`, `Tabs.Panel`, `TileGrid.Tile`, `TileGrid.Section`, `Grid.Item`, `Dialog.Trigger`, `Sheet.Trigger`, `Toolbar.Separator`. Each
@@ -272,7 +272,10 @@ One house corner, `--kit-sys-shape-corner` (4px), on every component; `--kit-sys
 tokens (`--kit-comp-*-shape`) must alias one of these, a round token only from its own
 anatomy (`--kit-comp-…-radio-shape` may use the radio token, nothing else may), and
 `border-radius` in kit CSS must use a component shape token; the `kit/house-shape` stylelint
-rule enforces all three. The corner value lives in the token files, not in core.
+rule enforces all three. One exception: a card laid out as a large content tile may take the
+tile corner, `--kit-comp-card-shape: var(--kit-sys-shape-tile)` (12px); controls inside it keep
+the house corner, and no other shape token may use it. The corner values live in the token
+files, not in core.
 
 The rule is optional tooling for projects that want the same discipline (it needs `stylelint`
 in the project and is never loaded at runtime). See "Tooling" below for installing it:
@@ -281,7 +284,7 @@ in the project and is never loaded at runtime). See "Tooling" below for installi
 // stylelint.config.js
 export default {
   plugins: ['ui-kit-tooling/stylelint/house-shape'],
-  rules: { 'kit/house-shape': [true, { corner: '4px' }] },
+  rules: { 'kit/house-shape': [true, { corner: '4px', tile: '12px' }] },
 };
 ```
 

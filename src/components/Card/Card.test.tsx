@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react';
+import { useState } from 'react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { Card } from './Card';
@@ -95,5 +96,84 @@ describe('Card', () => {
   it('rejects isSelected on a link action at the type level', () => {
     // @ts-expect-error a link action is never a toggle
     render(<Card action={{ label: 'Open lesson', href: '/lesson', isSelected: true }}>Content</Card>);
+  });
+
+  describe('include', () => {
+    function Included({ start = false, isDisabled = false, onChange = () => {} }: { start?: boolean; isDisabled?: boolean; onChange?: (next: boolean) => void }) {
+      const [isIncluded, setIncluded] = useState(start);
+      return (
+        <Card
+          include={{
+            isIncluded,
+            onIncludedChange: (next) => {
+              onChange(next);
+              setIncluded(next);
+            },
+            empty: (
+              <>
+                <span>Notes</span>
+                <span>Not shown yet</span>
+              </>
+            ),
+            addLabel: 'Add Notes',
+            removeLabel: 'Remove Notes',
+            isDisabled,
+          }}
+        >
+          <p>Rich notes content</p>
+        </Card>
+      );
+    }
+
+    it('shows an empty slot as one button holding the empty content', () => {
+      const { container } = render(<Included />);
+      expect(screen.getByRole('article')).toHaveAttribute('data-include', 'empty');
+      const add = screen.getByRole('button', { name: 'Add Notes' });
+      expect(add).toHaveTextContent('NotesNot shown yet');
+      expect(screen.queryByText('Rich notes content')).toBeNull();
+      expect(container.querySelector('.kit-card__plus')).toHaveAttribute('aria-hidden', 'true');
+    });
+
+    it('includes on a press, shows the content and a check badge, and moves focus to the badge', async () => {
+      const onChange = vi.fn();
+      render(<Included onChange={onChange} />);
+      await userEvent.click(screen.getByRole('button', { name: 'Add Notes' }));
+      expect(onChange).toHaveBeenCalledWith(true);
+      expect(screen.getByRole('article')).toHaveAttribute('data-include', 'included');
+      expect(screen.getByText('Rich notes content')).toBeInTheDocument();
+      const badge = screen.getByRole('button', { name: 'Remove Notes' });
+      expect(badge).toHaveFocus();
+      expect(badge.querySelector('[data-mark="check"]')).not.toBeNull();
+    });
+
+    it('leaves out again from the badge and returns focus to the empty slot', async () => {
+      const onChange = vi.fn();
+      render(<Included start onChange={onChange} />);
+      await userEvent.click(screen.getByRole('button', { name: 'Remove Notes' }));
+      expect(onChange).toHaveBeenCalledWith(false);
+      expect(screen.getByRole('button', { name: 'Add Notes' })).toHaveFocus();
+    });
+
+    it('moves no focus when the state changes from outside', () => {
+      const props = { empty: 'Notes', addLabel: 'Add Notes', removeLabel: 'Remove Notes', onIncludedChange: () => {} };
+      const { rerender } = render(<Card include={{ ...props, isIncluded: false }} />);
+      rerender(<Card include={{ ...props, isIncluded: true }} />);
+      expect(screen.getByRole('button', { name: 'Remove Notes' })).not.toHaveFocus();
+    });
+
+    it('disables both buttons and marks the card', async () => {
+      const onChange = vi.fn();
+      render(<Included isDisabled onChange={onChange} />);
+      const add = screen.getByRole('button', { name: 'Add Notes' });
+      expect(add).toBeDisabled();
+      expect(screen.getByRole('article')).toHaveAttribute('data-disabled', 'true');
+      await userEvent.click(add);
+      expect(onChange).not.toHaveBeenCalled();
+    });
+
+    it('ignores action while include is set', () => {
+      render(<Card include={{ isIncluded: false, onIncludedChange: () => {}, empty: 'Notes', addLabel: 'Add Notes', removeLabel: 'Remove Notes' }} action={{ label: 'Open', onPress: () => {} }} />);
+      expect(screen.queryByRole('button', { name: 'Open' })).toBeNull();
+    });
   });
 });

@@ -171,10 +171,21 @@
 --kit-comp-callout-title-width @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-typescale-title-small-width)
 --kit-comp-callout-warning-container @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-warning-container)
 --kit-comp-callout-warning-label @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-on-warning-container)
+--kit-comp-card-badge-container @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-secondary)
+--kit-comp-card-badge-icon @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-on-secondary)
+--kit-comp-card-badge-shape @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-shape-corner)
+--kit-comp-card-badge-size @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-space-400)
 --kit-comp-card-disabled-container @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-on-surface)
 --kit-comp-card-disabled-outline @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-on-surface)
+--kit-comp-card-empty-label @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-on-surface)
+--kit-comp-card-empty-mark @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-primary)
+--kit-comp-card-empty-outline @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-outline)
+--kit-comp-card-empty-outline-style @ :root	dashed
+--kit-comp-card-empty-outline-width @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-border-thick)
 --kit-comp-card-filled-container @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-surface-container-highest)
 --kit-comp-card-gap @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-space-100)
+--kit-comp-card-included-outline @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-secondary)
+--kit-comp-card-included-outline-width @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-border-thick)
 --kit-comp-card-inverse-action @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-inverse-primary)
 --kit-comp-card-inverse-container @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-inverse-surface)
 --kit-comp-card-inverse-label @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-inverse-on-surface)
@@ -1038,6 +1049,7 @@
 --kit-ref-shape-full @ :root	9999px
 --kit-ref-shape-house @ :root	4px
 --kit-ref-shape-none @ :root	0
+--kit-ref-shape-tile @ :root	12px
 --kit-ref-space-0 @ :root	0
 --kit-ref-space-050 @ :root	0.25rem
 --kit-ref-space-100 @ :root	0.5rem
@@ -1777,6 +1789,7 @@
 --kit-sys-shape-round-radio @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-ref-shape-full)
 --kit-sys-shape-round-step-marker @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-ref-shape-full)
 --kit-sys-shape-round-switch @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-ref-shape-full)
+--kit-sys-shape-tile @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-ref-shape-tile)
 --kit-sys-space-0 @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-ref-space-0)
 --kit-sys-space-050 @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-ref-space-050)
 --kit-sys-space-100 @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-ref-space-100)

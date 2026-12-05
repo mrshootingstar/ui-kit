@@ -111,6 +111,153 @@
     pointer-events: auto;
   }
 
+  /*
+   * Include: left out, the card is an empty slot (no fill, a dashed edge) whose whole area is one
+   * button; included, it takes its variant's fill, a solid edge and a check badge. Edge, fill and
+   * the badge all change, never colour alone.
+   */
+  .kit-card[data-include="empty"] {
+    --_kit-card-container: transparent;
+    --_kit-card-label: var(--kit-comp-card-empty-label);
+
+    padding: 0;
+    border: var(--kit-comp-card-empty-outline-width) var(--kit-comp-card-empty-outline-style) var(--kit-comp-card-empty-outline);
+  }
+
+  .kit-card[data-include="included"] {
+    --_kit-card-outline: var(--kit-comp-card-included-outline);
+
+    border-width: var(--kit-comp-card-included-outline-width);
+  }
+
+  .kit-card__add {
+    --_kit-card-state: transparent;
+
+    display: flex;
+    gap: var(--kit-comp-card-gap);
+    align-items: flex-start;
+    box-sizing: border-box;
+    inline-size: 100%;
+    block-size: 100%;
+    min-block-size: var(--kit-sys-target-min);
+    margin: 0;
+    padding: calc(var(--kit-comp-card-padding) + var(--kit-sys-density-scale) * var(--kit-sys-density-step));
+    border: none;
+    border-radius: var(--kit-comp-card-shape);
+    outline: none;
+    background-color: var(--_kit-card-state);
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* The plus, drawn with physical sides like the kit marks so it never mirrors. */
+  .kit-card__plus {
+    position: relative;
+    flex: none;
+    inline-size: var(--kit-comp-mark-size);
+    block-size: var(--kit-comp-mark-size);
+    color: var(--kit-comp-card-empty-mark);
+  }
+
+  .kit-card__plus::before,
+  .kit-card__plus::after {
+    position: absolute;
+    box-sizing: border-box;
+    background-color: currentcolor;
+    content: "";
+  }
+
+  .kit-card__plus::before {
+    top: calc(50% - var(--kit-comp-mark-stroke) / 2);
+    right: 20%;
+    left: 20%;
+    height: var(--kit-comp-mark-stroke);
+  }
+
+  .kit-card__plus::after {
+    top: 20%;
+    bottom: 20%;
+    left: calc(50% - var(--kit-comp-mark-stroke) / 2);
+    width: var(--kit-comp-mark-stroke);
+  }
+
+  .kit-card__empty {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: var(--kit-comp-card-gap);
+    min-inline-size: 0;
+  }
+
+  .kit-card__badge {
+    --_kit-card-badge-state: transparent;
+
+    position: absolute;
+    inset-block-start: var(--kit-sys-space-100);
+    inset-inline-end: var(--kit-sys-space-100);
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    inline-size: var(--kit-comp-card-badge-size);
+    block-size: var(--kit-comp-card-badge-size);
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: var(--kit-comp-card-badge-shape);
+    outline: none;
+    background-color: var(--kit-comp-card-badge-container);
+    background-image: linear-gradient(var(--_kit-card-badge-state), var(--_kit-card-badge-state));
+    color: var(--kit-comp-card-badge-icon);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .kit-card__add[data-hovered] {
+    --_kit-card-state: color-mix(in srgb, var(--_kit-card-label) var(--kit-sys-state-hover), transparent);
+  }
+
+  .kit-card__add[data-pressed] {
+    --_kit-card-state: color-mix(in srgb, var(--_kit-card-label) var(--kit-sys-state-pressed), transparent);
+  }
+
+  .kit-card__badge[data-hovered] {
+    --_kit-card-badge-state: color-mix(in srgb, var(--kit-comp-card-badge-icon) var(--kit-sys-state-hover), transparent);
+  }
+
+  .kit-card__badge[data-pressed] {
+    --_kit-card-badge-state: color-mix(in srgb, var(--kit-comp-card-badge-icon) var(--kit-sys-state-pressed), transparent);
+  }
+
+  .kit-card__add[data-focus-visible],
+  .kit-card__badge[data-focus-visible] {
+    outline: var(--kit-sys-focus-width) solid var(--kit-sys-focus-color);
+    outline-offset: var(--kit-sys-focus-offset);
+  }
+
+  .kit-card__add[data-disabled],
+  .kit-card__badge[data-disabled] {
+    cursor: default;
+  }
+
+  /* A disabled empty slot mutes its ink and edge; the dashed edge and the plus stay, so it still reads as empty. */
+  .kit-card[data-include="empty"][data-disabled] {
+    --_kit-card-label: color-mix(in srgb, var(--kit-comp-card-disabled-outline) var(--kit-sys-state-disabled-content), transparent);
+
+    border-color: var(--_kit-card-label);
+  }
+
+  .kit-card[data-include="empty"][data-disabled] .kit-card__plus {
+    color: inherit;
+  }
+
+  /* The included content keeps room for the badge, so including a card never puts content under it. */
+  .kit-card[data-include="included"] .kit-card__content {
+    padding-inline-end: calc(var(--kit-comp-card-badge-size) + var(--kit-comp-card-gap));
+  }
+
   /* Kit links and actions inside an inverse card read the inverse roles through their own tokens. */
   .kit-card[data-variant="inverse"]:not([data-selected], [data-disabled]) .kit-card__content {
     --kit-comp-link-label: var(--kit-comp-card-inverse-action);

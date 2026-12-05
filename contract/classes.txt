@@ -37,8 +37,12 @@ kit-callout__icon
 kit-callout__title
 kit-card
 kit-card__action
+kit-card__add
+kit-card__badge
 kit-card__check
 kit-card__content
+kit-card__empty
+kit-card__plus
 kit-checkbox
 kit-checkbox__box
 kit-checkbox__label

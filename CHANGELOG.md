@@ -2,6 +2,13 @@
 
 All notable changes to this kit. Versions follow semantic versioning.
 
+## 9.12.0
+
+- `Grid.Item`: optional `rowSpan` (wide grid) and `rowSpanMedium` (medium grid), 1–6 rows, so a tall tile sits beside stacked tiles in one grid with one reading order. A compact grid and any `[data-comfort]` ancestor still give each item one row, and items never move out of DOM order to fill a gap. New type `GridRowSpan`, hooks `[data-row-span]` and `[data-row-span-medium]` above one row (#117, consumer-h).
+- `Card`: optional `include` (`CardInclude`: `isIncluded`, `onIncludedChange`, `empty`, `addLabel`, `removeLabel`, `isDisabled`) makes a card one of a set the person includes or leaves out. Left out, it is an empty slot with no fill, a dashed edge, a leading plus and the `empty` content, the whole tile one button named `addLabel`; included, it takes its variant's fill and a solid `secondary` edge, holds the content, and shows a square check badge (house corner) in its top end corner that leaves it out again. Focus follows a press to the other state's button. `action` is ignored while `include` is set. New classes `kit-card__add`, `kit-card__plus`, `kit-card__empty`, `kit-card__badge`, hook `[data-include]` and tokens `--kit-comp-card-empty-*`, `--kit-comp-card-included-outline*` and `--kit-comp-card-badge-*` (#118, consumer-h).
+- Shape: a new tile corner, `--kit-sys-shape-tile` (from `--kit-ref-shape-tile`, 12px), for a card laid out as a large content tile: `--kit-comp-card-shape: var(--kit-sys-shape-tile)`. Card shapes stay the house corner by default, and controls inside a tile keep it. `kit/house-shape` accepts the tile token on `--kit-comp-card-shape` only and takes the tile value as an option (`{ tile: '12px' }`) (#119, consumer-h).
+- Package: the per-component Card CSS now includes the shared mark CSS its selected check needs. Bug fix.
+
 ## 9.11.0
 
 - `DateTimePicker`: one moment, a day and a time to the minute, as an ISO local date-time (`YYYY-MM-DDTHH:mm`), with `minValue`, `maxValue` and `hourCycle`. Its popover holds the month and a time field with keyboard entry, and stays open after a day is chosen so the time can follow; the description (such as the time zone) is repeated under the time field. `variant="field"` (the default) is the filled field with day and time segments; `variant="display"` shows the moment as the screen's lead figure, in display type on a filled bar that opens the picker, with `placeholder` while empty. New types `DateTimePickerProps` and `DateTimePickerVariant`, classes `kit-date-time-picker*`, hook `[data-variant]` and tokens `--kit-comp-calendar-display-*` and `--kit-comp-calendar-time-gap` (#116, consumer-h).

@@ -25,6 +25,13 @@ describe('kit/house-shape', () => {
     expect(await problems(code)).toEqual([]);
   });
 
+  it('accepts the tile corner on the card shape only', async () => {
+    const code = `
+      :root { --kit-ref-shape-tile: 12px; --kit-sys-shape-tile: var(--kit-ref-shape-tile); }
+      .tile { --kit-comp-card-shape: var(--kit-sys-shape-tile); }`;
+    expect(await problems(code)).toEqual([]);
+  });
+
   it.each([
     [':root { --kit-ref-shape-house: 8px; }'],
     [':root { --kit-sys-shape-corner: var(--kit-ref-shape-full); }'],
@@ -38,6 +45,10 @@ describe('kit/house-shape', () => {
     [':root { --kit-comp-spinner-shape: var(--kit-sys-shape-round-progress-dot); }'],
     [':root { --kit-comp-chip-avatar-shape: var(--kit-sys-shape-round-switch); }'],
     ['.kit-button { border-top-left-radius: var(--kit-sys-shape-corner); }'],
+    [':root { --kit-comp-button-shape: var(--kit-sys-shape-tile); }'],
+    [':root { --kit-comp-card-badge-shape: var(--kit-sys-shape-tile); }'],
+    [':root { --kit-ref-shape-tile: 9999px; }'],
+    [':root { --kit-sys-shape-tile: var(--kit-ref-shape-full); }'],
   ])('rejects %s', async (code) => {
     expect(await problems(code)).toHaveLength(1);
   });
@@ -48,6 +59,16 @@ describe('kit/house-shape', () => {
     const { results } = await stylelint.lint({
       code,
       config: { ...config, rules: { 'kit/house-shape': [true, { corner: '8px' }] } },
+    });
+    expect(results[0]!.warnings).toEqual([]);
+  });
+
+  it('takes the tile corner as an option', async () => {
+    const code = ':root { --kit-ref-shape-tile: 16px; }';
+    expect(await problems(code)).toHaveLength(1);
+    const { results } = await stylelint.lint({
+      code,
+      config: { ...config, rules: { 'kit/house-shape': [true, { tile: '16px' }] } },
     });
     expect(results[0]!.warnings).toEqual([]);
   });

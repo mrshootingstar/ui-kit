@@ -82,6 +82,10 @@ Callout styles data-status="success"
 Callout styles data-status="warning"
 Card emits data-actionable={action ? true : undefined}
 Card emits data-disabled={action?.isDisabled || undefined}
+Card emits data-disabled={isDisabled || undefined}
+Card emits data-include
+Card emits data-include="empty"
+Card emits data-include="included"
 Card emits data-selectable={selectable || undefined}
 Card emits data-selected={action?.isSelected || undefined}
 Card emits data-variant
@@ -94,6 +98,9 @@ Card styles data-actionable
 Card styles data-disabled
 Card styles data-focus-visible
 Card styles data-hovered
+Card styles data-include
+Card styles data-include="empty"
+Card styles data-include="included"
 Card styles data-pressed
 Card styles data-selectable
 Card styles data-selected
@@ -248,6 +255,8 @@ Fab styles data-hovered
 Fab styles data-pressed
 FileDrop styles data-drop-target
 FileDrop styles data-focus-visible
+Grid emits data-row-span-medium={rowsMedium}
+Grid emits data-row-span={rows}
 Grid emits data-span-compact={spanCompact}
 Grid emits data-span-medium={spanMedium}
 Grid emits data-span={span}
