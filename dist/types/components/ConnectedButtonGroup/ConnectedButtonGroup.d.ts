@@ -1,0 +1,52 @@
+import { type ReactNode, type Ref } from 'react';
+export type ConnectedButtonGroupProps = {
+    /** Names the group for assistive technology. */
+    label: string;
+    /** Draws `label` above the group and names the group by it (`aria-labelledby`) instead of `aria-label`. */
+    showLabel?: boolean;
+    /** A hint drawn under the group and tied to it by `aria-describedby`. */
+    description?: ReactNode;
+    /** Marks the choice as required: an asterisk after the drawn label, and `aria-required` on a single-choice group. */
+    isRequired?: boolean;
+    /** Text alternative for the required asterisk; translate it with the rest of the UI. */
+    requiredLabel?: string;
+    /** Draws the group in its error state; implied by `error`. */
+    isInvalid?: boolean;
+    /** An error line drawn under the group in place of the description and tied to it by `aria-describedby`. */
+    error?: ReactNode;
+    /** `single` (the default) or `multiple`. */
+    selectionMode?: 'single' | 'multiple';
+    /** The chosen items' `id`s. */
+    selectedKeys?: Iterable<string>;
+    defaultSelectedKeys?: Iterable<string>;
+    onSelectionChange?: (ids: Set<string>) => void;
+    /** In single mode, whether the last choice can be cleared. */
+    disallowEmptySelection?: boolean;
+    orientation?: 'horizontal' | 'vertical';
+    isDisabled?: boolean;
+    id?: string;
+    /** The choices, as `ConnectedButtonGroup.Item` elements. */
+    children: ReactNode;
+    className?: string;
+    ref?: Ref<HTMLDivElement>;
+};
+/**
+ * Segmented choices: one (`selectionMode="single"`, the default) or several. Arrow keys move between them.
+ * With `showLabel` or `description`, a column holds the label above the group and the hint under it;
+ * `className` and `ref` stay on the group.
+ */
+declare function ConnectedButtonGroupRoot({ label, showLabel, description, isRequired, requiredLabel, isInvalid, error, children, className, selectionMode, onSelectionChange, ref, ...rest }: ConnectedButtonGroupProps): import("react").JSX.Element;
+export type ConnectedButtonGroupItemProps = {
+    /** The item's key in the group's `selectedKeys`. */
+    id: string;
+    children: ReactNode;
+    isDisabled?: boolean;
+    className?: string;
+    ref?: Ref<HTMLButtonElement>;
+};
+/** One choice; a chosen one shows a check mark as well as its fill. */
+declare function ConnectedButtonGroupItem({ children, className, ...rest }: ConnectedButtonGroupItemProps): import("react").JSX.Element;
+export declare const ConnectedButtonGroup: typeof ConnectedButtonGroupRoot & {
+    Item: typeof ConnectedButtonGroupItem;
+};
+export {};
