@@ -1,0 +1,111 @@
+@layer kit;
+
+/*
+ * The kit's three accessibility fallbacks: the only built-in sizes in core, a documented exception to
+ * the no-literal rule. They take effect only where no token file supplies a value, so a project's
+ * tokens always decide the look.
+ * 1. Target floor: targets stay at least 24px square.
+ * 2. Focus: keyboard focus always draws a visible ring.
+ * 3. Reduced motion: kit animations and transitions stop when the person asks for less motion.
+ */
+/* stylelint-disable unit-disallowed-list, color-no-hex -- the documented fallbacks above */
+@layer kit {
+  @property --kit-sys-target-floor {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 24px;
+  }
+
+  @property --kit-sys-target-min {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 24px;
+  }
+
+  @property --kit-sys-focus-width {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 2px;
+  }
+
+  @property --kit-sys-focus-offset {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 2px;
+  }
+
+  @property --kit-sys-focus-color {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: #000;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :where([class^="kit-"], [class*=" kit-"]),
+    :where([class^="kit-"], [class*=" kit-"])::before,
+    :where([class^="kit-"], [class*=" kit-"])::after {
+      /* Important in a layer: a person's motion setting outranks any styling. */
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+    }
+  }
+}
+/* stylelint-enable unit-disallowed-list, color-no-hex */
+
+@layer kit {
+  .kit-linear-progress {
+    display: block;
+    inline-size: 100%;
+  }
+
+  .kit-linear-progress__track {
+    position: relative;
+    display: block;
+    block-size: var(--kit-comp-linear-progress-height);
+    overflow: hidden;
+    border-radius: var(--kit-comp-linear-progress-shape);
+    background-color: var(--kit-comp-linear-progress-track);
+  }
+
+  .kit-linear-progress__indicator {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    border-radius: var(--kit-comp-linear-progress-shape);
+    background-color: var(--kit-comp-linear-progress-indicator);
+    transition: inline-size var(--kit-sys-motion-duration-medium) var(--kit-sys-motion-easing-standard);
+  }
+
+  /* The stop marks the end of the track for readers who cannot tell the track colour apart. */
+  .kit-linear-progress__stop {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    inline-size: var(--kit-comp-linear-progress-height);
+    border-radius: var(--kit-comp-linear-progress-progress-dot-shape);
+    background-color: var(--kit-comp-linear-progress-indicator);
+  }
+
+  .kit-linear-progress[data-indeterminate] .kit-linear-progress__indicator {
+    inline-size: var(--kit-comp-linear-progress-indeterminate-width);
+    animation: kit-linear-progress-sweep var(--kit-comp-linear-progress-period) var(--kit-sys-motion-easing-standard) infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .kit-linear-progress[data-indeterminate] .kit-linear-progress__indicator {
+      inset-inline-start: calc(50% - var(--kit-comp-linear-progress-indeterminate-width) / 2);
+      animation: none;
+    }
+  }
+
+  @keyframes kit-linear-progress-sweep {
+    from {
+      inset-inline-start: calc(-1 * var(--kit-comp-linear-progress-indeterminate-width));
+    }
+
+    to {
+      inset-inline-start: 100%;
+    }
+  }
+}
