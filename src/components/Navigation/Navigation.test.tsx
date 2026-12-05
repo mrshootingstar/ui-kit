@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
+import { Menu } from '../Menu';
 import { NavigationBar, NavigationRail, type Destination } from './Navigation';
 
 const items: Destination[] = [
@@ -148,6 +149,51 @@ describe.each([
     const { container } = render(<Navigation label="Main" items={items} current="home" />);
     expect(container.querySelector('.kit-navigation__footer')).toBeNull();
     expect(screen.getByRole('navigation')).not.toHaveAttribute('style');
+  });
+});
+
+describe.each([
+  ['NavigationBar', NavigationBar],
+  ['NavigationRail', NavigationRail],
+] as const)('%s footer menu', (_name, Navigation) => {
+  const footer: Destination = { id: 'account', label: 'Ada', icon: <svg data-testid="ada-icon" />, href: '#account', description: 'Your account' };
+  const menu = (
+    <Menu.Section title="ada@example.com">
+      <Menu.Item id="sign-out">Sign out</Menu.Item>
+    </Menu.Section>
+  );
+
+  it('draws the footer as a menu button with the destination look, never current', () => {
+    render(<Navigation label="Main" items={items} current="account" footer={footer} footerMenu={menu} />);
+    expect(screen.queryByRole('link', { name: 'Ada' })).toBeNull();
+    const button = screen.getByRole('button', { name: 'Ada' });
+    expect(button).toHaveClass('kit-navigation__item');
+    expect(button).toHaveAttribute('aria-haspopup', 'true');
+    expect(button).toHaveAttribute('aria-expanded', 'false');
+    expect(button).not.toHaveAttribute('aria-current');
+    expect(button).not.toHaveAttribute('data-current');
+    expect(button).toHaveAccessibleDescription('Your account');
+    expect(button.closest('.kit-navigation__footer')).not.toBeNull();
+    expect(screen.getByTestId('ada-icon').parentElement).toHaveAttribute('aria-hidden', 'true');
+  });
+
+  it('opens the menu and runs the chosen id, not onNavigate', async () => {
+    const user = userEvent.setup();
+    const onNavigate = vi.fn();
+    const onFooterAction = vi.fn();
+    render(<Navigation label="Main" items={items} current="home" onNavigate={onNavigate} footer={footer} footerMenu={menu} onFooterAction={onFooterAction} />);
+    const button = screen.getByRole('button', { name: 'Ada' });
+    await user.click(button);
+    expect(button).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getByRole('menu')).toBeInTheDocument();
+    await user.click(screen.getByRole('menuitem', { name: 'Sign out' }));
+    expect(onFooterAction).toHaveBeenCalledWith('sign-out');
+    expect(onNavigate).not.toHaveBeenCalled();
+  });
+
+  it('joins a badge label into the button name', () => {
+    render(<Navigation label="Main" items={items} current="home" footer={{ ...footer, badge: { label: 'new' } }} footerMenu={menu} />);
+    expect(screen.getByRole('button', { name: 'Ada, new' })).toBeInTheDocument();
   });
 });
 

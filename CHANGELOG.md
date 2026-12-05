@@ -2,6 +2,10 @@
 
 All notable changes to this kit. Versions follow semantic versioning.
 
+## 9.8.0
+
+- `NavigationBar` and `NavigationRail`: optional `footerMenu` turns the footer into a button that opens a kit `Menu` of commands, such as the reader's account with Sign out, and `onFooterAction` runs the chosen item's id (#112). The button keeps the destination look and target, is announced as a menu button with `aria-expanded`, is drawn pressed while its menu is open and is never current; the footer's `href` is then unused and `onNavigate` is not called. The menu opens above the bar when there is no room below. The per-component Navigation CSS now includes the Menu's CSS.
+
 ## 9.7.1
 
 - `ListItem`: at large text the label and trailing text wrap inside their own columns instead of overlapping or pushing the page sideways (#111, consumer-a). A word wider than its column breaks; trailing text shrinks and wraps, aligned to the end, and takes at most 40% of the row. Bug fix; rows that fit look as before.

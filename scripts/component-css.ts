@@ -49,7 +49,7 @@ export const componentCss: Record<string, string[]> = {
   Menu: [fallbacks, mark, own('Menu')],
   MonthGrid: [fallbacks, mark, spinner, own('IconButton'), own('Calendar')],
   NativeSelect: [fallbacks, field, mark, own('Select')],
-  Navigation: [fallbacks, own('Navigation')],
+  Navigation: [fallbacks, mark, own('Menu'), own('Navigation')],
   OneTimeCodeField: [fallbacks, field, own('OneTimeCodeField')],
   PageSection: [fallbacks, own('PageSection')],
   PressTarget: [fallbacks, own('PressTarget')],

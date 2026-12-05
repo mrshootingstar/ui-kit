@@ -4,6 +4,7 @@ import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 import { Icon } from '../../stories/icons';
 import { Avatar } from '../Avatar';
 import { IconButton } from '../IconButton';
+import { Menu } from '../Menu';
 import { NavigationBar, NavigationRail, type Destination } from './Navigation';
 
 const docs = `
@@ -11,11 +12,11 @@ Top destinations of an app: \`NavigationBar\` along the bottom of a compact scre
 
 **Long labels on the bar:** labels break only between words. When a single word is wider than its share (large text on a phone), the bar shrinks all its labels by one factor until the widest word fits, but never below their size at 100% text; when even that size cannot fit the widest word (five destinations on a phone zoomed to 200%), the bar hides all its labels together and shows icons only, never a mix; each label stays its link's accessible name, the current destination keeps its filled indicator, and targets never fall below 24px. The rail grows with the text size and never shrinks or hides its labels.
 
-**Props:** \`label\` (required, the landmark's name), \`items\` (\`{ id, label, icon, href, badge?, description? }[]\`; \`description\` is read after the name as the link's accessible description and never shown, through a hidden element referenced by \`aria-describedby\`, and leaves the name alone; \`badge\` is \`{ count?, label }\`: a count, capped at 999+, or a dot without one, on the icon, with \`label\` read after the destination's name, such as "Messages, 4 unread"), \`current\` (an id), \`onNavigate\`, \`footer\` (one more destination of the same shape, drawn after the list with the same look: pinned to the foot of the rail below a rule, or as the bar's trailing share after a rule; current when \`current\` is its id and routed like the items, inside the landmark but outside the list, so the list counts only the main destinations; last in focus order; its \`id\` and \`href\` must differ from every item's; on the bar it takes one of the three to five shares), \`className\`; \`NavigationRail\` also takes \`header\`, content above the destinations (a wordmark or a menu button) on the rail's container and padding, first in focus order and never a destination.
+**Props:** \`label\` (required, the landmark's name), \`items\` (\`{ id, label, icon, href, badge?, description? }[]\`; \`description\` is read after the name as the link's accessible description and never shown, through a hidden element referenced by \`aria-describedby\`, and leaves the name alone; \`badge\` is \`{ count?, label }\`: a count, capped at 999+, or a dot without one, on the icon, with \`label\` read after the destination's name, such as "Messages, 4 unread"), \`current\` (an id), \`onNavigate\`, \`footer\` (one more destination of the same shape, drawn after the list with the same look: pinned to the foot of the rail below a rule, or as the bar's trailing share after a rule; current when \`current\` is its id and routed like the items, inside the landmark but outside the list, so the list counts only the main destinations; last in focus order; its \`id\` and \`href\` must differ from every item's; on the bar it takes one of the three to five shares), \`footerMenu\` (\`Menu.Item\` and \`Menu.Section\` elements: the footer becomes a button with the same look that opens a kit menu of commands, such as the reader's account with Sign out; announced as a menu button with \`aria-expanded\`, never current, its \`href\` unused, and outside \`onNavigate\`), \`onFooterAction\` (the chosen menu item's id), \`className\`; \`NavigationRail\` also takes \`header\`, content above the destinations (a wordmark or a menu button) on the rail's container and padding, first in focus order and never a destination.
 
 **Classes:** \`kit-navigation\`, \`kit-navigation__header\`, \`kit-navigation__list\`, \`kit-navigation__entry\`, \`kit-navigation__item\`, \`kit-navigation__indicator\`, \`kit-navigation__badge\` (\`[data-dot]\` without a count), \`kit-navigation__label\`, \`kit-navigation__footer\` (holds the footer's \`kit-navigation__item\`; its rule is \`::before\`). A kit \`Avatar\` as an icon is drawn at the icon size.
 
-**State hooks:** root \`[data-layout]\` (\`bar\` | \`rail\`), \`[data-labels="hidden"]\` (the bar shows icons only); item \`[data-current]\`, \`[data-hovered]\`, \`[data-pressed]\`, \`[data-focus-visible]\`.
+**State hooks:** root \`[data-layout]\` (\`bar\` | \`rail\`), \`[data-labels="hidden"]\` (the bar shows icons only); item \`[data-current]\`, \`[data-hovered]\`, \`[data-pressed]\`, \`[data-focus-visible]\`; a footer menu button also \`[aria-expanded]\`, drawn pressed while its menu is open.
 
 **Custom properties:** \`--kit-comp-navigation-container\`, \`--kit-comp-navigation-label\`, \`--kit-comp-navigation-icon\`, \`--kit-comp-navigation-current-indicator\`, \`--kit-comp-navigation-current-icon\`, \`--kit-comp-navigation-current-label\`, \`--kit-comp-navigation-current-weight\`, \`--kit-comp-navigation-shape\`, \`--kit-comp-navigation-indicator-width\`, \`--kit-comp-navigation-indicator-height\`, \`--kit-comp-navigation-icon-size\`, \`--kit-comp-navigation-gap\`, \`--kit-comp-navigation-item-padding-block\`, \`--kit-comp-navigation-bar-padding-block\`, \`--kit-comp-navigation-rail-width\`, \`--kit-comp-navigation-rail-gap\`, \`--kit-comp-navigation-rail-padding-block\`, \`--kit-comp-navigation-footer-divider\`, \`--kit-comp-navigation-footer-divider-width\`, \`--kit-comp-navigation-footer-divider-inset\`, \`--kit-comp-navigation-label-*\`, \`--kit-comp-navigation-badge-container\`, \`--kit-comp-navigation-badge-label\`, \`--kit-comp-navigation-badge-dot-size\`, \`--kit-comp-navigation-badge-height\`, \`--kit-comp-navigation-badge-padding-inline\`, \`--kit-comp-navigation-badge-*\` (type).
 `;
@@ -240,5 +241,36 @@ export const Descriptions: Story = {
 /** Four long labels and a long footer; the visual suite opens it at phone width with 200% text, five equal shares. */
 export const BarFooterLong: Story = {
   args: { items: fiveLong.slice(0, 4), current: 'schedule', footer: { ...footer, label: 'Your account' } },
+  render: (args) => <NavigationBar {...args} />,
+};
+
+const accountMenu = (
+  <Menu.Section title="ada@example.com">
+    <Menu.Item id="settings">Settings</Menu.Item>
+    <Menu.Item id="sign-out">Sign out</Menu.Item>
+  </Menu.Section>
+);
+
+/** \`footerMenu\` makes the footer the reader's account: a menu button with the destination look that opens commands, such as Sign out (which the app submits as a form). */
+export const RailWithFooterMenu: Story = {
+  args: { footer: { ...footer, label: 'Ada', description: 'Your account' }, footerMenu: accountMenu, onFooterAction: fn(), onNavigate: fn() },
+  decorators: [(Story) => <div style={{ display: 'flex', blockSize: '32rem' }}><Story /></div>],
+  render: (args) => <NavigationRail {...args} />,
+  play: async ({ args, canvasElement }) => {
+    const nav = within(canvasElement).getByRole('navigation', { name: 'Main' });
+    const ada = within(nav).getByRole('button', { name: 'Ada' });
+    await expect(ada).toHaveAttribute('aria-haspopup', 'true');
+    await userEvent.click(ada);
+    await expect(ada).toHaveAttribute('aria-expanded', 'true');
+    await userEvent.click(await within(document.body).findByRole('menuitem', { name: 'Sign out' }));
+    await expect(args.onFooterAction).toHaveBeenCalledWith('sign-out');
+    await expect(args.onNavigate).not.toHaveBeenCalled();
+  },
+};
+
+/** The account menu on the bar, as its trailing share at the foot of the window, so its menu opens upward; the visual suite also opens it at phone width with 200% text. */
+export const BarWithFooterMenu: Story = {
+  args: { items: fiveLong.slice(0, 4), current: 'schedule', footer: { ...footer, label: 'Your account' }, footerMenu: accountMenu, onFooterAction: fn() },
+  decorators: [(Story) => <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', minBlockSize: '100vh' }}><Story /></div>],
   render: (args) => <NavigationBar {...args} />,
 };

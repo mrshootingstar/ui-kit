@@ -98,7 +98,7 @@ test('round serif preset: a token file alone gives round corners, a serif face, 
   expect(violations).toEqual([]);
 });
 
-for (const story of ['bar-five-long', 'bar-footer-long']) {
+for (const story of ['bar-five-long', 'bar-footer-long', 'bar-with-footer-menu']) {
   test(`navigation bar at 200% text on a phone: stays inside the window, items never overlap (${story})`, async ({ page }) => {
     await page.setViewportSize({ width: 412, height: 800 });
     await page.goto(`/iframe.html?id=components-navigation--${story}&viewMode=story&globals=mode:light;contrast:medium`);
@@ -114,6 +114,29 @@ for (const story of ['bar-five-long', 'bar-footer-long']) {
     }
   });
 }
+
+test('navigation footer menu button: drawn like the link footer, opens its menu above the bar', async ({ page }) => {
+  await page.setViewportSize({ width: 412, height: 800 });
+  const measure = () =>
+    page.locator('.kit-navigation__footer .kit-navigation__item').evaluate((node) => {
+      const box = node.getBoundingClientRect();
+      const style = getComputedStyle(node);
+      const indicator = node.querySelector('.kit-navigation__indicator')!.getBoundingClientRect();
+      return { width: box.width, height: box.height, border: style.borderTopWidth, background: style.backgroundColor, font: style.font, indicator: [indicator.width, indicator.height] };
+    });
+  await page.goto('/iframe.html?id=components-navigation--bar-footer-long&viewMode=story&globals=mode:light;contrast:medium');
+  const link = await measure();
+  await page.goto('/iframe.html?id=components-navigation--bar-with-footer-menu&viewMode=story&globals=mode:light;contrast:medium');
+  expect(await measure()).toEqual(link);
+  const button = page.getByRole('button', { name: 'Your account' });
+  await button.click();
+  const menu = page.getByRole('menu');
+  await expect(menu).toBeVisible();
+  const [menuBox, buttonBox] = [await menu.boundingBox(), await button.boundingBox()];
+  expect(menuBox!.y + menuBox!.height).toBeLessThanOrEqual(buttonBox!.y + 1);
+  expect(menuBox!.x).toBeGreaterThanOrEqual(0);
+  expect(menuBox!.x + menuBox!.width).toBeLessThanOrEqual(412);
+});
 
 for (const text of ['100%', '200%']) {
   test(`navigation bar in a 201px phone (200% zoom) at ${text} text: icons only, nothing clipped or overlapping, every destination named`, async ({ page }) => {

@@ -13,7 +13,7 @@ cascade layers. See [AGENTS.md](AGENTS.md) for goals, rules and the roadmap.
 | Text and status | `Link` (`isExternal` for a new-tab link), `Badge` (neutral, success, warning, error), `Icon` (sizes your own glyph; `ui-kit/icons` adds a few Material Symbols paths), `LinearProgress` (determinate, indeterminate) |
 | Containers | `Card` (filled, outlined; optional primary action), `List` and `ListItem`, `Disclosure` |
 | Overlays and feedback | `Dialog` (dialog, alert dialog), `Sheet` (bottom sheet on phones, side sheet on wider windows), `SnackbarHost` and `useSnackbar`, `Menu` |
-| Navigation | `NavigationBar`, `NavigationRail`, `TopAppBar`, `LargeTopAppBar` (large title, collapses on scroll), `Tabs` (panels), `TabLinks` (a tab row of page links), `TileGrid` (a grid of small tiles for an overview of many items, in sections) |
+| Navigation | `NavigationBar`, `NavigationRail` (an optional footer destination, or a footer menu such as the account), `TopAppBar`, `LargeTopAppBar` (large title, collapses on scroll), `Tabs` (panels), `TabLinks` (a tab row of page links), `TileGrid` (a grid of small tiles for an overview of many items, in sections) |
 | Layout | `Grid` (4, 8 or 12 columns by the grid's width, as Material's window classes; spans per class; `as="ul"`/`"ol"` for a list), `PageSection` |
 
 Collection parts hang off their parent: `Select.Item`, `Select.Option` (native mode), `RadioGroup.Item`, `ChoiceTileGroup.Tile`,

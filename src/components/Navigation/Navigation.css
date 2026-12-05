@@ -113,6 +113,13 @@
     -webkit-tap-highlight-color: transparent;
   }
 
+  /* A footer that opens a menu is a button drawn like the links. */
+  button.kit-navigation__item {
+    margin: 0;
+    border: 0;
+    background: none;
+  }
+
   .kit-navigation__indicator {
     position: relative;
     display: inline-flex;
@@ -177,7 +184,7 @@
     --_kit-navigation-state: color-mix(in srgb, var(--kit-comp-navigation-label) var(--kit-sys-state-hover), transparent);
   }
 
-  .kit-navigation__item[data-pressed] {
+  .kit-navigation__item:is([data-pressed], [aria-expanded="true"]) {
     --_kit-navigation-state: color-mix(in srgb, var(--kit-comp-navigation-label) var(--kit-sys-state-pressed), transparent);
   }
 

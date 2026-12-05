@@ -1098,3 +1098,26 @@ export function Consumer960TextAreaGrows() {
 
 // ---- Added in 9.7.0: navigation and media icons ----
 export const navigationIcons970: IconName830[] = ['arrow_back', 'arrow_forward', 'chevron_right', 'menu_book', 'bar_chart', 'person', 'play_arrow', 'pause'];
+
+// ---- Added in 9.8.0: a navigation footer that opens a menu ----
+import { type NavigationRailProps as NavigationRailProps980 } from '../src/index.ts';
+
+export const accountFooter980: NavigationRailProps980 = {
+  ...navigationProps,
+  footer: { id: 'account', label: 'Account', icon: null, href: '#account' },
+  footerMenu: (
+    <Menu.Section title="Account">
+      <Menu.Item id="sign-out">Sign out</Menu.Item>
+    </Menu.Section>
+  ),
+  onFooterAction: (id: string) => void id,
+};
+
+export function Consumer980AccountFooter() {
+  return (
+    <>
+      <NavigationRail {...accountFooter980} />
+      <NavigationBar {...accountFooter980} />
+    </>
+  );
+}

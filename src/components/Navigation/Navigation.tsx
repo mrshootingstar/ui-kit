@@ -1,8 +1,9 @@
 import type { CSSProperties, ReactNode, Ref } from 'react';
 import { useCallback, useState } from 'react';
-import { Link as AriaLink, RouterProvider, useLocale } from 'react-aria-components';
+import { Button as AriaButton, Link as AriaLink, RouterProvider, useLocale } from 'react-aria-components';
 import { browserWordMeasure } from '../../adapters';
 import { assignRef, cx, useHiddenDescription } from '../../internal';
+import { Menu } from '../Menu';
 import { useLabelFit } from './parts/labelFit';
 
 /**
@@ -54,6 +55,14 @@ export type NavigationProps = {
    * must differ from every item's.
    */
   footer?: Destination;
+  /**
+   * Makes the footer a button that opens a kit menu of commands, such as the reader's account with
+   * Sign out: pass `Menu.Item` and `Menu.Section` elements. The footer keeps its look but is never
+   * current and its `href` is not used; it is announced as a menu button.
+   */
+  footerMenu?: ReactNode;
+  /** Runs the id of the footer menu's chosen item. */
+  onFooterAction?: (id: string) => void;
   className?: string;
   ref?: Ref<HTMLElement>;
 };
@@ -63,28 +72,55 @@ export type NavigationRailProps = NavigationProps & {
   header?: ReactNode;
 };
 
-function DestinationLink({ destination, current }: { destination: Destination; current: string }) {
-  const { id, label, icon, href, badge, description } = destination;
-  const hidden = useHiddenDescription(description, undefined);
+function DestinationFace({ destination }: { destination: Destination }) {
+  const { icon, label, badge } = destination;
   return (
-    <AriaLink
-      href={href}
-      aria-current={id === current ? 'page' : undefined}
-      aria-label={badge === undefined ? undefined : `${label}, ${badge.label}`}
-      aria-describedby={hidden.describedBy}
-      className="kit-navigation__item"
-    >
-      {hidden.node}
+    <>
       <span className="kit-navigation__indicator" aria-hidden="true">
         {icon}
         {badge !== undefined && <BadgeMark badge={badge} />}
       </span>
       <span className="kit-navigation__label">{label}</span>
+    </>
+  );
+}
+
+const nameWithBadge = ({ label, badge }: Destination) => (badge === undefined ? undefined : `${label}, ${badge.label}`);
+
+function DestinationLink({ destination, current }: { destination: Destination; current: string }) {
+  const hidden = useHiddenDescription(destination.description, undefined);
+  return (
+    <AriaLink
+      href={destination.href}
+      aria-current={destination.id === current ? 'page' : undefined}
+      aria-label={nameWithBadge(destination)}
+      aria-describedby={hidden.describedBy}
+      className="kit-navigation__item"
+    >
+      {hidden.node}
+      <DestinationFace destination={destination} />
     </AriaLink>
   );
 }
 
-function Navigation({ label, items, current, onNavigate, footer, className, ref, layout, header }: NavigationRailProps & { layout: 'bar' | 'rail' }) {
+function DestinationMenu({ destination, menu, onAction }: { destination: Destination; menu: ReactNode; onAction?: (id: string) => void }) {
+  const hidden = useHiddenDescription(destination.description, undefined);
+  return (
+    <Menu
+      onAction={onAction}
+      trigger={
+        <AriaButton aria-label={nameWithBadge(destination)} aria-describedby={hidden.describedBy} className="kit-navigation__item">
+          {hidden.node}
+          <DestinationFace destination={destination} />
+        </AriaButton>
+      }
+    >
+      {menu}
+    </Menu>
+  );
+}
+
+function Navigation({ label, items, current, onNavigate, footer, footerMenu, onFooterAction, className, ref, layout, header }: NavigationRailProps & { layout: 'bar' | 'rail' }) {
   const destinations = (
     <>
       <ul className="kit-navigation__list">
@@ -96,7 +132,11 @@ function Navigation({ label, items, current, onNavigate, footer, className, ref,
       </ul>
       {footer !== undefined && (
         <div className="kit-navigation__footer">
-          <DestinationLink destination={footer} current={current} />
+          {footerMenu === undefined ? (
+            <DestinationLink destination={footer} current={current} />
+          ) : (
+            <DestinationMenu destination={footer} menu={footerMenu} onAction={onFooterAction} />
+          )}
         </div>
       )}
     </>
