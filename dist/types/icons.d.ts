@@ -1,0 +1,17 @@
+/**
+ * `ui-kit/icons`: SVG path data for the small set of Material Symbols that sit beside kit components,
+ * with a typed lookup. Copied unmodified from @material-symbols/svg-400 0.47.1 (Outlined, weight 400;
+ * Google Material Symbols, Apache-2.0; see LICENSES.md and NOTICE). `place` is the Material Symbols
+ * `location_on` glyph, `globe` the `public` glyph, and `expand_more` and `expand_less` the `keyboard_arrow_down` and
+ * `keyboard_arrow_up` glyphs (Material Symbols' own names for the expand chevrons). Add a glyph only when a consumer
+ * needs it, to `IconName` and `paths` both.
+ *
+ *   <Icon label="Verified" glyph={<svg viewBox={iconViewBox}><path d={iconPath('verified')} /></svg>} />
+ */
+export type IconName = 'arrow_back' | 'arrow_forward' | 'bar_chart' | 'check' | 'chevron_right' | 'circle' | 'close' | 'cloud_off' | 'delete' | 'error' | 'event_available' | 'event_busy' | 'expand_less' | 'expand_more' | 'globe' | 'help' | 'lock' | 'mail' | 'menu_book' | 'monitoring' | 'pause' | 'person' | 'place' | 'play_arrow' | 'refresh' | 'repeat' | 'search' | 'sms' | 'star' | 'sync' | 'sync_problem' | 'undo' | 'verified' | 'videocam' | 'warning';
+/** Every shipped glyph name, in alphabetical order. */
+export declare const iconNames: IconName[];
+/** The view box every path is drawn in (Material Symbols' 960-unit grid). */
+export declare const iconViewBox = "0 -960 960 960";
+/** The SVG path data of one glyph, for `<path d={…}>` inside an `<svg viewBox={iconViewBox}>`. */
+export declare const iconPath: (name: IconName) => string;
