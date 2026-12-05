@@ -1,0 +1,964 @@
+@layer kit;
+
+/*
+ * The kit's three accessibility fallbacks: the only built-in sizes in core, a documented exception to
+ * the no-literal rule. They take effect only where no token file supplies a value, so a project's
+ * tokens always decide the look.
+ * 1. Target floor: targets stay at least 24px square.
+ * 2. Focus: keyboard focus always draws a visible ring.
+ * 3. Reduced motion: kit animations and transitions stop when the person asks for less motion.
+ */
+/* stylelint-disable unit-disallowed-list, color-no-hex -- the documented fallbacks above */
+@layer kit {
+  @property --kit-sys-target-floor {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 24px;
+  }
+
+  @property --kit-sys-target-min {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 24px;
+  }
+
+  @property --kit-sys-focus-width {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 2px;
+  }
+
+  @property --kit-sys-focus-offset {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 2px;
+  }
+
+  @property --kit-sys-focus-color {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: #000;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :where([class^="kit-"], [class*=" kit-"]),
+    :where([class^="kit-"], [class*=" kit-"])::before,
+    :where([class^="kit-"], [class*=" kit-"])::after {
+      /* Important in a layer: a person's motion setting outranks any styling. */
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+    }
+  }
+}
+/* stylelint-enable unit-disallowed-list, color-no-hex */
+
+/* The filled field: TextField's look, shared by TextArea, Select and RadioGroup (kit-field__* classes). */
+@layer kit {
+  .kit-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--kit-comp-text-field-gap);
+    min-inline-size: 0;
+  }
+
+  .kit-field__container {
+    --_kit-field-indicator: var(--kit-comp-text-field-indicator);
+    --_kit-field-indicator-width: var(--kit-comp-text-field-indicator-width);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--kit-comp-text-field-gap);
+    box-sizing: border-box;
+    min-block-size: max(var(--kit-comp-text-field-container-height, var(--kit-sys-target-floor)), var(--kit-sys-target-min), var(--kit-sys-target-floor));
+    padding-block: calc(var(--kit-comp-text-field-padding-block) + var(--kit-sys-density-scale) * var(--kit-sys-density-step) / 2);
+    padding-inline: var(--kit-comp-text-field-padding-inline);
+    border-radius: var(--kit-comp-text-field-shape);
+    background-color: var(--kit-comp-text-field-container);
+    box-shadow: inset 0 calc(-1 * var(--_kit-field-indicator-width)) 0 0 var(--_kit-field-indicator);
+    cursor: text;
+  }
+
+  .kit-field__container:focus-within {
+    --_kit-field-indicator: var(--kit-comp-text-field-indicator-focus);
+    --_kit-field-indicator-width: var(--kit-comp-text-field-indicator-width-focus);
+  }
+
+  .kit-field__container:has([data-focus-visible]) {
+    outline: var(--kit-sys-focus-width) solid var(--kit-sys-focus-color);
+    outline-offset: var(--kit-sys-focus-offset);
+  }
+
+  .kit-field__label {
+    color: var(--kit-comp-text-field-label);
+    font-family: var(--kit-comp-text-field-label-font);
+    font-size: var(--kit-comp-text-field-label-size);
+    line-height: var(--kit-comp-text-field-label-line-height);
+    letter-spacing: var(--kit-comp-text-field-label-tracking);
+    cursor: inherit;
+  }
+
+  .kit-field__container:focus-within .kit-field__label {
+    color: var(--kit-comp-text-field-label-focus);
+  }
+
+  .kit-field__description,
+  .kit-field__error {
+    padding-inline: var(--kit-comp-text-field-padding-inline);
+    color: var(--kit-comp-text-field-supporting);
+    font-family: var(--kit-comp-text-field-supporting-font);
+    font-size: var(--kit-comp-text-field-supporting-size);
+    line-height: var(--kit-comp-text-field-supporting-line-height);
+    letter-spacing: var(--kit-comp-text-field-supporting-tracking);
+  }
+
+  .kit-field[data-invalid] .kit-field__container {
+    --_kit-field-indicator: var(--kit-comp-text-field-error);
+  }
+
+  .kit-field[data-invalid] .kit-field__label,
+  .kit-field__error {
+    color: var(--kit-comp-text-field-error);
+  }
+
+  .kit-field[data-disabled] .kit-field__container {
+    --_kit-field-indicator: color-mix(in srgb, var(--kit-comp-text-field-disabled) var(--kit-sys-state-disabled-content), transparent);
+
+    outline: var(--kit-sys-border-thin) var(--kit-sys-state-disabled-outline-style) var(--_kit-field-indicator);
+    outline-offset: calc(-1 * var(--kit-sys-border-thin));
+    background-color: color-mix(in srgb, var(--kit-comp-text-field-disabled) var(--kit-sys-state-disabled-container), transparent);
+    cursor: default;
+  }
+
+  .kit-field[data-disabled] .kit-field__label {
+    color: color-mix(in srgb, var(--kit-comp-text-field-disabled) var(--kit-sys-state-disabled-content), transparent);
+  }
+
+  .kit-text-field__input,
+  .kit-text-area__input {
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: none;
+    outline: none;
+    background: none;
+    color: var(--kit-comp-text-field-input);
+    font-family: var(--kit-comp-text-field-input-font);
+    font-size: var(--kit-comp-text-field-input-size);
+    line-height: var(--kit-comp-text-field-input-line-height);
+    letter-spacing: var(--kit-comp-text-field-input-tracking);
+  }
+
+  .kit-text-field__row {
+    display: flex;
+    gap: var(--kit-comp-text-field-prefix-gap);
+    align-items: baseline;
+    min-inline-size: 0;
+  }
+
+  .kit-text-field__row > .kit-text-field__input {
+    flex: 1;
+  }
+
+  .kit-text-field__prefix {
+    flex: none;
+    color: var(--kit-comp-text-field-prefix);
+    font-family: var(--kit-comp-text-field-input-font);
+    font-size: var(--kit-comp-text-field-input-size);
+    line-height: var(--kit-comp-text-field-input-line-height);
+    letter-spacing: var(--kit-comp-text-field-input-tracking);
+  }
+
+  /* The trailing action overlays the container's end; the container keeps a full target clear for it. */
+  .kit-text-field__frame {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .kit-text-field__frame > .kit-text-field__container,
+  .kit-text-field__trailing {
+    grid-area: 1 / 1;
+  }
+
+  .kit-text-field__frame > .kit-text-field__container {
+    padding-inline-end: max(var(--kit-sys-target-min), var(--kit-sys-target-floor));
+  }
+
+  .kit-text-field__trailing {
+    display: flex;
+    place-self: center end;
+  }
+
+  :is(.kit-text-field__input, .kit-text-area__input)::placeholder {
+    color: var(--kit-comp-text-field-supporting);
+  }
+
+  .kit-text-area__input {
+    resize: vertical;
+  }
+
+  /*
+   * autoGrow: the text area and a hidden copy of its text share one grid cell, so the cell, and the area
+   * with it, is as tall as the copy, never fewer than `rows` lines and, with maxRows, never more.
+   */
+  .kit-text-area__grow {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .kit-text-area__grow > .kit-text-area__input,
+  .kit-text-area__mirror {
+    grid-area: 1 / 1;
+    max-block-size: calc(var(--_kit-text-area-max-rows, infinity) * 1lh);
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+  }
+
+  .kit-text-area__grow > .kit-text-area__input {
+    overflow-y: auto;
+    resize: none;
+  }
+
+  .kit-text-area__mirror {
+    overflow: hidden;
+    visibility: hidden;
+    font-family: var(--kit-comp-text-field-input-font);
+    font-size: var(--kit-comp-text-field-input-size);
+    line-height: var(--kit-comp-text-field-input-line-height);
+    letter-spacing: var(--kit-comp-text-field-input-tracking);
+  }
+
+  .kit-field[data-disabled] :is(.kit-text-field__input, .kit-text-area__input, .kit-text-field__prefix) {
+    color: color-mix(in srgb, var(--kit-comp-text-field-disabled) var(--kit-sys-state-disabled-content), transparent);
+  }
+}
+
+/* The calendar family: one month view (Calendar, RangeCalendar, MonthGrid, the picker popovers) and the date and time fields. */
+@layer kit {
+  .kit-calendar {
+    --_kit-calendar-target: max(var(--kit-sys-target-min), var(--kit-sys-target-floor));
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--kit-comp-calendar-gap);
+    box-sizing: border-box;
+    inline-size: calc(var(--_kit-calendar-target) * 7 + var(--kit-comp-calendar-cell-gap) * 8 + var(--kit-comp-calendar-padding) * 2);
+    max-inline-size: 100%;
+    padding-block: var(--kit-comp-calendar-padding);
+    container: kit-calendar / inline-size;
+    border-radius: var(--kit-comp-calendar-shape);
+    background-color: var(--kit-comp-calendar-container);
+    color: var(--kit-comp-calendar-cell-label);
+  }
+
+  /*
+   * The side padding and the day gaps live on the children, so a calendar too narrow for its text (200%
+   * text in a phone column, say) can give them up for fixed hairlines instead of growing with the text.
+   */
+  .kit-calendar > * {
+    --_kit-calendar-inset: var(--kit-comp-calendar-padding);
+    --_kit-calendar-cell-gap: var(--kit-comp-calendar-cell-gap);
+
+    margin-inline: var(--_kit-calendar-inset);
+  }
+
+  /*
+   * Too narrow for the text: hairline padding and gaps, and day figures no wider than a seventh of the
+   * calendar allows (two digits take about 1.35em; 1.5em leaves clear space between neighbours, so the
+   * struck figures of past days never run together), so they shrink only when nothing else is left to give.
+   */
+  @container kit-calendar (inline-size < 20rem) {
+    .kit-calendar > * {
+      --_kit-calendar-inset: calc(4 * var(--kit-sys-border-thin));
+      --_kit-calendar-cell-gap: calc(2 * var(--kit-sys-border-thin));
+    }
+
+    .kit-calendar .kit-calendar__cell {
+      --_kit-calendar-cell-size: min(var(--kit-comp-calendar-cell-size), calc((100cqi - 24 * var(--kit-sys-border-thin)) / 7 / 1.5));
+
+      font-size: var(--_kit-calendar-cell-size);
+      letter-spacing: 0;
+    }
+  }
+
+  .kit-calendar__header {
+    display: flex;
+    gap: var(--kit-comp-calendar-gap);
+    align-items: center;
+  }
+
+  .kit-calendar__heading {
+    flex: 1;
+    min-inline-size: 0;
+    margin: 0;
+    color: var(--kit-comp-calendar-heading);
+    font-family: var(--kit-comp-calendar-heading-font);
+    font-size: var(--kit-comp-calendar-heading-size);
+    font-weight: var(--kit-comp-calendar-heading-weight);
+    font-stretch: var(--kit-comp-calendar-heading-width);
+    line-height: var(--kit-comp-calendar-heading-line-height);
+    letter-spacing: var(--kit-comp-calendar-heading-tracking);
+  }
+
+  .kit-calendar__paging {
+    display: flex;
+    gap: var(--kit-comp-calendar-gap);
+  }
+
+  /* The down chevron turned to point back and forward; it mirrors in right-to-left text. */
+  .kit-calendar__previous-mark {
+    transform: rotate(90deg);
+  }
+
+  .kit-calendar__next-mark {
+    transform: rotate(-90deg);
+  }
+
+  .kit-calendar__previous-mark:dir(rtl) {
+    transform: rotate(-90deg);
+  }
+
+  .kit-calendar__next-mark:dir(rtl) {
+    transform: rotate(90deg);
+  }
+
+  .kit-calendar__grid {
+    inline-size: calc(100% - 2 * var(--_kit-calendar-inset));
+    border-collapse: separate;
+    border-spacing: var(--_kit-calendar-cell-gap);
+    table-layout: fixed;
+  }
+
+  .kit-calendar__weekday {
+    padding: 0;
+    color: var(--kit-comp-calendar-weekday);
+    font-family: var(--kit-comp-calendar-weekday-font);
+    font-size: var(--kit-comp-calendar-weekday-size);
+    font-weight: var(--kit-comp-calendar-weekday-weight);
+    line-height: var(--kit-comp-calendar-weekday-line-height);
+    letter-spacing: var(--kit-comp-calendar-weekday-tracking);
+    text-align: center;
+  }
+
+  /* Short weekday names, narrow ones (one letter in English) when the columns are too tight for them. */
+  .kit-calendar__weekday-narrow {
+    display: none;
+  }
+
+  @container kit-calendar (inline-size < 16rem) {
+    .kit-calendar__weekday-short {
+      display: none;
+    }
+
+    .kit-calendar__weekday-narrow {
+      display: inline;
+    }
+  }
+
+  /* The day tile is the pointer and keyboard target; its border carries the today marker. */
+  .kit-calendar__cell {
+    --_kit-calendar-state: transparent;
+
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-inline-size: var(--kit-sys-target-floor);
+    min-block-size: var(--_kit-calendar-target);
+    border: var(--kit-comp-calendar-today-outline-width) solid transparent;
+    border-radius: var(--kit-comp-calendar-cell-shape);
+    outline: none;
+    background-image: linear-gradient(var(--_kit-calendar-state), var(--_kit-calendar-state));
+    color: var(--kit-comp-calendar-cell-label);
+    font-family: var(--kit-comp-calendar-cell-font);
+    font-size: var(--kit-comp-calendar-cell-size);
+    font-weight: var(--kit-comp-calendar-cell-weight);
+    line-height: var(--kit-comp-calendar-cell-line-height);
+    letter-spacing: var(--kit-comp-calendar-cell-tracking);
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+  }
+
+  .kit-calendar__cell[data-hovered] {
+    --_kit-calendar-state: color-mix(in srgb, currentcolor var(--kit-sys-state-hover), transparent);
+  }
+
+  .kit-calendar__cell[data-pressed] {
+    --_kit-calendar-state: color-mix(in srgb, currentcolor var(--kit-sys-state-pressed), transparent);
+  }
+
+  .kit-calendar__cell[data-focus-visible] {
+    --_kit-calendar-state: color-mix(in srgb, currentcolor var(--kit-sys-state-focus), transparent);
+
+    z-index: 1;
+    outline: var(--kit-sys-focus-width) solid var(--kit-sys-focus-color);
+    outline-offset: var(--kit-sys-focus-offset);
+  }
+
+  .kit-calendar__cell:has(> .kit-calendar__date[data-today]) {
+    border-color: var(--kit-comp-calendar-today-outline);
+    font-weight: var(--kit-comp-calendar-cell-weight-emphasis);
+  }
+
+  .kit-calendar__cell[data-band] {
+    background-color: var(--kit-comp-calendar-band-container);
+    color: var(--kit-comp-calendar-band-label);
+  }
+
+  .kit-calendar__cell[data-band="strong"] {
+    background-color: var(--kit-comp-calendar-band-strong-container);
+    color: var(--kit-comp-calendar-band-strong-label);
+    font-weight: var(--kit-comp-calendar-cell-weight-emphasis);
+  }
+
+  /* Chosen days: a fill, a heavier figure and a bar under it, so the choice never rests on colour. */
+  .kit-calendar__cell[data-selected] {
+    background-color: var(--kit-comp-calendar-selected-container);
+    box-shadow: inset 0 calc(-1 * var(--kit-comp-calendar-selected-indicator-width)) 0 0 currentcolor;
+    color: var(--kit-comp-calendar-selected-label);
+    font-weight: var(--kit-comp-calendar-cell-weight-emphasis);
+  }
+
+  /*
+   * A range reads as one band: no gaps across a week row, the band painted on the table cells, ending
+   * halfway into the start and end days, with the house corner at the row's ends. Days inside keep the
+   * heavier figure and the bar, so the range never rests on colour.
+   */
+  .kit-calendar[data-range] .kit-calendar__grid {
+    border-spacing: 0 var(--_kit-calendar-cell-gap);
+  }
+
+  .kit-calendar[data-range] td:first-child {
+    border-start-start-radius: var(--kit-comp-calendar-cell-shape);
+    border-end-start-radius: var(--kit-comp-calendar-cell-shape);
+  }
+
+  .kit-calendar[data-range] td:last-child {
+    border-start-end-radius: var(--kit-comp-calendar-cell-shape);
+    border-end-end-radius: var(--kit-comp-calendar-cell-shape);
+  }
+
+  .kit-calendar[data-range] td:has(> .kit-calendar__cell[data-selected]) {
+    background-color: var(--kit-comp-calendar-range-container);
+  }
+
+  .kit-calendar[data-range] td:has(> .kit-calendar__cell[data-selection-start]) {
+    background: linear-gradient(to right, transparent 50%, var(--kit-comp-calendar-range-container) 50%);
+  }
+
+  .kit-calendar[data-range] td:has(> .kit-calendar__cell[data-selection-end]) {
+    background: linear-gradient(to left, transparent 50%, var(--kit-comp-calendar-range-container) 50%);
+  }
+
+  .kit-calendar[data-range] td:has(> .kit-calendar__cell[data-selection-start]):dir(rtl) {
+    background: linear-gradient(to left, transparent 50%, var(--kit-comp-calendar-range-container) 50%);
+  }
+
+  .kit-calendar[data-range] td:has(> .kit-calendar__cell[data-selection-end]):dir(rtl) {
+    background: linear-gradient(to right, transparent 50%, var(--kit-comp-calendar-range-container) 50%);
+  }
+
+  .kit-calendar[data-range] td:has(> .kit-calendar__cell[data-selection-start][data-selection-end]) {
+    background: none;
+  }
+
+  .kit-calendar[data-range] .kit-calendar__cell[data-selected]:not([data-selection-start], [data-selection-end]) {
+    border-radius: var(--kit-comp-calendar-range-shape);
+    background-color: transparent;
+    color: var(--kit-comp-calendar-range-label);
+  }
+
+  /* The first day of a range still waiting for its end: a dashed ring as well as the chosen fill. */
+  .kit-calendar__cell[data-anchor]::after {
+    position: absolute;
+    inset: calc(-1 * var(--kit-comp-calendar-anchor-outline-offset));
+    border: var(--kit-comp-calendar-anchor-outline-width) dashed var(--kit-comp-calendar-anchor-outline);
+    border-radius: var(--kit-comp-calendar-cell-shape);
+    content: "";
+    pointer-events: none;
+  }
+
+  .kit-calendar__cell[data-unavailable] {
+    color: var(--kit-comp-calendar-unavailable-label);
+    text-decoration: line-through;
+    cursor: default;
+  }
+
+  /*
+   * Days that can't be picked share one plain look: faint and struck through in the disabled line style
+   * (dashed, where unavailable days are struck solid), no tile edge, so none reads as a choice (#103). Outside-month days that are in range stay muted context without the strike.
+   */
+  .kit-calendar__cell[data-disabled] {
+    color: color-mix(in srgb, var(--kit-comp-calendar-disabled) var(--kit-sys-state-disabled-content), transparent);
+    text-decoration: line-through var(--kit-sys-state-disabled-outline-style);
+    cursor: default;
+  }
+
+  /* The month paging buttons, when there is no month to go to: the same plain look, a faint mark, no edge. */
+  .kit-calendar__paging .kit-icon-button[data-disabled] {
+    outline: none;
+  }
+
+  /* Days of the neighbouring months are context, not choices: muted, without the strike. */
+  .kit-calendar__cell[data-outside-month] {
+    color: var(--kit-comp-calendar-outside-label);
+    text-decoration: none;
+  }
+
+  /* A neighbouring month's day past minValue or maxValue looks like an in-month one past it (#94). */
+  .kit-calendar__cell[data-outside-month][data-out-of-range] {
+    color: color-mix(in srgb, var(--kit-comp-calendar-disabled) var(--kit-sys-state-disabled-content), transparent);
+    text-decoration: line-through var(--kit-sys-state-disabled-outline-style);
+  }
+
+  .kit-calendar__note {
+    min-block-size: var(--kit-comp-calendar-note-line-height);
+    margin: 0;
+    color: var(--kit-comp-calendar-note);
+    font-family: var(--kit-comp-calendar-note-font);
+    font-size: var(--kit-comp-calendar-note-size);
+    line-height: var(--kit-comp-calendar-note-line-height);
+    letter-spacing: var(--kit-comp-calendar-note-tracking);
+  }
+
+  /* MonthGrid: taller cells with the caller's items under the date, flush to the start. */
+  .kit-month-grid {
+    inline-size: 100%;
+  }
+
+  /* stylelint-disable-next-line no-descending-specificity -- MonthGrid restyles the shared cell after its states. */
+  .kit-month-grid .kit-calendar__cell {
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: var(--kit-comp-month-grid-items-gap);
+    min-block-size: max(var(--kit-comp-month-grid-cell-min-height), var(--_kit-calendar-target));
+    padding: var(--kit-comp-month-grid-cell-padding);
+    background-color: var(--kit-comp-month-grid-cell-container);
+    text-align: start;
+  }
+
+  .kit-month-grid .kit-calendar__cell:has(> .kit-calendar__date[data-today]) {
+    border-width: var(--kit-comp-month-grid-today-outline-width);
+    border-color: var(--kit-comp-month-grid-today-outline);
+  }
+
+  /* Today's own fill and ink; a selected today keeps the selected fill, so selection still shows. */
+  .kit-month-grid .kit-calendar__cell:not([data-selected]):has(> .kit-calendar__date[data-today]) {
+    --kit-comp-month-grid-marks-label: var(--kit-comp-month-grid-today-label);
+    --kit-comp-month-grid-marks-more: var(--kit-comp-month-grid-today-label);
+
+    background-color: var(--kit-comp-month-grid-today-container);
+    color: var(--kit-comp-month-grid-today-label);
+  }
+
+  .kit-month-grid .kit-calendar__cell[data-outside-month] {
+    background-color: var(--kit-comp-month-grid-outside-container);
+  }
+
+  /* stylelint-disable-next-line no-descending-specificity -- MonthGrid restyles the shared cell after its states. */
+  .kit-month-grid .kit-calendar__cell[data-selected] {
+    background-color: var(--kit-comp-month-grid-selected-container);
+    box-shadow: inset 0 calc(-1 * var(--kit-comp-month-grid-selected-indicator-width)) 0 0 var(--kit-comp-month-grid-selected-indicator);
+    color: var(--kit-comp-month-grid-selected-label);
+  }
+
+  .kit-month-grid__frame {
+    display: contents;
+  }
+
+  .kit-month-grid__items {
+    display: flex;
+    flex-direction: column;
+    gap: var(--kit-comp-month-grid-items-gap);
+    min-inline-size: 0;
+    overflow: hidden;
+    font-family: var(--kit-comp-month-grid-items-font);
+    font-size: var(--kit-comp-month-grid-items-size);
+    font-weight: var(--kit-comp-calendar-cell-weight);
+    line-height: var(--kit-comp-month-grid-items-line-height);
+    letter-spacing: var(--kit-comp-month-grid-items-tracking);
+    text-decoration: none;
+  }
+
+  .kit-month-grid__preview {
+    position: absolute;
+    inset-block-end: 100%;
+    inset-inline-start: 0;
+    z-index: 2;
+    display: none;
+    box-sizing: border-box;
+    inline-size: max-content;
+    max-inline-size: var(--kit-comp-month-grid-preview-max-width);
+    padding: var(--kit-comp-month-grid-preview-padding);
+    border-radius: var(--kit-comp-calendar-shape);
+    background-color: var(--kit-comp-month-grid-preview-container);
+    box-shadow: var(--kit-comp-month-grid-preview-elevation);
+    color: var(--kit-comp-month-grid-preview-label);
+    font-family: var(--kit-comp-month-grid-items-font);
+    font-size: var(--kit-comp-month-grid-items-size);
+    font-weight: var(--kit-comp-calendar-cell-weight);
+    line-height: var(--kit-comp-month-grid-items-line-height);
+    letter-spacing: var(--kit-comp-month-grid-items-tracking);
+  }
+
+  @media (hover: hover) {
+    .kit-month-grid:not([data-preview-hidden]) .kit-calendar__cell[data-hovered] > .kit-month-grid__preview {
+      display: block;
+    }
+  }
+
+  /* Date and time fields: the filled field (kit-field) around React Aria's segments. */
+  .kit-date-field__input {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    min-inline-size: 0;
+    color: var(--kit-comp-text-field-input);
+    font-family: var(--kit-comp-text-field-input-font);
+    font-size: var(--kit-comp-text-field-input-size);
+    line-height: var(--kit-comp-text-field-input-line-height);
+    letter-spacing: var(--kit-comp-text-field-input-tracking);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .kit-date-field__segment {
+    border-radius: var(--kit-comp-calendar-cell-shape);
+    outline: none;
+  }
+
+  .kit-date-field__segment[data-placeholder] {
+    color: var(--kit-comp-calendar-segment-placeholder);
+  }
+
+  .kit-date-field__segment[data-focused] {
+    background-color: var(--kit-comp-calendar-segment-focus-container);
+    color: var(--kit-comp-calendar-segment-focus-label);
+  }
+
+  .kit-field[data-disabled] :is(.kit-date-field__input, .kit-date-field__segment, .kit-date-picker__separator, .kit-date-picker__button) {
+    color: color-mix(in srgb, var(--kit-comp-text-field-disabled) var(--kit-sys-state-disabled-content), transparent);
+  }
+
+  .kit-time-field__segments {
+    display: contents;
+  }
+
+  .kit-date-picker__container {
+    flex-direction: row;
+    gap: var(--kit-comp-calendar-gap);
+    align-items: center;
+  }
+
+  .kit-date-picker__value {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--kit-comp-text-field-gap);
+    min-inline-size: 0;
+  }
+
+  .kit-date-picker__inputs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--kit-comp-calendar-gap);
+    align-items: baseline;
+    min-inline-size: 0;
+  }
+
+  .kit-date-picker__separator {
+    color: var(--kit-comp-calendar-range-separator);
+  }
+
+  .kit-date-picker__button {
+    --_kit-calendar-state: transparent;
+
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-inline-size: max(var(--kit-sys-target-min), var(--kit-sys-target-floor));
+    min-block-size: max(var(--kit-sys-target-min), var(--kit-sys-target-floor));
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: var(--kit-comp-calendar-cell-shape);
+    outline: none;
+    background: linear-gradient(var(--_kit-calendar-state), var(--_kit-calendar-state));
+    color: var(--kit-comp-text-field-label);
+    cursor: pointer;
+  }
+
+  .kit-date-picker__button[data-hovered] {
+    --_kit-calendar-state: color-mix(in srgb, currentcolor var(--kit-sys-state-hover), transparent);
+  }
+
+  .kit-date-picker__button[data-pressed] {
+    --_kit-calendar-state: color-mix(in srgb, currentcolor var(--kit-sys-state-pressed), transparent);
+  }
+
+  .kit-date-picker__button[data-focus-visible] {
+    outline: var(--kit-sys-focus-width) solid var(--kit-sys-focus-color);
+    outline-offset: calc(-1 * var(--kit-sys-focus-width));
+  }
+
+  .kit-date-picker__button[data-disabled] {
+    cursor: default;
+  }
+
+  .kit-date-picker[data-open] .kit-date-picker__chevron {
+    transform: rotate(0.5turn);
+  }
+
+  /* Never wider than the window less React Aria's 12px edge padding, so the calendar's narrow mode applies at large text. */
+  .kit-date-picker__popover {
+    /* stylelint-disable-next-line unit-disallowed-list */
+    max-inline-size: calc(100dvw - 2 * var(--kit-sys-space-150));
+    border-radius: var(--kit-comp-calendar-shape);
+    background-color: var(--kit-comp-calendar-popover-container);
+    box-shadow: var(--kit-comp-calendar-popover-elevation);
+  }
+
+  .kit-date-picker__popover .kit-calendar {
+    background-color: var(--kit-comp-calendar-popover-container);
+  }
+
+  .kit-date-picker__dialog {
+    outline: none;
+  }
+
+  /* The gap to the field is a token: React Aria places the overlay flush, the margin opens the gap. */
+  .kit-date-picker__popover[data-placement="bottom"] {
+    margin-block-start: var(--kit-comp-calendar-popover-offset);
+  }
+
+  .kit-date-picker__popover[data-placement="top"] {
+    margin-block-end: var(--kit-comp-calendar-popover-offset);
+  }
+
+  /* Date and time: the popover adds a time field under the month. */
+  .kit-date-time-picker__time {
+    padding-block-end: var(--kit-comp-calendar-padding);
+    padding-inline: var(--kit-comp-calendar-padding);
+    background-color: var(--kit-comp-calendar-popover-container);
+  }
+
+  .kit-date-time-picker[data-variant="display"] {
+    display: flex;
+    flex-direction: column;
+    gap: var(--kit-comp-text-field-gap);
+  }
+
+  /* The display variant: the moment as the screen's lead figure on a filled bar that opens the picker. */
+  .kit-date-time-picker__trigger {
+    --_kit-calendar-state: transparent;
+
+    display: flex;
+    gap: var(--kit-comp-calendar-time-gap);
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-block-size: max(var(--kit-sys-target-min), var(--kit-sys-target-floor));
+    margin: 0;
+    padding-block: var(--kit-comp-calendar-display-padding-block);
+    padding-inline: var(--kit-comp-calendar-display-padding-inline);
+    border: none;
+    border-radius: var(--kit-comp-calendar-display-shape);
+    outline: none;
+    background-color: var(--kit-comp-calendar-display-container);
+    background-image: linear-gradient(var(--_kit-calendar-state), var(--_kit-calendar-state));
+    color: var(--kit-comp-calendar-display-label);
+    font-family: var(--kit-comp-calendar-display-trigger-font);
+    text-align: start;
+    cursor: pointer;
+  }
+
+  .kit-date-time-picker__figure {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    font-family: var(--kit-comp-calendar-display-figure-font);
+    font-stretch: var(--kit-comp-calendar-display-figure-width);
+    font-size: var(--kit-comp-calendar-display-figure-size);
+    font-weight: var(--kit-comp-calendar-display-figure-weight);
+    line-height: var(--kit-comp-calendar-display-figure-line-height);
+    letter-spacing: var(--kit-comp-calendar-display-figure-tracking);
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+
+  /* Compact: headline type on a slimmer bar, for a bar on a phone. */
+  .kit-date-time-picker[data-size="compact"] .kit-date-time-picker__trigger {
+    padding-block: var(--kit-comp-calendar-display-compact-padding-block);
+    padding-inline: var(--kit-comp-calendar-display-compact-padding-inline);
+  }
+
+  .kit-date-time-picker[data-size="compact"] .kit-date-time-picker__figure {
+    font-family: var(--kit-comp-calendar-display-compact-figure-font);
+    font-stretch: var(--kit-comp-calendar-display-compact-figure-width);
+    font-size: var(--kit-comp-calendar-display-compact-figure-size);
+    font-weight: var(--kit-comp-calendar-display-compact-figure-weight);
+    line-height: var(--kit-comp-calendar-display-compact-figure-line-height);
+    letter-spacing: var(--kit-comp-calendar-display-compact-figure-tracking);
+  }
+
+  /*
+   * Inline description: beside the bar on one line, cut off with an ellipsis. A grid, so in a tight row
+   * the description shrinks to nothing rather than wrapping under the bar (it is repeated in the
+   * popover); its gap is an indent, clipped with it, so a hidden description leaves the bar the whole row; a drawn label and an error take whole rows.
+   */
+  .kit-date-time-picker[data-description="inline"] {
+    display: grid;
+    grid-template-columns: minmax(0, max-content) minmax(0, 1fr);
+    column-gap: 0;
+    align-items: center;
+  }
+
+  .kit-date-time-picker[data-description="inline"] > :is(.kit-date-time-picker__label, .kit-field__error) {
+    grid-column: 1 / -1;
+  }
+
+  .kit-date-time-picker[data-description="inline"] .kit-date-time-picker__bar {
+    grid-column: 1;
+    min-inline-size: 0;
+  }
+
+  .kit-date-time-picker[data-description="inline"] > .kit-field__description {
+    grid-column: 2;
+    min-inline-size: 0;
+    padding-inline: 0;
+    overflow: hidden;
+    text-indent: var(--kit-comp-calendar-time-gap);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .kit-date-time-picker__trigger[data-hovered] {
+    --_kit-calendar-state: color-mix(in srgb, currentcolor var(--kit-sys-state-hover), transparent);
+  }
+
+  .kit-date-time-picker__trigger[data-pressed] {
+    --_kit-calendar-state: color-mix(in srgb, currentcolor var(--kit-sys-state-pressed), transparent);
+  }
+
+  .kit-date-time-picker__trigger[data-focus-visible] {
+    outline: var(--kit-sys-focus-width) solid var(--kit-sys-focus-color);
+    outline-offset: var(--kit-sys-focus-offset);
+  }
+
+  /* Disabled differs by the shape cue as well as colour. */
+  .kit-date-time-picker__trigger[data-disabled] {
+    outline: var(--kit-sys-border-thin) var(--kit-sys-state-disabled-outline-style) currentcolor;
+    outline-offset: calc(-1 * var(--kit-sys-border-thin));
+    background-color: color-mix(in srgb, var(--kit-comp-calendar-disabled) var(--kit-sys-state-disabled-container), transparent);
+    color: color-mix(in srgb, var(--kit-comp-calendar-disabled) var(--kit-sys-state-disabled-content), transparent);
+    cursor: default;
+  }
+
+  /*
+   * Day marks (MonthGrid): a status glyph, an optional icon and a short text per item, then a count.
+   * The glyph's shape carries the status beside its colour: a ring, a dot, a triangle, a square.
+   */
+  .kit-day-marks {
+    display: flex;
+    flex-direction: column;
+    gap: var(--kit-comp-month-grid-items-gap);
+    min-inline-size: 0;
+    color: var(--kit-comp-month-grid-marks-label);
+  }
+
+  .kit-day-marks__item {
+    --_kit-day-marks-status: var(--kit-comp-month-grid-marks-neutral);
+
+    display: flex;
+    gap: var(--kit-comp-month-grid-marks-gap);
+    align-items: center;
+    min-inline-size: 0;
+  }
+
+  .kit-day-marks__item[data-status="success"] {
+    --_kit-day-marks-status: var(--kit-comp-month-grid-marks-success);
+  }
+
+  .kit-day-marks__item[data-status="warning"] {
+    --_kit-day-marks-status: var(--kit-comp-month-grid-marks-warning);
+  }
+
+  .kit-day-marks__item[data-status="error"] {
+    --_kit-day-marks-status: var(--kit-comp-month-grid-marks-error);
+  }
+
+  .kit-day-marks__glyph {
+    flex: none;
+    box-sizing: border-box;
+    inline-size: var(--kit-comp-month-grid-marks-glyph-size);
+    block-size: var(--kit-comp-month-grid-marks-glyph-size);
+    border: var(--kit-sys-border-thick) solid var(--_kit-day-marks-status);
+    clip-path: circle(50%);
+  }
+
+  /* Draft: the neutral ring, half filled, so an unfinished item differs by shape even as a bare glyph. */
+  .kit-day-marks__item[data-status="draft"] .kit-day-marks__glyph {
+    background-image: linear-gradient(to right, var(--_kit-day-marks-status) 50%, transparent 50%);
+  }
+
+  .kit-day-marks__item[data-status="success"] .kit-day-marks__glyph {
+    background-color: var(--_kit-day-marks-status);
+  }
+
+  .kit-day-marks__item[data-status="warning"] .kit-day-marks__glyph {
+    border: none;
+    background-color: var(--_kit-day-marks-status);
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  }
+
+  .kit-day-marks__item[data-status="error"] .kit-day-marks__glyph {
+    background-color: var(--_kit-day-marks-status);
+    clip-path: none;
+  }
+
+  .kit-day-marks__icon {
+    display: inline-flex;
+    flex: none;
+    inline-size: var(--kit-comp-month-grid-marks-icon-size);
+    block-size: var(--kit-comp-month-grid-marks-icon-size);
+  }
+
+  .kit-day-marks__icon > :is(svg, img) {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .kit-day-marks__text {
+    overflow: hidden;
+    min-inline-size: 0;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .kit-day-marks__more {
+    color: var(--kit-comp-month-grid-marks-more);
+  }
+
+  /* The texts are generated content: seen, but never part of the day button's label text. */
+  .kit-day-marks__text::before,
+  .kit-day-marks__more::before {
+    content: attr(data-text);
+  }
+
+  /* A narrow month grid (such as a phone, or large text) collapses the marks to a row of glyphs. */
+  @container kit-calendar (inline-size < 36rem) {
+    .kit-day-marks {
+      flex-flow: row wrap;
+      align-items: center;
+    }
+
+    .kit-day-marks__icon,
+    .kit-day-marks__text {
+      display: none;
+    }
+  }
+}
