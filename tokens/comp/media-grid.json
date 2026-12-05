@@ -1,0 +1,33 @@
+{
+  "comp": {
+    "media-grid": {
+      "size": { "$type": "dimension", "$value": "9rem", "$description": "The smallest thumbnail column; as many columns as fit." },
+      "gap": { "$type": "dimension", "$value": "{sys.space.200}" },
+      "caption-gap": { "$type": "dimension", "$value": "{sys.space.050}" },
+      "thumb-container": { "$type": "color", "$value": "{sys.color.surface-container-high}" },
+      "shape": { "$type": "dimension", "$value": "{sys.shape.corner}" },
+      "selected-outline": { "$type": "color", "$value": "{sys.color.secondary}" },
+      "selected-outline-width": { "$type": "dimension", "$value": "0.1875rem" },
+      "check-size": { "$type": "dimension", "$value": "1.5rem" },
+      "check-inset": { "$type": "dimension", "$value": "{sys.space.050}" },
+      "check-container": { "$type": "color", "$value": "{sys.color.surface-container-highest}" },
+      "check-outline": { "$type": "color", "$value": "{sys.color.on-surface-variant}" },
+      "check-selected-container": { "$type": "color", "$value": "{sys.color.secondary}" },
+      "check-selected-label": { "$type": "color", "$value": "{sys.color.on-secondary}" },
+      "check-shape": { "$type": "dimension", "$value": "{sys.shape.corner}" },
+      "video-container": { "$type": "color", "$value": "{sys.color.inverse-surface}" },
+      "video-icon": { "$type": "color", "$value": "{sys.color.inverse-on-surface}" },
+      "video-size": { "$type": "dimension", "$value": "1.5rem" },
+      "video-shape": { "$type": "dimension", "$value": "{sys.shape.corner}" },
+      "name": { "$type": "color", "$value": "{sys.color.on-surface}" },
+      "detail": { "$type": "color", "$value": "{sys.color.on-surface-variant}" },
+      "name-font": { "$type": "fontFamily", "$value": "{sys.typescale.label-large.font}" },
+      "name-size": { "$type": "dimension", "$value": "{sys.typescale.label-large.size}" },
+      "name-weight": { "$type": "fontWeight", "$value": "{sys.typescale.label-large.weight}" },
+      "name-line-height": { "$type": "dimension", "$value": "{sys.typescale.label-large.line-height}" },
+      "detail-font": { "$type": "fontFamily", "$value": "{sys.typescale.body-small.font}" },
+      "detail-size": { "$type": "dimension", "$value": "{sys.typescale.body-small.size}" },
+      "detail-line-height": { "$type": "dimension", "$value": "{sys.typescale.body-small.line-height}" }
+    }
+  }
+}

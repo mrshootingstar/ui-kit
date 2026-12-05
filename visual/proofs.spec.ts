@@ -255,6 +255,97 @@ test('card include: an empty slot has no fill and a dashed edge; an included car
   expect(content.right).toBeLessThanOrEqual(badge!.x);
 });
 
+test('day marks on a wide month grid: a glyph, an icon and the text per mark, and the count', async ({ page }) => {
+  await page.setViewportSize({ width: 1200, height: 900 });
+  await page.goto('/iframe.html?id=components-monthgrid--with-day-marks&viewMode=story&globals=mode:light;contrast:medium');
+  const day = page.locator('.kit-calendar__cell', { has: page.locator('.kit-day-marks__more') }).first();
+  await expect(day).toBeVisible();
+  const text = day.locator('.kit-day-marks__text').first();
+  await expect(text).toBeVisible();
+  await expect(day.locator('.kit-day-marks__icon').first()).toBeVisible();
+  // Each status a different glyph: its clip and whether it is filled, not only its colour.
+  const shapes = await page.locator('.kit-day-marks__item').evaluateAll((nodes) =>
+    Object.fromEntries(
+      nodes.map((node) => {
+        const glyph = getComputedStyle(node.querySelector('.kit-day-marks__glyph')!);
+        return [node.getAttribute('data-status'), `${glyph.clipPath} ${glyph.backgroundColor === 'rgba(0, 0, 0, 0)' ? 'hollow' : 'filled'}`];
+      }),
+    ),
+  );
+  expect(Object.keys(shapes).sort()).toEqual(['error', 'neutral', 'success', 'warning']);
+  expect(new Set(Object.values(shapes)).size).toBe(4);
+});
+
+for (const scale of [1, 2]) {
+  test(`day marks at ${scale * 100}% text in a 390px window: marks collapse to glyphs, nothing overflows its cell`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 900 });
+    await page.goto('/iframe.html?id=components-monthgrid--with-day-marks&viewMode=story&globals=mode:light;contrast:medium');
+    if (scale === 2) await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+    await expect(page.locator('.kit-day-marks').first()).toBeAttached();
+    await page.evaluate(() => document.fonts.ready);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+    await expect(page.locator('.kit-day-marks__text').first()).toBeHidden();
+    const escaped = await page.locator('.kit-day-marks').evaluateAll((nodes) =>
+      nodes.filter((node) => {
+        const cell = node.closest('.kit-calendar__cell')!.getBoundingClientRect();
+        return [...node.children].some((child) => {
+          const box = child.getBoundingClientRect();
+          return box.width > 0 && (box.left < cell.left - 0.5 || box.right > cell.right + 0.5);
+        });
+      }).length,
+    );
+    expect(escaped).toBe(0);
+    if (scale === 1) {
+      // Collapsed: the busiest day's glyphs sit side by side in one row, not stacked as a list.
+      const tops = await page
+        .locator('.kit-day-marks', { has: page.locator('.kit-day-marks__more') })
+        .first()
+        .locator('.kit-day-marks__glyph')
+        .evaluateAll((nodes) => nodes.map((node) => Math.round(node.getBoundingClientRect().top)));
+      expect(tops.length).toBeGreaterThanOrEqual(2);
+      expect(tops[1]).toBe(tops[0]);
+    }
+  });
+}
+
+for (const [width, scale] of [[1000, 1], [412, 2]] as const) {
+  test(`media grid at ${scale * 100}% text in a ${width}px window: chosen items show a ring and a filled box, boxes stay targets, nothing sideways`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/iframe.html?id=components-mediagrid--pick-with-order&viewMode=story&globals=mode:light;contrast:medium');
+    if (scale === 2) await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+    await expect(page.getByRole('row')).toHaveCount(6);
+    await page.evaluate(() => document.fonts.ready);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    const look = await page.getByRole('row').evaluateAll((rows) =>
+      rows.map((row) => {
+        const box = row.querySelector('.kit-media-grid__box')!;
+        const check = row.querySelector('.kit-media-grid__check')!.getBoundingClientRect();
+        return {
+          selected: row.getAttribute('aria-selected') === 'true',
+          ring: getComputedStyle(row.querySelector('.kit-media-grid__thumb')!, '::after').boxShadow,
+          fill: getComputedStyle(box).backgroundColor,
+          target: [check.width, check.height],
+          square: Math.abs(row.querySelector('.kit-media-grid__thumb')!.getBoundingClientRect().width - row.querySelector('.kit-media-grid__thumb')!.getBoundingClientRect().height) < 1,
+        };
+      }),
+    );
+    const chosen = look.filter((item) => item.selected);
+    const open = look.filter((item) => !item.selected);
+    expect(chosen).toHaveLength(2);
+    for (const item of chosen) expect(item.ring).not.toBe('none');
+    for (const item of open) expect(item.ring).toBe('none');
+    expect(new Set(chosen.map((item) => item.fill)).size).toBe(1);
+    expect(chosen[0]!.fill).not.toBe(open[0]!.fill);
+    const faded = await page.locator('.kit-media-grid__item[data-unavailable] .kit-media-grid__thumb').evaluate((node) => getComputedStyle(node).opacity);
+    expect(Number(faded)).toBeLessThan(1);
+    for (const item of look) {
+      expect(item.target[0]).toBeGreaterThanOrEqual(24);
+      expect(item.target[1]).toBeGreaterThanOrEqual(24);
+      expect(item.square).toBe(true);
+    }
+  });
+}
+
 test('navigation footer menu button: drawn like the link footer, opens its menu above the bar', async ({ page }) => {
   await page.setViewportSize({ width: 412, height: 800 });
   const measure = () =>

@@ -98,6 +98,8 @@
     --kit-comp-button-tonal-edge-color: transparent;
     --kit-comp-button-large-height: 3.5rem;
     --kit-comp-month-grid-cell-min-height: 5.5rem;
+    --kit-comp-month-grid-marks-glyph-size: 0.5rem;
+    --kit-comp-month-grid-marks-icon-size: 0.875rem;
     --kit-comp-month-grid-preview-max-width: 16rem;
     --kit-comp-card-empty-outline-style: dashed;
     --kit-comp-checkbox-box-size: 1.125rem;
@@ -131,6 +133,10 @@
     --kit-comp-link-icon-size: 1.25em;
     --kit-comp-link-icon-gap: 0.125em;
     --kit-comp-list-min-height: 3.5rem;
+    --kit-comp-media-grid-size: 9rem; /** The smallest thumbnail column; as many columns as fit. */
+    --kit-comp-media-grid-selected-outline-width: 0.1875rem;
+    --kit-comp-media-grid-check-size: 1.5rem;
+    --kit-comp-media-grid-video-size: 1.5rem;
     --kit-comp-menu-min-width: 7rem;
     --kit-comp-menu-max-height: 24rem;
     --kit-comp-navigation-indicator-width: 3.5rem;
@@ -329,6 +335,12 @@
     --kit-comp-month-grid-items-size: var(--kit-sys-typescale-label-small-size);
     --kit-comp-month-grid-items-line-height: var(--kit-sys-typescale-label-small-line-height);
     --kit-comp-month-grid-items-tracking: var(--kit-sys-typescale-label-small-tracking);
+    --kit-comp-month-grid-marks-label: var(--kit-sys-color-on-surface);
+    --kit-comp-month-grid-marks-more: var(--kit-sys-color-on-surface-variant);
+    --kit-comp-month-grid-marks-neutral: var(--kit-sys-color-on-surface-variant);
+    --kit-comp-month-grid-marks-success: var(--kit-sys-color-success);
+    --kit-comp-month-grid-marks-warning: var(--kit-sys-color-warning);
+    --kit-comp-month-grid-marks-error: var(--kit-sys-color-error);
     --kit-comp-month-grid-preview-container: var(--kit-sys-color-surface-container-highest);
     --kit-comp-month-grid-preview-label: var(--kit-sys-color-on-surface);
     --kit-comp-callout-neutral-container: var(--kit-sys-color-surface-container-high);
@@ -600,6 +612,20 @@
     --kit-comp-list-small-tracking: var(--kit-sys-typescale-label-small-tracking);
     --kit-comp-mark-size: var(--kit-sys-icon-size);
     --kit-comp-mark-stroke: var(--kit-sys-border-thick);
+    --kit-comp-media-grid-thumb-container: var(--kit-sys-color-surface-container-high);
+    --kit-comp-media-grid-selected-outline: var(--kit-sys-color-secondary);
+    --kit-comp-media-grid-check-container: var(--kit-sys-color-surface-container-highest);
+    --kit-comp-media-grid-check-outline: var(--kit-sys-color-on-surface-variant);
+    --kit-comp-media-grid-check-selected-container: var(--kit-sys-color-secondary);
+    --kit-comp-media-grid-check-selected-label: var(--kit-sys-color-on-secondary);
+    --kit-comp-media-grid-video-container: var(--kit-sys-color-inverse-surface);
+    --kit-comp-media-grid-video-icon: var(--kit-sys-color-inverse-on-surface);
+    --kit-comp-media-grid-name: var(--kit-sys-color-on-surface);
+    --kit-comp-media-grid-detail: var(--kit-sys-color-on-surface-variant);
+    --kit-comp-media-grid-name-size: var(--kit-sys-typescale-label-large-size);
+    --kit-comp-media-grid-name-line-height: var(--kit-sys-typescale-label-large-line-height);
+    --kit-comp-media-grid-detail-size: var(--kit-sys-typescale-body-small-size);
+    --kit-comp-media-grid-detail-line-height: var(--kit-sys-typescale-body-small-line-height);
     --kit-comp-menu-container: var(--kit-sys-color-surface-container);
     --kit-comp-menu-label: var(--kit-sys-color-on-surface);
     --kit-comp-menu-supporting: var(--kit-sys-color-on-surface-variant);
@@ -878,6 +904,7 @@
     --kit-comp-calendar-time-gap: var(--kit-sys-space-150);
     --kit-comp-month-grid-cell-padding: var(--kit-sys-space-050);
     --kit-comp-month-grid-items-gap: var(--kit-sys-space-050);
+    --kit-comp-month-grid-marks-gap: var(--kit-sys-space-050);
     --kit-comp-month-grid-preview-elevation: var(--kit-sys-elevation-level2);
     --kit-comp-month-grid-preview-padding: var(--kit-sys-space-100);
     --kit-comp-callout-shape: var(--kit-sys-shape-corner);
@@ -1002,6 +1029,13 @@
     --kit-comp-list-shape: var(--kit-sys-shape-corner);
     --kit-comp-list-label-weight: var(--kit-sys-typescale-body-large-weight);
     --kit-comp-list-small-weight: var(--kit-sys-typescale-label-small-weight);
+    --kit-comp-media-grid-gap: var(--kit-sys-space-200);
+    --kit-comp-media-grid-caption-gap: var(--kit-sys-space-050);
+    --kit-comp-media-grid-shape: var(--kit-sys-shape-corner);
+    --kit-comp-media-grid-check-inset: var(--kit-sys-space-050);
+    --kit-comp-media-grid-check-shape: var(--kit-sys-shape-corner);
+    --kit-comp-media-grid-video-shape: var(--kit-sys-shape-corner);
+    --kit-comp-media-grid-name-weight: var(--kit-sys-typescale-label-large-weight);
     --kit-comp-menu-elevation: var(--kit-sys-elevation-level2);
     --kit-comp-menu-shape: var(--kit-sys-shape-corner);
     --kit-comp-menu-offset: var(--kit-sys-space-050);
@@ -1155,6 +1189,8 @@
     --kit-comp-list-label-font: var(--kit-sys-typescale-body-large-font);
     --kit-comp-list-supporting-font: var(--kit-sys-typescale-body-medium-font);
     --kit-comp-list-small-font: var(--kit-sys-typescale-label-small-font);
+    --kit-comp-media-grid-name-font: var(--kit-sys-typescale-label-large-font);
+    --kit-comp-media-grid-detail-font: var(--kit-sys-typescale-body-small-font);
     --kit-comp-menu-item-label-font: var(--kit-sys-typescale-label-large-font);
     --kit-comp-menu-header-font: var(--kit-sys-typescale-title-small-font);
     --kit-comp-navigation-label-font: var(--kit-sys-typescale-label-medium-font);

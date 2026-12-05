@@ -47,6 +47,7 @@ export const componentCss: Record<string, string[]> = {
   Link: [fallbacks, mark, own('Link')],
   List: [fallbacks, own('List')],
   ListFigure: [fallbacks, own('List')],
+  MediaGrid: [fallbacks, own('MediaGrid')],
   Menu: [fallbacks, mark, own('Menu')],
   MonthGrid: [fallbacks, mark, spinner, own('IconButton'), own('Calendar')],
   NativeSelect: [fallbacks, field, mark, own('Select')],

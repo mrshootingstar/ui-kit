@@ -1194,3 +1194,35 @@ export function Consumer9120Tiles() {
     </Grid9120>
   );
 }
+
+// 9.13.0: MonthGrid day marks, MediaGrid and two icons (#120, #121, #122).
+import { DayMarks as DayMarks9130, MediaGrid as MediaGrid9130, type DayMark as DayMark9130, type DayMarkStatus as DayMarkStatus9130, type DayMarksProps as DayMarksProps9130, type MediaGridProps as MediaGridProps9130, type MediaGridItemProps as MediaGridItemProps9130, type MediaGridSelectionMode as MediaGridSelectionMode9130 } from '../src/index.ts';
+import { iconPath as iconPath9130, type IconName as IconName9130 } from '../src/icons.ts';
+
+export const icons9130: IconName9130[] = ['delete', 'videocam'];
+export const iconPaths9130 = icons9130.map((name) => iconPath9130(name));
+export const dayStatuses9130: DayMarkStatus9130[] = ['neutral', 'success', 'warning', 'error'];
+export const dayMark9130: DayMark9130 = { text: '9:00', icon: null, status: 'warning' };
+export const dayMarks9130: DayMarksProps9130 = { items: [dayMark9130], max: 3, more: (hidden: number) => `+${hidden}`, className: 'marks' };
+export const mediaModes9130: MediaGridSelectionMode9130[] = ['none', 'multiple'];
+export const mediaGrid9130: Omit<MediaGridProps9130, 'children'> = {
+  label: 'Library',
+  selectionMode: 'multiple',
+  selectedKeys: ['a'],
+  onSelectionChange: (keys: string[]) => void keys,
+  showOrder: true,
+  onAction: (id: string) => void id,
+  disabledKeys: ['b'],
+};
+export const mediaItem9130: MediaGridItemProps9130 = { id: 'a', label: 'a.jpg', thumb: null, name: 'a.jpg', detail: '1 MB', kind: 'video', disabledReason: 'Too large' };
+
+export function Consumer9130() {
+  return (
+    <>
+      <DayMarks9130 {...dayMarks9130} />
+      <MediaGrid9130 {...mediaGrid9130}>
+        <MediaGrid9130.Item {...mediaItem9130} />
+      </MediaGrid9130>
+    </>
+  );
+}

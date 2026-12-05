@@ -54,6 +54,10 @@ Calendar styles data-range
 Calendar styles data-selected
 Calendar styles data-selection-end
 Calendar styles data-selection-start
+Calendar styles data-status
+Calendar styles data-status="error"
+Calendar styles data-status="success"
+Calendar styles data-status="warning"
 Calendar styles data-today
 Calendar styles data-unavailable
 Calendar styles data-variant
@@ -228,6 +232,11 @@ DateTimePicker emits data-placeholder=""
 DateTimePicker emits data-variant
 DateTimePicker emits data-variant="display"
 DateTimePicker emits data-variant="field"
+DayMarks emits data-status
+DayMarks emits data-status="error"
+DayMarks emits data-status="neutral"
+DayMarks emits data-status="success"
+DayMarks emits data-status="warning"
 Dialog styles data-entering
 Dialog styles data-exiting
 Disclosure styles data-disabled
@@ -303,6 +312,20 @@ Mark styles data-mark
 Mark styles data-mark="check"
 Mark styles data-mark="chevron"
 Mark styles data-mark="dash"
+MediaGrid emits data-kind
+MediaGrid emits data-kind="image"
+MediaGrid emits data-kind="video"
+MediaGrid emits data-selection-mode
+MediaGrid emits data-selection-mode="multiple"
+MediaGrid emits data-selection-mode="none"
+MediaGrid emits data-unavailable={isDisabled || undefined}
+MediaGrid styles data-disabled
+MediaGrid styles data-focus-visible
+MediaGrid styles data-hovered
+MediaGrid styles data-href
+MediaGrid styles data-pressed
+MediaGrid styles data-selected
+MediaGrid styles data-unavailable
 Menu styles data-disabled
 Menu styles data-focus-visible
 Menu styles data-hovered

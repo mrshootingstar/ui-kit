@@ -2,6 +2,12 @@
 
 All notable changes to this kit. Versions follow semantic versioning.
 
+## 9.13.0
+
+- `DayMarks`: a ready content for `MonthGrid`'s `renderDay`, a compact list of a day's items: each a status glyph, an optional icon and a short text, up to `max` (3), then a count (`more(hidden)`, "+N" by default). Each status (`neutral`, `success`, `warning`, `error`) has its own glyph shape (a ring, a dot, a triangle, a square) beside its colour. In a month grid narrower than 36rem, such as on a phone, the marks collapse to a row of glyphs and the count. Visual only, like all `renderDay` content: `describeDay` keeps the spoken words. New types `DayMark`, `DayMarkStatus`, `DayMarksProps`, classes `kit-day-marks*`, tokens `--kit-comp-month-grid-marks-*` (#120, consumer-h).
+- `MediaGrid`: a new grid of picture and video thumbnails on React Aria `GridList`, with arrow-key navigation and `onAction` to open an item. `selectionMode="multiple"` adds a 24px+ check box to each picture; a chosen item has a filled check and a thick ring, and `showOrder` numbers the chosen items in choosing order (`selectedKeys` and `onSelectionChange` use an array in that order). `disabledKeys` cannot be chosen but stay focusable and show their `disabledReason`; `kind="video"` draws a video mark. `MediaGrid.Item` takes `id`, `label`, `thumb`, `name`, `detail`, `kind` and `disabledReason`. New types `MediaGridProps`, `MediaGridItemProps`, `MediaGridSelectionMode`, classes `kit-media-grid*`, hooks `[data-selection-mode]`, `[data-kind]`, `[data-unavailable]`, tokens `--kit-comp-media-grid-*` (#121, consumer-h).
+- `ui-kit/icons`: `delete` and `videocam` (#122, consumer-h).
+
 ## 9.12.0
 
 - `Grid.Item`: optional `rowSpan` (wide grid) and `rowSpanMedium` (medium grid), 1–6 rows, so a tall tile sits beside stacked tiles in one grid with one reading order. A compact grid and any `[data-comfort]` ancestor still give each item one row, and items never move out of DOM order to fill a gap. New type `GridRowSpan`, hooks `[data-row-span]` and `[data-row-span-medium]` above one row (#117, consumer-h).

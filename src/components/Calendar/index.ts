@@ -8,3 +8,5 @@ export { MonthGrid } from './MonthGrid';
 export type { MonthGridProps } from './MonthGrid';
 export { DateTimePicker } from './DateTimePicker';
 export type { DateTimePickerProps, DateTimePickerVariant } from './DateTimePicker';
+export { DayMarks } from './DayMarks';
+export type { DayMark, DayMarkStatus, DayMarksProps } from './DayMarks';

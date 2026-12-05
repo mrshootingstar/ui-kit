@@ -1,6 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { expect, fn, userEvent, within } from 'storybook/test';
+import { iconPath, iconViewBox } from '../../icons';
+import { DayMarks, type DayMarkStatus } from './DayMarks';
 import { MonthGrid, type MonthGridProps } from './MonthGrid';
 
 const docs = `
@@ -9,6 +11,8 @@ A month view that shows the caller's content in each day cell, not a day picker:
 \`renderDay(day)\` returns the cell content (short bars, a "+N more" line); keep it non-interactive, since the cell is the control. \`describeDay(day)\` is what a screen reader hears beyond the date, such as a summary of the day's items: it fills the polite note line under the grid for the focused day. \`preview(day)\` is optional, supplementary content shown beside a cell while a pointer hovers it on devices that hover; the same information must be reachable by focus and selection, and Escape hides it.
 
 **Not colour alone:** the selected day has a tonal fill and a bar along its foot; today has a thick outline; days outside the month sit on a lower surface.
+
+**Day marks:** \`DayMarks\` is a ready cell content for \`renderDay\`: \`items\` (\`{ text, icon?, status? }\`, status \`neutral\` | \`success\` | \`warning\` | \`error\`), \`max\` (3) and \`more(hidden)\` ("+N"). Each status has its own glyph shape (ring, dot, triangle, square) beside its colour. In a month grid narrower than 36rem (a phone, or large text) the marks collapse to a row of glyphs and the count. Classes \`kit-day-marks*\`, hook \`[data-status]\`, tokens \`--kit-comp-month-grid-marks-*\`.
 
 **Props:** \`aria-label\` or \`aria-labelledby\`, \`month\` / \`defaultMonth\` (\`YYYY-MM\`), \`onMonthChange(month)\`, \`selected\` / \`defaultSelected\` (ISO day), \`onSelect(day)\`, \`renderDay\`, \`describeDay\`, \`preview\`, \`today\`, \`firstDayOfWeek\`, \`minValue\`, \`maxValue\`, \`isDisabled\`, \`previousLabel\`, \`nextLabel\`, \`className\`, \`ref\`.
 
@@ -106,3 +110,19 @@ function ListDetail() {
 export const Controlled: Story = { render: () => <ListDetail /> };
 
 export const Disabled: Story = { args: { isDisabled: true } };
+
+const statuses: DayMarkStatus[] = ['success', 'warning', 'error', 'neutral'];
+const mail = (
+  <svg viewBox={iconViewBox} fill="currentColor" aria-hidden="true">
+    <path d={iconPath('mail')} />
+  </svg>
+);
+
+export const WithDayMarks: Story = {
+  args: {
+    renderDay: (day: string) => {
+      const list = items[day];
+      return list ? <DayMarks items={list.map((item, index) => ({ text: item.time, icon: index === 0 ? mail : undefined, status: statuses[(index + Number(day.slice(-2))) % statuses.length] }))} max={3} /> : <></>;
+    },
+  },
+};
