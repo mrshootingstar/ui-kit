@@ -13,6 +13,10 @@ import { momentOf, timeOf, toMomentValue, toTimeValue, useToday } from './iso';
 
 /** `field`: the filled field with day and time segments. `display`: the moment as a large figure on a filled bar. */
 export type DateTimePickerVariant = 'field' | 'display';
+/** The display figure's size: `default` (display type) or `compact` (headline type and a slimmer bar, for a bar on a phone). */
+export type DateTimePickerSize = 'default' | 'compact';
+/** Where the description goes: `below` the field (default), or `inline` beside the display bar on one line, cut off with an ellipsis. */
+export type DateTimePickerDescriptionPlacement = 'below' | 'inline';
 
 export type DateTimePickerProps = DateFieldBaseProps & {
   /** The moment, a local date and time to the minute (ISO `YYYY-MM-DDTHH:mm`); `null` when empty. */
@@ -27,6 +31,10 @@ export type DateTimePickerProps = DateFieldBaseProps & {
   hourCycle?: 12 | 24;
   /** `field` (the default) or `display`, the moment as the screen's lead figure that opens the picker. */
   variant?: DateTimePickerVariant;
+  /** The display figure's size; `display` variant only. */
+  size?: DateTimePickerSize;
+  /** `inline` puts the description beside the display bar on one line; `display` variant only. */
+  descriptionPlacement?: DateTimePickerDescriptionPlacement;
   /** The display figure's text while there is no value, such as "Choose a time"; translate it. */
   placeholder?: string;
   /** The ISO day drawn with the today marker; the platform's today when left out. */
@@ -64,11 +72,19 @@ function PopoverTime({ label, hourCycle, description }: { label: string; hourCyc
   );
 }
 
-/** The display variant's button: the moment in large type, formatted for the locale. */
-function DisplayTrigger({ placeholder, hourCycle, labelId }: { placeholder: string; hourCycle?: 12 | 24; labelId: string }) {
+type DisplayNaming = { labelId?: string; ariaLabel?: string; ariaLabelledby?: string };
+
+/**
+ * The display variant's button: the moment in large type, formatted for the locale. Its name is the
+ * field's name (the drawn label, `aria-labelledby` or `aria-label`) followed by the moment, and it
+ * references only elements that are rendered.
+ */
+function DisplayTrigger({ placeholder, hourCycle, naming }: { placeholder: string; hourCycle?: 12 | 24; naming: DisplayNaming }) {
   const state = useContext(DatePickerStateContext)!;
   const { locale } = useLocale();
   const figureId = useId();
+  const buttonId = useId();
+  const name = naming.labelId ?? naming.ariaLabelledby ?? (naming.ariaLabel ? buttonId : undefined);
   const moment = state.value as CalendarDateTime | null;
   const format = new DateFormatter(locale, {
     weekday: 'short',
@@ -81,7 +97,12 @@ function DisplayTrigger({ placeholder, hourCycle, labelId }: { placeholder: stri
   });
   return (
     <Group className="kit-date-time-picker__bar">
-      <AriaButton className="kit-date-time-picker__trigger" aria-labelledby={`${labelId} ${figureId}`}>
+      <AriaButton
+        id={buttonId}
+        className="kit-date-time-picker__trigger"
+        aria-label={naming.labelId || naming.ariaLabelledby ? undefined : naming.ariaLabel}
+        aria-labelledby={name ? `${name} ${figureId}` : figureId}
+      >
         <span id={figureId} className="kit-date-time-picker__figure" data-placeholder={moment ? undefined : ''}>
           {moment ? format.format(moment.toDate('UTC')) : placeholder}
         </span>
@@ -107,6 +128,8 @@ export function DateTimePicker({
   maxValue,
   hourCycle,
   variant = 'field',
+  size = 'default',
+  descriptionPlacement = 'below',
   placeholder = 'Choose a date and time',
   today,
   firstDayOfWeek,
@@ -137,6 +160,8 @@ export function DateTimePicker({
       isInvalid={isInvalid || Boolean(error) || undefined}
       className={cx('kit-date-picker', 'kit-date-time-picker', 'kit-field', className)}
       data-variant={variant}
+      data-size={variant === 'display' && size === 'compact' ? 'compact' : undefined}
+      data-description={variant === 'display' && descriptionPlacement === 'inline' ? 'inline' : undefined}
     >
       <span ref={anchorRef} className="kit-date-picker__anchor" hidden />
       {variant === 'display' ? (
@@ -148,7 +173,11 @@ export function DateTimePicker({
               </FieldLabel>
             </span>
           )}
-          <DisplayTrigger placeholder={placeholder} hourCycle={hourCycle} labelId={labelId} />
+          <DisplayTrigger
+            placeholder={placeholder}
+            hourCycle={hourCycle}
+            naming={{ labelId: label !== undefined ? labelId : undefined, ariaLabel: rest['aria-label'], ariaLabelledby: rest['aria-labelledby'] }}
+          />
         </>
       ) : (
         <PickerField label={label} isRequired={rest.isRequired} requiredLabel={requiredLabel} icon={undefined} calendarLabel={calendarLabel}>

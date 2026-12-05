@@ -527,6 +527,7 @@
     background-color: var(--kit-comp-calendar-display-container);
     background-image: linear-gradient(var(--_kit-calendar-state), var(--_kit-calendar-state));
     color: var(--kit-comp-calendar-display-label);
+    font-family: var(--kit-comp-calendar-display-trigger-font);
     text-align: start;
     cursor: pointer;
   }
@@ -542,6 +543,49 @@
     letter-spacing: var(--kit-comp-calendar-display-figure-tracking);
     font-variant-numeric: tabular-nums;
     overflow-wrap: anywhere;
+  }
+
+  /* Compact: headline type on a slimmer bar, for a bar on a phone. */
+  .kit-date-time-picker[data-size="compact"] .kit-date-time-picker__trigger {
+    padding-block: var(--kit-comp-calendar-display-compact-padding-block);
+    padding-inline: var(--kit-comp-calendar-display-compact-padding-inline);
+  }
+
+  .kit-date-time-picker[data-size="compact"] .kit-date-time-picker__figure {
+    font-family: var(--kit-comp-calendar-display-compact-figure-font);
+    font-stretch: var(--kit-comp-calendar-display-compact-figure-width);
+    font-size: var(--kit-comp-calendar-display-compact-figure-size);
+    font-weight: var(--kit-comp-calendar-display-compact-figure-weight);
+    line-height: var(--kit-comp-calendar-display-compact-figure-line-height);
+    letter-spacing: var(--kit-comp-calendar-display-compact-figure-tracking);
+  }
+
+  /* Inline description: beside the bar on one line, cut off with an ellipsis; an error still goes below. */
+  .kit-date-time-picker[data-description="inline"] {
+    flex-flow: row wrap;
+    align-items: center;
+    column-gap: var(--kit-comp-calendar-time-gap);
+  }
+
+  .kit-date-time-picker[data-description="inline"] > .kit-date-time-picker__label {
+    flex: 1 0 100%;
+  }
+
+  .kit-date-time-picker[data-description="inline"] .kit-date-time-picker__bar {
+    flex: 0 1 auto;
+    min-inline-size: 0;
+  }
+
+  .kit-date-time-picker[data-description="inline"] > .kit-field__description {
+    flex: 1 1 0;
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .kit-date-time-picker[data-description="inline"] > .kit-field__error {
+    flex: 1 0 100%;
   }
 
   .kit-date-time-picker__trigger[data-hovered] {

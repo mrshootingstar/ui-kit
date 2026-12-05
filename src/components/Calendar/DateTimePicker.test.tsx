@@ -40,6 +40,30 @@ describe('DateTimePicker display', () => {
     expect(screen.getByText('Times in Los Angeles time')).toBeInTheDocument();
   });
 
+  it.each([
+    ['aria-label', { 'aria-label': 'Post time' }, /^Post time .*Dec.*6/],
+    ['aria-labelledby', { 'aria-labelledby': 'outside' }, /^Outside heading .*Dec.*6/],
+  ] as const)('names the display button from %s and references only rendered elements', (_, naming, name) => {
+    render(
+      <>
+        <h2 id="outside">Outside heading</h2>
+        <DateTimePicker variant="display" value="2026-12-06T07:00" {...naming} />
+      </>,
+    );
+    const button = screen.getByRole('button', { name });
+    for (const id of button.getAttribute('aria-labelledby')!.split(' ')) expect(document.getElementById(id)).not.toBeNull();
+  });
+
+  it('marks the compact size and the inline description on the root, display variant only', () => {
+    const { container, rerender } = render(<DateTimePicker variant="display" label="When" size="compact" descriptionPlacement="inline" description="Reason" />);
+    const root = container.querySelector('.kit-date-time-picker')!;
+    expect(root).toHaveAttribute('data-size', 'compact');
+    expect(root).toHaveAttribute('data-description', 'inline');
+    rerender(<DateTimePicker label="When" size="compact" descriptionPlacement="inline" description="Reason" />);
+    expect(root).not.toHaveAttribute('data-size');
+    expect(root).not.toHaveAttribute('data-description');
+  });
+
   it('shows the placeholder while empty and opens the month and time field', async () => {
     const user = userEvent.setup();
     render(<DateTimePicker variant="display" label="When" placeholder="Pick a time" description="Times in Los Angeles time" />);

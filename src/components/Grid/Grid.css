@@ -23,8 +23,9 @@
   }
 
   /*
-   * Material's window classes, as widths of the grid itself: compact (4 columns), medium from 552px (600px less
-   * 24px margins, 8 columns) and expanded from 760px (840px less 40px margins, 12 columns). Container queries
+   * Material's window classes, as widths of the grid itself: compact (4 columns), medium from 34.5rem (552px:
+   * 600px less 24px margins, 8 columns) and expanded from 47.5rem (760px: 840px less 40px margins, 12 columns).
+   * In rem, so larger text collapses the columns as a narrower window would. Container queries
    * cannot read custom properties, so the widths are written here once.
    */
   .kit-grid__track:not([data-comfort] *) {
@@ -35,8 +36,7 @@
     grid-column: span var(--_kit-grid-span-compact, 4);
   }
 
-  /* stylelint-disable-next-line unit-disallowed-list */
-  @container kit-grid (width >= 552px) {
+  @container kit-grid (width >= 34.5rem) {
     .kit-grid__track:not([data-comfort] *) {
       grid-template-columns: repeat(8, minmax(0, 1fr));
     }
@@ -47,8 +47,7 @@
     }
   }
 
-  /* stylelint-disable-next-line unit-disallowed-list */
-  @container kit-grid (width >= 760px) {
+  @container kit-grid (width >= 47.5rem) {
     .kit-grid__track:not([data-comfort] *) {
       grid-template-columns: repeat(12, minmax(0, 1fr));
     }

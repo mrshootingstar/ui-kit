@@ -3,7 +3,7 @@ import { expect, within } from 'storybook/test';
 import { Grid } from './Grid';
 
 const docs = `
-The page grid, by Material's window classes measured on the grid's own width: 4 columns when compact, 8 from 552px (medium) and 12 from 760px (expanded). \`Grid.Item\` takes \`span\` (1–12, wide), \`spanMedium\` (1–8) and \`spanCompact\` (1–4); each defaults to the full width, so items stack until told otherwise and the reading order never changes. \`rowSpan\` (wide) and \`rowSpanMedium\` (medium) take 1–6 rows, so a tall tile can sit beside stacked tiles in one grid; a compact grid gives each item one row. Items never move out of DOM order to fill a gap. Under any \`[data-comfort]\` ancestor every item takes the full width and one row, in DOM order. \`as="ul"\` or \`as="ol"\` makes the grid a list for assistive technology, with each item a list item. Layout places content; components keep their own look.
+The page grid, by Material's window classes measured on the grid's own width: 4 columns when compact, 8 from 34.5rem (medium; 552px at default text) and 12 from 47.5rem (expanded; 760px). The widths are in rem, so larger text (such as 200%) collapses the columns as a narrower window would. \`Grid.Item\` takes \`span\` (1–12, wide), \`spanMedium\` (1–8) and \`spanCompact\` (1–4); each defaults to the full width, so items stack until told otherwise and the reading order never changes. \`rowSpan\` (wide) and \`rowSpanMedium\` (medium) take 1–6 rows, so a tall tile can sit beside stacked tiles in one grid; a compact grid gives each item one row. Items never move out of DOM order to fill a gap. Under any \`[data-comfort]\` ancestor every item takes the full width and one row, in DOM order. \`as="ul"\` or \`as="ol"\` makes the grid a list for assistive technology, with each item a list item. Layout places content; components keep their own look.
 
 **Grid props:** \`children\`, \`as\` (\`div\`, \`ul\`, \`ol\`), \`className\`. **Grid.Item props:** \`span\`, \`spanMedium\`, \`spanCompact\`, \`rowSpan\`, \`rowSpanMedium\`, \`children\`, \`className\`; in a list grid its \`ref\` is the \`kit-grid__content\` box filling the list item.
 
@@ -11,7 +11,7 @@ The page grid, by Material's window classes measured on the grid's own width: 4 
 
 **State hooks:** item \`[data-span]\`, \`[data-span-medium]\`, \`[data-span-compact]\`, and \`[data-row-span]\`, \`[data-row-span-medium]\` above one row; any ancestor \`[data-comfort]\` stacks the grid.
 
-**Custom properties:** \`--kit-comp-grid-column-gap\`, \`--kit-comp-grid-row-gap\`. The 552px and 760px widths are fixed: container queries cannot read custom properties.
+**Custom properties:** \`--kit-comp-grid-column-gap\`, \`--kit-comp-grid-row-gap\`. The 34.5rem and 47.5rem widths are fixed: container queries cannot read custom properties.
 `;
 
 function Cell({ children }: { children: string }) {

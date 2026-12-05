@@ -1310,6 +1310,42 @@
           "$type": "dimension",
           "$value": "{sys.typescale.display-small.tracking}"
         },
+        "display-compact-padding-block": {
+          "$type": "dimension",
+          "$value": "{sys.space.100}"
+        },
+        "display-compact-padding-inline": {
+          "$type": "dimension",
+          "$value": "{sys.space.200}"
+        },
+        "display-compact-figure-font": {
+          "$type": "fontFamily",
+          "$value": "{sys.typescale.headline-small.font}"
+        },
+        "display-compact-figure-width": {
+          "$type": "dimension",
+          "$value": "{sys.typescale.headline-small.width}"
+        },
+        "display-compact-figure-size": {
+          "$type": "dimension",
+          "$value": "{sys.typescale.headline-small.size}"
+        },
+        "display-compact-figure-weight": {
+          "$type": "fontWeight",
+          "$value": "{sys.typescale.headline-small.weight}"
+        },
+        "display-compact-figure-line-height": {
+          "$type": "dimension",
+          "$value": "{sys.typescale.headline-small.line-height}"
+        },
+        "display-compact-figure-tracking": {
+          "$type": "dimension",
+          "$value": "{sys.typescale.headline-small.tracking}"
+        },
+        "display-trigger-font": {
+          "$type": "fontFamily",
+          "$value": "{sys.typescale.body-medium.font}"
+        },
         "time-gap": {
           "$type": "dimension",
           "$value": "{sys.space.150}"

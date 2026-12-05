@@ -14,9 +14,11 @@ Values are ISO local date-times to the minute (\`YYYY-MM-DDTHH:mm\`), with no ti
 
 **Classes:** the DatePicker classes, plus \`kit-date-time-picker\`, \`kit-date-time-picker__label\`, \`kit-date-time-picker__bar\`, \`kit-date-time-picker__trigger\`, \`kit-date-time-picker__figure\` (\`[data-placeholder]\` while empty), \`kit-date-time-picker__time\`.
 
-**State hooks:** root \`[data-variant]\` (\`field\` | \`display\`) and the DatePicker hooks; trigger \`[data-hovered]\`, \`[data-pressed]\`, \`[data-focus-visible]\`, \`[data-disabled]\`.
+**Compact bar:** on the display variant, \`size="compact"\` uses headline type on a slimmer bar (about 48px tall), and \`descriptionPlacement="inline"\` puts the description beside the bar on one line, cut off with an ellipsis; an error still goes below. Name it with \`aria-label\` or \`aria-labelledby\` to drop the drawn label: the button's name is then that name followed by the moment.
 
-**Custom properties:** \`--kit-comp-calendar-display-container\`, \`--kit-comp-calendar-display-label\`, \`--kit-comp-calendar-display-shape\`, \`--kit-comp-calendar-display-padding-block\`, \`--kit-comp-calendar-display-padding-inline\`, \`--kit-comp-calendar-display-figure-*\` (type), \`--kit-comp-calendar-time-gap\`, and the DatePicker's.
+**State hooks:** root \`[data-variant]\` (\`field\` | \`display\`), \`[data-size]\` (\`compact\`), \`[data-description]\` (\`inline\`) and the DatePicker hooks; trigger \`[data-hovered]\`, \`[data-pressed]\`, \`[data-focus-visible]\`, \`[data-disabled]\`.
+
+**Custom properties:** \`--kit-comp-calendar-display-container\`, \`--kit-comp-calendar-display-trigger-font\`, \`--kit-comp-calendar-display-compact-*\` (padding and figure type), \`--kit-comp-calendar-display-label\`, \`--kit-comp-calendar-display-shape\`, \`--kit-comp-calendar-display-padding-block\`, \`--kit-comp-calendar-display-padding-inline\`, \`--kit-comp-calendar-display-figure-*\` (type), \`--kit-comp-calendar-time-gap\`, and the DatePicker's.
 `;
 
 type Labelled = Extract<DateTimePickerProps, { label: ReactNode }>;
@@ -62,4 +64,23 @@ export const DisplayOpen: Story = {
 
 export const Disabled: Story = {
   args: { variant: 'display', label: 'When', defaultValue: '2026-12-06T07:00', isDisabled: true },
+};
+
+/** A compact bar named by aria-label with the description inline, as in a sticky phone bar beside a primary action. */
+export const DisplayCompactInline: Story = {
+  render: () => (
+    <DateTimePicker
+      variant="display"
+      aria-label="Post time"
+      size="compact"
+      descriptionPlacement="inline"
+      defaultValue="2026-12-06T07:00"
+      hourCycle={12}
+      today="2026-12-01"
+      description="Best time for your audience on Saturday mornings"
+    />
+  ),
+  play: async ({ canvasElement }) => {
+    await expect(within(canvasElement).getByRole('button', { name: /^Post time / })).toBeVisible();
+  },
 };

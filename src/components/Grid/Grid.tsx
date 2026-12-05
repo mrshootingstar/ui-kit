@@ -26,8 +26,8 @@ export type GridProps = {
 const InList = createContext(false);
 
 /**
- * The page grid: 4 columns on a compact container, 8 from 552px (a medium window less its margins) and 12 from
- * 760px (an expanded one). Each item spans the full width at every step unless told otherwise. Under any
+ * The page grid: 4 columns on a compact container, 8 from 34.5rem (552px at default text: a medium window less
+ * its margins) and 12 from 47.5rem (760px: an expanded one), so larger text collapses the columns. Each item spans the full width at every step unless told otherwise. Under any
  * `[data-comfort]` ancestor every item takes the full width and one row, in DOM order. Items never
  * move out of DOM order to fill gaps, so the reading order is the visual order.
  */

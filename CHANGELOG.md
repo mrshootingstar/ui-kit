@@ -2,6 +2,13 @@
 
 All notable changes to this kit. Versions follow semantic versioning.
 
+## 9.14.0
+
+- `DateTimePicker` (display variant): optional `size="compact"` puts the figure in headline type on a slimmer bar (about 48px), and `descriptionPlacement="inline"` puts the description beside the bar on one line, cut off with an ellipsis (an error still goes below), so the date, a reason and an action fit a 72px phone bar. With 200% text the description moves under the bar instead of shrinking to nothing. New types `DateTimePickerSize` and `DateTimePickerDescriptionPlacement`, root hooks `[data-size]` and `[data-description]`, tokens `--kit-comp-calendar-display-compact-*` (#123, consumer-h).
+- `DateTimePicker` (display variant): the trigger now takes the kit's body face from the new token `--kit-comp-calendar-display-trigger-font` instead of the browser's default button font. Bug fix (#124, consumer-h).
+- `DateTimePicker` (display variant): without a drawn `label`, the trigger is named by `aria-label` or `aria-labelledby` followed by the moment, and `aria-labelledby` no longer points at a label that is not rendered. Bug fix (#125, consumer-h).
+- `Grid`: the medium and expanded widths are now 34.5rem and 47.5rem (552px and 760px at default text), so larger text collapses the columns as a narrower window would; at 200% text a grid needs 1104px for 8 columns and 1520px for 12. Pages at default text size look the same. An intentional layout change for people with large text (#126, consumer-h).
+
 ## 9.13.0
 
 - `DayMarks`: a ready content for `MonthGrid`'s `renderDay`, a compact list of a day's items: each a status glyph, an optional icon and a short text, up to `max` (3), then a count (`more(hidden)`, "+N" by default). Each status (`neutral`, `success`, `warning`, `error`) has its own glyph shape (a ring, a dot, a triangle, a square) beside its colour. In a month grid narrower than 36rem, such as on a phone, the marks collapse to a row of glyphs and the count. Visual only, like all `renderDay` content: `describeDay` keeps the spoken words. New types `DayMark`, `DayMarkStatus`, `DayMarksProps`, classes `kit-day-marks*`, tokens `--kit-comp-month-grid-marks-*` (#120, consumer-h).

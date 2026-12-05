@@ -37,6 +37,8 @@ Calendar emits data-range="true"
 Calendar styles data-anchor
 Calendar styles data-band
 Calendar styles data-band="strong"
+Calendar styles data-description
+Calendar styles data-description="inline"
 Calendar styles data-disabled
 Calendar styles data-focus-visible
 Calendar styles data-focused
@@ -54,6 +56,8 @@ Calendar styles data-range
 Calendar styles data-selected
 Calendar styles data-selection-end
 Calendar styles data-selection-start
+Calendar styles data-size
+Calendar styles data-size="compact"
 Calendar styles data-status
 Calendar styles data-status="error"
 Calendar styles data-status="success"
@@ -227,8 +231,12 @@ DataTable styles data-sort-direction
 DataTable styles data-sort-direction="ascending"
 DataTable styles data-truncate
 DatePicker emits data-range="true"
+DateTimePicker emits data-description
+DateTimePicker emits data-description="inline"
 DateTimePicker emits data-placeholder
 DateTimePicker emits data-placeholder=""
+DateTimePicker emits data-size
+DateTimePicker emits data-size="compact"
 DateTimePicker emits data-variant
 DateTimePicker emits data-variant="display"
 DateTimePicker emits data-variant="field"

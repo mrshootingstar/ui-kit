@@ -64,15 +64,15 @@ describe('Grid', () => {
     expect(css).not.toMatch(/\.kit-grid__item:not\(\[data-comfort\] \*\) \{\s*grid-column: span var\(--_kit-grid-span-compact, 4\);\s*grid-row/);
   });
 
-  it('uses 4 columns when compact, 8 from 552px and 12 from 760px, and one under comfort', () => {
+  it('uses 4 columns when compact, 8 from 34.5rem and 12 from 47.5rem, and one under comfort', () => {
     const css = readFileSync(join(import.meta.dirname, 'Grid.css'), 'utf8');
     expect(css).toMatch(/\.kit-grid__track:not\(\[data-comfort\] \*\) \{\s*grid-template-columns: repeat\(4/);
-    expect(css).toMatch(/@container kit-grid \(width >= 552px\) \{\s*\.kit-grid__track:not\(\[data-comfort\] \*\) \{\s*grid-template-columns: repeat\(8/);
+    expect(css).toMatch(/@container kit-grid \(width >= 34\.5rem\) \{\s*\.kit-grid__track:not\(\[data-comfort\] \*\) \{\s*grid-template-columns: repeat\(8/);
   });
 
-  it('uses 12 columns only from 760px of container width and never under comfort', () => {
+  it('uses 12 columns only from 47.5rem of container width and never under comfort', () => {
     const css = readFileSync(join(import.meta.dirname, 'Grid.css'), 'utf8');
-    expect(css).toMatch(/@container kit-grid \(width >= 760px\)/);
+    expect(css).toMatch(/@container kit-grid \(width >= 47\.5rem\)/);
     expect(css).toMatch(/\.kit-grid__track:not\(\[data-comfort\] \*\) \{\s*grid-template-columns: repeat\(12/);
     expect(css).toMatch(/\.kit-grid__track \{[^}]*grid-template-columns: minmax\(0, 1fr\)/);
   });

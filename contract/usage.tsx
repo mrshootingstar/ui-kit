@@ -1226,3 +1226,13 @@ export function Consumer9130() {
     </>
   );
 }
+
+// 9.14.0: DateTimePicker compact display bar with an inline description (#123).
+import { DateTimePicker as DateTimePicker9140, type DateTimePickerDescriptionPlacement as Placement9140, type DateTimePickerSize as Size9140 } from '../src/index.ts';
+
+export const sizes9140: Size9140[] = ['default', 'compact'];
+export const placements9140: Placement9140[] = ['below', 'inline'];
+
+export function Consumer9140CompactBar() {
+  return <DateTimePicker9140 variant="display" aria-label="Post time" size="compact" descriptionPlacement="inline" description="Best time" defaultValue="2026-12-06T07:00" />;
+}

@@ -346,6 +346,55 @@ for (const [width, scale] of [[1000, 1], [412, 2]] as const) {
   });
 }
 
+test('grid at 200% text in a 1100px window: the columns collapse as in a narrow window, items stack in DOM order', async ({ page }) => {
+  await page.setViewportSize({ width: 1100, height: 900 });
+  await page.goto('/iframe.html?id=layout-grid--row-spans&viewMode=story&globals=mode:light;contrast:medium');
+  await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+  await expect(page.locator('.kit-grid__item')).toHaveCount(4);
+  const [lead, wide] = await page.locator('.kit-grid__item').evaluateAll((nodes) => nodes.map((node) => node.getBoundingClientRect().toJSON() as DOMRect));
+  expect(wide!.top).toBeGreaterThan(lead!.bottom);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(1100);
+});
+
+for (const scale of [1, 2]) {
+  test(`date-time picker compact display bar with an inline description at ${scale * 100}% text in a 390px window: beside the bar within 72px at 100%, one line, the kit face`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 800 });
+    await page.goto('/iframe.html?id=components-datetimepicker--display-compact-inline&viewMode=story&globals=mode:light;contrast:medium');
+    if (scale === 2) await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+    const trigger = page.getByRole('button', { name: /^Post time / });
+    await expect(trigger).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+    const look = await page.locator('.kit-date-time-picker').evaluate((root) => {
+      const probe = document.createElement('span');
+      probe.style.fontFamily = 'var(--kit-sys-typescale-body-medium-font)';
+      document.body.append(probe);
+      const face = getComputedStyle(probe).fontFamily;
+      probe.remove();
+      const trigger = root.querySelector('.kit-date-time-picker__trigger')!;
+      const description = root.querySelector<HTMLElement>('.kit-field__description')!;
+      const line = parseFloat(getComputedStyle(description).lineHeight);
+      return {
+        height: root.getBoundingClientRect().height,
+        bar: trigger.getBoundingClientRect().height,
+        font: getComputedStyle(trigger).fontFamily,
+        face,
+        descriptionLines: Math.round(description.getBoundingClientRect().height / line),
+        descriptionTop: description.getBoundingClientRect().top,
+        barBottom: trigger.getBoundingClientRect().bottom,
+      };
+    });
+    expect(look.font).toBe(look.face);
+    expect(look.bar).toBeGreaterThanOrEqual(48);
+    expect(look.descriptionLines).toBe(1);
+    // At 100% the reason sits beside the bar; at 200% it moves under the bar rather than shrinking to nothing.
+    if (scale === 1) {
+      expect(look.descriptionTop).toBeLessThan(look.barBottom);
+      expect(look.height).toBeLessThanOrEqual(72);
+    }
+  });
+}
+
 test('navigation footer menu button: drawn like the link footer, opens its menu above the bar', async ({ page }) => {
   await page.setViewportSize({ width: 412, height: 800 });
   const measure = () =>

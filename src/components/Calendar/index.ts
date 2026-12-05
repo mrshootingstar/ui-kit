@@ -10,3 +10,4 @@ export { DateTimePicker } from './DateTimePicker';
 export type { DateTimePickerProps, DateTimePickerVariant } from './DateTimePicker';
 export { DayMarks } from './DayMarks';
 export type { DayMark, DayMarkStatus, DayMarksProps } from './DayMarks';
+export type { DateTimePickerDescriptionPlacement, DateTimePickerSize } from './DateTimePicker';
