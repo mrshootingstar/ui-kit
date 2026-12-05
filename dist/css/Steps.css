@@ -1,0 +1,192 @@
+@layer kit;
+
+/*
+ * The kit's three accessibility fallbacks: the only built-in sizes in core, a documented exception to
+ * the no-literal rule. They take effect only where no token file supplies a value, so a project's
+ * tokens always decide the look.
+ * 1. Target floor: targets stay at least 24px square.
+ * 2. Focus: keyboard focus always draws a visible ring.
+ * 3. Reduced motion: kit animations and transitions stop when the person asks for less motion.
+ */
+/* stylelint-disable unit-disallowed-list, color-no-hex -- the documented fallbacks above */
+@layer kit {
+  @property --kit-sys-target-floor {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 24px;
+  }
+
+  @property --kit-sys-target-min {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 24px;
+  }
+
+  @property --kit-sys-focus-width {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 2px;
+  }
+
+  @property --kit-sys-focus-offset {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 2px;
+  }
+
+  @property --kit-sys-focus-color {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: #000;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :where([class^="kit-"], [class*=" kit-"]),
+    :where([class^="kit-"], [class*=" kit-"])::before,
+    :where([class^="kit-"], [class*=" kit-"])::after {
+      /* Important in a layer: a person's motion setting outranks any styling. */
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+    }
+  }
+}
+/* stylelint-enable unit-disallowed-list, color-no-hex */
+
+@layer kit {
+  .kit-mark {
+    position: relative;
+    display: inline-block;
+    flex: none;
+    box-sizing: border-box;
+    inline-size: var(--kit-comp-mark-size);
+    block-size: var(--kit-comp-mark-size);
+  }
+
+  .kit-mark::before {
+    position: absolute;
+    box-sizing: border-box;
+    content: "";
+  }
+
+  /* Drawn with physical sides so the marks never mirror in right-to-left text. */
+  .kit-mark[data-mark="check"]::before {
+    top: 12%;
+    left: 36%;
+    width: 30%;
+    height: 58%;
+    border-right: var(--kit-comp-mark-stroke) solid currentcolor;
+    border-bottom: var(--kit-comp-mark-stroke) solid currentcolor;
+    transform: rotate(45deg);
+  }
+
+  .kit-mark[data-mark="dash"]::before {
+    top: calc(50% - var(--kit-comp-mark-stroke) / 2);
+    right: 20%;
+    left: 20%;
+    height: var(--kit-comp-mark-stroke);
+    background-color: currentcolor;
+  }
+
+  .kit-mark[data-mark="chevron"]::before {
+    top: 22%;
+    left: 32%;
+    width: 36%;
+    height: 36%;
+    border-right: var(--kit-comp-mark-stroke) solid currentcolor;
+    border-bottom: var(--kit-comp-mark-stroke) solid currentcolor;
+    transform: rotate(45deg);
+  }
+
+  .kit-mark__glyph {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+}
+
+@layer kit {
+  .kit-steps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--kit-comp-steps-gap);
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .kit-steps__item {
+    --_kit-steps-ring: var(--kit-comp-steps-upcoming-ring);
+
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: var(--kit-comp-steps-item-gap);
+    align-items: center;
+    min-inline-size: 0;
+    color: var(--kit-comp-steps-upcoming-label);
+    font-family: var(--kit-comp-steps-label-font);
+    font-size: var(--kit-comp-steps-label-size);
+    font-weight: var(--kit-comp-steps-label-weight);
+    line-height: var(--kit-comp-steps-label-line-height);
+    letter-spacing: var(--kit-comp-steps-label-tracking);
+  }
+
+  .kit-steps__item:is([data-state="done"], [data-state="current"]) {
+    color: var(--kit-comp-steps-label);
+  }
+
+  .kit-steps__item[data-state="current"] {
+    --_kit-steps-ring: var(--kit-comp-steps-current-ring);
+  }
+
+  /* The glyph and its label never part; a long label wraps beside its glyph, and the detail wraps after it. */
+  .kit-steps__head {
+    display: inline-flex;
+    gap: var(--kit-comp-steps-item-gap);
+    align-items: center;
+    min-inline-size: 0;
+  }
+
+  .kit-steps__label {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  /* Upcoming: a thin ring. Current: a thick ring. Done: a filled disc with a tick. */
+  .kit-steps__glyph {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    inline-size: var(--kit-comp-steps-glyph-size);
+    block-size: var(--kit-comp-steps-glyph-size);
+    border: var(--kit-sys-border-thin) solid var(--_kit-steps-ring);
+    border-radius: var(--kit-comp-steps-step-marker-shape);
+  }
+
+  .kit-steps__item[data-state="current"] .kit-steps__glyph {
+    border-width: var(--kit-sys-border-thick);
+  }
+
+  .kit-steps__item[data-state="done"] .kit-steps__glyph {
+    border: none;
+    background-color: var(--kit-comp-steps-done-container);
+    color: var(--kit-comp-steps-done-mark);
+  }
+
+  .kit-steps__mark {
+    inline-size: 75%;
+    block-size: 75%;
+  }
+
+  .kit-steps__detail {
+    color: var(--kit-comp-steps-detail);
+    font-family: var(--kit-comp-steps-detail-font);
+    font-size: var(--kit-comp-steps-detail-size);
+    font-weight: var(--kit-comp-steps-detail-weight);
+    line-height: var(--kit-comp-steps-detail-line-height);
+    letter-spacing: var(--kit-comp-steps-detail-tracking);
+  }
+}
