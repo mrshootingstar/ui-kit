@@ -14,6 +14,8 @@
       "padding": { "$type": "dimension", "$value": "{sys.space.300}" },
       "gap": { "$type": "dimension", "$value": "{sys.space.200}" },
       "actions-gap": { "$type": "dimension", "$value": "{sys.space.100}" },
+      "divider": { "$type": "color", "$value": "{sys.color.outline-variant}", "$description": "The line at a scrolling content's edge while content is scrolled past it." },
+      "divider-width": { "$type": "dimension", "$value": "{sys.border.thin}" },
       "title-font": { "$type": "fontFamily", "$value": "{sys.typescale.headline-small.font}" },
       "title-width": { "$type": "number", "$value": "{sys.typescale.headline-small.width}" },
       "title-size": { "$type": "dimension", "$value": "{sys.typescale.headline-small.size}" },

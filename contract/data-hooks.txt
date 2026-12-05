@@ -118,6 +118,7 @@ Card styles data-variant="inverse"
 Card styles data-variant="outlined"
 Card styles data-variant="secondary"
 Card styles data-variant="tertiary"
+Checkbox emits data-disabled={rest.isDisabled || undefined}
 Checkbox styles data-disabled
 Checkbox styles data-focus-visible
 Checkbox styles data-hovered

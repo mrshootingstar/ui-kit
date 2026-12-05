@@ -52,4 +52,15 @@ describe('Checkbox', () => {
     expect(container.firstElementChild).toHaveAttribute('data-invalid', 'true');
     expect(screen.getByRole('checkbox')).toHaveAttribute('aria-invalid', 'true');
   });
+
+  it('ties a description to the checkbox without adding it to the name', () => {
+    render(<Checkbox description="Scheduled posts go out at their time.">Post automatically</Checkbox>);
+    const box = screen.getByRole('checkbox', { name: 'Post automatically' });
+    expect(box).toHaveAccessibleDescription('Scheduled posts go out at their time.');
+  });
+
+  it('draws no field column without a description', () => {
+    const { container } = render(<Checkbox>Post automatically</Checkbox>);
+    expect(container.querySelector('.kit-checkbox-field')).toBeNull();
+  });
 });

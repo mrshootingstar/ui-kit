@@ -44,6 +44,8 @@ kit-card__content
 kit-card__empty
 kit-card__plus
 kit-checkbox
+kit-checkbox-field
+kit-checkbox-field__description
 kit-checkbox__box
 kit-checkbox__label
 kit-checkbox__mark

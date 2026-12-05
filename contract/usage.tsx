@@ -1281,3 +1281,10 @@ export const dayMarkDraft9180: DayMarkStatus9180 = 'draft';
 export function Consumer9180() {
   return <DayMarks9180 items={[{ text: '9:00', status: 'draft' }]} />;
 }
+
+// 9.19.0: Checkbox description (#141).
+import { Checkbox as Checkbox9190 } from '../src/index.ts';
+
+export function Consumer9190() {
+  return <Checkbox9190 description="Scheduled posts go out at their time.">Post automatically</Checkbox9190>;
+}

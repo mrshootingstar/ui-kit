@@ -212,6 +212,11 @@
 --kit-comp-card-tertiary-container @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-tertiary-container)
 --kit-comp-card-tertiary-label @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-on-tertiary-container)
 --kit-comp-checkbox-box-size @ :root	1.125rem
+--kit-comp-checkbox-description @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-on-surface-variant)
+--kit-comp-checkbox-description-font @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-typescale-body-medium-font)
+--kit-comp-checkbox-description-line-height @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-typescale-body-medium-line-height)
+--kit-comp-checkbox-description-size @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-typescale-body-medium-size)
+--kit-comp-checkbox-description-tracking @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-typescale-body-medium-tracking)
 --kit-comp-checkbox-disabled @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-on-surface)
 --kit-comp-checkbox-disabled-mark @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-surface)
 --kit-comp-checkbox-error @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-error)
@@ -449,6 +454,8 @@
 --kit-comp-data-table-truncate-max-width @ :root	16rem
 --kit-comp-dialog-actions-gap @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-space-100)
 --kit-comp-dialog-container @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-surface-container-high)
+--kit-comp-dialog-divider @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-outline-variant)
+--kit-comp-dialog-divider-width @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-border-thin)
 --kit-comp-dialog-elevation @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-elevation-level3)
 --kit-comp-dialog-gap @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-space-200)
 --kit-comp-dialog-layer @ :root	100

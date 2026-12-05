@@ -401,6 +401,10 @@
     --kit-comp-checkbox-label-size: var(--kit-sys-typescale-body-large-size);
     --kit-comp-checkbox-label-line-height: var(--kit-sys-typescale-body-large-line-height);
     --kit-comp-checkbox-label-tracking: var(--kit-sys-typescale-body-large-tracking);
+    --kit-comp-checkbox-description: var(--kit-sys-color-on-surface-variant);
+    --kit-comp-checkbox-description-size: var(--kit-sys-typescale-body-medium-size);
+    --kit-comp-checkbox-description-line-height: var(--kit-sys-typescale-body-medium-line-height);
+    --kit-comp-checkbox-description-tracking: var(--kit-sys-typescale-body-medium-tracking);
     --kit-comp-chip-outline: var(--kit-sys-color-outline);
     --kit-comp-chip-outline-width: var(--kit-sys-border-thin);
     --kit-comp-chip-label: var(--kit-sys-color-on-surface-variant);
@@ -536,6 +540,8 @@
     --kit-comp-dialog-title: var(--kit-sys-color-on-surface);
     --kit-comp-dialog-supporting: var(--kit-sys-color-on-surface-variant);
     --kit-comp-dialog-scrim: var(--kit-sys-color-scrim);
+    --kit-comp-dialog-divider: var(--kit-sys-color-outline-variant); /** The line at a scrolling content's edge while content is scrolled past it. */
+    --kit-comp-dialog-divider-width: var(--kit-sys-border-thin);
     --kit-comp-dialog-title-size: var(--kit-sys-typescale-headline-small-size);
     --kit-comp-dialog-title-line-height: var(--kit-sys-typescale-headline-small-line-height);
     --kit-comp-dialog-title-tracking: var(--kit-sys-typescale-headline-small-tracking);
@@ -1194,6 +1200,7 @@
     --kit-comp-callout-title-font: var(--kit-sys-typescale-title-small-font);
     --kit-comp-callout-body-font: var(--kit-sys-typescale-body-medium-font);
     --kit-comp-checkbox-label-font: var(--kit-sys-typescale-body-large-font);
+    --kit-comp-checkbox-description-font: var(--kit-sys-typescale-body-medium-font);
     --kit-comp-chip-label-font: var(--kit-sys-typescale-label-large-font);
     --kit-comp-choice-list-marker-label-font: var(--kit-sys-typescale-label-large-font);
     --kit-comp-choice-list-label-font: var(--kit-sys-typescale-body-large-font);

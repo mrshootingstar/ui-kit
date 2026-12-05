@@ -1,5 +1,7 @@
 @layer kit {
+  /* The scrim is the window less its margin: a size container, so a tall enough window pins the title and actions. */
   .kit-dialog__scrim {
+    container: kit-dialog-window / size;
     position: fixed;
     inset: 0;
     z-index: var(--kit-comp-dialog-layer);
@@ -69,6 +71,41 @@
 
   .kit-dialog__actions > * {
     max-inline-size: 100%;
+  }
+
+  /*
+   * A window at least 30rem tall (a phone at default text; not at 200%): the title and actions stay put and
+   * only the content scrolls, with a divider at each edge that has content scrolled past it. A shorter
+   * window scrolls the whole dialog, so the fixed parts never crowd the content out.
+   */
+  @container kit-dialog-window (block-size >= 30rem) {
+    .kit-dialog {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .kit-dialog__surface {
+      flex: 0 1 auto;
+      min-block-size: 0;
+    }
+
+    .kit-dialog__title,
+    .kit-dialog__actions {
+      flex: none;
+    }
+
+    .kit-dialog__content {
+      flex: 0 1 auto;
+      min-block-size: 0;
+      overflow: auto;
+      overscroll-behavior: contain;
+      background:
+        linear-gradient(var(--kit-comp-dialog-container), var(--kit-comp-dialog-container)) top / 100% var(--kit-comp-dialog-divider-width) no-repeat local,
+        linear-gradient(var(--kit-comp-dialog-container), var(--kit-comp-dialog-container)) bottom / 100% var(--kit-comp-dialog-divider-width) no-repeat local,
+        linear-gradient(var(--kit-comp-dialog-divider), var(--kit-comp-dialog-divider)) top / 100% var(--kit-comp-dialog-divider-width) no-repeat scroll,
+        linear-gradient(var(--kit-comp-dialog-divider), var(--kit-comp-dialog-divider)) bottom / 100% var(--kit-comp-dialog-divider-width) no-repeat scroll;
+    }
   }
 
   @keyframes kit-dialog-fade {

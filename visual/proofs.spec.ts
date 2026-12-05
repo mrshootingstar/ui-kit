@@ -648,6 +648,58 @@ test('navigation bar in a 360px phone keeps its labels at 100% and 200% text, ea
   }
 });
 
+test('dialog with tall content on a phone: the title and actions stay in view, only the content scrolls, dividers at scrolled edges', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/iframe.html?id=components-dialog--tall-content&viewMode=story&globals=mode:light;contrast:medium');
+  const dialog = page.getByRole('dialog', { name: 'Edit the caption' });
+  await expect(dialog).toBeVisible();
+  const save = dialog.getByRole('button', { name: 'Save caption' });
+  const inView = async () => {
+    const [title, button] = await Promise.all([dialog.getByRole('heading').boundingBox(), save.boundingBox()]);
+    return title!.y >= 0 && button!.y + button!.height <= 844;
+  };
+  expect(await inView()).toBe(true);
+  const content = page.locator('.kit-dialog__content');
+  const before = await content.evaluate((node) => ({ scrolls: node.scrollHeight > node.clientHeight + 1, attachments: getComputedStyle(node).backgroundAttachment }));
+  expect(before.scrolls).toBe(true);
+  expect(before.attachments).toBe('local, local, scroll, scroll');
+  await content.evaluate((node) => node.scrollTo(0, node.scrollHeight / 2));
+  expect(await content.evaluate((node) => node.scrollTop)).toBeGreaterThan(0);
+  expect(await inView()).toBe(true);
+  expect(await page.locator('.kit-dialog').evaluate((node) => node.scrollHeight - node.clientHeight)).toBeLessThanOrEqual(1);
+});
+
+test('dialog with tall content at 200% text on a phone: the whole dialog scrolls and every action is reachable', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/iframe.html?id=components-dialog--tall-content&viewMode=story&globals=mode:light;contrast:medium');
+  await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+  await expect(page.getByRole('dialog')).toBeVisible();
+  const dialog = page.locator('.kit-dialog');
+  expect(await dialog.evaluate((node) => node.scrollHeight > node.clientHeight + 1)).toBe(true);
+  await dialog.evaluate((node) => node.scrollTo(0, node.scrollHeight));
+  const save = await page.getByRole('button', { name: 'Save caption' }).boundingBox();
+  expect(save!.y + save!.height).toBeLessThanOrEqual(844);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+});
+
+test('checkbox with a description: the line sits under the label on its start edge, readable when disabled', async ({ page }) => {
+  for (const story of ['with-description', 'disabled-with-description']) {
+    await page.goto(`/iframe.html?id=components-checkbox--${story}&viewMode=story&globals=mode:light;contrast:medium`);
+    const label = page.locator('.kit-checkbox__label');
+    await expect(label).toBeVisible();
+    const [labelBox, line] = await Promise.all([label.boundingBox(), page.locator('.kit-checkbox-field__description').evaluate((node) => {
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      return { box: range.getBoundingClientRect().toJSON() as DOMRect, color: getComputedStyle(node).color };
+    })]);
+    expect(Math.abs(line.box.left - labelBox!.x)).toBeLessThanOrEqual(1);
+    expect(line.box.top).toBeGreaterThanOrEqual(labelBox!.y + labelBox!.height - 1);
+    expect(line.color).toMatch(/^rgb\(/);
+    await page.addScriptTag({ path: axePath });
+    expect(await runAxe(page, '.kit-checkbox-field')).toEqual([]);
+  }
+});
+
 test('dialog at 200% text on a phone: stays inside the window with every action reachable', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/iframe.html?id=components-dialog--long-content&viewMode=story&globals=mode:light;contrast:medium');

@@ -1763,6 +1763,26 @@
         "label-tracking": {
           "$type": "dimension",
           "$value": "{sys.typescale.body-large.tracking}"
+        },
+        "description": {
+          "$type": "color",
+          "$value": "{sys.color.on-surface-variant}"
+        },
+        "description-font": {
+          "$type": "fontFamily",
+          "$value": "{sys.typescale.body-medium.font}"
+        },
+        "description-size": {
+          "$type": "dimension",
+          "$value": "{sys.typescale.body-medium.size}"
+        },
+        "description-line-height": {
+          "$type": "dimension",
+          "$value": "{sys.typescale.body-medium.line-height}"
+        },
+        "description-tracking": {
+          "$type": "dimension",
+          "$value": "{sys.typescale.body-medium.tracking}"
         }
       },
       "chip": {
@@ -2718,6 +2738,15 @@
         "actions-gap": {
           "$type": "dimension",
           "$value": "{sys.space.100}"
+        },
+        "divider": {
+          "$type": "color",
+          "$value": "{sys.color.outline-variant}",
+          "$description": "The line at a scrolling content's edge while content is scrolled past it."
+        },
+        "divider-width": {
+          "$type": "dimension",
+          "$value": "{sys.border.thin}"
         },
         "title-font": {
           "$type": "fontFamily",

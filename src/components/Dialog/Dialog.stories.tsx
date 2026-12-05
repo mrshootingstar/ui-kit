@@ -4,7 +4,7 @@ import { Button } from '../Button';
 import { Dialog } from './Dialog';
 
 const docs = `
-A modal task or confirmation (React Aria \`ModalOverlay\`, \`Modal\`, \`Dialog\` and \`Heading\`). Focus moves in, stays inside and returns to the trigger; Escape closes it unless \`isKeyboardDismissDisabled\`. A press outside closes a \`dialog\` but not an \`alertdialog\` (override with \`isDismissable\`). A kit \`Button\` with \`slot="close"\` closes it. Open it with \`isOpen\` and \`onOpenChange\`, or put it after its trigger in \`Dialog.Trigger\`. It portals into the theme boundary it is placed in.
+A modal task or confirmation (React Aria \`ModalOverlay\`, \`Modal\`, \`Dialog\` and \`Heading\`). Focus moves in, stays inside and returns to the trigger; Escape closes it unless \`isKeyboardDismissDisabled\`. A press outside closes a \`dialog\` but not an \`alertdialog\` (override with \`isDismissable\`). A kit \`Button\` with \`slot="close"\` closes it. Open it with \`isOpen\` and \`onOpenChange\`, or put it after its trigger in \`Dialog.Trigger\`. It portals into the theme boundary it is placed in.\n\n**Scrolling:** in a window at least 30rem tall the title and actions stay in view and only the content scrolls, with a divider (\`--kit-comp-dialog-divider\`, \`-divider-width\`) at each edge that has content scrolled past it. A shorter window, such as a phone at 200% text, scrolls the whole dialog.
 
 **Props:** \`title\` (required), \`actions\` (required), \`role\` (\`dialog\` | \`alertdialog\`), \`children\`, \`className\`, \`isOpen\`, \`defaultOpen\`, \`onOpenChange\`, \`isDismissable\`, \`isKeyboardDismissDisabled\`.
 
@@ -73,6 +73,31 @@ export const LongContent: Story = {
         </Button>
         <Button variant="danger" slot="close">
           Release reservation
+        </Button>
+      </>
+    ),
+  },
+};
+
+/** Content taller than a phone: the title and the actions stay in view while the content scrolls. */
+export const TallContent: Story = {
+  args: {
+    defaultOpen: true,
+    title: 'Edit the caption',
+    children: (
+      <>
+        {Array.from({ length: 14 }, (_, index) => (
+          <p key={index}>Paragraph {index + 1} of a caption long enough to run past the bottom of a phone screen.</p>
+        ))}
+      </>
+    ),
+    actions: (
+      <>
+        <Button variant="text" slot="close">
+          Cancel
+        </Button>
+        <Button variant="filled" slot="close">
+          Save caption
         </Button>
       </>
     ),

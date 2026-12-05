@@ -20,6 +20,22 @@
     -webkit-tap-highlight-color: transparent;
   }
 
+  /* With a description: the line sits under the label, on the label's start edge. */
+  .kit-checkbox-field {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .kit-checkbox-field__description {
+    padding-inline: calc(max(var(--kit-sys-target-min), var(--kit-sys-target-floor)) + var(--kit-comp-checkbox-gap)) var(--kit-comp-checkbox-gap);
+    color: var(--kit-comp-checkbox-description);
+    font-family: var(--kit-comp-checkbox-description-font);
+    font-size: var(--kit-comp-checkbox-description-size);
+    line-height: var(--kit-comp-checkbox-description-line-height);
+    letter-spacing: var(--kit-comp-checkbox-description-tracking);
+  }
+
   /* The box sits centred in a full target square; the state layer fills that square. */
   .kit-checkbox__box {
     display: inline-flex;

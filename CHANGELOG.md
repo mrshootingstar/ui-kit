@@ -2,6 +2,11 @@
 
 All notable changes to this kit. Versions follow semantic versioning.
 
+## 9.19.0
+
+- `Dialog`: in a window at least 30rem tall, the title and the actions stay in view and only the content scrolls, as in M3's scrolling dialogs, with a divider at each edge that has content scrolled past it (tokens `--kit-comp-dialog-divider`, `--kit-comp-dialog-divider-width`). A shorter window, such as a phone at 200% text, still scrolls the whole dialog, so the fixed parts never crowd the content out. CSS only, no new props (#140, consumer-h).
+- `Checkbox`: optional `description`, a line under the label on its start edge, tied by `aria-describedby` and not part of the name. It does not fade when the checkbox is disabled. With it, a column `kit-checkbox-field` holds the checkbox and `kit-checkbox-field__description`; `className` and `ref` stay on the checkbox. Tokens `--kit-comp-checkbox-description`, `--kit-comp-checkbox-description-*` (#141, consumer-h).
+
 ## 9.18.0
 
 - `DayMarks`: new status `draft`, for an unfinished item planned for the day: the neutral ring, half filled, so it differs from a waiting item by shape even when the marks collapse to bare glyphs on a narrow grid. Same colour as `neutral` (token `--kit-comp-month-grid-marks-neutral`). `DayMarkStatus` gains `'draft'`; say "draft" in `describeDay` as before (#139, consumer-h).

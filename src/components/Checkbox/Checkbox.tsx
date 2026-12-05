@@ -1,10 +1,12 @@
-import type { ReactNode, Ref } from 'react';
+import { useId, type ReactNode, type Ref } from 'react';
 import { Checkbox as AriaCheckbox } from 'react-aria-components';
 import { cx, Mark } from '../../internal';
 
 export type CheckboxProps = {
   /** The visible label; the whole row is the target. */
   children: ReactNode;
+  /** A second line under the label explaining the choice, tied by `aria-describedby`; it stays readable when disabled. */
+  description?: ReactNode;
   isSelected?: boolean;
   defaultSelected?: boolean;
   onChange?: (isSelected: boolean) => void;
@@ -21,10 +23,15 @@ export type CheckboxProps = {
   ref?: Ref<HTMLLabelElement>;
 };
 
-/** An independent yes/no choice. */
-export function Checkbox({ children, className, ...rest }: CheckboxProps) {
-  return (
-    <AriaCheckbox {...rest} className={cx('kit-checkbox', className)}>
+/**
+ * An independent yes/no choice. With `description`, a column holds the checkbox and the line under it;
+ * `className` and `ref` stay on the checkbox.
+ */
+export function Checkbox({ children, description, className, ...rest }: CheckboxProps) {
+  const descriptionId = useId();
+  const hasDescription = description != null && description !== false && description !== '';
+  const checkbox = (
+    <AriaCheckbox {...rest} aria-describedby={hasDescription ? descriptionId : undefined} className={cx('kit-checkbox', className)}>
       {({ isSelected, isIndeterminate }) => (
         <>
           <span className="kit-checkbox__box">
@@ -34,5 +41,14 @@ export function Checkbox({ children, className, ...rest }: CheckboxProps) {
         </>
       )}
     </AriaCheckbox>
+  );
+  if (!hasDescription) return checkbox;
+  return (
+    <div className="kit-checkbox-field" data-disabled={rest.isDisabled || undefined}>
+      {checkbox}
+      <span id={descriptionId} className="kit-checkbox-field__description">
+        {description}
+      </span>
+    </div>
   );
 }
