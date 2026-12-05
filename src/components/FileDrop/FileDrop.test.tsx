@@ -105,3 +105,18 @@ describe('FileDrop', () => {
     expect(click).toHaveBeenCalled();
   });
 });
+
+describe('FileDrop actionPlacement', () => {
+  const order = (zone: HTMLElement) => [...zone.children].map((child) => (child.classList.contains('kit-file-drop__action') ? 'action' : child.tagName === 'P' ? 'content' : null)).filter(Boolean);
+
+  it('puts the button before the content by default', () => {
+    const { zone } = setup();
+    expect(order(zone)).toEqual(['action', 'content']);
+  });
+
+  it('puts the button after the content with end, in reading and focus order', () => {
+    const { zone } = setup({ actionPlacement: 'end' });
+    expect(order(zone)).toEqual(['content', 'action']);
+    expect(zone.lastElementChild).toHaveClass('kit-file-drop__overlay');
+  });
+});

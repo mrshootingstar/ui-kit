@@ -44,6 +44,7 @@ Disclosure.headingLevel	3
 Divider.inset	false
 Divider.orientation	'horizontal'
 ExpandableListItem.current	false
+FileDrop.actionPlacement	'start'
 FileDrop.multiple	false
 Grid.Item.span	12
 Grid.Item.spanCompact	4

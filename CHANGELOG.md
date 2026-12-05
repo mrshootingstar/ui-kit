@@ -2,6 +2,10 @@
 
 All notable changes to this kit. Versions follow semantic versioning.
 
+## 9.10.0
+
+- `FileDrop`: optional `actionPlacement` (`'start'`, the default, or `'end'`) puts the file picker button after the wrapped content, in reading and focus order, so a whole editor card can take drops while its button follows the text. New type `FileDropActionPlacement` (#115, consumer-h).
+
 ## 9.9.0
 
 - `Chip`: new token `--kit-comp-chip-container`, the fill of an unchosen chip. It is `transparent` by default, so chips look as before; a theme sets a surface-container tier so chips on a tinted page are not painted the page colour (#113, consumer-h).

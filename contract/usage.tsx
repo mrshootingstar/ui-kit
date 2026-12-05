@@ -1141,3 +1141,12 @@ export function Consumer990RequiredChoice() {
     </ConnectedButtonGroup990>
   );
 }
+
+// ---- Added in 9.10.0: FileDrop actionPlacement ----
+import { FileDrop as FileDrop9100, type FileDropActionPlacement as FileDropActionPlacement9100 } from '../src/index.ts';
+
+export const fileDropPlacements9100: FileDropActionPlacement9100[] = ['start', 'end'];
+
+export function Consumer9100FileDropAtEnd() {
+  return <FileDrop9100 label="Files" buttonLabel="Add" onFiles={() => undefined} actionPlacement="end" />;
+}

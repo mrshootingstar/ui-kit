@@ -4,6 +4,9 @@ import { cx } from '../../internal';
 import { Button } from '../Button';
 import { filterFiles, type FileDropRejection } from './filterFiles';
 
+/** Where the file picker button sits: before the wrapped content (`start`) or after it (`end`). */
+export type FileDropActionPlacement = 'start' | 'end';
+
 export type FileDropProps = {
   /** MIME types (`application/pdf`), wildcards (`image/*`) or extensions (`.pdf`). Leave it out to accept any type. */
   accept?: string[];
@@ -23,6 +26,8 @@ export type FileDropProps = {
   dropLabel?: string;
   /** The page content the drop target wraps. */
   children?: ReactNode;
+  /** `start` (the default) puts the button before `children`, `end` after them, in reading and focus order. */
+  actionPlacement?: FileDropActionPlacement;
   className?: string;
   ref?: Ref<HTMLDivElement>;
 };
@@ -32,7 +37,7 @@ export type FileDropProps = {
  * while files are over it. A regular button opens the file picker for keyboard and touch; files
  * can also be pasted into the focused drop target. Every path goes through the same type and size rules.
  */
-export function FileDrop({ accept, multiple = false, maxSize, onFiles, onReject, label, buttonLabel, dropLabel, children, className, ref }: FileDropProps) {
+export function FileDrop({ accept, multiple = false, maxSize, onFiles, onReject, label, buttonLabel, dropLabel, children, actionPlacement = 'start', className, ref }: FileDropProps) {
   const take = (files: File[]) => {
     const { accepted, rejected } = filterFiles(multiple ? files : files.slice(0, 1), { accept, maxSize });
     if (accepted.length > 0) onFiles(accepted);
@@ -43,14 +48,19 @@ export function FileDrop({ accept, multiple = false, maxSize, onFiles, onReject,
     take(await Promise.all(event.items.filter(isFileDropItem).map((item) => item.getFile())));
   };
 
+  const action = (
+    <div className="kit-file-drop__action">
+      <FileTrigger acceptedFileTypes={accept} allowsMultiple={multiple} onSelect={(list) => take(list ? Array.from(list) : [])}>
+        <Button variant="tonal">{buttonLabel}</Button>
+      </FileTrigger>
+    </div>
+  );
+
   return (
     <DropZone ref={ref} aria-label={label} getDropOperation={() => 'copy'} onDrop={onDrop} className={cx('kit-file-drop', className)}>
-      <div className="kit-file-drop__action">
-        <FileTrigger acceptedFileTypes={accept} allowsMultiple={multiple} onSelect={(list) => take(list ? Array.from(list) : [])}>
-          <Button variant="tonal">{buttonLabel}</Button>
-        </FileTrigger>
-      </div>
+      {actionPlacement === 'start' && action}
       {children}
+      {actionPlacement === 'end' && action}
       <div className="kit-file-drop__overlay" aria-hidden="true">
         <span className="kit-file-drop__label">{dropLabel ?? label}</span>
       </div>
