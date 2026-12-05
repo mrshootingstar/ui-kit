@@ -2,6 +2,13 @@ import { useCallback, useId, useLayoutEffect, useState, type ReactNode, type Ref
 import { ToggleButton, ToggleButtonGroup, type Key } from 'react-aria-components';
 import { assignRef, cx, Mark } from '../../internal';
 
+/**
+ * `content`: each segment as wide as its label, sharing out the spare room. `equal`: equal columns of at
+ * least the target size, for short labels such as weekday initials; a row too narrow for all of them wraps
+ * into equal columns, and choosing a segment never changes its width.
+ */
+export type ConnectedButtonGroupSegmentWidth = 'content' | 'equal';
+
 export type ConnectedButtonGroupProps = {
   /** Names the group for assistive technology. */
   label: string;
@@ -26,6 +33,8 @@ export type ConnectedButtonGroupProps = {
   /** In single mode, whether the last choice can be cleared. */
   disallowEmptySelection?: boolean;
   orientation?: 'horizontal' | 'vertical';
+  /** `equal` lays short segments out in equal columns, such as seven weekday initials in one phone row; `content` by default. Horizontal only. */
+  segmentWidth?: ConnectedButtonGroupSegmentWidth;
   isDisabled?: boolean;
   id?: string;
   /** The choices, as `ConnectedButtonGroup.Item` elements. */
@@ -50,6 +59,7 @@ function ConnectedButtonGroupRoot({
   children,
   className,
   selectionMode = 'single',
+  segmentWidth = 'content',
   onSelectionChange,
   ref,
   ...rest
@@ -86,6 +96,7 @@ function ConnectedButtonGroupRoot({
       aria-describedby={hasDescription ? descriptionId : undefined}
       ref={setRef}
       className={cx('kit-connected-button-group', className)}
+      data-segment-width={segmentWidth === 'equal' ? 'equal' : undefined}
     >
       {children}
     </ToggleButtonGroup>
@@ -118,6 +129,8 @@ export type ConnectedButtonGroupItemProps = {
   /** The item's key in the group's `selectedKeys`. */
   id: string;
   children: ReactNode;
+  /** The full name when the visible label is short, such as "Monday" for "M"; it should start with the visible label. */
+  'aria-label'?: string;
   isDisabled?: boolean;
   className?: string;
   ref?: Ref<HTMLButtonElement>;

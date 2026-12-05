@@ -983,6 +983,8 @@
     --kit-comp-connected-button-group-shape: var(--kit-sys-shape-corner);
     --kit-comp-connected-button-group-padding-inline: var(--kit-sys-space-200);
     --kit-comp-connected-button-group-icon-gap: var(--kit-sys-space-100);
+    --kit-comp-connected-button-group-equal-padding-inline: var(--kit-sys-space-050); /** A segment's side padding with segmentWidth=equal, tight so a short label and the check fit the target size. */
+    --kit-comp-connected-button-group-equal-icon-gap: var(--kit-sys-space-050);
     --kit-comp-connected-button-group-label-weight: var(--kit-sys-typescale-label-large-weight);
     --kit-comp-connected-button-group-field-gap: var(--kit-sys-space-050);
     --kit-comp-connected-button-group-field-label-weight: var(--kit-sys-typescale-label-large-weight);

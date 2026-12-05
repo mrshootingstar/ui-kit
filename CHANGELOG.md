@@ -2,6 +2,11 @@
 
 All notable changes to this kit. Versions follow semantic versioning.
 
+## 9.17.0
+
+- `ConnectedButtonGroup`: optional `segmentWidth="equal"` lays short segments out in equal columns of at least the target size, with tight padding (tokens `--kit-comp-connected-button-group-equal-padding-inline`, `-equal-icon-gap`), so seven weekday initials fit one 390px phone row and choosing one never changes widths. A row too narrow for all of them wraps into equal columns instead of stretching the last row. Horizontal only. New type `ConnectedButtonGroupSegmentWidth`, group hook `[data-segment-width]` (#136, consumer-h).
+- `ConnectedButtonGroup.Item`: optional `aria-label`, the full name for a short visible label, such as "Monday" for "M" (#136).
+
 ## 9.16.1
 
 - `DateTimePicker` (display variant, `descriptionPlacement="inline"`): in a tight row the description now shrinks to nothing instead of wrapping under the bar, so it never makes the bar taller (it was adding about 46px beside a fixed-width button on a phone). The popover still repeats the description. The same holds at 200% text, where it used to move under the bar. Bug fix (#135, consumer-h).

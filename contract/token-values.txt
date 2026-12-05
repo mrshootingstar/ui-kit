@@ -380,6 +380,8 @@
 --kit-comp-connected-button-group-description-size @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-typescale-body-small-size)
 --kit-comp-connected-button-group-description-tracking @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-typescale-body-small-tracking)
 --kit-comp-connected-button-group-disabled @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-on-surface)
+--kit-comp-connected-button-group-equal-icon-gap @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-space-050)
+--kit-comp-connected-button-group-equal-padding-inline @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-space-050)
 --kit-comp-connected-button-group-error @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-error)
 --kit-comp-connected-button-group-field-gap @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-space-050)
 --kit-comp-connected-button-group-field-label @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-on-surface)

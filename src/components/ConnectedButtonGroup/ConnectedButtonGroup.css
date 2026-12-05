@@ -43,6 +43,12 @@
     align-items: stretch;
   }
 
+  /* Equal: columns of at least the target size; a narrow row wraps into equal columns, never a stretched last row. */
+  .kit-connected-button-group[data-segment-width="equal"]:not([data-orientation="vertical"]) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(max(var(--kit-sys-target-min), var(--kit-sys-target-floor)), 1fr));
+  }
+
   .kit-connected-button {
     --_kit-connected-button-container: var(--kit-comp-connected-button-group-container);
     --_kit-connected-button-label: var(--kit-comp-connected-button-group-label);
@@ -73,6 +79,14 @@
     transition: background-color var(--kit-sys-motion-duration-short) var(--kit-sys-motion-easing-standard);
     -webkit-tap-highlight-color: transparent;
   }
+
+  /* Equal segments fill their column with tight padding, so a short label and the check fit the target size. */
+  .kit-connected-button-group[data-segment-width="equal"]:not([data-orientation="vertical"]) > .kit-connected-button {
+    min-inline-size: 0;
+    padding-inline: var(--kit-comp-connected-button-group-equal-padding-inline);
+    column-gap: var(--kit-comp-connected-button-group-equal-icon-gap);
+  }
+
 
   .kit-connected-button[data-selected] {
     --_kit-connected-button-container: var(--kit-comp-connected-button-group-selected-container);

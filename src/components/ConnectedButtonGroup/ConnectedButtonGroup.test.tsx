@@ -138,4 +138,31 @@ describe('ConnectedButtonGroup required and error', () => {
     expect(group).not.toHaveAttribute('aria-invalid');
     expect(screen.queryByRole('img')).toBeNull();
   });
+
+  it('lays short segments out in equal columns, each named in full', async () => {
+    const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+    render(
+      <ConnectedButtonGroup label="Days" selectionMode="multiple" segmentWidth="equal">
+        {days.map((day) => (
+          <ConnectedButtonGroup.Item key={day} id={day} aria-label={day}>
+            {day[0]}
+          </ConnectedButtonGroup.Item>
+        ))}
+      </ConnectedButtonGroup>,
+    );
+    expect(screen.getByRole('toolbar', { name: 'Days' })).toHaveAttribute('data-segment-width', 'equal');
+    const monday = screen.getByRole('button', { name: 'Monday' });
+    expect(monday).toHaveTextContent('M');
+    await userEvent.click(monday);
+    expect(monday).toHaveAttribute('aria-pressed', 'true');
+  });
+
+  it('writes no segment-width hook by default', () => {
+    render(
+      <ConnectedButtonGroup label="Days">
+        <ConnectedButtonGroup.Item id="a">A</ConnectedButtonGroup.Item>
+      </ConnectedButtonGroup>,
+    );
+    expect(screen.getByRole('radiogroup', { name: 'Days' })).not.toHaveAttribute('data-segment-width');
+  });
 });

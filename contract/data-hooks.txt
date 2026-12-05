@@ -205,6 +205,8 @@ ComboBox styles data-pressed
 ComboBox styles data-selected
 ConnectedButtonGroup emits data-disabled={rest.isDisabled || undefined}
 ConnectedButtonGroup emits data-invalid={invalid || undefined}
+ConnectedButtonGroup emits data-segment-width
+ConnectedButtonGroup emits data-segment-width="equal"
 ConnectedButtonGroup styles data-disabled
 ConnectedButtonGroup styles data-focus-visible
 ConnectedButtonGroup styles data-hovered
@@ -212,6 +214,8 @@ ConnectedButtonGroup styles data-invalid
 ConnectedButtonGroup styles data-orientation
 ConnectedButtonGroup styles data-orientation="vertical"
 ConnectedButtonGroup styles data-pressed
+ConnectedButtonGroup styles data-segment-width
+ConnectedButtonGroup styles data-segment-width="equal"
 ConnectedButtonGroup styles data-selected
 DataTable emits data-align
 DataTable emits data-align="end"

@@ -7,13 +7,15 @@ import { ConnectedButtonGroup } from './ConnectedButtonGroup';
 const docs = `
 Segmented choices (React Aria \`ToggleButtonGroup\` and \`ToggleButton\`), single by default or several with \`selectionMode="multiple"\`. A chosen segment shows a check mark as well as its fill. Arrow keys move between segments.
 
+**Equal segments:** \`segmentWidth="equal"\` lays short labels, such as weekday initials, in equal columns of at least 48px with tight padding, so seven fit one 390px phone row and choosing one never changes widths; a narrower row wraps into equal columns. Give each short item its full name with \`aria-label\` ("Monday" for "M").
+
 **Props:** \`label\` (required, the group's accessible name), \`showLabel\` (draws \`label\` above the group in label-large and names the group by \`aria-labelledby\` instead of \`aria-label\`), \`description\` (a hint under the group, tied by \`aria-describedby\`), \`isRequired\` (an asterisk after the drawn label, named by \`requiredLabel\`, default "required"; and \`aria-required\` on a single-choice group), \`isInvalid\` and \`error\` (the error state: label, error line and unchosen outlines in the error colour; \`error\` replaces the description under the group and is its description; a single-choice group is \`aria-invalid\`), \`selectionMode\` (\`single\` | \`multiple\`), \`orientation\`, \`selectedKeys\`, \`defaultSelectedKeys\`, \`onSelectionChange\`, \`disallowEmptySelection\`, \`isDisabled\`, \`className\`. Segments are \`ConnectedButtonGroup.Item\` (\`id\`, \`isDisabled\`, \`className\`).
 
 **Classes:** \`kit-connected-button-group\`, \`kit-connected-button-group-field\` (the column around the group, drawn only with \`showLabel\`, \`description\` or the error state; \`className\` and \`ref\` stay on the group), \`kit-connected-button-group-field__label\`, \`kit-connected-button-group-field__description\`, \`kit-connected-button\`, \`kit-connected-button__check\`, \`kit-connected-button__label\`.
 
-**State hooks:** field \`[data-disabled]\`, \`[data-invalid]\`; group \`[data-orientation]\`, \`[data-disabled]\`; segment \`[data-selected]\`, \`[data-hovered]\`, \`[data-pressed]\`, \`[data-focus-visible]\`, \`[data-disabled]\`.
+**State hooks:** field \`[data-disabled]\`, \`[data-invalid]\`; group \`[data-orientation]\`, \`[data-disabled]\`, \`[data-segment-width]\` (\`equal\`); segment \`[data-selected]\`, \`[data-hovered]\`, \`[data-pressed]\`, \`[data-focus-visible]\`, \`[data-disabled]\`.
 
-**Custom properties:** \`--kit-comp-connected-button-group-gap\`, \`--kit-comp-connected-button-group-error\`, \`--kit-comp-connected-button-group-container\`, \`--kit-comp-connected-button-group-label\`, \`--kit-comp-connected-button-group-outline\`, \`--kit-comp-connected-button-group-outline-width\`, \`--kit-comp-connected-button-group-selected-container\`, \`--kit-comp-connected-button-group-selected-label\`, \`--kit-comp-connected-button-group-selected-edge-color\` (the selected item's edge; default the outline, set it on a scope where the selected fill sits too close to its surface), \`--kit-comp-connected-button-group-disabled\`, \`--kit-comp-connected-button-group-shape\`, \`--kit-comp-connected-button-group-padding-inline\`, \`--kit-comp-connected-button-group-icon-gap\`, \`--kit-comp-connected-button-group-icon-size\`, \`--kit-comp-connected-button-group-label-*\`, \`--kit-comp-connected-button-group-field-gap\`, \`--kit-comp-connected-button-group-field-label\`, \`--kit-comp-connected-button-group-field-label-*\`, \`--kit-comp-connected-button-group-description\`, \`--kit-comp-connected-button-group-description-*\`. Shared: \`--kit-sys-target-min\`, \`--kit-sys-density-scale\`, \`--kit-sys-state-disabled-outline-style\`.
+**Custom properties:** \`--kit-comp-connected-button-group-gap\`, \`--kit-comp-connected-button-group-error\`, \`--kit-comp-connected-button-group-container\`, \`--kit-comp-connected-button-group-label\`, \`--kit-comp-connected-button-group-outline\`, \`--kit-comp-connected-button-group-outline-width\`, \`--kit-comp-connected-button-group-selected-container\`, \`--kit-comp-connected-button-group-selected-label\`, \`--kit-comp-connected-button-group-selected-edge-color\` (the selected item's edge; default the outline, set it on a scope where the selected fill sits too close to its surface), \`--kit-comp-connected-button-group-disabled\`, \`--kit-comp-connected-button-group-shape\`, \`--kit-comp-connected-button-group-padding-inline\`, \`--kit-comp-connected-button-group-icon-gap\`, \`--kit-comp-connected-button-group-equal-padding-inline\` and \`-equal-icon-gap\` (tight spacing for \`segmentWidth="equal"\`), \`--kit-comp-connected-button-group-icon-size\`, \`--kit-comp-connected-button-group-label-*\`, \`--kit-comp-connected-button-group-field-gap\`, \`--kit-comp-connected-button-group-field-label\`, \`--kit-comp-connected-button-group-field-label-*\`, \`--kit-comp-connected-button-group-description\`, \`--kit-comp-connected-button-group-description-*\`. Shared: \`--kit-sys-target-min\`, \`--kit-sys-density-scale\`, \`--kit-sys-state-disabled-outline-style\`.
 `;
 
 const items = [
@@ -106,6 +108,28 @@ export const RequiredWithError: Story = {
 };
 
 /** Stacked segments for a narrow column; Up and Down move between them. */
+/** Seven weekday initials in one phone row: equal columns of at least 48px, each named in full. */
+export const WeekdaysEqual: Story = {
+  args: { label: 'Days', showLabel: true, selectionMode: 'multiple', segmentWidth: 'equal', defaultSelectedKeys: ['mon', 'wed', 'sat'] },
+  render: (args) => (
+    <ConnectedButtonGroup {...args}>
+      {[
+        ['mon', 'M', 'Monday'],
+        ['tue', 'T', 'Tuesday'],
+        ['wed', 'W', 'Wednesday'],
+        ['thu', 'T', 'Thursday'],
+        ['fri', 'F', 'Friday'],
+        ['sat', 'S', 'Saturday'],
+        ['sun', 'S', 'Sunday'],
+      ].map(([id, initial, name]) => (
+        <ConnectedButtonGroup.Item key={id} id={id!} aria-label={name}>
+          {initial}
+        </ConnectedButtonGroup.Item>
+      ))}
+    </ConnectedButtonGroup>
+  ),
+};
+
 export const Vertical: Story = { args: { orientation: 'vertical', defaultSelectedKeys: ['week'] } };
 
 export const Disabled: Story = { args: { isDisabled: true, defaultSelectedKeys: ['day'] } };

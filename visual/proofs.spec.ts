@@ -527,6 +527,26 @@ test('date-time picker compact bar beside a 158px action in a 390px window: the 
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 });
 
+for (const [width, oneRow] of [[390, true], [300, false]] as const) {
+  test(`connected button group with equal segments in a ${width}px window: ${oneRow ? 'seven weekdays in one row' : 'wraps into equal columns'}, every segment the same width and at least 48px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 400 });
+    await page.goto('/iframe.html?id=components-connectedbuttongroup--weekdays-equal&viewMode=story&globals=mode:light;contrast:medium');
+    const segments = page.locator('.kit-connected-button');
+    await expect(segments).toHaveCount(7);
+    const boxes = await segments.evaluateAll((nodes) => nodes.map((node) => node.getBoundingClientRect().toJSON() as DOMRect));
+    const widths = boxes.map((box) => box.width);
+    expect(Math.max(...widths) - Math.min(...widths)).toBeLessThanOrEqual(1);
+    for (const box of boxes) {
+      expect(box.width).toBeGreaterThanOrEqual(48);
+      expect(box.height).toBeGreaterThanOrEqual(48);
+    }
+    const rows = new Set(boxes.map((box) => Math.round(box.top))).size;
+    if (oneRow) expect(rows).toBe(1);
+    else expect(rows).toBeGreaterThan(1);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  });
+}
+
 test('navigation footer menu button: drawn like the link footer, opens its menu above the bar', async ({ page }) => {
   await page.setViewportSize({ width: 412, height: 800 });
   const measure = () =>

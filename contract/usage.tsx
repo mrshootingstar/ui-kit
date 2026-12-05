@@ -1257,3 +1257,18 @@ export function Consumer9160() {
     </>
   );
 }
+
+// 9.17.0: ConnectedButtonGroup equal segments and named items (#136).
+import { ConnectedButtonGroup as ConnectedButtonGroup9170, type ConnectedButtonGroupSegmentWidth as ConnectedButtonGroupSegmentWidth9170 } from '../src/index.ts';
+
+export const segmentWidths9170: ConnectedButtonGroupSegmentWidth9170[] = ['content', 'equal'];
+
+export function Consumer9170() {
+  return (
+    <ConnectedButtonGroup9170 label="Days" selectionMode="multiple" segmentWidth="equal">
+      <ConnectedButtonGroup9170.Item id="mon" aria-label="Monday">
+        M
+      </ConnectedButtonGroup9170.Item>
+    </ConnectedButtonGroup9170>
+  );
+}

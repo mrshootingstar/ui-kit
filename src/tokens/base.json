@@ -2414,6 +2414,15 @@
           "$type": "dimension",
           "$value": "{sys.space.100}"
         },
+        "equal-padding-inline": {
+          "$type": "dimension",
+          "$value": "{sys.space.050}",
+          "$description": "A segment's side padding with segmentWidth=equal, tight so a short label and the check fit the target size."
+        },
+        "equal-icon-gap": {
+          "$type": "dimension",
+          "$value": "{sys.space.050}"
+        },
         "icon-size": {
           "$type": "dimension",
           "$value": "1.125rem"
