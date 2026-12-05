@@ -28,7 +28,7 @@
     color: var(--kit-comp-connected-button-group-error);
   }
 
-  .kit-connected-button-group-field[data-disabled] :is(.kit-connected-button-group-field__label, .kit-connected-button-group-field__description) {
+  .kit-connected-button-group-field[data-disabled] .kit-connected-button-group-field__label {
     color: color-mix(in srgb, var(--kit-comp-connected-button-group-disabled) var(--kit-sys-state-disabled-content), transparent);
   }
 

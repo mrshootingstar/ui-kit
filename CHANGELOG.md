@@ -2,6 +2,11 @@
 
 All notable changes to this kit. Versions follow semantic versioning.
 
+## 9.17.1
+
+- `DateTimePicker` (display variant, `descriptionPlacement="inline"`): the space between the bar and the description is now an indent inside the description, clipped with it, so a description with no room leaves the bar the whole row. The grid's column gap used to take that space from the bar and wrap the figure. Bug fix (#137, consumer-h).
+- `ConnectedButtonGroup`, `TextField`, `Rating`: a disabled field's description no longer fades with its label. It is often the reason the field is disabled, so it keeps its normal colour and AA contrast. The label, the control and Rating's value still fade. Bug fix (#138, consumer-h).
+
 ## 9.17.0
 
 - `ConnectedButtonGroup`: optional `segmentWidth="equal"` lays short segments out in equal columns of at least the target size, with tight padding (tokens `--kit-comp-connected-button-group-equal-padding-inline`, `-equal-icon-gap`), so seven weekday initials fit one 390px phone row and choosing one never changes widths. A row too narrow for all of them wraps into equal columns instead of stretching the last row. Horizontal only. New type `ConnectedButtonGroupSegmentWidth`, group hook `[data-segment-width]` (#136, consumer-h).

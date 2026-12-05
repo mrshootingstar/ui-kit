@@ -25,7 +25,7 @@
     padding-inline: 0;
   }
 
-  .kit-rating[data-disabled] :is(.kit-field__label, .kit-field__description, .kit-rating__value) {
+  .kit-rating[data-disabled] :is(.kit-field__label, .kit-rating__value) {
     color: color-mix(in srgb, var(--kit-comp-rating-disabled) var(--kit-sys-state-disabled-content), transparent);
   }
 

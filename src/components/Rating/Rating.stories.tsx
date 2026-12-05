@@ -49,6 +49,12 @@ export const ReadOnly: Story = { args: { label: 'Average', defaultValue: 4, isRe
 
 export const Disabled: Story = { args: { defaultValue: 3, isDisabled: true } };
 
+/** Disabled on the highest surface tier: the description, often the reason, stays readable. */
+export const DisabledWithDescription: Story = {
+  args: { defaultValue: 3, isDisabled: true, description: 'Booking closes 48 hours before the session.' },
+  decorators: [(Story) => <div className="kit-showcase__tinted"><Story /></div>],
+};
+
 export const Invalid: Story = { args: { isRequired: true, error: 'Choose a rating.' } };
 
 export const WithDescription: Story = { args: { description: 'One is lowest, five is highest.' } };

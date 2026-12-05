@@ -134,6 +134,12 @@ export const Vertical: Story = { args: { orientation: 'vertical', defaultSelecte
 
 export const Disabled: Story = { args: { isDisabled: true, defaultSelectedKeys: ['day'] } };
 
+/** Disabled on the highest surface tier: the segments and label fade, the description, often the reason, stays readable. */
+export const DisabledWithDescription: Story = {
+  args: { isDisabled: true, showLabel: true, description: 'Booking closes 48 hours before the session.', defaultSelectedKeys: ['day'] },
+  decorators: [(Story) => <div className="kit-showcase__tinted"><Story /></div>],
+};
+
 /** Each state painted through its data-* hook. */
 export const StateHooksMatrix: Story = {
   name: 'State hooks',

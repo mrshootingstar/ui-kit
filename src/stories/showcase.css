@@ -122,6 +122,12 @@
     background-color: var(--kit-sys-color-secondary-container);
   }
 
+  /* The highest surface-container tier, for a disabled field whose description must stay readable. */
+  .kit-showcase__tinted {
+    padding: var(--kit-sys-space-200);
+    background-color: var(--kit-sys-color-surface-container-highest);
+  }
+
   /* A sticky phone bar: one flexible control beside a fixed-width action. */
   .kit-showcase__bar-row {
     display: flex;

@@ -432,6 +432,22 @@ test('month grid with day marks: no axe violations, label-in-name included', asy
   expect(await runAxe(page, '.kit-month-grid')).toEqual([]);
 });
 
+for (const [story, field] of [
+  ['components-connectedbuttongroup--disabled-with-description', '.kit-connected-button-group-field__description'],
+  ['components-textfield--disabled-with-description', '.kit-field__description'],
+  ['components-rating--disabled-with-description', '.kit-field__description'],
+] as const) {
+  test(`${story.replace('components-', '').replace('--disabled-with-description', '')} disabled on the highest surface tier: the description does not fade and keeps AA contrast`, async ({ page }) => {
+    await page.goto(`/iframe.html?id=${story}&viewMode=story&globals=mode:light;contrast:medium`);
+    const description = page.locator(field).first();
+    await expect(description).toBeVisible();
+    // A faded colour is a mix with transparent, so its computed value carries an alpha.
+    expect(await description.evaluate((node) => getComputedStyle(node).color)).toMatch(/^rgb\(/);
+    await page.addScriptTag({ path: axePath });
+    expect(await runAxe(page, field)).toEqual([]);
+  });
+}
+
 test('month grid without header: no heading or paging, the weekdays lead, the grid keeps its name', async ({ page }) => {
   await page.goto('/iframe.html?id=components-monthgrid--without-header&viewMode=story&globals=mode:light;contrast:medium');
   await expect(page.getByRole('grid')).toBeVisible();
@@ -520,10 +536,13 @@ test('date-time picker compact bar beside a 158px action in a 390px window: the 
     const root = row.querySelector('.kit-date-time-picker')!.getBoundingClientRect();
     const description = row.querySelector('.kit-field__description')!.getBoundingClientRect();
     const trigger = row.querySelector('.kit-date-time-picker__trigger')!.getBoundingClientRect();
-    return { root: root.height, trigger: trigger.height, descriptionTop: description.top, triggerBottom: trigger.bottom };
+    const bar = row.querySelector('.kit-date-time-picker__bar')!.getBoundingClientRect();
+    return { root: root.height, trigger: trigger.height, descriptionTop: description.top, triggerBottom: trigger.bottom, descriptionWidth: description.width, rootRight: root.right, barRight: bar.right };
   });
   expect(look.root).toBeCloseTo(look.trigger, 0);
   expect(look.descriptionTop).toBeLessThan(look.triggerBottom);
+  // A description with no room keeps no gap either: the bar takes the whole width.
+  if (look.descriptionWidth < 1) expect(look.rootRight - look.barRight).toBeLessThanOrEqual(0.5);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 });
 

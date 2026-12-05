@@ -67,6 +67,12 @@ export const Required: Story = {
 
 export const Disabled: Story = { args: { isDisabled: true, defaultValue: 'Locked value' } };
 
+/** Disabled on the highest surface tier: the description, often the reason, stays readable. */
+export const DisabledWithDescription: Story = {
+  args: { isDisabled: true, defaultValue: 'Locked value', description: 'Booking closes 48 hours before the session.' },
+  decorators: [(Story) => <div className="kit-showcase__tinted"><Story /></div>],
+};
+
 export const ReadOnly: Story = { args: { isReadOnly: true, defaultValue: 'Read-only value' } };
 
 export const Focused: Story = {

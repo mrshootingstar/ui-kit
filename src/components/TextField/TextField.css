@@ -76,7 +76,7 @@
     cursor: default;
   }
 
-  .kit-field[data-disabled] :is(.kit-field__label, .kit-field__description) {
+  .kit-field[data-disabled] .kit-field__label {
     color: color-mix(in srgb, var(--kit-comp-text-field-disabled) var(--kit-sys-state-disabled-content), transparent);
   }
 

@@ -572,12 +572,12 @@
   /*
    * Inline description: beside the bar on one line, cut off with an ellipsis. A grid, so in a tight row
    * the description shrinks to nothing rather than wrapping under the bar (it is repeated in the
-   * popover); a drawn label and an error take whole rows.
+   * popover); its gap is an indent, clipped with it, so a hidden description leaves the bar the whole row; a drawn label and an error take whole rows.
    */
   .kit-date-time-picker[data-description="inline"] {
     display: grid;
     grid-template-columns: minmax(0, max-content) minmax(0, 1fr);
-    column-gap: var(--kit-comp-calendar-time-gap);
+    column-gap: 0;
     align-items: center;
   }
 
@@ -595,6 +595,7 @@
     min-inline-size: 0;
     padding-inline: 0;
     overflow: hidden;
+    text-indent: var(--kit-comp-calendar-time-gap);
     text-overflow: ellipsis;
     white-space: nowrap;
   }
