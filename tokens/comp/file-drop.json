@@ -2,6 +2,8 @@
   "comp": {
     "file-drop": {
       "gap": { "$type": "dimension", "$value": "{sys.space.200}" },
+      "inline-gap": { "$type": "dimension", "$value": "{sys.space.200}" },
+      "inline-content-min": { "$type": "dimension", "$value": "12rem", "$description": "Below this the inline content wraps under the button instead of shrinking." },
       "scrim": { "$type": "color", "$value": "{sys.color.scrim}" },
       "scrim-opacity": { "$type": "number", "$value": "32%" },
       "outline": { "$type": "color", "$value": "{sys.color.primary}" },

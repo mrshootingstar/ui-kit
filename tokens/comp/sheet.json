@@ -10,6 +10,7 @@
       "scrim-opacity": { "$type": "number", "$value": "32%" },
       "elevation": { "$type": "shadow", "$value": "{sys.elevation.level1}" },
       "shape": { "$type": "dimension", "$value": "{sys.shape.corner}" },
+      "full-shape": { "$type": "dimension", "$value": "{sys.shape.bar}", "$description": "The corners of a full sheet on a narrow window, which meets every screen edge." },
       "layer": { "$type": "number", "$value": "100" },
       "side-width": { "$type": "dimension", "$value": "25rem" },
       "bottom-offset": { "$type": "dimension", "$value": "{sys.space.800}" },

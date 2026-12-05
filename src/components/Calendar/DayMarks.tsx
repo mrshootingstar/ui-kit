@@ -27,6 +27,8 @@ const plus = (hidden: number) => `+${hidden}`;
  * A compact list of a day's items inside a `MonthGrid` cell, returned from `renderDay`: each a status
  * glyph, an optional icon and a short text, then a count of the rest. In a narrow month grid the marks
  * collapse to their glyphs. Visual only, like all `renderDay` content: say the same with `describeDay`.
+ * The texts are drawn as generated content, so the day button's name (its date and `describeDay`) is
+ * not checked against them as visible label text.
  */
 export function DayMarks({ items, max = 3, more = plus, className }: DayMarksProps) {
   const shown = items.slice(0, Math.max(0, max));
@@ -37,10 +39,10 @@ export function DayMarks({ items, max = 3, more = plus, className }: DayMarksPro
         <span key={index} className="kit-day-marks__item" data-status={item.status ?? 'neutral'}>
           <span className="kit-day-marks__glyph" />
           {item.icon != null && <span className="kit-day-marks__icon">{item.icon}</span>}
-          <span className="kit-day-marks__text">{item.text}</span>
+          <span className="kit-day-marks__text" data-text={item.text} />
         </span>
       ))}
-      {hidden > 0 && <span className="kit-day-marks__more">{more(hidden)}</span>}
+      {hidden > 0 && <span className="kit-day-marks__more" data-text={more(hidden)} />}
     </span>
   );
 }

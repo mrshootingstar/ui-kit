@@ -4,6 +4,7 @@ Button.variant	'filled'
 Calendar.nextLabel	'Next month'
 Calendar.previousLabel	'Previous month'
 Calendar.value	none
+CalendarMonth.header	'default'
 Callout.status	'neutral'
 Card.variant	'filled'
 Chip.status	'neutral'
@@ -56,6 +57,8 @@ Divider.inset	false
 Divider.orientation	'horizontal'
 ExpandableListItem.current	false
 FileDrop.actionPlacement	'start'
+FileDrop.buttonVariant	'tonal'
+FileDrop.layout	'stack'
 FileDrop.multiple	false
 Grid.Item.rowSpan	1
 Grid.Item.rowSpanMedium	1
@@ -75,6 +78,7 @@ MediaGrid.defaultSelectedKeys	[]
 MediaGrid.disabledKeys	[]
 MediaGrid.selectionMode	'none'
 MediaGrid.showOrder	false
+MonthGrid.header	'default'
 MonthGrid.nextLabel	'Next month'
 MonthGrid.previousLabel	'Previous month'
 NativeSelect.requiredLabel	'required'
@@ -90,6 +94,7 @@ Rating.valueText	defaultValueText
 SearchField.clearLabel	'Clear search'
 Select.requiredLabel	'required'
 Sheet.isDismissable	true
+Sheet.size	'default'
 SnackbarHost.closeLabel	'Close'
 StackedMeter.formatLine	defaultLine
 StackedMeter.showLine	false

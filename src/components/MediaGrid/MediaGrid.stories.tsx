@@ -8,6 +8,8 @@ A grid of picture and video thumbnails, such as a media library or a pick-from-l
 
 **Choosing:** \`selectionMode="multiple"\` adds a check box (a 24px+ target) in each picture's top start corner. A chosen item has a filled check and a thick ring over the picture, never colour alone. \`selectedKeys\` / \`defaultSelectedKeys\` and \`onSelectionChange(keys)\` use an array in choosing order (a new key is always last); \`showOrder\` shows each chosen item's place in that order in its check box. \`disabledKeys\` cannot be chosen but can still be focused and opened; such an item has a faded picture, a dashed edge and its \`disabledReason\` in place of \`detail\`.
 
+**Status:** \`status\` puts a short opaque chip with a raised edge on the picture's top end, such as "In this post", read with the item; the caption keeps its detail line. Class \`kit-media-grid__status\`, tokens \`--kit-comp-media-grid-status-*\`.
+
 **Video:** \`kind="video"\` draws a video mark on the picture's bottom start corner; it is decorative, so say "video" in \`name\` or \`detail\`.
 
 **MediaGrid props:** \`label\`, \`children\`, \`selectionMode\` (\`none\` | \`multiple\`), \`selectedKeys\`, \`defaultSelectedKeys\`, \`onSelectionChange\`, \`showOrder\`, \`onAction\`, \`disabledKeys\`, \`className\`. **MediaGrid.Item props:** \`id\`, \`label\` (for typing to find it), \`thumb\`, \`name\`, \`detail\`, \`kind\` (\`image\` | \`video\`), \`disabledReason\`, \`className\`.
@@ -20,7 +22,7 @@ A grid of picture and video thumbnails, such as a media library or a pick-from-l
 `;
 
 const media = [
-  { id: 'harbour', name: 'harbour.jpg', detail: '2.1 MB', hue: 200 },
+  { id: 'harbour', name: 'harbour.jpg', detail: '2.1 MB', hue: 200, status: 'In this post' },
   { id: 'market', name: 'market.mp4', detail: 'Video, 14 MB', hue: 30, kind: 'video' as const },
   { id: 'garden', name: 'garden.jpg', detail: '3.4 MB', hue: 120 },
   { id: 'launch', name: 'launch.mov', detail: 'Video, 2 GB', hue: 280, kind: 'video' as const, reason: 'Too large to post' },
@@ -49,6 +51,7 @@ function items() {
       detail={item.detail}
       kind={item.kind}
       disabledReason={item.reason}
+      status={'status' in item ? item.status : undefined}
     />
   ));
 }

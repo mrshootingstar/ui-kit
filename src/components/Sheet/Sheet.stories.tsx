@@ -16,6 +16,8 @@ A modal sheet (React Aria \`ModalOverlay\`, \`Modal\`, \`Dialog\` and \`Heading\
 **State hooks:** scrim and sheet \`[data-entering]\`, \`[data-exiting]\`.
 
 **Custom properties:** \`--kit-comp-sheet-container\`, \`--kit-comp-sheet-title\`, \`--kit-comp-sheet-supporting\`, \`--kit-comp-sheet-divider\`, \`--kit-comp-sheet-divider-width\`, \`--kit-comp-sheet-scrim\`, \`--kit-comp-sheet-scrim-opacity\`, \`--kit-comp-sheet-elevation\`, \`--kit-comp-sheet-shape\`, \`--kit-comp-sheet-layer\`, \`--kit-comp-sheet-side-width\` (side sheet), \`--kit-comp-sheet-bottom-offset\` (space above a bottom sheet; \`0\` lets it reach the full height), \`--kit-comp-sheet-padding\`, \`--kit-comp-sheet-close-padding\`, \`--kit-comp-sheet-gap\`, \`--kit-comp-sheet-header-gap\`, \`--kit-comp-sheet-actions-gap\`, \`--kit-comp-sheet-title-*\`, \`--kit-comp-sheet-supporting-*\`.
+
+**Full and pinned:** \`size="full"\` fills a narrow window from top to bottom with no corners (token \`--kit-comp-sheet-full-shape\`); a wider window keeps the full-height side sheet. \`pinned\` is a block under the title, such as a search field or a row of actions, that stays while the body scrolls (class \`kit-sheet__pinned\`). Hook \`[data-size]\` on \`kit-sheet\`.
 `;
 
 const fields = (
@@ -110,6 +112,23 @@ export const LongContent: Story = {
         </Button>
         <Button slot="close">Save the reservation</Button>
       </>
+    ),
+  },
+};
+
+/** The whole phone window, with a search field pinned under the title while the long body scrolls. */
+export const FullWithPinned: Story = {
+  args: {
+    defaultOpen: true,
+    size: 'full',
+    title: 'Pick from library',
+    pinned: <TextField label="Search" />,
+    children: (
+      <div className="kit-showcase__stack">
+        {Array.from({ length: 14 }, (_, index) => (
+          <p key={index}>Library item {index + 1}</p>
+        ))}
+      </div>
     ),
   },
 };

@@ -100,4 +100,16 @@ describe('MediaGrid', () => {
     expect(orderSelection(['b', 'a'], new Set(['a']), ['a', 'b', 'c'])).toEqual(['a']);
     expect(orderSelection(['c'], 'all', ['a', 'b', 'c'])).toEqual(['c', 'a', 'b']);
   });
+
+  it('draws a status chip on the picture, read with the item, and keeps the detail line', () => {
+    render(
+      <MediaGrid label="Library">
+        <MediaGrid.Item id="beach" label="beach.jpg" thumb={thumb('Beach')} name="beach.jpg" detail="2.1 MB" status="In this post" />
+      </MediaGrid>,
+    );
+    const row = screen.getByRole('row');
+    expect(within(row).getByText('In this post')).toHaveClass('kit-media-grid__status');
+    expect(within(row).getByText('In this post').closest('.kit-media-grid__thumb')).not.toBeNull();
+    expect(within(row).getByText('2.1 MB')).toBeInTheDocument();
+  });
 });

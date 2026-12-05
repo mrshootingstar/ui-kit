@@ -699,6 +699,12 @@
     color: var(--kit-comp-month-grid-marks-more);
   }
 
+  /* The texts are generated content: seen, but never part of the day button's label text. */
+  .kit-day-marks__text::before,
+  .kit-day-marks__more::before {
+    content: attr(data-text);
+  }
+
   /* A narrow month grid (such as a phone, or large text) collapses the marks to a row of glyphs. */
   @container kit-calendar (inline-size < 36rem) {
     .kit-day-marks {

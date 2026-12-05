@@ -129,6 +129,18 @@ describe('RangeCalendar', () => {
 describe('MonthGrid', () => {
   const renderDay = (day: string) => (day === '2026-11-25' ? <span>2 items</span> : null);
 
+  it('drops its heading and paging with header="none" and keeps its name and Page Down paging', async () => {
+    const onMonthChange = vi.fn();
+    const { container } = render(<MonthGrid aria-label="Schedule" defaultMonth="2026-11" header="none" onMonthChange={onMonthChange} />);
+    expect(screen.getByRole('application', { name: /Schedule/ })).toHaveAttribute('data-header', 'none');
+    expect(container.querySelector('.kit-calendar__header')).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Next month' })).toBeNull();
+    expect(screen.getByRole('grid')).toBeInTheDocument();
+    await userEvent.click(cell(/November 12, 2026/));
+    await userEvent.keyboard('{PageDown}');
+    expect(onMonthChange).toHaveBeenCalledWith('2026-12');
+  });
+
   it('renders caller content in cells, selects a day and marks today', async () => {
     const onSelect = vi.fn();
     render(<MonthGrid aria-label="Schedule" month="2026-11" today="2026-11-20" renderDay={renderDay} onSelect={onSelect} className="extra" />);

@@ -4,6 +4,7 @@
     flex-direction: column;
     margin: 0;
     padding: 0;
+    background-color: var(--kit-comp-list-container);
     list-style: none;
   }
 
@@ -25,6 +26,17 @@
     --_kit-list-item-container: var(--kit-comp-list-current-container);
 
     color: var(--kit-comp-list-current-label);
+  }
+
+  /* An optional bar at the current row's start edge (its width is 0 unless a theme sets it). */
+  .kit-list-item[data-current]::before {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    inline-size: var(--kit-comp-list-current-indicator-width);
+    background-color: var(--kit-comp-list-current-indicator);
+    content: "";
+    pointer-events: none;
   }
 
   .kit-list-item__row {

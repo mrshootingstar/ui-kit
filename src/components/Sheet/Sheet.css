@@ -53,6 +53,14 @@
     .kit-sheet {
       border-start-end-radius: var(--kit-comp-sheet-shape);
     }
+
+    /* Full: the whole narrow window, meeting every edge, so no corners. */
+    .kit-sheet[data-size="full"] {
+      block-size: 100%;
+      max-block-size: 100%;
+      border-start-start-radius: var(--kit-comp-sheet-full-shape);
+      border-start-end-radius: var(--kit-comp-sheet-full-shape);
+    }
   }
 
   /* Wider window: a side sheet at the inline end, the full height, the screen behind still visible. */
@@ -123,6 +131,17 @@
     flex: none;
   }
 
+  /* Pinned under the title: it never scrolls with the body. */
+  .kit-sheet__pinned {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    gap: var(--kit-comp-sheet-gap);
+    padding-block-end: var(--kit-comp-sheet-gap);
+    padding-inline: var(--kit-comp-sheet-padding);
+    border-block-end: var(--kit-comp-sheet-divider-width) solid var(--kit-comp-sheet-divider);
+  }
+
   .kit-sheet__content {
     flex: 1 1 auto;
 
@@ -135,6 +154,10 @@
     font-size: var(--kit-comp-sheet-supporting-size);
     line-height: var(--kit-comp-sheet-supporting-line-height);
     letter-spacing: var(--kit-comp-sheet-supporting-tracking);
+  }
+
+  .kit-sheet__pinned + .kit-sheet__content {
+    padding-block-start: var(--kit-comp-sheet-gap);
   }
 
   .kit-sheet__actions {

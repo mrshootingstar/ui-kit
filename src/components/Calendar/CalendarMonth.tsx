@@ -29,7 +29,8 @@ export type DayLook = {
   onHoverDay?: () => void;
 };
 
-type Props = { look: DayLook; previousLabel: string; nextLabel: string };
+/** `none` drops the heading and paging buttons, for a page that names and pages the month itself. */
+type Props = { look: DayLook; previousLabel: string; nextLabel: string; header?: 'default' | 'none' };
 
 /** Each short weekday name of the locale with its narrow name, for the weekday row in a tight calendar. */
 function useNarrowWeekdays(): ReadonlyMap<string, string> {
@@ -47,7 +48,7 @@ function useNarrowWeekdays(): ReadonlyMap<string, string> {
  * cells and a polite note line for the focused day. It renders inside a React Aria Calendar or
  * RangeCalendar, whose state it reads.
  */
-export function CalendarMonth({ look, previousLabel, nextLabel }: Props) {
+export function CalendarMonth({ look, previousLabel, nextLabel, header = 'default' }: Props) {
   const single = useContext(CalendarStateContext);
   const range = useContext(RangeCalendarStateContext);
   const state = single ?? range;
@@ -58,13 +59,15 @@ export function CalendarMonth({ look, previousLabel, nextLabel }: Props) {
 
   return (
     <>
-      <div className="kit-calendar__header">
-        <Heading className="kit-calendar__heading" />
-        <div className="kit-calendar__paging">
-          <IconButton slot="previous" label={previousLabel} className="kit-calendar__previous" icon={<Mark kind="chevron" className="kit-calendar__previous-mark" />} />
-          <IconButton slot="next" label={nextLabel} className="kit-calendar__next" icon={<Mark kind="chevron" className="kit-calendar__next-mark" />} />
+      {header === 'default' && (
+        <div className="kit-calendar__header">
+          <Heading className="kit-calendar__heading" />
+          <div className="kit-calendar__paging">
+            <IconButton slot="previous" label={previousLabel} className="kit-calendar__previous" icon={<Mark kind="chevron" className="kit-calendar__previous-mark" />} />
+            <IconButton slot="next" label={nextLabel} className="kit-calendar__next" icon={<Mark kind="chevron" className="kit-calendar__next-mark" />} />
+          </div>
         </div>
-      </div>
+      )}
       <CalendarGrid className="kit-calendar__grid" weekdayStyle="short">
         <CalendarGridHeader className="kit-calendar__weekdays">
           {(weekday) => (

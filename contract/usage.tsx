@@ -1236,3 +1236,24 @@ export const placements9140: Placement9140[] = ['below', 'inline'];
 export function Consumer9140CompactBar() {
   return <DateTimePicker9140 variant="display" aria-label="Post time" size="compact" descriptionPlacement="inline" description="Best time" defaultValue="2026-12-06T07:00" />;
 }
+
+// 9.16.0: MonthGrid header, Sheet full and pinned, FileDrop inline, MediaGrid status (#128, #130, #132, #133).
+import { FileDrop as FileDrop9160, MediaGrid as MediaGrid9160, MonthGrid as MonthGrid9160, Sheet as Sheet9160, type FileDropButtonVariant as FileDropButtonVariant9160, type FileDropLayout as FileDropLayout9160, type MonthGridHeader as MonthGridHeader9160, type SheetSize as SheetSize9160 } from '../src/index.ts';
+
+export const headers9160: MonthGridHeader9160[] = ['default', 'none'];
+export const sheetSizes9160: SheetSize9160[] = ['default', 'full'];
+export const fileDropLayouts9160: FileDropLayout9160[] = ['stack', 'inline'];
+export const fileDropButtons9160: FileDropButtonVariant9160[] = ['tonal', 'filled'];
+
+export function Consumer9160() {
+  return (
+    <>
+      <MonthGrid9160 aria-label="Plan" header="none" />
+      <Sheet9160 title="Pick" size="full" pinned="Search" />
+      <FileDrop9160 label="Upload media" buttonLabel="Upload" onFiles={() => {}} layout="inline" buttonVariant="filled" />
+      <MediaGrid9160 label="Library">
+        <MediaGrid9160.Item id="a" label="a.jpg" thumb={null} status="In this post" />
+      </MediaGrid9160>
+    </>
+  );
+}

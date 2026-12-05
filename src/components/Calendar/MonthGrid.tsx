@@ -7,6 +7,9 @@ import type { CalendarFirstDay, CalendarNaming } from './Calendar';
 import { CalendarMonth } from './CalendarMonth';
 import { dayOf, firstOfMonth, monthOf, toDay, toDayValue, useToday } from './iso';
 
+/** `default` shows the month heading and paging buttons; `none` leaves them to the page. */
+export type MonthGridHeader = 'default' | 'none';
+
 export type MonthGridProps = CalendarNaming & {
   /** The month shown (`YYYY-MM`); paging reports the next one through `onMonthChange`. */
   month?: string;
@@ -35,6 +38,12 @@ export type MonthGridProps = CalendarNaming & {
   minValue?: string;
   maxValue?: string;
   isDisabled?: boolean;
+  /**
+   * `none` drops the month heading and the paging buttons, for a page whose own header names and pages
+   * the month (`month` and `onMonthChange`). The grid keeps its accessible name, and Page Up and Page
+   * Down still page.
+   */
+  header?: MonthGridHeader;
   /** Names the previous-month button; translate it with the rest of the UI. */
   previousLabel?: string;
   /** Names the next-month button; translate it with the rest of the UI. */
@@ -60,6 +69,7 @@ export function MonthGrid({
   today,
   minValue,
   maxValue,
+  header = 'default',
   previousLabel = 'Previous month',
   nextLabel = 'Next month',
   className,
@@ -92,6 +102,7 @@ export function MonthGrid({
       minValue={toDayValue(minValue)}
       maxValue={toDayValue(maxValue)}
       className={cx('kit-calendar', 'kit-month-grid', className)}
+      data-header={header === 'none' ? 'none' : undefined}
       data-preview-hidden={previewHidden ? 'true' : undefined}
     >
       {/* Escape hides the hover preview until the pointer enters another day. */}
@@ -100,6 +111,7 @@ export function MonthGrid({
           look={{ today: currentToday, describeDay, renderDay, preview, onHoverDay: () => setPreviewHidden(false) }}
           previousLabel={previousLabel}
           nextLabel={nextLabel}
+          header={header}
         />
       </div>
     </AriaCalendar>

@@ -113,6 +113,15 @@
     --kit-comp-month-grid-today-label: var(--kit-sys-color-on-tertiary);
   }
 
+  /* A tinted band whose list sets its own container and marks the current row with a start bar. */
+  .kit-showcase__band {
+    --kit-comp-list-container: var(--kit-sys-color-surface-container-lowest);
+    --kit-comp-list-current-indicator-width: var(--kit-sys-space-050);
+
+    padding: var(--kit-sys-space-200);
+    background-color: var(--kit-sys-color-secondary-container);
+  }
+
   .kit-showcase__cell {
     box-sizing: border-box;
     block-size: 100%;

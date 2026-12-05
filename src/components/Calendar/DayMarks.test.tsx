@@ -18,15 +18,17 @@ describe('DayMarks', () => {
     const marks = container.querySelectorAll('.kit-day-marks__item');
     expect(container.firstElementChild).toHaveClass('kit-day-marks', 'extra');
     expect(Array.from(marks, (mark) => mark.getAttribute('data-status'))).toEqual(['warning', 'success', 'neutral']);
-    expect(Array.from(marks, (mark) => mark.textContent)).toEqual(['9:00', '12:30', '15:00']);
+    expect(Array.from(marks, (mark) => mark.querySelector('.kit-day-marks__text')!.getAttribute('data-text'))).toEqual(['9:00', '12:30', '15:00']);
+    // Drawn as generated content, so no text node competes with the day button's name.
+    expect(container.textContent).toBe('');
     expect(container.querySelector('.kit-day-marks__icon [data-testid="icon"]')).not.toBeNull();
-    expect(container.querySelector('.kit-day-marks__more')).toHaveTextContent('+2');
+    expect(container.querySelector('.kit-day-marks__more')).toHaveAttribute('data-text', '+2');
   });
 
   it('takes max and a translated count', () => {
     const { container } = render(<DayMarks items={items} max={1} more={(hidden) => `${hidden} weitere`} />);
     expect(container.querySelectorAll('.kit-day-marks__item')).toHaveLength(1);
-    expect(container.querySelector('.kit-day-marks__more')).toHaveTextContent('4 weitere');
+    expect(container.querySelector('.kit-day-marks__more')).toHaveAttribute('data-text', '4 weitere');
   });
 
   it('draws no count when every mark fits', () => {

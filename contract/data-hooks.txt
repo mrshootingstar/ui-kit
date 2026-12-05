@@ -245,6 +245,8 @@ DayMarks emits data-status="error"
 DayMarks emits data-status="neutral"
 DayMarks emits data-status="success"
 DayMarks emits data-status="warning"
+DayMarks emits data-text={item.text}
+DayMarks emits data-text={more(hidden)}
 Dialog styles data-entering
 Dialog styles data-exiting
 Disclosure styles data-disabled
@@ -270,8 +272,13 @@ Fab styles data-disabled
 Fab styles data-focus-visible
 Fab styles data-hovered
 Fab styles data-pressed
+FileDrop emits data-layout
+FileDrop emits data-layout="inline"
+FileDrop emits data-layout="stack"
 FileDrop styles data-drop-target
 FileDrop styles data-focus-visible
+FileDrop styles data-layout
+FileDrop styles data-layout="inline"
 Grid emits data-row-span-medium={rowsMedium}
 Grid emits data-row-span={rows}
 Grid emits data-span-compact={spanCompact}
@@ -344,6 +351,8 @@ Menu styles data-placement="right"
 Menu styles data-placement="top"
 Menu styles data-pressed
 Menu styles data-selected
+MonthGrid emits data-header
+MonthGrid emits data-header="none"
 MonthGrid emits data-preview-hidden
 MonthGrid emits data-preview-hidden="true"
 NativeSelect emits data-disabled
@@ -413,8 +422,12 @@ Select styles data-placement="right"
 Select styles data-placement="top"
 Select styles data-pressed
 Select styles data-selected
+Sheet emits data-size
+Sheet emits data-size="full"
 Sheet styles data-entering
 Sheet styles data-exiting
+Sheet styles data-size
+Sheet styles data-size="full"
 Slider styles data-disabled
 Slider styles data-dragging
 Slider styles data-focus-visible

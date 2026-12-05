@@ -79,6 +79,29 @@
     outline-offset: calc(-1 * var(--kit-sys-border-thick));
   }
 
+  /* A status on the picture: an opaque chip with a raised edge at the top end, clear of the check box. */
+  .kit-media-grid__status {
+    position: absolute;
+    inset-block-start: var(--kit-comp-media-grid-check-inset);
+    inset-inline-end: var(--kit-comp-media-grid-check-inset);
+    z-index: 1;
+    box-sizing: border-box;
+    max-inline-size: calc(100% - 2 * var(--kit-comp-media-grid-check-inset) - var(--kit-sys-target-floor) - var(--kit-comp-media-grid-check-inset));
+    padding-block: var(--kit-comp-media-grid-status-padding-block);
+    padding-inline: var(--kit-comp-media-grid-status-padding-inline);
+    overflow: hidden;
+    border-radius: var(--kit-comp-media-grid-status-shape);
+    background-color: var(--kit-comp-media-grid-status-container);
+    box-shadow: var(--kit-comp-media-grid-status-elevation);
+    color: var(--kit-comp-media-grid-status-label);
+    font-family: var(--kit-comp-media-grid-status-font);
+    font-size: var(--kit-comp-media-grid-status-size);
+    font-weight: var(--kit-comp-media-grid-status-weight);
+    line-height: var(--kit-comp-media-grid-status-line-height);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
   .kit-media-grid__video {
     position: absolute;
     inset-block-end: var(--kit-comp-media-grid-check-inset);

@@ -42,6 +42,8 @@ export type MediaGridItemProps = {
   kind?: 'image' | 'video';
   /** Why the item cannot be chosen, shown in place of `detail` while it is in `disabledKeys`. */
   disabledReason?: ReactNode;
+  /** A short status on the picture, such as "In this post": an opaque chip at the top end, read with the item. */
+  status?: ReactNode;
   className?: string;
 };
 
@@ -111,7 +113,7 @@ function MediaGridRoot({
   );
 }
 
-function Item({ id, label, thumb, name, detail, kind = 'image', disabledReason, className }: MediaGridItemProps) {
+function Item({ id, label, thumb, name, detail, kind = 'image', disabledReason, status, className }: MediaGridItemProps) {
   const { order, showOrder, disabled } = useContext(SharedContext);
   const place = order.indexOf(id) + 1;
   const isDisabled = disabled.includes(id);
@@ -121,6 +123,7 @@ function Item({ id, label, thumb, name, detail, kind = 'image', disabledReason, 
         <>
           <span className="kit-media-grid__thumb">
             {thumb}
+            {status != null && <span className="kit-media-grid__status">{status}</span>}
             {kind === 'video' && (
               <span className="kit-media-grid__video" aria-hidden="true">
                 <svg viewBox={iconViewBox} fill="currentColor" focusable="false">

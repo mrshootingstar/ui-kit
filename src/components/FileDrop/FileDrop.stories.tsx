@@ -9,7 +9,7 @@ A page region that takes files dropped anywhere on it, built on React Aria \`Dro
 
 Dropped, pasted and picked files all pass the same rules: \`accept\` matches MIME types (\`application/pdf\`), wildcards (\`image/*\`) and extensions (\`.pdf\`, by the end of the name, case-insensitive); \`maxSize\` is in bytes and inclusive. The type is checked before the size. Accepted files go to \`onFiles(files)\`, turned-away ones to \`onReject([{ file, reason: 'type' | 'size' }])\`; neither is called with an empty list. Without \`multiple\` only the first file of a drop or pick counts. Folders and dragged text are ignored. It shows no upload list or progress: that is the page's job.
 
-**Props:** \`accept\` (\`string[]\`, absent accepts any type), \`multiple\` (default \`false\`), \`maxSize\` (bytes), \`onFiles\`, \`onReject\`, \`label\` (names the drop target), \`buttonLabel\` (the picker button's text), \`dropLabel\` (the overlay text, defaults to \`label\`), \`children\`, \`actionPlacement\` (\`start\`, the default, puts the button before \`children\`; \`end\` after them, in reading and focus order, such as an editor card whose text comes first), \`className\`, \`ref\` (the region). Translate every label.
+**Props:** \`accept\` (\`string[]\`, absent accepts any type), \`multiple\` (default \`false\`), \`maxSize\` (bytes), \`onFiles\`, \`onReject\`, \`label\` (names the drop target), \`buttonLabel\` (the picker button's text), \`dropLabel\` (the overlay text, defaults to \`label\`), \`children\`, \`actionPlacement\` (\`start\`, the default, puts the button before \`children\`; \`end\` after them, in reading and focus order, such as an editor card whose text comes first), \`layout\` (\`stack\`, the default, or \`inline\`: the button and the content on one line, wrapping when out of room, hook \`[data-layout]\`, token \`--kit-comp-file-drop-inline-gap\`), \`buttonVariant\` (\`tonal\`, the default, or \`filled\` where a tonal button would not stand out, such as on a tinted band), \`className\`, \`ref\` (the region). Translate every label.
 
 **Classes:** \`kit-file-drop\` (the region), \`kit-file-drop__action\` (holds the picker button), \`kit-file-drop__overlay\`, \`kit-file-drop__label\`.
 
@@ -108,6 +108,17 @@ export const ActionAtEnd: Story = {
     const button = within(zone).getByRole('button', { name: 'Add photo or video' });
     await expect(field.compareDocumentPosition(button) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   },
+};
+
+/** A compact upload row on a tinted band: the filled button and a one-line hint on one line. */
+export const InlineOnABand: Story = {
+  args: { label: 'Upload media', buttonLabel: 'Upload', dropLabel: 'Drop to upload', layout: 'inline', buttonVariant: 'filled', multiple: true },
+  decorators: [(Story) => <div className="kit-showcase__band"><Story /></div>],
+  render: (args) => (
+    <FileDrop {...args}>
+      <span className="kit-showcase__text">Photos or videos, up to 2 GB</span>
+    </FileDrop>
+  ),
 };
 
 /** One file at a time: the picker takes one, and a drop counts only its first file. */

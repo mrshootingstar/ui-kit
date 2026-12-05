@@ -15,7 +15,7 @@ A semantic list (\`ul\`, or \`ol\` with \`ordered\`) of \`ListItem\` rows: leadi
 
 **State hooks:** item \`[data-current]\`; action \`[data-hovered]\`, \`[data-pressed]\`, \`[data-focus-visible]\`, \`[data-current]\`.
 
-**Custom properties:** \`--kit-comp-list-min-height\`, \`--kit-comp-list-padding-block\`, \`--kit-comp-list-padding-inline\`, \`--kit-comp-list-gap\`, \`--kit-comp-list-label\`, \`--kit-comp-list-supporting\`, \`--kit-comp-list-leading\`, \`--kit-comp-list-divider\`, \`--kit-comp-list-divider-width\`, \`--kit-comp-list-current-container\`, \`--kit-comp-list-current-label\`, \`--kit-comp-list-current-weight\`, \`--kit-comp-list-shape\`, \`--kit-comp-list-label-*\`, \`--kit-comp-list-supporting-*\`, \`--kit-comp-list-small-*\`.
+**Custom properties:** \`--kit-comp-list-min-height\`, \`--kit-comp-list-padding-block\`, \`--kit-comp-list-padding-inline\`, \`--kit-comp-list-gap\`, \`--kit-comp-list-label\`, \`--kit-comp-list-supporting\`, \`--kit-comp-list-leading\`, \`--kit-comp-list-divider\`, \`--kit-comp-list-divider-width\`, \`--kit-comp-list-current-container\`, \`--kit-comp-list-current-label\`, \`--kit-comp-list-current-weight\`, \`--kit-comp-list-current-indicator\` and \`--kit-comp-list-current-indicator-width\` (a bar at the current row's start edge, 0 and so off by default; set it, such as to 4px), \`--kit-comp-list-container\` (the list's own fill, transparent by default), \`--kit-comp-list-shape\`, \`--kit-comp-list-label-*\`, \`--kit-comp-list-supporting-*\`, \`--kit-comp-list-small-*\`.
 `;
 
 const meta = {
@@ -74,4 +74,16 @@ export const SettingsRows: Story = {
       </List>
     );
   },
+};
+
+/** A list on a coloured band, with its own container fill and a start bar on the current row, set by a theme through tokens. */
+export const OnABand: Story = {
+  decorators: [(Story) => <div className="kit-showcase__band"><Story /></div>],
+  render: (args) => (
+    <List {...args}>
+      <ListItem label="Monday post" supporting="Draft, 2 photos" action={{ label: 'Monday post', onPress: fn() }} />
+      <ListItem label="Weekend post" supporting="Draft, 1 video" current action={{ label: 'Weekend post', onPress: fn() }} />
+      <ListItem label="Launch post" supporting="Scheduled" action={{ label: 'Launch post', onPress: fn() }} />
+    </List>
+  ),
 };

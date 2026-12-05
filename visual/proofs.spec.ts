@@ -418,6 +418,101 @@ test('month grid today tokens: today takes the themed fill and ink, a selected t
   expect(chosen.fill).toBe(chosen.selected);
 });
 
+const runAxe = (page: Page, include: string) =>
+  page.evaluate(async (selector) => {
+    type Axe = { run: (context: object, options?: object) => Promise<{ violations: { id: string; nodes: { target: string[] }[] }[] }> };
+    const { axe } = window as unknown as { axe: Axe };
+    const { violations } = await axe.run({ include: [selector] });
+    return violations.map((violation) => `${violation.id}: ${violation.nodes.map((node) => node.target.join(' ')).join(', ')}`);
+  }, include);
+
+test('month grid with day marks: no axe violations, label-in-name included', async ({ page }) => {
+  await page.setViewportSize({ width: 1200, height: 900 });
+  await page.goto('/iframe.html?id=components-monthgrid--with-day-marks&viewMode=story&globals=mode:light;contrast:medium');
+  await expect(page.locator('.kit-day-marks__text').first()).toBeVisible();
+  await page.addScriptTag({ path: axePath });
+  expect(await runAxe(page, '.kit-month-grid')).toEqual([]);
+});
+
+test('month grid without header: no heading or paging, the weekdays lead, the grid keeps its name', async ({ page }) => {
+  await page.goto('/iframe.html?id=components-monthgrid--without-header&viewMode=story&globals=mode:light;contrast:medium');
+  await expect(page.getByRole('grid')).toBeVisible();
+  await expect(page.locator('.kit-calendar__header')).toHaveCount(0);
+  await expect(page.getByRole('application', { name: /Schedule/ })).toBeVisible();
+  const [root, weekdays] = await Promise.all([page.locator('.kit-month-grid').boundingBox(), page.locator('.kit-calendar__weekdays').boundingBox()]);
+  expect(weekdays!.y - root!.y).toBeLessThan(40);
+});
+
+test('list on a band: its own container fill and a start bar on the current row', async ({ page }) => {
+  await page.goto('/iframe.html?id=components-list--on-a-band&viewMode=story&globals=mode:light;contrast:medium');
+  await expect(page.getByRole('button', { name: 'Weekend post' })).toBeVisible();
+  const look = await page.locator('.kit-list').evaluate((list) => {
+    const current = list.querySelector('.kit-list-item[data-current]')!;
+    const other = list.querySelector('.kit-list-item:not([data-current])')!;
+    const bar = getComputedStyle(current, '::before');
+    return { fill: getComputedStyle(list).backgroundColor, band: getComputedStyle(list.parentElement!).backgroundColor, bar: bar.width, barFill: bar.backgroundColor, other: getComputedStyle(other, '::before').content };
+  });
+  expect(look.fill).not.toBe('rgba(0, 0, 0, 0)');
+  expect(look.fill).not.toBe(look.band);
+  expect(look.bar).toBe('4px');
+  expect(look.barFill).not.toBe('rgba(0, 0, 0, 0)');
+  expect(look.other).toBe('none');
+});
+
+test('full sheet on a phone: the whole window, no corners, the pinned block stays while the body scrolls', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 700 });
+  await page.goto('/iframe.html?id=components-sheet--full-with-pinned&viewMode=story&globals=mode:light;contrast:medium');
+  const dialog = page.getByRole('dialog', { name: 'Pick from library' });
+  await expect(dialog).toBeVisible();
+  await page.waitForTimeout(400);
+  const sheet = await page.locator('.kit-sheet').evaluate((node) => ({ box: node.getBoundingClientRect().toJSON() as DOMRect, corner: getComputedStyle(node).borderTopLeftRadius }));
+  expect(sheet.box.y).toBeLessThanOrEqual(0.5);
+  expect(sheet.box.height).toBeGreaterThanOrEqual(699);
+  expect(sheet.corner).toBe('0px');
+  const pinned = page.locator('.kit-sheet__pinned');
+  const before = await pinned.boundingBox();
+  await page.locator('.kit-sheet__content').evaluate((node) => node.scrollBy(0, 400));
+  expect((await page.locator('.kit-sheet__content').evaluate((node) => node.scrollTop))).toBeGreaterThan(0);
+  expect((await pinned.boundingBox())!.y).toBeCloseTo(before!.y, 0);
+});
+
+test('file drop inline on a band at 560px: one line within 56px, a filled button', async ({ page }) => {
+  await page.setViewportSize({ width: 560, height: 400 });
+  await page.goto('/iframe.html?id=components-filedrop--inline-on-a-band&viewMode=story&globals=mode:light;contrast:medium');
+  const button = page.getByRole('button', { name: 'Upload', exact: true });
+  await expect(button).toBeVisible();
+  const [zone, buttonBox, text] = await Promise.all([page.locator('.kit-file-drop').boundingBox(), button.boundingBox(), page.getByText('Photos or videos, up to 2 GB').boundingBox()]);
+  expect(zone!.height).toBeLessThanOrEqual(56);
+  expect(text!.y).toBeLessThan(buttonBox!.y + buttonBox!.height);
+  expect(text!.y + text!.height).toBeGreaterThan(buttonBox!.y);
+  const fills = await button.evaluate((node) => {
+    const probe = document.createElement('span');
+    probe.style.backgroundColor = 'var(--kit-comp-button-filled-container)';
+    node.append(probe);
+    const filled = getComputedStyle(probe).backgroundColor;
+    probe.remove();
+    return { actual: getComputedStyle(node).backgroundColor, filled };
+  });
+  expect(fills.actual).toBe(fills.filled);
+});
+
+test('media grid status chip: opaque, raised, on the picture, clear of the check box', async ({ page }) => {
+  await page.goto('/iframe.html?id=components-mediagrid--pick-with-order&viewMode=story&globals=mode:light;contrast:medium');
+  const chip = page.locator('.kit-media-grid__status');
+  await expect(chip).toHaveText('In this post');
+  const look = await chip.evaluate((node) => {
+    const style = getComputedStyle(node);
+    const thumb = node.closest('.kit-media-grid__thumb')!.getBoundingClientRect();
+    const check = node.closest('.kit-media-grid__item')!.querySelector('.kit-media-grid__check')!.getBoundingClientRect();
+    const box = node.getBoundingClientRect();
+    return { fill: style.backgroundColor, shadow: style.boxShadow, inside: box.left >= thumb.left && box.right <= thumb.right && box.top >= thumb.top, clear: box.left >= check.right };
+  });
+  expect(look.fill).toMatch(/^rgb\(/);
+  expect(look.shadow).not.toBe('none');
+  expect(look.inside).toBe(true);
+  expect(look.clear).toBe(true);
+});
+
 test('navigation footer menu button: drawn like the link footer, opens its menu above the bar', async ({ page }) => {
   await page.setViewportSize({ width: 412, height: 800 });
   const measure = () =>

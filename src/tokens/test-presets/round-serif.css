@@ -180,6 +180,7 @@
     --kit-comp-dialog-layer: 100;
     --kit-comp-dialog-max-width: 35rem;
     --kit-comp-fab-height: 3.5rem;
+    --kit-comp-file-drop-inline-content-min: 12rem; /** Below this the inline content wraps under the button instead of shrinking. */
     --kit-comp-file-drop-scrim-opacity: 32%;
     --kit-comp-file-drop-outline-style: dashed;
     --kit-comp-file-drop-layer: 10;
@@ -190,6 +191,8 @@
     --kit-comp-link-icon-size: 1.25em;
     --kit-comp-link-icon-gap: 0.125em;
     --kit-comp-list-min-height: 3.5rem;
+    --kit-comp-list-current-indicator-width: 0px; /** The bar at the current row's start edge; 0 (none) by default. Set it, such as to 4px, to mark the current row by a bar as well. */
+    --kit-comp-list-container: transparent; /** The list's own fill, such as a surface-container tier when the list sits on a coloured band. */
     --kit-comp-media-grid-size: 9rem; /** The smallest thumbnail column; as many columns as fit. */
     --kit-comp-media-grid-selected-outline-width: 0.1875rem;
     --kit-comp-media-grid-check-size: 1.5rem;
@@ -658,6 +661,7 @@
     --kit-comp-list-current-container: var(--kit-sys-color-secondary-container);
     --kit-comp-list-current-label: var(--kit-sys-color-on-secondary-container);
     --kit-comp-list-current-weight: var(--kit-ref-weight-bold);
+    --kit-comp-list-current-indicator: var(--kit-sys-color-secondary);
     --kit-comp-list-label-size: var(--kit-sys-typescale-body-large-size);
     --kit-comp-list-label-line-height: var(--kit-sys-typescale-body-large-line-height);
     --kit-comp-list-label-tracking: var(--kit-sys-typescale-body-large-tracking);
@@ -677,6 +681,10 @@
     --kit-comp-media-grid-check-selected-label: var(--kit-sys-color-on-secondary);
     --kit-comp-media-grid-video-container: var(--kit-sys-color-inverse-surface);
     --kit-comp-media-grid-video-icon: var(--kit-sys-color-inverse-on-surface);
+    --kit-comp-media-grid-status-container: var(--kit-sys-color-surface-container-highest);
+    --kit-comp-media-grid-status-label: var(--kit-sys-color-on-surface);
+    --kit-comp-media-grid-status-size: var(--kit-sys-typescale-label-medium-size);
+    --kit-comp-media-grid-status-line-height: var(--kit-sys-typescale-label-medium-line-height);
     --kit-comp-media-grid-name: var(--kit-sys-color-on-surface);
     --kit-comp-media-grid-detail: var(--kit-sys-color-on-surface-variant);
     --kit-comp-media-grid-name-size: var(--kit-sys-typescale-label-large-size);
@@ -1066,6 +1074,7 @@
     --kit-comp-fab-label-width: var(--kit-sys-typescale-title-medium-width);
     --kit-comp-fab-label-weight: var(--kit-sys-typescale-title-medium-weight);
     --kit-comp-file-drop-gap: var(--kit-sys-space-200);
+    --kit-comp-file-drop-inline-gap: var(--kit-sys-space-200);
     --kit-comp-file-drop-outline-inset: var(--kit-sys-space-100);
     --kit-comp-file-drop-shape: var(--kit-sys-shape-corner);
     --kit-comp-file-drop-label-padding-block: var(--kit-sys-space-150);
@@ -1098,6 +1107,11 @@
     --kit-comp-media-grid-check-inset: var(--kit-sys-space-050);
     --kit-comp-media-grid-check-shape: var(--kit-sys-shape-corner);
     --kit-comp-media-grid-video-shape: var(--kit-sys-shape-corner);
+    --kit-comp-media-grid-status-elevation: var(--kit-sys-elevation-level2);
+    --kit-comp-media-grid-status-shape: var(--kit-sys-shape-corner);
+    --kit-comp-media-grid-status-padding-block: var(--kit-sys-space-050);
+    --kit-comp-media-grid-status-padding-inline: var(--kit-sys-space-100);
+    --kit-comp-media-grid-status-weight: var(--kit-sys-typescale-label-medium-weight);
     --kit-comp-media-grid-name-weight: var(--kit-sys-typescale-label-large-weight);
     --kit-comp-menu-elevation: var(--kit-sys-elevation-level2);
     --kit-comp-menu-shape: var(--kit-sys-shape-corner);
@@ -1150,6 +1164,7 @@
     --kit-comp-select-item-padding-inline: var(--kit-sys-space-150);
     --kit-comp-sheet-elevation: var(--kit-sys-elevation-level1);
     --kit-comp-sheet-shape: var(--kit-sys-shape-corner);
+    --kit-comp-sheet-full-shape: var(--kit-sys-shape-bar); /** The corners of a full sheet on a narrow window, which meets every screen edge. */
     --kit-comp-sheet-bottom-offset: var(--kit-sys-space-800);
     --kit-comp-sheet-padding: var(--kit-sys-space-300);
     --kit-comp-sheet-close-padding: var(--kit-sys-space-100);
@@ -1254,6 +1269,7 @@
     --kit-comp-list-label-font: var(--kit-sys-typescale-body-large-font);
     --kit-comp-list-supporting-font: var(--kit-sys-typescale-body-medium-font);
     --kit-comp-list-small-font: var(--kit-sys-typescale-label-small-font);
+    --kit-comp-media-grid-status-font: var(--kit-sys-typescale-label-medium-font);
     --kit-comp-media-grid-name-font: var(--kit-sys-typescale-label-large-font);
     --kit-comp-media-grid-detail-font: var(--kit-sys-typescale-body-small-font);
     --kit-comp-menu-item-label-font: var(--kit-sys-typescale-label-large-font);

@@ -12,6 +12,22 @@
     display: flex;
   }
 
+  /* Inline: the button and the content on one line, wrapping only when the line runs out of room. */
+  .kit-file-drop[data-layout="inline"] {
+    flex-flow: row wrap;
+    column-gap: var(--kit-comp-file-drop-inline-gap);
+    align-items: center;
+  }
+
+  .kit-file-drop[data-layout="inline"] > :not(.kit-file-drop__action, .kit-file-drop__overlay) {
+    flex: 1 1 var(--kit-comp-file-drop-inline-content-min);
+    min-inline-size: 0;
+  }
+
+  .kit-file-drop[data-layout="inline"] > .kit-file-drop__action {
+    flex: none;
+  }
+
   /* Over the region only while files are dragged over it; it never takes the pointer, so the drop lands on the region. */
   .kit-file-drop__overlay {
     position: absolute;

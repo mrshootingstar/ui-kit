@@ -509,6 +509,8 @@
 --kit-comp-fab-padding-inline @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-space-200)
 --kit-comp-fab-shape @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-shape-corner)
 --kit-comp-file-drop-gap @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-space-200)
+--kit-comp-file-drop-inline-content-min @ :root	12rem
+--kit-comp-file-drop-inline-gap @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-space-200)
 --kit-comp-file-drop-label @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-on-primary-container)
 --kit-comp-file-drop-label-container @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-primary-container)
 --kit-comp-file-drop-label-elevation @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-elevation-level2)
@@ -581,7 +583,10 @@
 --kit-comp-link-underline-offset @ :root	0.15em
 --kit-comp-link-underline-width @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-border-thin)
 --kit-comp-link-underline-width-hover @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-border-thick)
+--kit-comp-list-container @ :root	transparent
 --kit-comp-list-current-container @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-secondary-container)
+--kit-comp-list-current-indicator @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-secondary)
+--kit-comp-list-current-indicator-width @ :root	0px
 --kit-comp-list-current-label @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-on-secondary-container)
 --kit-comp-list-current-weight @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-ref-weight-bold)
 --kit-comp-list-divider @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-outline-variant)
@@ -638,6 +643,16 @@
 --kit-comp-media-grid-selected-outline-width @ :root	0.1875rem
 --kit-comp-media-grid-shape @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-shape-corner)
 --kit-comp-media-grid-size @ :root	9rem
+--kit-comp-media-grid-status-container @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-surface-container-highest)
+--kit-comp-media-grid-status-elevation @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-elevation-level2)
+--kit-comp-media-grid-status-font @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-typescale-label-medium-font)
+--kit-comp-media-grid-status-label @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-on-surface)
+--kit-comp-media-grid-status-line-height @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-typescale-label-medium-line-height)
+--kit-comp-media-grid-status-padding-block @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-space-050)
+--kit-comp-media-grid-status-padding-inline @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-space-100)
+--kit-comp-media-grid-status-shape @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-shape-corner)
+--kit-comp-media-grid-status-size @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-typescale-label-medium-size)
+--kit-comp-media-grid-status-weight @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-typescale-label-medium-weight)
 --kit-comp-media-grid-thumb-container @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-surface-container-high)
 --kit-comp-media-grid-video-container @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-inverse-surface)
 --kit-comp-media-grid-video-icon @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-inverse-on-surface)
@@ -848,6 +863,7 @@
 --kit-comp-sheet-divider @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-outline-variant)
 --kit-comp-sheet-divider-width @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-border-thin)
 --kit-comp-sheet-elevation @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-elevation-level1)
+--kit-comp-sheet-full-shape @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-shape-bar)
 --kit-comp-sheet-gap @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-space-200)
 --kit-comp-sheet-header-gap @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-space-100)
 --kit-comp-sheet-layer @ :root	100

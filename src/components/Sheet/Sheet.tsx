@@ -3,8 +3,15 @@ import { Dialog as AriaDialog, DialogTrigger, Heading, Modal, ModalOverlay } fro
 import { cx, useMeasuredThemeBoundary } from '../../internal';
 import { browserThemeContainer } from '../../adapters';
 
+/** `default`: a bottom sheet that leaves the screen visible above it on a narrow window. `full`: the whole narrow window. */
+export type SheetSize = 'default' | 'full';
+
 export type SheetProps = {
   title: ReactNode;
+  /** `full` fills a narrow window from top to bottom; a wider window always gets the full-height side sheet. */
+  size?: SheetSize;
+  /** A block pinned under the title that stays while the body scrolls, such as a search field or a row of actions. */
+  pinned?: ReactNode;
   /** One action at the header's end, such as a close `IconButton` with `slot="close"`. */
   closeAction?: ReactNode;
   /** The action row pinned below the scrolling body. Its last action sits at the far end, for the primary one. */
@@ -28,7 +35,7 @@ export type SheetProps = {
  * `isKeyboardDismissDisabled`. Open it with `isOpen` and `onOpenChange`, or place it in a
  * `Sheet.Trigger` after the button that opens it.
  */
-function SheetRoot({ title, closeAction, actions, children, className, isDismissable = true, ref, ...rest }: SheetProps) {
+function SheetRoot({ title, size = 'default', pinned, closeAction, actions, children, className, isDismissable = true, ref, ...rest }: SheetProps) {
   // A hidden anchor where the sheet is placed finds its theme boundary; the overlay portals there.
   const [anchorRef, boundary, isMeasured] = useMeasuredThemeBoundary<HTMLSpanElement>(browserThemeContainer);
   return (
@@ -36,7 +43,7 @@ function SheetRoot({ title, closeAction, actions, children, className, isDismiss
       <span ref={anchorRef} className="kit-sheet__anchor" hidden />
       {isMeasured && (
         <ModalOverlay {...rest} ref={ref} isDismissable={isDismissable} className="kit-sheet__scrim" UNSTABLE_portalContainer={boundary}>
-          <Modal className={cx('kit-sheet', className)}>
+          <Modal className={cx('kit-sheet', className)} data-size={size === 'full' ? 'full' : undefined}>
             <AriaDialog className="kit-sheet__surface">
               <div className="kit-sheet__header">
                 <Heading slot="title" className="kit-sheet__title">
@@ -44,6 +51,7 @@ function SheetRoot({ title, closeAction, actions, children, className, isDismiss
                 </Heading>
                 {closeAction !== undefined && <div className="kit-sheet__close">{closeAction}</div>}
               </div>
+              {pinned !== undefined && <div className="kit-sheet__pinned">{pinned}</div>}
               <div className="kit-sheet__content">{children}</div>
               {actions !== undefined && <div className="kit-sheet__actions">{actions}</div>}
             </AriaDialog>

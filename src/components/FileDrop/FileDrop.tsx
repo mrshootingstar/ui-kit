@@ -6,6 +6,10 @@ import { filterFiles, type FileDropRejection } from './filterFiles';
 
 /** Where the file picker button sits: before the wrapped content (`start`) or after it (`end`). */
 export type FileDropActionPlacement = 'start' | 'end';
+/** `stack` puts the button and the content one above the other; `inline` puts them on one line, wrapping when it runs out of room. */
+export type FileDropLayout = 'stack' | 'inline';
+/** The file picker button's look: `tonal` (default), or `filled` where a tonal button would not stand out, such as on a tinted band. */
+export type FileDropButtonVariant = 'tonal' | 'filled';
 
 export type FileDropProps = {
   /** MIME types (`application/pdf`), wildcards (`image/*`) or extensions (`.pdf`). Leave it out to accept any type. */
@@ -28,6 +32,10 @@ export type FileDropProps = {
   children?: ReactNode;
   /** `start` (the default) puts the button before `children`, `end` after them, in reading and focus order. */
   actionPlacement?: FileDropActionPlacement;
+  /** `inline` sets the button and the content on one line, such as a compact upload row; `stack` by default. */
+  layout?: FileDropLayout;
+  /** The file picker button's look; `tonal` by default. */
+  buttonVariant?: FileDropButtonVariant;
   className?: string;
   ref?: Ref<HTMLDivElement>;
 };
@@ -37,7 +45,7 @@ export type FileDropProps = {
  * while files are over it. A regular button opens the file picker for keyboard and touch; files
  * can also be pasted into the focused drop target. Every path goes through the same type and size rules.
  */
-export function FileDrop({ accept, multiple = false, maxSize, onFiles, onReject, label, buttonLabel, dropLabel, children, actionPlacement = 'start', className, ref }: FileDropProps) {
+export function FileDrop({ accept, multiple = false, maxSize, onFiles, onReject, label, buttonLabel, dropLabel, children, actionPlacement = 'start', layout = 'stack', buttonVariant = 'tonal', className, ref }: FileDropProps) {
   const take = (files: File[]) => {
     const { accepted, rejected } = filterFiles(multiple ? files : files.slice(0, 1), { accept, maxSize });
     if (accepted.length > 0) onFiles(accepted);
@@ -51,13 +59,13 @@ export function FileDrop({ accept, multiple = false, maxSize, onFiles, onReject,
   const action = (
     <div className="kit-file-drop__action">
       <FileTrigger acceptedFileTypes={accept} allowsMultiple={multiple} onSelect={(list) => take(list ? Array.from(list) : [])}>
-        <Button variant="tonal">{buttonLabel}</Button>
+        <Button variant={buttonVariant}>{buttonLabel}</Button>
       </FileTrigger>
     </div>
   );
 
   return (
-    <DropZone ref={ref} aria-label={label} getDropOperation={() => 'copy'} onDrop={onDrop} className={cx('kit-file-drop', className)}>
+    <DropZone ref={ref} aria-label={label} getDropOperation={() => 'copy'} onDrop={onDrop} className={cx('kit-file-drop', className)} data-layout={layout}>
       {actionPlacement === 'start' && action}
       {children}
       {actionPlacement === 'end' && action}

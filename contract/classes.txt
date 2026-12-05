@@ -250,6 +250,7 @@ kit-media-grid__mark
 kit-media-grid__name
 kit-media-grid__order
 kit-media-grid__reason
+kit-media-grid__status
 kit-media-grid__thumb
 kit-media-grid__video
 kit-menu
@@ -324,6 +325,7 @@ kit-sheet__anchor
 kit-sheet__close
 kit-sheet__content
 kit-sheet__header
+kit-sheet__pinned
 kit-sheet__scrim
 kit-sheet__surface
 kit-sheet__title

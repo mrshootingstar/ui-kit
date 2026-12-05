@@ -119,4 +119,20 @@ describe('FileDrop actionPlacement', () => {
     expect(order(zone)).toEqual(['content', 'action']);
     expect(zone.lastElementChild).toHaveClass('kit-file-drop__overlay');
   });
+
+  it('marks the inline layout and draws a filled button when asked', () => {
+    const { container } = render(
+      <FileDrop label="Upload media" buttonLabel="Upload" onFiles={() => {}} layout="inline" buttonVariant="filled">
+        <p>PDF or image, up to 10 MB</p>
+      </FileDrop>,
+    );
+    expect(container.querySelector('.kit-file-drop')).toHaveAttribute('data-layout', 'inline');
+    expect(screen.getByRole('button', { name: 'Upload' })).toHaveAttribute('data-variant', 'filled');
+  });
+
+  it('stacks with a tonal button by default', () => {
+    const { container } = render(<FileDrop label="Upload media" buttonLabel="Upload" onFiles={() => {}} />);
+    expect(container.querySelector('.kit-file-drop')).toHaveAttribute('data-layout', 'stack');
+    expect(screen.getByRole('button', { name: 'Upload' })).toHaveAttribute('data-variant', 'tonal');
+  });
 });

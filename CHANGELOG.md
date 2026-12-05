@@ -2,6 +2,16 @@
 
 All notable changes to this kit. Versions follow semantic versioning.
 
+## 9.16.0
+
+- `DayMarks`: the mark texts and the count are drawn as CSS generated content, so a `MonthGrid` day using them passes axe's label-in-name check (the day's name is its date and `describeDay`). Screen readers still hear only `describeDay`. Bug fix (#134, consumer-h).
+- `MonthGrid`: optional `header="none"` drops the month heading and paging buttons for a page whose own header names and pages the month; the grid keeps its name, and Page Up and Page Down still page. New type `MonthGridHeader`, root hook `[data-header]` (#128, consumer-h).
+- `ListItem`: new tokens `--kit-comp-list-current-indicator` and `--kit-comp-list-current-indicator-width`, a bar at the current row's start edge. The width is 0 by default, so lists look as before; set it, such as to 4px, to mark the current row by a bar as well (#129, consumer-h).
+- `List`: new token `--kit-comp-list-container`, the list's own fill, `transparent` by default, for a list on a coloured band (#131, consumer-h).
+- `Sheet`: optional `size="full"` fills a narrow window from top to bottom with no corners (token `--kit-comp-sheet-full-shape`); a wider window keeps the full-height side sheet. Optional `pinned` is a block under the title, such as a search field, that stays while the body scrolls (class `kit-sheet__pinned`). New type `SheetSize`, hook `[data-size]` (#130, consumer-h).
+- `FileDrop`: optional `layout="inline"` sets the button and the content on one line, wrapping only when out of room (tokens `--kit-comp-file-drop-inline-gap`, `-inline-content-min`; hook `[data-layout]`), and `buttonVariant="filled"` for a band where a tonal button would not stand out. New types `FileDropLayout`, `FileDropButtonVariant` (#132, consumer-h).
+- `MediaGrid.Item`: optional `status`, a short opaque chip with a raised edge at the picture's top end, such as "In this post", read with the item; the caption keeps its detail line. Class `kit-media-grid__status`, tokens `--kit-comp-media-grid-status-*` (#133, consumer-h).
+
 ## 9.15.0
 
 - `MonthGrid`: new tokens `--kit-comp-month-grid-today-container` and `--kit-comp-month-grid-today-label`, today's fill and ink, so a theme can mark today with a strong fill as well as the outline. The defaults are the plain cell's fill and ink, so today looks as before. A selected today keeps the selected fill, and `DayMarks` on today take the today ink (#127, consumer-h).

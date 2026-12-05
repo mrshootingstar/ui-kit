@@ -50,6 +50,24 @@ describe('Sheet', () => {
     expect(sheet.querySelector('.kit-sheet__content')).toContainElement(screen.getByRole('textbox', { name: 'Name' }));
   });
 
+  it('puts a pinned block between the header and the body, and marks a full sheet', async () => {
+    render(
+      <Sheet title="Pick" size="full" pinned={<TextField label="Search" />} defaultOpen>
+        <p>Body</p>
+      </Sheet>,
+    );
+    const sheet = await screen.findByRole('dialog', { name: 'Pick' });
+    expect([...sheet.children].map((part) => part.className)).toEqual(['kit-sheet__header', 'kit-sheet__pinned', 'kit-sheet__content']);
+    expect(sheet.querySelector('.kit-sheet__pinned')).toContainElement(screen.getByRole('textbox', { name: 'Search' }));
+    expect(sheet.closest('.kit-sheet')).toHaveAttribute('data-size', 'full');
+  });
+
+  it('writes no size hook by default', async () => {
+    render(<Sheet title="Pick" defaultOpen />);
+    const sheet = await screen.findByRole('dialog', { name: 'Pick' });
+    expect(sheet.closest('.kit-sheet')).not.toHaveAttribute('data-size');
+  });
+
   it('closes from the header close action and restores focus', async () => {
     const user = userEvent.setup();
     render(<Editor />);
