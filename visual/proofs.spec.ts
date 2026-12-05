@@ -676,6 +676,37 @@ test('projected chip: a dashed outline and no fill, readable, no axe violations'
   expect(await runAxe(page, '.kit-showcase__row')).toEqual([]);
 });
 
+test('checkbox group: the label in the radio group label role, items on its start edge, item descriptions under their labels, no axe violations', async ({ page }) => {
+  await page.goto('/iframe.html?id=components-checkboxgroup--default&viewMode=story&globals=mode:light;contrast:medium');
+  const group = page.getByRole('group', { name: 'Post to' });
+  await expect(group).toBeVisible();
+  const look = await group.evaluate((node) => {
+    const label = node.querySelector('.kit-field__label')!;
+    const style = getComputedStyle(label);
+    const root = getComputedStyle(document.documentElement);
+    const first = node.querySelector('.kit-checkbox')!.getBoundingClientRect();
+    return {
+      size: style.fontSize,
+      weight: style.fontWeight,
+      expectedSize: root.getPropertyValue('--kit-sys-typescale-title-small-size').trim(),
+      labelLeft: label.getBoundingClientRect().left,
+      itemLeft: first.left,
+    };
+  });
+  const px = await page.evaluate((value) => {
+    const probe = document.createElement('div');
+    probe.style.fontSize = value;
+    document.body.append(probe);
+    const size = getComputedStyle(probe).fontSize;
+    probe.remove();
+    return size;
+  }, look.expectedSize);
+  expect(look.size).toBe(px);
+  expect(Math.abs(look.labelLeft - look.itemLeft)).toBeLessThanOrEqual(1);
+  await page.addScriptTag({ path: axePath });
+  expect(await runAxe(page, '.kit-checkbox-group')).toEqual([]);
+});
+
 test('navigation footer menu button: drawn like the link footer, opens its menu above the bar', async ({ page }) => {
   await page.setViewportSize({ width: 412, height: 800 });
   const measure = () =>

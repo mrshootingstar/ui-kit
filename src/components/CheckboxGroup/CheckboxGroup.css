@@ -1,0 +1,38 @@
+@layer kit {
+  .kit-checkbox-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--kit-comp-checkbox-group-gap);
+    color: var(--kit-comp-checkbox-label);
+  }
+
+  .kit-checkbox-group .kit-field__label {
+    color: var(--kit-comp-checkbox-group-label);
+    font-family: var(--kit-comp-checkbox-group-label-font);
+    font-stretch: var(--kit-comp-checkbox-group-label-width);
+    font-size: var(--kit-comp-checkbox-group-label-size);
+    font-weight: var(--kit-comp-checkbox-group-label-weight);
+    line-height: var(--kit-comp-checkbox-group-label-line-height);
+    letter-spacing: var(--kit-comp-checkbox-group-label-tracking);
+  }
+
+  .kit-checkbox-group[data-invalid] .kit-field__label {
+    color: var(--kit-comp-checkbox-error);
+  }
+
+  .kit-checkbox-group .kit-field__description,
+  .kit-checkbox-group .kit-field__error {
+    padding-inline: 0;
+  }
+
+  .kit-checkbox-group__items {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .kit-checkbox-group[data-orientation="horizontal"] .kit-checkbox-group__items {
+    flex-flow: row wrap;
+    column-gap: var(--kit-comp-checkbox-group-gap);
+  }
+}

@@ -1334,3 +1334,18 @@ export function Consumer9200() {
     </>
   );
 }
+
+// 9.21.0: CheckboxGroup (#146).
+import { Checkbox as Checkbox9210, CheckboxGroup as CheckboxGroup9210, type CheckboxGroupProps as CheckboxGroupProps9210 } from '../src/index.ts';
+
+export const checkboxGroupLabel9210: CheckboxGroupProps9210['label'] = 'Post to';
+
+export function Consumer9210() {
+  return (
+    <CheckboxGroup9210 label="Post to" description="Choose accounts." defaultValue={['a']} onChange={() => {}} orientation="vertical">
+      <Checkbox9210 value="a" description="Posts as the studio.">
+        Studio
+      </Checkbox9210>
+    </CheckboxGroup9210>
+  );
+}

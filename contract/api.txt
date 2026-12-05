@@ -131,6 +131,11 @@ components/Checkbox/Checkbox.d.ts#CheckboxProps	export type CheckboxProps = { ch
 components/Checkbox/Checkbox.d.ts#import { type ReactNode, type Ref } from 'react';	import { type ReactNode, type Ref } from 'react';
 components/Checkbox/index.d.ts#export type { CheckboxProps } from './Checkbox';	export type { CheckboxProps } from './Checkbox';
 components/Checkbox/index.d.ts#export { Checkbox } from './Checkbox';	export { Checkbox } from './Checkbox';
+components/CheckboxGroup/CheckboxGroup.d.ts#CheckboxGroup	export declare function CheckboxGroup({ label, description, error, children, requiredLabel, className, isInvalid, orientation, ...rest }: CheckboxGroupProps): import("react").JSX.Element;
+components/CheckboxGroup/CheckboxGroup.d.ts#CheckboxGroupProps	export type CheckboxGroupProps = { label: ReactNode; value?: string[]; defaultValue?: string[]; onChange?: (value: string[]) => void; orientation?: 'vertical' | 'horizontal'; isDisabled?: boolean; isRequired?: boolean; isInvalid?: boolean; name?: string; id?: string; description?: ReactNode; error?: ReactNode; children: ReactNode; requiredLabel?: string; className?: string; ref?: Ref<HTMLDivElement>; };
+components/CheckboxGroup/CheckboxGroup.d.ts#import type { ReactNode, Ref } from 'react';	import type { ReactNode, Ref } from 'react';
+components/CheckboxGroup/index.d.ts#export type { CheckboxGroupProps } from './CheckboxGroup';	export type { CheckboxGroupProps } from './CheckboxGroup';
+components/CheckboxGroup/index.d.ts#export { CheckboxGroup } from './CheckboxGroup';	export { CheckboxGroup } from './CheckboxGroup';
 components/Chip/Chip.d.ts#AssistChipProps	export type AssistChipProps = Shared & { kind: 'assist'; onPress?: () => void; href?: never; ref?: Ref<HTMLButtonElement>; };
 components/Chip/Chip.d.ts#Chip	export declare function Chip(props: ChipProps): import("react").JSX.Element;
 components/Chip/Chip.d.ts#ChipProps	export type ChipProps = FilterChipProps | AssistChipProps | LinkChipProps | StatusChipProps;
@@ -576,6 +581,7 @@ entry . import exports Calendar
 entry . import exports Callout
 entry . import exports Card
 entry . import exports Checkbox
+entry . import exports CheckboxGroup
 entry . import exports Chip
 entry . import exports ChoiceList
 entry . import exports ChoiceListItem
@@ -670,6 +676,8 @@ entry . types exports CardInclude	type: { isIncluded: boolean; onIncludedChange:
 entry . types exports CardProps	type: { variant?: import(".").CardVariant; include?: import(".").CardInclude; action?: import(".").CardAction; children?: import("react").ReactNode; className?: string; ref?: import("react").Ref<HTMLElement>; } { action?: import(".").CardAction | undefined; children?: import("react").ReactNode; className?: string | undefined; include?: import(".").CardInclude | undefined; ref?: import("react").Ref<HTMLElement> | undefined; variant?: import(".").CardVariant | undefined }
 entry . types exports CardVariant	type: "filled" | "inverse" | "outlined" | "secondary" | "tertiary"
 entry . types exports Checkbox	value: ({ children, description, className, ...rest }: import(".").CheckboxProps) => import("react").JSX.Element
+entry . types exports CheckboxGroup	value: ({ label, description, error, children, requiredLabel, className, isInvalid, orientation, ...rest }: import(".").CheckboxGroupProps) => import("react").JSX.Element
+entry . types exports CheckboxGroupProps	type: { label: import("react").ReactNode; value?: string[]; defaultValue?: string[]; onChange?: (value: string[]) => void; orientation?: "horizontal" | "vertical"; isDisabled?: boolean; isRequired?: boolean; isInvalid?: boolean; name?: string; id?: string; description?: import("react").ReactNode; error?: import("react").ReactNode; children: import("react").ReactNode; requiredLabel?: string; className?: string; ref?: import("react").Ref<HTMLDivElement>; } { children: import("react").ReactNode; className?: string | undefined; defaultValue?: string[] | undefined; description?: import("react").ReactNode; error?: import("react").ReactNode; id?: string | undefined; isDisabled?: boolean | undefined; isInvalid?: boolean | undefined; isRequired?: boolean | undefined; label: import("react").ReactNode; name?: string | undefined; onChange?: ((value: string[]) => void) | undefined; orientation?: "horizontal" | "vertical" | undefined; ref?: import("react").Ref<HTMLDivElement> | undefined; requiredLabel?: string | undefined; value?: string[] | undefined }
 entry . types exports CheckboxProps	type: { children: import("react").ReactNode; description?: import("react").ReactNode; isSelected?: boolean; defaultSelected?: boolean; onChange?: (isSelected: boolean) => void; isIndeterminate?: boolean; isDisabled?: boolean; isRequired?: boolean; isInvalid?: boolean; name?: string; value?: string; id?: string; className?: string; ref?: import("react").Ref<HTMLLabelElement>; } { children: import("react").ReactNode; className?: string | undefined; defaultSelected?: boolean | undefined; description?: import("react").ReactNode; id?: string | undefined; isDisabled?: boolean | undefined; isIndeterminate?: boolean | undefined; isInvalid?: boolean | undefined; isRequired?: boolean | undefined; isSelected?: boolean | undefined; name?: string | undefined; onChange?: ((isSelected: boolean) => void) | undefined; ref?: import("react").Ref<HTMLLabelElement> | undefined; value?: string | undefined }
 entry . types exports Chip	value: (props: import(".").ChipProps) => import("react").JSX.Element
 entry . types exports ChipProps	type: import(".").AssistChipProps | import(".").FilterChipProps | import(".").LinkChipProps | import(".").StatusChipProps
@@ -882,6 +890,7 @@ entry ./core import exports Calendar
 entry ./core import exports Callout
 entry ./core import exports Card
 entry ./core import exports Checkbox
+entry ./core import exports CheckboxGroup
 entry ./core import exports Chip
 entry ./core import exports ChoiceList
 entry ./core import exports ChoiceListItem
@@ -976,6 +985,8 @@ entry ./core types exports CardInclude	type: { isIncluded: boolean; onIncludedCh
 entry ./core types exports CardProps	type: { variant?: import("./index").CardVariant; include?: import("./index").CardInclude; action?: import("./index").CardAction; children?: import("react").ReactNode; className?: string; ref?: import("react").Ref<HTMLElement>; } { action?: import("./index").CardAction | undefined; children?: import("react").ReactNode; className?: string | undefined; include?: import("./index").CardInclude | undefined; ref?: import("react").Ref<HTMLElement> | undefined; variant?: import("./index").CardVariant | undefined }
 entry ./core types exports CardVariant	type: "filled" | "inverse" | "outlined" | "secondary" | "tertiary"
 entry ./core types exports Checkbox	value: ({ children, description, className, ...rest }: import("./index").CheckboxProps) => import("react").JSX.Element
+entry ./core types exports CheckboxGroup	value: ({ label, description, error, children, requiredLabel, className, isInvalid, orientation, ...rest }: import("./index").CheckboxGroupProps) => import("react").JSX.Element
+entry ./core types exports CheckboxGroupProps	type: { label: import("react").ReactNode; value?: string[]; defaultValue?: string[]; onChange?: (value: string[]) => void; orientation?: "horizontal" | "vertical"; isDisabled?: boolean; isRequired?: boolean; isInvalid?: boolean; name?: string; id?: string; description?: import("react").ReactNode; error?: import("react").ReactNode; children: import("react").ReactNode; requiredLabel?: string; className?: string; ref?: import("react").Ref<HTMLDivElement>; } { children: import("react").ReactNode; className?: string | undefined; defaultValue?: string[] | undefined; description?: import("react").ReactNode; error?: import("react").ReactNode; id?: string | undefined; isDisabled?: boolean | undefined; isInvalid?: boolean | undefined; isRequired?: boolean | undefined; label: import("react").ReactNode; name?: string | undefined; onChange?: ((value: string[]) => void) | undefined; orientation?: "horizontal" | "vertical" | undefined; ref?: import("react").Ref<HTMLDivElement> | undefined; requiredLabel?: string | undefined; value?: string[] | undefined }
 entry ./core types exports CheckboxProps	type: { children: import("react").ReactNode; description?: import("react").ReactNode; isSelected?: boolean; defaultSelected?: boolean; onChange?: (isSelected: boolean) => void; isIndeterminate?: boolean; isDisabled?: boolean; isRequired?: boolean; isInvalid?: boolean; name?: string; value?: string; id?: string; className?: string; ref?: import("react").Ref<HTMLLabelElement>; } { children: import("react").ReactNode; className?: string | undefined; defaultSelected?: boolean | undefined; description?: import("react").ReactNode; id?: string | undefined; isDisabled?: boolean | undefined; isIndeterminate?: boolean | undefined; isInvalid?: boolean | undefined; isRequired?: boolean | undefined; isSelected?: boolean | undefined; name?: string | undefined; onChange?: ((isSelected: boolean) => void) | undefined; ref?: import("react").Ref<HTMLLabelElement> | undefined; value?: string | undefined }
 entry ./core types exports Chip	value: (props: import("./index").ChipProps) => import("react").JSX.Element
 entry ./core types exports ChipProps	type: import("./index").AssistChipProps | import("./index").FilterChipProps | import("./index").LinkChipProps | import("./index").StatusChipProps
@@ -2161,6 +2172,7 @@ index.d.ts#export * from './components/Calendar';	export * from './components/Ca
 index.d.ts#export * from './components/Callout';	export * from './components/Callout';
 index.d.ts#export * from './components/Card';	export * from './components/Card';
 index.d.ts#export * from './components/Checkbox';	export * from './components/Checkbox';
+index.d.ts#export * from './components/CheckboxGroup';	export * from './components/CheckboxGroup';
 index.d.ts#export * from './components/Chip';	export * from './components/Chip';
 index.d.ts#export * from './components/ChoiceList';	export * from './components/ChoiceList';
 index.d.ts#export * from './components/ChoiceTileGroup';	export * from './components/ChoiceTileGroup';

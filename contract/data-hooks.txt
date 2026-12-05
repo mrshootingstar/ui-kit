@@ -127,6 +127,12 @@ Checkbox styles data-indeterminate
 Checkbox styles data-invalid
 Checkbox styles data-pressed
 Checkbox styles data-selected
+CheckboxGroup emits data-orientation
+CheckboxGroup emits data-orientation="horizontal"
+CheckboxGroup emits data-orientation="vertical"
+CheckboxGroup styles data-invalid
+CheckboxGroup styles data-orientation
+CheckboxGroup styles data-orientation="horizontal"
 Chip emits data-kind
 Chip emits data-kind="assist"
 Chip emits data-kind="filter"

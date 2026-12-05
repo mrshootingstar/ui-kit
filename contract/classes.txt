@@ -46,6 +46,12 @@ kit-card__plus
 kit-checkbox
 kit-checkbox-field
 kit-checkbox-field__description
+kit-checkbox-group
+kit-checkbox-group__description
+kit-checkbox-group__error
+kit-checkbox-group__items
+kit-checkbox-group__label
+kit-checkbox-group__required
 kit-checkbox__box
 kit-checkbox__label
 kit-checkbox__mark

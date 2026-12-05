@@ -7,6 +7,8 @@ Calendar.value	none
 CalendarMonth.header	'default'
 Callout.status	'neutral'
 Card.variant	'filled'
+CheckboxGroup.orientation	'vertical'
+CheckboxGroup.requiredLabel	'required'
 Chip.status	'neutral'
 ChoiceList.defaultValue	null
 ChoiceList.emphasizeRight	true

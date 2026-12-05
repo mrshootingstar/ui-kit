@@ -2,6 +2,10 @@
 
 All notable changes to this kit. Versions follow semantic versioning.
 
+## 9.21.0
+
+- `CheckboxGroup`: new component, several independent choices under one label (React Aria `CheckboxGroup`). The label names the group in the same type role as a `RadioGroup`'s (title-small), with an optional `description`, `error`, `isRequired`, `isDisabled` and `orientation`; `value`, `defaultValue` and `onChange` take the chosen items' values. The items are kit `Checkbox` elements with a `value` and an optional `description`. React Aria reads the group's description after each item's own. Tokens `--kit-comp-checkbox-group-gap`, `--kit-comp-checkbox-group-label`, `--kit-comp-checkbox-group-label-*` (#146, consumer-h).
+
 ## 9.20.0
 
 - `DataTable`: optional `layout`: `table` (default), `stacked` (one card per row in a list) or `auto` (cards while the table's own width is under 40rem, so larger text stacks sooner; the breakpoint is fixed because CSS cannot query a custom property). A column's optional `stackedRole` (`title` | `line` | `figure` | `hidden`) places it on the card; by default the first column is the title, other text columns are lines and numeric columns are label-over-figure pairs. With `rowHref` the title is the card's one link, stretched over the card. The sorted column's figure comes first on a filled container, and its label is followed by a hidden "sorted ascending" or "sorted descending" (optional `sortLabels`). The current row's card gets `aria-current`, the selected tier and a start-edge bar. Cards have no header, so a stacked table is sorted by the caller's own control. New types `DataTableLayout`, `DataTableStackedRole`, `DataTableSortLabels`; root hook `[data-layout]`; tokens `--kit-comp-data-table-cards-*`, `-card-*`, `-sorted-figure-*` (#142, consumer-h).

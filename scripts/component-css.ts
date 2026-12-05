@@ -21,6 +21,7 @@ export const componentCss: Record<string, string[]> = {
   Callout: [fallbacks, own('Callout')],
   Card: [fallbacks, mark, own('Card')],
   Checkbox: [fallbacks, mark, own('Checkbox')],
+  CheckboxGroup: [fallbacks, field, mark, own('Checkbox'), own('CheckboxGroup')],
   Chip: [fallbacks, mark, own('Chip')],
   ChoiceList: [fallbacks, own('ChoiceList')],
   ChoiceTileGroup: [fallbacks, mark, spinner, own('ChoiceTileGroup')],

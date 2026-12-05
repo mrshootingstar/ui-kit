@@ -16,6 +16,7 @@
 @import "./components/Select/Select.css";
 @import "./components/Calendar/Calendar.css";
 @import "./components/Checkbox/Checkbox.css";
+@import "./components/CheckboxGroup/CheckboxGroup.css";
 @import "./components/RadioGroup/RadioGroup.css";
 @import "./components/Rating/Rating.css";
 @import "./components/Switch/Switch.css";

@@ -394,6 +394,10 @@
     --kit-comp-card-included-outline-width: var(--kit-sys-border-thick);
     --kit-comp-card-badge-container: var(--kit-sys-color-secondary);
     --kit-comp-card-badge-icon: var(--kit-sys-color-on-secondary);
+    --kit-comp-checkbox-group-label: var(--kit-sys-color-on-surface);
+    --kit-comp-checkbox-group-label-size: var(--kit-sys-typescale-title-small-size);
+    --kit-comp-checkbox-group-label-line-height: var(--kit-sys-typescale-title-small-line-height);
+    --kit-comp-checkbox-group-label-tracking: var(--kit-sys-typescale-title-small-tracking);
     --kit-comp-checkbox-outline: var(--kit-sys-color-on-surface-variant);
     --kit-comp-checkbox-outline-width: var(--kit-sys-border-thick);
     --kit-comp-checkbox-selected-container: var(--kit-sys-color-primary);
@@ -976,6 +980,9 @@
     --kit-comp-card-badge-shape: var(--kit-sys-shape-corner);
     --kit-comp-card-padding: var(--kit-sys-space-200);
     --kit-comp-card-gap: var(--kit-sys-space-100);
+    --kit-comp-checkbox-group-gap: var(--kit-sys-space-050);
+    --kit-comp-checkbox-group-label-width: var(--kit-sys-typescale-title-small-width);
+    --kit-comp-checkbox-group-label-weight: var(--kit-sys-typescale-title-small-weight);
     --kit-comp-checkbox-shape: var(--kit-sys-shape-corner);
     --kit-comp-checkbox-gap: var(--kit-sys-space-050);
     --kit-comp-chip-padding-inline: var(--kit-sys-space-150);
@@ -1249,6 +1256,7 @@
     --kit-comp-month-grid-items-font: var(--kit-sys-typescale-label-small-font);
     --kit-comp-callout-title-font: var(--kit-sys-typescale-title-small-font);
     --kit-comp-callout-body-font: var(--kit-sys-typescale-body-medium-font);
+    --kit-comp-checkbox-group-label-font: var(--kit-sys-typescale-title-small-font);
     --kit-comp-checkbox-label-font: var(--kit-sys-typescale-body-large-font);
     --kit-comp-checkbox-description-font: var(--kit-sys-typescale-body-medium-font);
     --kit-comp-chip-label-font: var(--kit-sys-typescale-label-large-font);

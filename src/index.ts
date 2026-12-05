@@ -7,6 +7,7 @@ export * from './components/Calendar';
 export * from './components/Callout';
 export * from './components/Card';
 export * from './components/Checkbox';
+export * from './components/CheckboxGroup';
 export * from './components/Chip';
 export * from './components/ChoiceList';
 export * from './components/ChoiceTileGroup';

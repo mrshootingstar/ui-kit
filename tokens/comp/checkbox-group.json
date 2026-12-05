@@ -1,0 +1,14 @@
+{
+  "comp": {
+    "checkbox-group": {
+      "gap": { "$type": "dimension", "$value": "{sys.space.050}" },
+      "label": { "$type": "color", "$value": "{sys.color.on-surface}" },
+      "label-font": { "$type": "fontFamily", "$value": "{sys.typescale.title-small.font}" },
+      "label-width": { "$type": "number", "$value": "{sys.typescale.title-small.width}" },
+      "label-size": { "$type": "dimension", "$value": "{sys.typescale.title-small.size}" },
+      "label-weight": { "$type": "fontWeight", "$value": "{sys.typescale.title-small.weight}" },
+      "label-line-height": { "$type": "dimension", "$value": "{sys.typescale.title-small.line-height}" },
+      "label-tracking": { "$type": "dimension", "$value": "{sys.typescale.title-small.tracking}" }
+    }
+  }
+}
