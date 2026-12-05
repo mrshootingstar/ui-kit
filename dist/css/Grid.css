@@ -1,0 +1,116 @@
+@layer kit;
+
+/*
+ * The kit's three accessibility fallbacks: the only built-in sizes in core, a documented exception to
+ * the no-literal rule. They take effect only where no token file supplies a value, so a project's
+ * tokens always decide the look.
+ * 1. Target floor: targets stay at least 24px square.
+ * 2. Focus: keyboard focus always draws a visible ring.
+ * 3. Reduced motion: kit animations and transitions stop when the person asks for less motion.
+ */
+/* stylelint-disable unit-disallowed-list, color-no-hex -- the documented fallbacks above */
+@layer kit {
+  @property --kit-sys-target-floor {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 24px;
+  }
+
+  @property --kit-sys-target-min {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 24px;
+  }
+
+  @property --kit-sys-focus-width {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 2px;
+  }
+
+  @property --kit-sys-focus-offset {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 2px;
+  }
+
+  @property --kit-sys-focus-color {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: #000;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :where([class^="kit-"], [class*=" kit-"]),
+    :where([class^="kit-"], [class*=" kit-"])::before,
+    :where([class^="kit-"], [class*=" kit-"])::after {
+      /* Important in a layer: a person's motion setting outranks any styling. */
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+    }
+  }
+}
+/* stylelint-enable unit-disallowed-list, color-no-hex */
+
+@layer kit {
+  .kit-grid {
+    container: kit-grid / inline-size;
+  }
+
+  .kit-grid__track {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--kit-comp-grid-row-gap) var(--kit-comp-grid-column-gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .kit-grid__item {
+    grid-column: 1 / -1;
+    min-inline-size: 0;
+  }
+
+  /* In a list grid the item is the list item and this box, filling it, carries the item's ref. */
+  .kit-grid__content {
+    block-size: 100%;
+  }
+
+  /*
+   * Material's window classes, as widths of the grid itself: compact (4 columns), medium from 552px (600px less
+   * 24px margins, 8 columns) and expanded from 760px (840px less 40px margins, 12 columns). Container queries
+   * cannot read custom properties, so the widths are written here once.
+   */
+  .kit-grid__track:not([data-comfort] *) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .kit-grid__item:not([data-comfort] *) {
+    grid-column: span var(--_kit-grid-span-compact, 4);
+  }
+
+  /* stylelint-disable-next-line unit-disallowed-list */
+  @container kit-grid (width >= 552px) {
+    .kit-grid__track:not([data-comfort] *) {
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+    }
+
+    .kit-grid__item:not([data-comfort] *) {
+      grid-column: span var(--_kit-grid-span-medium, 8);
+      grid-row: span var(--_kit-grid-row-span-medium, 1);
+    }
+  }
+
+  /* stylelint-disable-next-line unit-disallowed-list */
+  @container kit-grid (width >= 760px) {
+    .kit-grid__track:not([data-comfort] *) {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+
+    .kit-grid__item:not([data-comfort] *) {
+      grid-column: span var(--_kit-grid-span, 12);
+      grid-row: span var(--_kit-grid-row-span, 1);
+    }
+  }
+}
