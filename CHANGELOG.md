@@ -2,6 +2,14 @@
 
 All notable changes to this kit. Versions follow semantic versioning.
 
+## 10.0.0 (2026-12-06)
+
+Upgrade note: the class `kit-agenda__jump-label` and the jump's `--kit-comp-button-padding-inline` and `--kit-comp-button-gap` overrides under 20rem, all added in 9.28.0, are gone: the jump is now an `IconButton`. The gate counts their removal as a major. Code only breaks if it styles that class.
+
+- `Agenda`: "Jump to today" is now a 48px tonal glyph square at every size. `jumpToTodayLabel` is its accessible name and tooltip. It floats in the spine's gutter, so it covers only the spine and day dots. In 9.28.0 the labelled button at the inline start covered day titles and the start of rows at 100% text. The proof now checks at every 40px scroll step, at 1280px and 390px, each at 100% and 200% text, that the button overlaps no day title, row or row action, so focus can never hide under it (#165, consumer-h).
+- New token `--kit-comp-agenda-spine-gap` (16px; it was the 12px `column-gap`), between the spine and the days. With the 32px compact node it makes the 48px gutter. The days move 4px toward the inline end.
+- The `EventCalendar` CSS entry point now ships `IconButton`'s CSS too, for the jump.
+
 ## 9.28.0
 
 - `Agenda`: "Jump to today" now floats at the inline start, over the spine, nodes and times, instead of the inline end, where it covered row actions (axe target-size, WCAG 2.5.8). When the agenda is under 20rem wide (a phone at large text), it shows only the new `today` glyph in a 48px square. Its words stay its accessible name. A focused row it would cover scrolls clear of it (WCAG 2.4.11). A proof scrolls the story in 40px steps at four sizes and checks that it covers no row action and that axe target-size passes at every step (#164, consumer-h).

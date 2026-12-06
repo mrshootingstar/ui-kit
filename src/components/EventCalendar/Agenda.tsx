@@ -5,6 +5,7 @@ import { browserFloatingCover, browserFocus, browserListScroll } from '../../ada
 import { iconPath, iconViewBox } from '../../icons';
 import { cx } from '../../internal';
 import { Button } from '../Button';
+import { IconButton } from '../IconButton';
 import { byDay } from './days';
 import { DefaultEntry, type EventEntry } from './Entry';
 
@@ -341,9 +342,10 @@ export function Agenda({
       <EndOfList end="later" has={hasLater} auto={autoLoad?.later ?? true} isLoading={isLoadingLater} error={laterError} onLoad={onLoadLater} label={laterLabel} doneLabel={endLaterLabel} />
       {shownToday && (
         <div ref={jumpRef} className="kit-agenda__jump">
-          <Button
+          <IconButton
             variant="tonal"
-            iconStart={
+            label={jumpToTodayLabel}
+            icon={
               <svg viewBox={iconViewBox} fill="currentColor">
                 <path d={iconPath('today')} />
               </svg>
@@ -352,9 +354,7 @@ export function Agenda({
               const node = groupRefs.current.get(todayTarget);
               if (node) browserListScroll.bringToTop(node, true);
             }}
-          >
-            <span className="kit-agenda__jump-label">{jumpToTodayLabel}</span>
-          </Button>
+          />
         </div>
       )}
     </section>

@@ -1068,7 +1068,7 @@ test('agenda at 200% text in a 390px window: stacked rows, status words whole, a
 });
 
 for (const [width, height, scale] of [[1280, 900, 100], [1280, 900, 200], [390, 900, 100], [390, 900, 200]] as const) {
-  test(`agenda jump at ${width}px and ${scale}% text: at every scroll step it covers no row action, axe target-size passes, a square glyph when words would not fit, and a focused row it would cover scrolls clear`, async ({ page }) => {
+  test(`agenda jump at ${width}px and ${scale}% text: at every scroll step the 48px glyph square in the spine gutter covers no day band, row or action, so focus never hides under it, and axe target-size passes`, async ({ page }) => {
     await page.setViewportSize({ width, height });
     await page.goto(agendaStory('default'));
     if (scale !== 100) await page.addStyleTag({ content: `html { font-size: ${scale}% !important; }` });
@@ -1090,7 +1090,7 @@ for (const [width, height, scale] of [[1280, 900, 100], [1280, 900, 200], [390, 
         if (!jump) continue;
         shown += 1;
         const over = jump.getBoundingClientRect();
-        covered += [...document.querySelectorAll('.kit-agenda__action > *')].filter((action) => hits(action.getBoundingClientRect(), over)).length;
+        covered += [...document.querySelectorAll('.kit-agenda__header > *, .kit-agenda__row, .kit-event > *, .kit-agenda__action > *, .kit-agenda__now-label, .kit-agenda__run-label, .kit-agenda__end > *')].filter((action) => hits(action.getBoundingClientRect(), over)).length;
         const { violations } = await axe.run({ include: ['.kit-agenda'] }, { runOnly: ['target-size'] });
         small += violations.reduce((sum, violation) => sum + violation.nodes.length, 0);
       }
@@ -1098,27 +1098,8 @@ for (const [width, height, scale] of [[1280, 900, 100], [1280, 900, 200], [390, 
     });
     expect(sweep.shown).toBeGreaterThan(3);
     expect(sweep.covered).toBe(0);
+    expect(await page.locator('.kit-agenda__jump .kit-icon-button').evaluate((button) => [button.getBoundingClientRect().width, button.getBoundingClientRect().height])).toEqual([48, 48]);
     expect(sweep.small).toBe(0);
-
-    const placed = await page.evaluate(() => {
-      const jump = document.querySelector('.kit-agenda__jump')!.getBoundingClientRect();
-      const row = [...document.querySelectorAll<HTMLElement>('.kit-agenda .kit-event')].find((link) => {
-        const box = link.getBoundingClientRect();
-        return box.bottom > jump.top && box.top < jump.bottom && box.right > jump.left && box.left < jump.right;
-      });
-      row?.setAttribute('data-proof', 'under');
-      return Boolean(row);
-    });
-    const words = await page.locator('.kit-agenda__jump-label').evaluate((label) => label.getBoundingClientRect().width > 1);
-    expect(placed).toBe(words);
-    if (!placed) return;
-    const under = page.locator('[data-proof="under"]');
-    await under.focus();
-    await expect.poll(() => page.evaluate(() => {
-      const jump = document.querySelector('.kit-agenda__jump')?.getBoundingClientRect();
-      const box = document.querySelector('[data-proof="under"]')!.getBoundingClientRect();
-      return !jump || box.bottom <= jump.top + 0.5;
-    })).toBe(true);
   });
 }
 

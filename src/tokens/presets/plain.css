@@ -1021,6 +1021,7 @@
     --kit-comp-agenda-node-step-marker-shape: var(--kit-sys-shape-round-step-marker);
     --kit-comp-agenda-band-corner-shape: var(--kit-sys-shape-corner);
     --kit-comp-agenda-column-gap: var(--kit-sys-space-150);
+    --kit-comp-agenda-spine-gap: var(--kit-sys-space-200); /** Between the spine and the days; with the node it makes a gutter at least 48px wide, where "Jump to today" floats. */
     --kit-comp-agenda-row-gap: var(--kit-sys-space-100);
     --kit-comp-agenda-day-gap: var(--kit-sys-space-300);
     --kit-comp-agenda-header-width: var(--kit-sys-typescale-title-medium-width);

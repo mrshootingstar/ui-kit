@@ -84,6 +84,11 @@
         "$type": "dimension",
         "$value": "{sys.space.150}"
       },
+      "spine-gap": {
+        "$type": "dimension",
+        "$value": "{sys.space.200}",
+        "$description": "Between the spine and the days; with the node it makes a gutter at least 48px wide, where \"Jump to today\" floats."
+      },
       "row-gap": {
         "$type": "dimension",
         "$value": "{sys.space.100}"
