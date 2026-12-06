@@ -1,0 +1,34 @@
+import { type ReactNode, type Ref } from 'react';
+import { type FieldNaming, type TextInputHints } from '../../internal';
+/** Name the field with `label`, or with `aria-labelledby` or `aria-label` when its label sits outside the field. */
+export type TextAreaProps = FieldNaming & TextInputHints & {
+    value?: string;
+    defaultValue?: string;
+    onChange?: (value: string) => void;
+    isDisabled?: boolean;
+    isReadOnly?: boolean;
+    isRequired?: boolean;
+    isInvalid?: boolean;
+    maxLength?: number;
+    /** Form field name. */
+    name?: string;
+    id?: string;
+    description?: ReactNode;
+    error?: ReactNode;
+    placeholder?: string;
+    /** Visible lines before the field scrolls or the reader resizes it; with `autoGrow`, the fewest lines it shows. */
+    rows?: number;
+    /**
+     * Grow with the text, or with the placeholder while empty, instead of scrolling: at large text sizes and in
+     * narrow columns nothing is cut off. The reader can no longer drag its size.
+     */
+    autoGrow?: boolean;
+    /** With `autoGrow`, the most lines it grows to before it scrolls; no limit by default. */
+    maxRows?: number;
+    /** Text alternative for the required asterisk; translate it with the rest of the UI. */
+    requiredLabel?: string;
+    className?: string;
+    ref?: Ref<HTMLDivElement>;
+};
+/** A filled, multi-line text field: the TextField look with a resizable text area. */
+export declare function TextArea({ label, description, error, placeholder, rows, autoGrow, maxRows, requiredLabel, className, isInvalid, autoCapitalize, autoCorrect, spellCheck, ...rest }: TextAreaProps): import("react").JSX.Element;
