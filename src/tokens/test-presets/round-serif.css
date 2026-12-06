@@ -201,6 +201,9 @@
     --kit-comp-file-drop-scrim-opacity: 32%;
     --kit-comp-file-drop-outline-style: dashed;
     --kit-comp-file-drop-layer: 10;
+    --kit-comp-icon-button-avatar-size: 32px; /** An Avatar used as an icon button's icon, such as an account menu; in px, so it fits the 48px target and a 64px bar at any text size. */
+    --kit-comp-icon-button-avatar-label-size: 14px; /** That avatar's initials, in px so they stay inside it at large text; the button's label carries the name. */
+    --kit-comp-icon-button-avatar-label-line-height: 20px; /** That avatar's initials' line height, in px with their size. */
     --kit-comp-linear-progress-height: 0.25rem;
     --kit-comp-linear-progress-indeterminate-width: 40%;
     --kit-comp-linear-progress-period: 1500ms;

@@ -110,3 +110,12 @@ describe('EventCalendar linked entries', () => {
     expect(click.defaultPrevented).toBe(false);
   });
 });
+
+describe('EventCalendar empty days', () => {
+  it('takes the empty word per day from a function, and shows nothing for an empty string', () => {
+    const { container } = render(inBritish(<EventCalendar {...base} entries={[]} emptyDayLabelFor={(day) => (day < '2026-12-10' ? 'Nothing planned' : '')} />));
+    const summaries = [...container.querySelectorAll('.kit-event-calendar__summary')].map((node) => node.textContent);
+    expect(summaries).toEqual(['Nothing planned', 'Nothing planned', 'Nothing planned']);
+  });
+});
+

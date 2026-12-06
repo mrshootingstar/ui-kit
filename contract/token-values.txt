@@ -43,12 +43,15 @@
 --kit-comp-avatar-container @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-primary-container)
 --kit-comp-avatar-label @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-on-primary-container)
 --kit-comp-avatar-label-font @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-typescale-title-medium-font)
+--kit-comp-avatar-label-line-height @ .kit-icon-button	var(--kit-comp-icon-button-avatar-label-line-height)
 --kit-comp-avatar-label-line-height @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-typescale-title-medium-line-height)
+--kit-comp-avatar-label-size @ .kit-icon-button	var(--kit-comp-icon-button-avatar-label-size)
 --kit-comp-avatar-label-size @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-typescale-title-medium-size)
 --kit-comp-avatar-label-tracking @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-typescale-title-medium-tracking)
 --kit-comp-avatar-label-weight @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-typescale-title-medium-weight)
 --kit-comp-avatar-label-width @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-typescale-title-medium-width)
 --kit-comp-avatar-shape @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-shape-round-avatar)
+--kit-comp-avatar-size @ .kit-icon-button	var(--kit-comp-icon-button-avatar-size)
 --kit-comp-avatar-size @ :root	2.5rem
 --kit-comp-badge-error-container @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-error-container)
 --kit-comp-badge-error-label @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-on-error-container)
@@ -690,6 +693,9 @@
 --kit-comp-file-drop-shape @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-shape-corner)
 --kit-comp-grid-column-gap @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-space-300)
 --kit-comp-grid-row-gap @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-space-200)
+--kit-comp-icon-button-avatar-label-line-height @ :root	20px
+--kit-comp-icon-button-avatar-label-size @ :root	14px
+--kit-comp-icon-button-avatar-size @ :root	32px
 --kit-comp-icon-button-disabled-container @ .kit-card[data-variant="inverse"]:not([data-selected], [data-disabled]) .kit-card__content	var(--kit-comp-card-inverse-label)
 --kit-comp-icon-button-disabled-container @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-on-surface)
 --kit-comp-icon-button-disabled-icon @ .kit-card[data-variant="inverse"]:not([data-selected], [data-disabled]) .kit-card__content	var(--kit-comp-card-inverse-label)

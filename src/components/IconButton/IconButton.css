@@ -3,6 +3,9 @@
     --_kit-icon-button-container: transparent;
     --_kit-icon-button-icon: var(--kit-comp-icon-button-standard-icon);
     --_kit-icon-button-state: transparent;
+    --kit-comp-avatar-size: var(--kit-comp-icon-button-avatar-size);
+    --kit-comp-avatar-label-size: var(--kit-comp-icon-button-avatar-label-size);
+    --kit-comp-avatar-label-line-height: var(--kit-comp-icon-button-avatar-label-line-height);
 
     display: inline-flex;
     align-items: center;

@@ -1497,3 +1497,8 @@ export function Consumer9250() {
     </>
   );
 }
+
+// 9.27.0: emptyDayLabelFor, the empty word per day (#163).
+import type { EventCalendarProps as EventCalendarProps9270 } from '../src/index.ts';
+
+export const emptyDayLabelFor9270: EventCalendarProps9270['emptyDayLabelFor'] = (day) => (day < '2026-12-10' ? 'Nothing planned' : '');

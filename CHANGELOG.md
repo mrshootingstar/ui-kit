@@ -2,6 +2,11 @@
 
 All notable changes to this kit. Versions follow semantic versioning.
 
+## 9.27.0
+
+- `Avatar` as an `IconButton`'s icon (an account menu, say) is 32px with 14px initials, in px, via the new `--kit-comp-icon-button-avatar-size`, `-avatar-label-size` and `-avatar-label-line-height`. At 200% text it no longer grows to 80px, past its 48px button and out of a 64px `TopAppBar`. The button's label carries the name (#162, consumer-h).
+- `EventCalendar` `emptyDayLabelFor(day)`: the word for one empty day, in place of `emptyDayLabel`, so a day the app hasn't read whole can say something else, or nothing with an empty string. It's a new optional prop rather than widening `emptyDayLabel` to a function, because widening an existing prop's type is a major under the contract gate (#163, consumer-h).
+
 ## 9.26.0
 
 - `Link` inside a success, warning or error `Callout` (and so `Banner`) takes the callout's label ink, so it keeps 4.5:1 on the status container. It stays underlined, so it never relies on colour alone (#158, consumer-h).

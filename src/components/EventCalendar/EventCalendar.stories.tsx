@@ -15,7 +15,7 @@ A calendar the app feeds with dated entries instead of rendering cells itself: \
 - **Keyboard:** \`role="grid"\`; arrow keys move the day (up and down by week in the month), Home and End to the week's ends, Page Up and Page Down by week or month; Enter or Space selects or opens; Tab enters the focused day's entries. A move outside the span calls \`onAnchorChange\`.
 - **Loading and errors:** \`isLoading\` draws skeleton entries and sets \`aria-busy\`; \`error\` replaces the grid.
 
-**Props:** \`view\`, \`anchor\`, \`onAnchorChange\`, \`entries\`, \`today\`, \`selected\`, \`onSelect\`, \`onOpenDay\`, \`onOpenEntry\`, \`firstDayOfWeek\` (\`mon\` | \`sun\`), \`weekLayout\`, \`maxPerDay\`, \`maxMarks\`, \`viewAll\`, \`more\`, \`summarize\`, \`emptyDayLabel\`, \`todayLabel\`, \`meter\`, \`renderEntry\`, \`isLoading\`, \`error\`, \`label\`, \`className\`, \`ref\`.
+**Props:** \`view\`, \`anchor\`, \`onAnchorChange\`, \`entries\`, \`today\`, \`selected\`, \`onSelect\`, \`onOpenDay\`, \`onOpenEntry\`, \`firstDayOfWeek\` (\`mon\` | \`sun\`), \`weekLayout\`, \`maxPerDay\`, \`maxMarks\`, \`viewAll\`, \`more\`, \`summarize\`, \`emptyDayLabel\`, \`emptyDayLabelFor\`, \`todayLabel\`, \`meter\`, \`renderEntry\`, \`isLoading\`, \`error\`, \`label\`, \`className\`, \`ref\`.
 
 **Classes:** \`kit-event-calendar\`, \`__row\`, \`__weekdays\`, \`__weekday-head\`, \`__day\`, \`__head\`, \`__weekday\`, \`__numeral\`, \`__today\`, \`__summary\`, \`__count\`, \`__check\`, \`__meter\`, \`__meter-step\`, \`__glyphs\`, \`__glyph\`, \`__entries\`, \`__entry\`, \`__overflow\`, \`__skeleton\`, \`__error\`; entries \`kit-event\`, \`kit-event__time\`, \`__title\`, \`__marks\`, \`__mark\`, \`__more\`, \`__status\`, \`__status-word\`, \`__glyph\`.
 

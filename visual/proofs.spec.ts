@@ -1113,6 +1113,20 @@ test('top app bar at 200% text on a phone: stays near its default height, with 4
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
 });
 
+test('an avatar account button in a top app bar at 200% text: the avatar fits its 48px button, the bar stays 64px, the initials stay inside', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(componentStory('topappbar--account-avatar'));
+  await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+  const bar = page.locator('.kit-top-app-bar');
+  await expect(bar).toBeVisible();
+  expect((await bar.boundingBox())!.height).toBeLessThanOrEqual(64.5);
+  const button = (await bar.getByRole('button', { name: 'Account' }).boundingBox())!;
+  const avatar = (await bar.locator('.kit-avatar').boundingBox())!;
+  expect(avatar.width).toBeLessThanOrEqual(button.width);
+  expect(avatar.height).toBeLessThanOrEqual(button.height);
+  expect(await bar.locator('.kit-avatar').evaluate((node) => node.scrollWidth <= node.clientWidth && node.scrollHeight <= node.clientHeight)).toBe(true);
+});
+
 test('navigation footer menu button: drawn like the link footer, opens its menu above the bar', async ({ page }) => {
   await page.setViewportSize({ width: 412, height: 800 });
   const measure = () =>

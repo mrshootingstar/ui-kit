@@ -38,6 +38,11 @@ export type EventCalendarProps = {
   summarize: (day: string, entries: readonly EventEntry[]) => string;
   /** The week's word for a day with nothing, such as "Nothing planned". */
   emptyDayLabel: string;
+  /**
+   * The word for one empty day, in place of `emptyDayLabel`, so a day the app hasn't read whole can say
+   * something else, or nothing (an empty string).
+   */
+  emptyDayLabelFor?: (day: string) => string;
   /** The visible word on today, such as "Today". */
   todayLabel: string;
   /** One square per entry on one fixed scale, `max` filled meaning max or more; `{ max: 10 }` by default, or `false`. */
@@ -100,6 +105,7 @@ export function EventCalendar({
   more,
   summarize,
   emptyDayLabel,
+  emptyDayLabelFor,
   todayLabel,
   meter = { max: 10 },
   renderEntry,
@@ -153,7 +159,7 @@ export function EventCalendar({
     const isSelected = day === selected;
     const isFocused = day === focused;
     const outside = view === 'month' && !inMonth(day, anchor);
-    const summary = list.length > 0 ? summarize(day, list) : layout === 'month' ? '' : emptyDayLabel;
+    const summary = list.length > 0 ? summarize(day, list) : layout === 'month' ? '' : (emptyDayLabelFor?.(day) ?? emptyDayLabel);
     const opens = layout === 'columns';
     const statuses = list.map((entry) => entry.status);
     const urgent = mostUrgent(statuses);

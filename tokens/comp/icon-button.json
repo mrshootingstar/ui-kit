@@ -18,13 +18,28 @@
         }
       },
       "filled": {
-        "container": { "$type": "color", "$value": "{sys.color.primary}" },
-        "icon": { "$type": "color", "$value": "{sys.color.on-primary}" }
+        "container": {
+          "$type": "color",
+          "$value": "{sys.color.primary}"
+        },
+        "icon": {
+          "$type": "color",
+          "$value": "{sys.color.on-primary}"
+        }
       },
       "outlined": {
-        "icon": { "$type": "color", "$value": "{sys.color.on-surface-variant}" },
-        "outline": { "$type": "color", "$value": "{sys.color.outline-variant}" },
-        "outline-width": { "$type": "dimension", "$value": "{sys.border.thin}" }
+        "icon": {
+          "$type": "color",
+          "$value": "{sys.color.on-surface-variant}"
+        },
+        "outline": {
+          "$type": "color",
+          "$value": "{sys.color.outline-variant}"
+        },
+        "outline-width": {
+          "$type": "dimension",
+          "$value": "{sys.border.thin}"
+        }
       },
       "disabled": {
         "container": {
@@ -45,7 +60,10 @@
         "$value": "{sys.icon.size}"
       },
       "tooltip": {
-        "offset": { "$type": "dimension", "$value": "{sys.space.050}" },
+        "offset": {
+          "$type": "dimension",
+          "$value": "{sys.space.050}"
+        },
         "container": {
           "$type": "color",
           "$value": "{sys.color.inverse-surface}"
@@ -86,6 +104,21 @@
           "$type": "dimension",
           "$value": "{sys.typescale.body-small.tracking}"
         }
+      },
+      "avatar-size": {
+        "$type": "dimension",
+        "$value": "32px",
+        "$description": "An Avatar used as an icon button's icon, such as an account menu; in px, so it fits the 48px target and a 64px bar at any text size."
+      },
+      "avatar-label-size": {
+        "$type": "dimension",
+        "$value": "14px",
+        "$description": "That avatar's initials, in px so they stay inside it at large text; the button's label carries the name."
+      },
+      "avatar-label-line-height": {
+        "$type": "dimension",
+        "$value": "20px",
+        "$description": "That avatar's initials' line height, in px with their size."
       }
     }
   }

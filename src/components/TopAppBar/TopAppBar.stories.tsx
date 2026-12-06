@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, within } from 'storybook/test';
 import { Icon } from '../../stories/icons';
+import { Avatar } from '../Avatar';
 import { IconButton } from '../IconButton';
 import { TopAppBar } from './TopAppBar';
 
@@ -60,3 +61,9 @@ export const LabelTitle: Story = {
     await expect(within(canvasElement).queryByRole('heading')).toBeNull();
   },
 };
+
+/** An account menu at the bar's end: an \`Avatar\` as an icon button's icon holds 32px, so it fits the 48px target and the 64px bar at any text size. */
+export const AccountAvatar: Story = {
+  args: { title: 'Calendar', actions: <IconButton icon={<Avatar initials="MD" />} label="Account" /> },
+};
+
