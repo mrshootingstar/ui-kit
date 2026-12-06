@@ -1,0 +1,672 @@
+@layer kit;
+
+/*
+ * The kit's three accessibility fallbacks: the only built-in sizes in core, a documented exception to
+ * the no-literal rule. They take effect only where no token file supplies a value, so a project's
+ * tokens always decide the look.
+ * 1. Target floor: targets stay at least 24px square.
+ * 2. Focus: keyboard focus always draws a visible ring.
+ * 3. Reduced motion: kit animations and transitions stop when the person asks for less motion.
+ */
+/* stylelint-disable unit-disallowed-list, color-no-hex -- the documented fallbacks above */
+@layer kit {
+  @property --kit-sys-target-floor {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 24px;
+  }
+
+  @property --kit-sys-target-min {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 24px;
+  }
+
+  @property --kit-sys-focus-width {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 2px;
+  }
+
+  @property --kit-sys-focus-offset {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 2px;
+  }
+
+  @property --kit-sys-focus-color {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: #000;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :where([class^="kit-"], [class*=" kit-"]),
+    :where([class^="kit-"], [class*=" kit-"])::before,
+    :where([class^="kit-"], [class*=" kit-"])::after {
+      /* Important in a layer: a person's motion setting outranks any styling. */
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+    }
+  }
+}
+/* stylelint-enable unit-disallowed-list, color-no-hex */
+
+@layer kit {
+  .kit-mark {
+    position: relative;
+    display: inline-block;
+    flex: none;
+    box-sizing: border-box;
+    inline-size: var(--kit-comp-mark-size);
+    block-size: var(--kit-comp-mark-size);
+  }
+
+  .kit-mark::before {
+    position: absolute;
+    box-sizing: border-box;
+    content: "";
+  }
+
+  /* Drawn with physical sides so the marks never mirror in right-to-left text. */
+  .kit-mark[data-mark="check"]::before {
+    top: 12%;
+    left: 36%;
+    width: 30%;
+    height: 58%;
+    border-right: var(--kit-comp-mark-stroke) solid currentcolor;
+    border-bottom: var(--kit-comp-mark-stroke) solid currentcolor;
+    transform: rotate(45deg);
+  }
+
+  .kit-mark[data-mark="dash"]::before {
+    top: calc(50% - var(--kit-comp-mark-stroke) / 2);
+    right: 20%;
+    left: 20%;
+    height: var(--kit-comp-mark-stroke);
+    background-color: currentcolor;
+  }
+
+  .kit-mark[data-mark="chevron"]::before {
+    top: 22%;
+    left: 32%;
+    width: 36%;
+    height: 36%;
+    border-right: var(--kit-comp-mark-stroke) solid currentcolor;
+    border-bottom: var(--kit-comp-mark-stroke) solid currentcolor;
+    transform: rotate(45deg);
+  }
+
+  .kit-mark__glyph {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+}
+
+@layer kit {
+  .kit-spinner {
+    flex: none;
+    box-sizing: border-box;
+    inline-size: var(--kit-comp-spinner-size);
+    block-size: var(--kit-comp-spinner-size);
+    border: var(--kit-comp-spinner-width) solid currentcolor;
+    border-inline-end-color: transparent;
+    border-radius: var(--kit-comp-spinner-progress-dot-shape);
+    animation: kit-spin var(--kit-comp-spinner-period) linear infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .kit-spinner {
+      animation: none;
+    }
+  }
+
+  @keyframes kit-spin {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+}
+
+@layer kit {
+  .kit-icon-button {
+    --_kit-icon-button-container: transparent;
+    --_kit-icon-button-icon: var(--kit-comp-icon-button-standard-icon);
+    --_kit-icon-button-state: transparent;
+    --kit-comp-avatar-size: var(--kit-comp-icon-button-avatar-size);
+    --kit-comp-avatar-label-size: var(--kit-comp-icon-button-avatar-label-size);
+    --kit-comp-avatar-label-line-height: var(--kit-comp-icon-button-avatar-label-line-height);
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    inline-size: max(var(--kit-sys-target-min), var(--kit-sys-target-floor));
+    block-size: max(var(--kit-sys-target-min), var(--kit-sys-target-floor));
+    padding: 0;
+    border: none;
+    border-radius: var(--kit-comp-icon-button-shape);
+    outline: none;
+    background-color: var(--_kit-icon-button-container);
+    background-image: linear-gradient(var(--_kit-icon-button-state), var(--_kit-icon-button-state));
+    color: var(--_kit-icon-button-icon);
+    cursor: pointer;
+    transition: background-color var(--kit-sys-motion-duration-short) var(--kit-sys-motion-easing-standard);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .kit-icon-button[data-variant="tonal"] {
+    --_kit-icon-button-container: var(--kit-comp-icon-button-tonal-container);
+    --_kit-icon-button-icon: var(--kit-comp-icon-button-tonal-icon);
+  }
+
+  .kit-icon-button[data-variant="filled"] {
+    --_kit-icon-button-container: var(--kit-comp-icon-button-filled-container);
+    --_kit-icon-button-icon: var(--kit-comp-icon-button-filled-icon);
+  }
+
+  .kit-icon-button[data-variant="outlined"] {
+    --_kit-icon-button-icon: var(--kit-comp-icon-button-outlined-icon);
+
+    border: var(--kit-comp-icon-button-outlined-outline-width) solid var(--kit-comp-icon-button-outlined-outline);
+  }
+
+  .kit-icon-button[data-hovered] {
+    --_kit-icon-button-state: color-mix(in srgb, var(--_kit-icon-button-icon) var(--kit-sys-state-hover), transparent);
+  }
+
+  .kit-icon-button[data-focus-visible] {
+    --_kit-icon-button-state: color-mix(in srgb, var(--_kit-icon-button-icon) var(--kit-sys-state-focus), transparent);
+
+    outline: var(--kit-sys-focus-width) solid var(--kit-sys-focus-color);
+    outline-offset: var(--kit-sys-focus-offset);
+  }
+
+  .kit-icon-button[data-pressed] {
+    --_kit-icon-button-state: color-mix(in srgb, var(--_kit-icon-button-icon) var(--kit-sys-state-pressed), transparent);
+  }
+
+  .kit-icon-button[data-disabled] {
+    --_kit-icon-button-icon: color-mix(in srgb, var(--kit-comp-icon-button-disabled-icon) var(--kit-sys-state-disabled-content), transparent);
+    --_kit-icon-button-state: transparent;
+
+    outline: var(--kit-sys-border-thin) var(--kit-sys-state-disabled-outline-style) var(--_kit-icon-button-icon);
+    outline-offset: calc(-1 * var(--kit-sys-border-thin));
+    cursor: default;
+  }
+
+  .kit-icon-button[data-disabled]:is([data-variant="tonal"], [data-variant="filled"]) {
+    --_kit-icon-button-container: color-mix(in srgb, var(--kit-comp-icon-button-disabled-container) var(--kit-sys-state-disabled-container), transparent);
+  }
+
+  .kit-icon-button[data-pending] {
+    cursor: progress;
+  }
+
+  /* Content larger than the icon slot, such as an Avatar, keeps its size and centres on the button (#95). */
+  .kit-icon-button__icon {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--kit-comp-icon-button-icon-size);
+    block-size: var(--kit-comp-icon-button-icon-size);
+  }
+
+  .kit-icon-button__icon > * {
+    flex: none;
+  }
+
+  .kit-icon-button__icon > :is(svg, .kit-icon) {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .kit-icon-button__tooltip {
+    box-sizing: border-box;
+    max-inline-size: max-content;
+    padding-block: var(--kit-comp-icon-button-tooltip-padding-block);
+    padding-inline: var(--kit-comp-icon-button-tooltip-padding-inline);
+    border-radius: var(--kit-comp-icon-button-tooltip-shape);
+    background-color: var(--kit-comp-icon-button-tooltip-container);
+    color: var(--kit-comp-icon-button-tooltip-label);
+    font-family: var(--kit-comp-icon-button-tooltip-label-font);
+    font-size: var(--kit-comp-icon-button-tooltip-label-size);
+    font-weight: var(--kit-comp-icon-button-tooltip-label-weight);
+    line-height: var(--kit-comp-icon-button-tooltip-label-line-height);
+    letter-spacing: var(--kit-comp-icon-button-tooltip-label-tracking);
+    transition: opacity var(--kit-sys-motion-duration-short) var(--kit-sys-motion-easing-standard);
+  }
+
+  .kit-icon-button__tooltip:is([data-entering], [data-exiting]) {
+    opacity: 0;
+  }
+
+  /* The gap to the trigger is a token: React Aria places the overlay flush, the margin opens the gap. */
+  .kit-icon-button__tooltip[data-placement="bottom"] {
+    margin-block-start: var(--kit-comp-icon-button-tooltip-offset);
+  }
+
+  .kit-icon-button__tooltip[data-placement="top"] {
+    margin-block-end: var(--kit-comp-icon-button-tooltip-offset);
+  }
+
+  .kit-icon-button__tooltip[data-placement="left"] {
+    margin-inline-end: var(--kit-comp-icon-button-tooltip-offset);
+  }
+
+  .kit-icon-button__tooltip[data-placement="right"] {
+    margin-inline-start: var(--kit-comp-icon-button-tooltip-offset);
+  }
+}
+
+@layer kit {
+  .kit-data-table {
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    border-radius: var(--kit-comp-data-table-shape);
+    background-color: var(--kit-comp-data-table-container);
+    overflow: hidden;
+  }
+
+  /* Wide tables scroll inside this region, so the page itself never scrolls sideways. */
+  .kit-data-table__scroller {
+    min-inline-size: 0;
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+
+  .kit-data-table__table {
+    inline-size: 100%;
+    border-collapse: collapse;
+    color: var(--kit-comp-data-table-cell-label);
+    font-family: var(--kit-comp-data-table-cell-font);
+    font-size: var(--kit-comp-data-table-cell-size);
+    font-weight: var(--kit-comp-data-table-cell-weight);
+    line-height: var(--kit-comp-data-table-cell-line-height);
+    letter-spacing: var(--kit-comp-data-table-cell-tracking);
+  }
+
+  .kit-data-table__column,
+  .kit-data-table__cell {
+    box-sizing: border-box;
+    block-size: max(var(--kit-sys-target-min), var(--kit-sys-target-floor));
+    padding-block: calc(var(--kit-comp-data-table-padding-block) + var(--kit-sys-density-scale) * var(--kit-sys-density-step) / 2);
+    padding-inline: var(--kit-comp-data-table-padding-inline);
+    outline: none;
+    text-align: start;
+    vertical-align: middle;
+  }
+
+  /* Dense rows stay one line; a table wider than its space scrolls in its own region. */
+  .kit-data-table__cell {
+    white-space: nowrap;
+  }
+
+  :is(.kit-data-table__column, .kit-data-table__cell)[data-align="end"] {
+    text-align: end;
+  }
+
+  .kit-data-table__column {
+    --_kit-data-table-state: transparent;
+
+    background-color: var(--kit-comp-data-table-header-container);
+    background-image: linear-gradient(var(--_kit-data-table-state), var(--_kit-data-table-state));
+    color: var(--kit-comp-data-table-header-label);
+    font-family: var(--kit-comp-data-table-header-font);
+    font-size: var(--kit-comp-data-table-header-size);
+    font-weight: var(--kit-comp-data-table-header-weight);
+    font-stretch: var(--kit-comp-data-table-header-width);
+    line-height: var(--kit-comp-data-table-header-line-height);
+    letter-spacing: var(--kit-comp-data-table-header-tracking);
+    white-space: nowrap;
+  }
+
+  .kit-data-table__column-content {
+    display: inline-flex;
+    gap: var(--kit-comp-data-table-sort-gap);
+    align-items: center;
+  }
+
+  .kit-data-table__column[data-align="end"] .kit-data-table__column-content {
+    flex-direction: row-reverse;
+  }
+
+  .kit-data-table__column[data-allows-sorting] {
+    cursor: pointer;
+  }
+
+  /* The sort mark shows only on the sorted column: up for ascending, down for descending. */
+  .kit-data-table__sort-mark {
+    visibility: hidden;
+  }
+
+  .kit-data-table__column[data-sort-direction] {
+    color: var(--kit-comp-data-table-sorted-label);
+    font-weight: var(--kit-comp-data-table-sorted-weight);
+  }
+
+  .kit-data-table__column[data-sort-direction] .kit-data-table__sort-mark {
+    visibility: visible;
+  }
+
+  .kit-data-table__column[data-sort-direction="ascending"] .kit-data-table__sort-mark {
+    transform: rotate(180deg);
+  }
+
+  .kit-data-table__row {
+    --_kit-data-table-state: transparent;
+
+    border-block-start: var(--kit-comp-data-table-divider-width) solid var(--kit-comp-data-table-divider);
+    outline: none;
+    background-image: linear-gradient(var(--_kit-data-table-state), var(--_kit-data-table-state));
+  }
+
+  /* The current record: the selected-row tier plus a start-edge bar, so it differs by more than colour. */
+  .kit-data-table__row[data-current] {
+    background-color: var(--kit-comp-data-table-current-row-container);
+    color: var(--kit-comp-data-table-current-row-label);
+  }
+
+  .kit-data-table__row[data-current] > .kit-data-table__cell:first-child {
+    position: relative;
+  }
+
+  .kit-data-table__row[data-current] > .kit-data-table__cell:first-child::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    inline-size: var(--kit-comp-data-table-current-row-edge-width);
+    background-color: var(--kit-comp-data-table-current-row-edge);
+  }
+
+  .kit-data-table__row[data-hovered] {
+    --_kit-data-table-state: color-mix(in srgb, currentcolor var(--kit-sys-state-hover), transparent);
+
+    cursor: pointer;
+  }
+
+  .kit-data-table__column[data-hovered] {
+    --_kit-data-table-state: color-mix(in srgb, currentcolor var(--kit-sys-state-hover), transparent);
+  }
+
+  :is(.kit-data-table__row, .kit-data-table__column)[data-pressed] {
+    --_kit-data-table-state: color-mix(in srgb, currentcolor var(--kit-sys-state-pressed), transparent);
+  }
+
+  :is(.kit-data-table__row, .kit-data-table__column, .kit-data-table__cell)[data-focus-visible] {
+    --_kit-data-table-state: color-mix(in srgb, currentcolor var(--kit-sys-state-focus), transparent);
+
+    outline: var(--kit-sys-focus-width) solid var(--kit-sys-focus-color);
+    outline-offset: calc(-1 * var(--kit-sys-focus-width));
+  }
+
+  .kit-data-table__cell[data-numeric] {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .kit-data-table__cell[data-truncate] {
+    position: relative;
+  }
+
+  .kit-data-table__text {
+    display: block;
+    max-inline-size: var(--kit-comp-data-table-truncate-max-width);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .kit-data-table__cell[data-align="end"] .kit-data-table__text {
+    margin-inline-start: auto;
+  }
+
+  /*
+   * The full text over the cell, shown on hover (after a short delay) and at once on keyboard focus.
+   * It is a visual copy only: the cell's own text already holds the full text for assistive technology.
+   */
+  .kit-data-table__reveal {
+    position: absolute;
+    z-index: 1;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    box-sizing: border-box;
+    inline-size: max-content;
+    min-inline-size: 100%;
+    max-inline-size: var(--kit-comp-data-table-reveal-max-width);
+    padding-block: calc(var(--kit-comp-data-table-padding-block) + var(--kit-sys-density-scale) * var(--kit-sys-density-step) / 2);
+    padding-inline: var(--kit-comp-data-table-padding-inline);
+    border-radius: var(--kit-comp-data-table-shape);
+    background-color: var(--kit-comp-data-table-reveal-container);
+    box-shadow: var(--kit-comp-data-table-reveal-elevation);
+    color: var(--kit-comp-data-table-reveal-label);
+    white-space: normal;
+    overflow-wrap: anywhere;
+    pointer-events: none;
+    animation: kit-data-table-reveal var(--kit-comp-data-table-reveal-delay) step-end;
+  }
+
+  .kit-data-table__cell[data-align="end"] .kit-data-table__reveal {
+    inset-inline: auto 0;
+  }
+
+  .kit-data-table__cell[data-focus-visible] .kit-data-table__reveal {
+    animation: none;
+  }
+
+  /* Near the bottom of a longer table the copy grows upward, so the region does not clip it. */
+  .kit-data-table__row:nth-last-child(-n + 2):nth-child(n + 3) .kit-data-table__reveal {
+    inset-block: auto 0;
+  }
+
+  @keyframes kit-data-table-reveal {
+    from {
+      visibility: hidden;
+    }
+  }
+
+  /* Stacked: one card per row in a list. Auto: cards while the table's own width is under 40rem. */
+  .kit-data-table__cards {
+    display: flex;
+    flex-direction: column;
+    gap: var(--kit-comp-data-table-cards-gap);
+    margin: 0;
+    padding: var(--kit-comp-data-table-cards-padding);
+    list-style: none;
+  }
+
+  .kit-data-table[data-layout="auto"] {
+    container: kit-data-table / inline-size;
+  }
+
+  .kit-data-table[data-layout="auto"] > .kit-data-table__cards {
+    display: none;
+  }
+
+  @container kit-data-table (inline-size < 40rem) {
+    .kit-data-table[data-layout="auto"] > .kit-data-table__cards {
+      display: flex;
+    }
+
+    .kit-data-table[data-layout="auto"] > .kit-data-table__scroller {
+      display: none;
+    }
+  }
+
+  .kit-data-table__card {
+    --_kit-data-table-state: transparent;
+
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--kit-comp-data-table-card-gap);
+    box-sizing: border-box;
+    min-block-size: max(var(--kit-sys-target-min), var(--kit-sys-target-floor));
+    padding: var(--kit-comp-data-table-card-padding);
+    border-radius: var(--kit-comp-data-table-card-shape);
+    background-color: var(--kit-comp-data-table-card-container);
+    background-image: linear-gradient(var(--_kit-data-table-state), var(--_kit-data-table-state));
+    color: var(--kit-comp-data-table-cell-label);
+    font-family: var(--kit-comp-data-table-cell-font);
+    font-size: var(--kit-comp-data-table-cell-size);
+    font-weight: var(--kit-comp-data-table-cell-weight);
+    line-height: var(--kit-comp-data-table-cell-line-height);
+    letter-spacing: var(--kit-comp-data-table-cell-tracking);
+    overflow-wrap: anywhere;
+  }
+
+  /* The current record: the selected tier plus a start-edge bar, as on a table row. */
+  .kit-data-table__card[data-current] {
+    border-inline-start: var(--kit-comp-data-table-current-row-edge-width) solid var(--kit-comp-data-table-current-row-edge);
+    background-color: var(--kit-comp-data-table-current-row-container);
+    color: var(--kit-comp-data-table-current-row-label);
+  }
+
+  .kit-data-table__card[data-link]:hover {
+    --_kit-data-table-state: color-mix(in srgb, currentcolor var(--kit-sys-state-hover), transparent);
+  }
+
+  .kit-data-table__card-title {
+    color: inherit;
+    font-family: var(--kit-comp-data-table-card-title-font);
+    font-size: var(--kit-comp-data-table-card-title-size);
+    font-weight: var(--kit-comp-data-table-card-title-weight);
+    line-height: var(--kit-comp-data-table-card-title-line-height);
+    letter-spacing: var(--kit-comp-data-table-card-title-tracking);
+    text-decoration: none;
+  }
+
+  /* The title is the card's one link; its box stretches over the whole card, so the card is the target. */
+  .kit-data-table__card-link {
+    outline: none;
+    cursor: pointer;
+  }
+
+  .kit-data-table__card-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: var(--kit-comp-data-table-card-shape);
+  }
+
+  .kit-data-table__card-link[data-focus-visible]::after {
+    outline: var(--kit-sys-focus-width) solid var(--kit-sys-focus-color);
+    outline-offset: var(--kit-sys-focus-offset);
+    border-radius: var(--kit-comp-data-table-card-shape);
+  }
+
+  .kit-data-table__card-fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(var(--kit-comp-data-table-card-figure-min), 1fr));
+    gap: var(--kit-comp-data-table-card-gap);
+    margin: 0;
+  }
+
+  .kit-data-table__card-fields dt,
+  .kit-data-table__card-fields dd {
+    margin: 0;
+  }
+
+  .kit-data-table__card-fields dt {
+    color: var(--kit-comp-data-table-card-label);
+    font-family: var(--kit-comp-data-table-card-label-font);
+    font-size: var(--kit-comp-data-table-card-label-size);
+    font-weight: var(--kit-comp-data-table-card-label-weight);
+    line-height: var(--kit-comp-data-table-card-label-line-height);
+    letter-spacing: var(--kit-comp-data-table-card-label-tracking);
+  }
+
+  /* A line: its label then its text, across the card. */
+  .kit-data-table__card-line {
+    display: flex;
+    flex-wrap: wrap;
+    grid-column: 1 / -1;
+    column-gap: var(--kit-comp-data-table-card-gap);
+    align-items: baseline;
+  }
+
+  /* A figure: its label over a tabular number. */
+  .kit-data-table__card-figure {
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+  }
+
+  .kit-data-table__card-figure dd {
+    font-family: var(--kit-comp-data-table-card-figure-font);
+    font-size: var(--kit-comp-data-table-card-figure-size);
+    font-weight: var(--kit-comp-data-table-card-figure-weight);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--kit-comp-data-table-card-figure-line-height);
+    letter-spacing: var(--kit-comp-data-table-card-figure-tracking);
+  }
+
+  /* The sorted figure leads the pairs on its own fill. */
+  .kit-data-table__card-figure[data-sorted] {
+    padding-inline: var(--kit-comp-data-table-card-figure-padding);
+    border-radius: var(--kit-comp-data-table-card-figure-shape);
+    background-color: var(--kit-comp-data-table-sorted-figure-container);
+    color: var(--kit-comp-data-table-sorted-figure-label);
+  }
+
+  .kit-data-table__card-figure[data-sorted] dt {
+    color: inherit;
+  }
+
+  /* On the current card, whose fill is the selected tier, the labels take its ink and the sorted figure the card's own fill. */
+  .kit-data-table__card[data-current] .kit-data-table__card-fields dt {
+    color: inherit;
+  }
+
+  .kit-data-table__card[data-current] .kit-data-table__card-figure[data-sorted] {
+    background-color: var(--kit-comp-data-table-card-container);
+    color: var(--kit-comp-data-table-cell-label);
+  }
+
+  .kit-data-table__footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--kit-comp-data-table-footer-gap);
+    align-items: center;
+    justify-content: flex-end;
+    padding-inline: var(--kit-comp-data-table-padding-inline);
+    border-block-start: var(--kit-comp-data-table-divider-width) solid var(--kit-comp-data-table-divider);
+    background-color: var(--kit-comp-data-table-footer-container);
+    color: var(--kit-comp-data-table-footer-label);
+    font-family: var(--kit-comp-data-table-footer-font);
+    font-size: var(--kit-comp-data-table-footer-size);
+    font-weight: var(--kit-comp-data-table-footer-weight);
+    line-height: var(--kit-comp-data-table-footer-line-height);
+    letter-spacing: var(--kit-comp-data-table-footer-tracking);
+  }
+
+  .kit-data-table__range {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .kit-data-table__paging {
+    display: flex;
+    gap: var(--kit-comp-data-table-footer-gap);
+  }
+
+  .kit-data-table__previous-mark {
+    transform: rotate(90deg);
+  }
+
+  .kit-data-table__next-mark {
+    transform: rotate(-90deg);
+  }
+
+  .kit-data-table__previous-mark:dir(rtl) {
+    transform: rotate(-90deg);
+  }
+
+  .kit-data-table__next-mark:dir(rtl) {
+    transform: rotate(90deg);
+  }
+}
