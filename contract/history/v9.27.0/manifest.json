@@ -1,0 +1,34 @@
+{
+  "api.txt": {
+    "sha256": "18f16b104b678297cd539d20a553a3e4d82756ecf368bc731c8175a94e5fd342",
+    "lines": 2377
+  },
+  "api-shapes.txt": {
+    "sha256": "45188a0eb03cf0b25d3aa5a89415f2661b2c1e19e6e72b3c35a1565bc9a4a882",
+    "lines": 892
+  },
+  "token-values.txt": {
+    "sha256": "4337b73e9a9ab94224a716960a4ce2ea7da4d1301df315781247e27c99e01915",
+    "lines": 2182
+  },
+  "data-hooks.txt": {
+    "sha256": "c35798d127dca6ceb2ba58d005d07f334585aab39d3bd81a9490f288ad563900",
+    "lines": 626
+  },
+  "classes.txt": {
+    "sha256": "61a135b07cb59e378757bc7ecf4832b720f1063f9dabc96b8bd7a72607336571",
+    "lines": 494
+  },
+  "defaults.txt": {
+    "sha256": "6e90953e839ecc06e1eb4a9477d2ceccba6a57c32ede25639c0e8a7da3caf5ee",
+    "lines": 138
+  },
+  "presets.txt": {
+    "sha256": "916fb8de97a0186785457bd17c23126e394d00ee5fa4dc29ec89643f083edd74",
+    "lines": 2
+  },
+  "package.txt": {
+    "sha256": "d87c1c9287c052bdb66f79c330d224a7064bc81b21dba5a37e75d4618b1594e8",
+    "lines": 21
+  }
+}
