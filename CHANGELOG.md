@@ -2,6 +2,11 @@
 
 All notable changes to this kit. Versions follow semantic versioning.
 
+## 9.24.1
+
+- `EventCalendar` and `Agenda`: an entry with both `href` and `onOpenEntry` now calls `onOpenEntry` on a plain click and stops the browser loading the page, so client routing no longer ends in a full navigation. New-tab, new-window and other modified clicks keep the link's own behaviour (#153, consumer-h).
+- `maxMarks` documented as slots that include the "+N" chip: 4 shows three marks and "+7" for ten.
+
 ## 9.24.0
 
 - `EventCalendar`: new component, a calendar the app feeds with dated entries (#150, consumer-h). `view="week"` shows seven day columns, or the same week as a strip (`weekLayout`, `auto` by default: the strip when a column would be under 7.5rem, so on a phone or at large text); `view="month"` a month grid.

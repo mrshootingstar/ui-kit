@@ -20,6 +20,7 @@ export type AgendaProps = {
   nowLabel?: (minutes: number) => string;
   /** The day scrolled to the top on mount; today, or the next day with entries, by default. */
   initialDay?: string;
+  /** Called when a row opens. With an `href` too, a plain click calls it instead of loading the page; new-tab clicks stay native. */
   onOpenEntry?: (id: string) => void;
   /** One action at a row's end, outside the row's link, such as an outlined Button. */
   entryAction?: (entry: EventEntry) => ReactNode;
@@ -55,7 +56,7 @@ export type AgendaProps = {
   endLaterLabel?: string;
   /** Announced politely after a load, such as "Loaded 7 earlier days". */
   loadedLabel?: (days: number, end: End) => string;
-  /** The marks a row shows before folding the rest to "+N"; 4 by default. */
+  /** The slots for a row's marks, 4 by default; past it the last slot becomes "+N". */
   maxMarks?: number;
   /** The list's accessible name. */
   label: string;

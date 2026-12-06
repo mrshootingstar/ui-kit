@@ -21,13 +21,14 @@ export type EventCalendarProps = {
   onSelect?: (day: string) => void;
   /** A week column's head pressed, or a day's "View all" or "+K more". */
   onOpenDay?: (day: string) => void;
+  /** Called when an entry opens. With an `href` too, a plain click calls it instead of loading the page; new-tab clicks stay native. */
   onOpenEntry?: (id: string) => void;
   firstDayOfWeek?: WeekStart;
   /** `auto` shows the strip when a column would be under 7.5rem: on a phone, or at large text sizes. */
   weekLayout?: 'auto' | 'columns' | 'strip';
   /** The most entries a day lists (6 in the week, 3 in the month); a day over it lists one fewer and its overflow button. */
   maxPerDay?: number;
-  /** The marks an entry shows before folding the rest to "+N"; 4 by default. */
+  /** The slots for an entry's marks, 4 by default; past it the last slot becomes "+N", so 4 shows three marks and "+7" for ten. */
   maxMarks?: number;
   /** A week column's overflow button, such as "View all 12 entries". */
   viewAll: (total: number) => string;

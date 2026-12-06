@@ -83,3 +83,30 @@ describe('EventCalendar', () => {
     expect(screen.queryByText('Post a')).toBeNull();
   });
 });
+
+describe('EventCalendar linked entries', () => {
+  const linked: EventCalendarProps = { ...base, entries: [{ ...entry('x', '2026-12-09', 540), href: '/posts/x' }] };
+
+  it('routes a plain click through onOpenEntry and stops the browser navigating; modified clicks stay native', () => {
+    const onOpenEntry = vi.fn();
+    render(inBritish(<EventCalendar {...linked} onOpenEntry={onOpenEntry} />));
+    const link = screen.getByRole('link', { name: /Post x/ });
+    const plain = new MouseEvent('click', { bubbles: true, cancelable: true, button: 0 });
+    link.dispatchEvent(plain);
+    expect(onOpenEntry).toHaveBeenCalledWith('x');
+    expect(plain.defaultPrevented).toBe(true);
+    for (const init of [{ metaKey: true }, { ctrlKey: true }, { shiftKey: true }, { altKey: true }, { button: 1 }]) {
+      const modified = new MouseEvent('click', { bubbles: true, cancelable: true, button: 0, ...init });
+      link.dispatchEvent(modified);
+      expect(modified.defaultPrevented).toBe(false);
+    }
+    expect(onOpenEntry).toHaveBeenCalledTimes(1);
+  });
+
+  it('leaves a link without onOpenEntry to the browser', () => {
+    render(inBritish(<EventCalendar {...linked} />));
+    const click = new MouseEvent('click', { bubbles: true, cancelable: true, button: 0 });
+    screen.getByRole('link', { name: /Post x/ }).dispatchEvent(click);
+    expect(click.defaultPrevented).toBe(false);
+  });
+});

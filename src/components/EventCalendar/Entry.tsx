@@ -1,4 +1,4 @@
-import type { ReactNode, Ref } from 'react';
+import type { MouseEvent, ReactNode, Ref } from 'react';
 import { Button as AriaButton } from 'react-aria-components';
 import { iconPath, iconViewBox, type IconName } from '../../icons';
 import type { EventStatus } from './days';
@@ -57,6 +57,9 @@ function Marks({ marks, max }: { marks: readonly ReactNode[]; max: number }) {
   );
 }
 
+/** A plain primary click, which `onOpen` routes in place of the browser; new-tab and other modified clicks stay native. */
+const isPlainClick = (event: MouseEvent) => event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
+
 /** The default entry: time, title, marks and the status glyph with its word, as one link or button. */
 export function DefaultEntry({
   entry,
@@ -87,7 +90,21 @@ export function DefaultEntry({
   const shared = { className: 'kit-event', 'data-status': entry.status } as const;
   if (entry.href)
     return (
-      <a {...shared} ref={entryRef} href={entry.href} tabIndex={tabIndex} onFocus={onFocus} onClick={onOpen && (() => onOpen(entry.id))}>
+      <a
+        {...shared}
+        ref={entryRef}
+        href={entry.href}
+        tabIndex={tabIndex}
+        onFocus={onFocus}
+        onClick={
+          onOpen &&
+          ((event) => {
+            if (!isPlainClick(event)) return;
+            event.preventDefault();
+            onOpen(entry.id);
+          })
+        }
+      >
         {body}
       </a>
     );
