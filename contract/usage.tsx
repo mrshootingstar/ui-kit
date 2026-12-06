@@ -1401,3 +1401,66 @@ export function Consumer9230() {
     </>
   );
 }
+
+// 9.24.0: EventCalendar and Agenda (#150, #151).
+import {
+  Agenda as Agenda9240,
+  EventCalendar as EventCalendar9240,
+  type AgendaProps as AgendaProps9240,
+  type EventCalendarProps as EventCalendarProps9240,
+  type EventEntry as EventEntry9240,
+  type EventStatus as EventStatus9240,
+} from '../src/index.ts';
+
+export const statuses9240: EventStatus9240[] = ['scheduled', 'in-progress', 'done', 'attention', 'draft', 'projected'];
+export const entries9240: EventEntry9240[] = [{ id: 'a', day: '2026-12-09', time: '9:00 AM', minutes: 540, title: 'Post', marks: [], status: 'scheduled', statusLabel: 'Scheduled', href: '#a' }];
+export const calendarView9240: EventCalendarProps9240['view'] = 'month';
+export const runs9240: AgendaProps9240['emptyRuns'] = 'collapse';
+
+export function Consumer9240() {
+  return (
+    <>
+      <EventCalendar9240
+        view="week"
+        anchor="2026-12-09"
+        onAnchorChange={() => undefined}
+        entries={entries9240}
+        today="2026-12-09"
+        selected={null}
+        onSelect={() => undefined}
+        onOpenDay={() => undefined}
+        onOpenEntry={() => undefined}
+        firstDayOfWeek="mon"
+        weekLayout="auto"
+        maxPerDay={6}
+        maxMarks={4}
+        viewAll={(total) => `View all ${total}`}
+        more={(hidden) => `+${hidden} more`}
+        summarize={(_day, list) => `${list.length} posts`}
+        emptyDayLabel="Nothing planned"
+        todayLabel="Today"
+        meter={{ max: 10 }}
+        isLoading={false}
+        label="Week"
+      />
+      <Agenda9240
+        entries={entries9240}
+        today="2026-12-09"
+        nowMinutes={600}
+        nowLabel={() => 'Now'}
+        hasEarlier
+        onLoadEarlier={() => undefined}
+        emptyRuns="collapse"
+        emptyRunLabel={(from, to) => `${from} to ${to}`}
+        summarize={(_day, list) => `${list.length} posts`}
+        dayLabel={(day) => day}
+        todayLabel="Today"
+        earlierLabel="Load earlier"
+        laterLabel="Load later"
+        jumpToTodayLabel="Jump to today"
+        loadedLabel={(days, end) => `Loaded ${days} ${end} days`}
+        label="Agenda"
+      />
+    </>
+  );
+}

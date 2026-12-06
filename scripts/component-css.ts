@@ -32,6 +32,7 @@ export const componentCss: Record<string, string[]> = {
   ComboBox: [fallbacks, field, mark, spinner, own('ComboBox')],
   ConnectedButtonGroup: [fallbacks, mark, own('ConnectedButtonGroup')],
   DataTable: [fallbacks, mark, spinner, own('IconButton'), own('DataTable')],
+  EventCalendar: [fallbacks, spinner, mark, own('Button'), own('EventCalendar')],
   DateField: [fallbacks, field, own('Calendar')],
   DatePicker: [fallbacks, field, mark, spinner, own('IconButton'), own('Calendar')],
   DateTimePicker: [fallbacks, field, mark, spinner, own('IconButton'), own('Calendar')],

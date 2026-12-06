@@ -1,3 +1,9 @@
+Agenda emits data-end
+Agenda emits data-end="earlier"
+Agenda emits data-end="later"
+Agenda emits data-past={day < today || undefined}
+Agenda emits data-past={past || undefined}
+Agenda emits data-today={isToday || undefined}
 Badge emits data-status
 Badge emits data-status="error"
 Badge emits data-status="neutral"
@@ -287,6 +293,39 @@ Divider styles data-inset
 Divider styles data-orientation
 Divider styles data-orientation="horizontal"
 Divider styles data-orientation="vertical"
+Entry emits data-status
+Entry emits data-status="attention"
+Entry emits data-status="done"
+Entry emits data-status="draft"
+Entry emits data-status="in-progress"
+Entry emits data-status="projected"
+Entry emits data-status="scheduled"
+EventCalendar emits data-attention={statuses.includes('attention') || undefined}
+EventCalendar emits data-empty={list.length === 0 || undefined}
+EventCalendar emits data-filled={index < count || undefined}
+EventCalendar emits data-layout
+EventCalendar emits data-layout="columns"
+EventCalendar emits data-layout="month"
+EventCalendar emits data-layout="strip"
+EventCalendar emits data-outside={outside || undefined}
+EventCalendar emits data-selected={isSelected || undefined}
+EventCalendar emits data-today={isToday || undefined}
+EventCalendar styles data-filled
+EventCalendar styles data-focus-visible
+EventCalendar styles data-hovered
+EventCalendar styles data-layout
+EventCalendar styles data-layout="columns"
+EventCalendar styles data-layout="month"
+EventCalendar styles data-layout="strip"
+EventCalendar styles data-outside
+EventCalendar styles data-past
+EventCalendar styles data-pressed
+EventCalendar styles data-selected
+EventCalendar styles data-status
+EventCalendar styles data-status="attention"
+EventCalendar styles data-status="draft"
+EventCalendar styles data-status="projected"
+EventCalendar styles data-today
 ExpandableList emits data-current={current || undefined}
 ExpandableList styles data-current
 ExpandableList styles data-expanded

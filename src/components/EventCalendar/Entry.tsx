@@ -1,0 +1,101 @@
+import type { ReactNode, Ref } from 'react';
+import { Button as AriaButton } from 'react-aria-components';
+import { iconPath, iconViewBox, type IconName } from '../../icons';
+import type { EventStatus } from './days';
+
+/** One dated item the calendar and the agenda list. */
+export type EventEntry = {
+  id: string;
+  /** The ISO day in the person's time zone. */
+  day: string;
+  /** The time as shown, such as "9:00 AM". */
+  time: string;
+  /** Minutes after midnight; orders the day's entries. */
+  minutes: number;
+  /** The first line; clamped to two lines in week columns and one in month cells. */
+  title: string;
+  /** One small mark per sub-target, such as account icons; past `maxMarks` they fold to "+N". */
+  marks: readonly ReactNode[];
+  /** The most urgent status across the entry's sub-targets. */
+  status: EventStatus;
+  /** The visible word for the status, such as "Needs attention" or "1 of 10 needs you". */
+  statusLabel: string;
+  href?: string;
+};
+
+const statusGlyphs: Record<EventStatus, IconName> = {
+  scheduled: 'schedule',
+  'in-progress': 'sync',
+  done: 'check',
+  attention: 'warning',
+  draft: 'edit_note',
+  projected: 'repeat',
+};
+
+/** A status's glyph, decorative: the status word always sits beside it. */
+export function StatusGlyph({ status, className = 'kit-event__glyph' }: { status: EventStatus; className?: string }) {
+  return (
+    <svg className={className} data-status={status} viewBox={iconViewBox} fill="currentColor" aria-hidden="true">
+      <path d={iconPath(statusGlyphs[status])} />
+    </svg>
+  );
+}
+
+function Marks({ marks, max }: { marks: readonly ReactNode[]; max: number }) {
+  if (marks.length === 0) return null;
+  const folds = marks.length > max;
+  const shown = folds ? marks.slice(0, Math.max(0, max - 1)) : marks;
+  return (
+    <span className="kit-event__marks">
+      {shown.map((mark, index) => (
+        <span key={index} className="kit-event__mark">
+          {mark}
+        </span>
+      ))}
+      {folds && <span className="kit-event__more">{`+${marks.length - shown.length}`}</span>}
+    </span>
+  );
+}
+
+/** The default entry: time, title, marks and the status glyph with its word, as one link or button. */
+export function DefaultEntry({
+  entry,
+  maxMarks,
+  onOpen,
+  tabIndex,
+  entryRef,
+  onFocus,
+}: {
+  entry: EventEntry;
+  maxMarks: number;
+  onOpen?: (id: string) => void;
+  tabIndex: number;
+  entryRef?: Ref<HTMLAnchorElement & HTMLButtonElement>;
+  onFocus?: () => void;
+}) {
+  const body = (
+    <>
+      <span className="kit-event__time">{entry.time}</span>
+      <span className="kit-event__title">{entry.title}</span>
+      <Marks marks={entry.marks} max={maxMarks} />
+      <span className="kit-event__status">
+        <StatusGlyph status={entry.status} />
+        <span className="kit-event__status-word">{entry.statusLabel}</span>
+      </span>
+    </>
+  );
+  const shared = { className: 'kit-event', 'data-status': entry.status } as const;
+  if (entry.href)
+    return (
+      <a {...shared} ref={entryRef} href={entry.href} tabIndex={tabIndex} onFocus={onFocus} onClick={onOpen && (() => onOpen(entry.id))}>
+        {body}
+      </a>
+    );
+  if (onOpen)
+    return (
+      <AriaButton {...shared} ref={entryRef} excludeFromTabOrder={tabIndex < 0} onFocus={onFocus} onPress={() => onOpen(entry.id)}>
+        {body}
+      </AriaButton>
+    );
+  return <span {...shared}>{body}</span>;
+}

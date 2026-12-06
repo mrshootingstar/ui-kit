@@ -3,7 +3,7 @@
  * which inject them into internals. Each touches browser globals only when called.
  */
 import { getLocalTimeZone, today } from '@internationalized/date';
-import { themeAttributes, type ClipboardPort, type Clock, type DayClock, type FocusPort, type PickerPort, type RowEdges, type RowScrollPort, type Scheduler, type ScrollPort, type ThemeContainerPort, type WordMeasure, type WordMeasurePort } from '../ports';
+import { themeAttributes, type ClipboardPort, type Clock, type DayClock, type FocusPort, type InlineSizePort, type ListScrollPort, type PickerPort, type RowEdges, type RowScrollPort, type Scheduler, type ScrollPort, type ThemeContainerPort, type WordMeasure, type WordMeasurePort } from '../ports';
 
 export const browserClock: Clock = { now: () => Date.now() };
 
@@ -83,6 +83,62 @@ export const browserScroll: ScrollPort = {
   },
 };
 
+export const browserInlineSize: InlineSizePort = {
+  watchRem: (element, onChange) => {
+    const view = element.ownerDocument.defaultView;
+    const measure = () => {
+      const root = view ? parseFloat(view.getComputedStyle(element.ownerDocument.documentElement).fontSize) : NaN;
+      onChange(element.getBoundingClientRect().width / (root || 16));
+    };
+    const resize = typeof ResizeObserver === 'function' ? new ResizeObserver(measure) : undefined;
+    resize?.observe(element);
+    resize?.observe(element.ownerDocument.documentElement);
+    measure();
+    return () => resize?.disconnect();
+  },
+};
+
+function scrollerOf(element: Element): Element | null {
+  const view = element.ownerDocument.defaultView;
+  for (let node = element.parentElement; node; node = node.parentElement) {
+    const overflow = view?.getComputedStyle(node).overflowY;
+    if ((overflow === 'auto' || overflow === 'scroll') && node.scrollHeight > node.clientHeight) return node;
+  }
+  return element.ownerDocument.scrollingElement;
+}
+
+export const browserListScroll: ListScrollPort = {
+  watchVisible: (element, onChange) => {
+    if (typeof IntersectionObserver !== 'function') {
+      onChange(true);
+      return () => undefined;
+    }
+    const observer = new IntersectionObserver((records) => onChange(records.some((record) => record.isIntersecting)));
+    observer.observe(element);
+    return () => observer.disconnect();
+  },
+  hold: (element) => {
+    const document = element.ownerDocument;
+    let top = element.getBoundingClientRect().top;
+    const note = () => {
+      top = element.getBoundingClientRect().top;
+    };
+    document.addEventListener('scroll', note, { capture: true, passive: true });
+    return {
+      restore: () => {
+        const moved = element.getBoundingClientRect().top - top;
+        if (Math.abs(moved) >= 1) scrollerOf(element)?.scrollBy({ top: moved, behavior: 'instant' });
+        note();
+      },
+      stop: () => document.removeEventListener('scroll', note, { capture: true }),
+    };
+  },
+  bringToTop: (element, animate) => {
+    const reduced = element.ownerDocument.defaultView?.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    element.scrollIntoView?.({ block: 'start', behavior: animate && !reduced ? 'smooth' : 'instant' });
+  },
+};
+
 const isRtl = (row: Element) => row.ownerDocument.defaultView?.getComputedStyle(row).direction === 'rtl';
 
 function rowEdges(row: Element): RowEdges {
@@ -93,7 +149,7 @@ function rowEdges(row: Element): RowEdges {
 }
 
 const smooth = (row: Element): ScrollBehavior =>
-  row.ownerDocument.defaultView?.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+  row.ownerDocument.defaultView?.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
 
 export const browserRowScroll: RowScrollPort = {
   watchRow: (row, onChange) => {

@@ -18,6 +18,7 @@ export * from './components/ColorSwatches';
 export * from './components/ComboBox';
 export * from './components/ConnectedButtonGroup';
 export * from './components/DataTable';
+export * from './components/EventCalendar';
 export * from './components/Dialog';
 export * from './components/Disclosure';
 export * from './components/Divider';

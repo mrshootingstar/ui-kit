@@ -881,6 +881,192 @@ test('top app bar label title hides below 24rem and shows whole above it; it is 
   }
 });
 
+const calendarStory = (id: string) => `/iframe.html?id=components-eventcalendar--${id}&viewMode=story&globals=mode:light;contrast:medium`;
+
+test('event calendar week columns: seven days, the meter on one scale, today by word and outline, Thursday capped with View all, empty Sunday, 48px entries, no axe violations', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 1000 });
+  await page.goto(calendarStory('week'));
+  const grid = page.getByRole('grid', { name: 'Week of 7 December' });
+  await expect(grid).toHaveAttribute('data-layout', 'columns');
+  const days = grid.getByRole('gridcell');
+  await expect(days).toHaveCount(7);
+  const filled = await days.evaluateAll((cells) => cells.map((cell) => cell.querySelectorAll('.kit-event-calendar__meter-step[data-filled]').length));
+  const steps = await days.evaluateAll((cells) => cells.map((cell) => cell.querySelectorAll('.kit-event-calendar__meter-step').length));
+  expect(filled).toEqual([1, 2, 4, 10, 2, 1, 0]);
+  expect(steps).toEqual([10, 10, 10, 10, 10, 10, 0]);
+  const today = days.nth(2);
+  await expect(today.getByRole('button', { name: /Today/ })).toHaveAttribute('aria-current', 'date');
+  await expect(today).toContainText('Today');
+  expect(await today.evaluate((cell) => getComputedStyle(cell).outlineWidth)).toBe('2px');
+  const thursday = days.nth(3);
+  await expect(thursday.locator('.kit-event')).toHaveCount(5);
+  await expect(thursday.getByRole('button', { name: 'View all 11 posts' })).toBeVisible();
+  await expect(days.nth(6)).toContainText('Nothing planned');
+  const heights = await grid.locator('.kit-event, .kit-event-calendar__overflow, .kit-event-calendar__head').evaluateAll((items) => items.map((item) => item.getBoundingClientRect().height));
+  expect(Math.min(...heights)).toBeGreaterThanOrEqual(48);
+  await page.addScriptTag({ path: axePath });
+  expect(await runAxe(page, '.kit-event-calendar')).toEqual([]);
+});
+
+for (const [name, width, scale] of [['a phone', 390, 1], ['200% text', 1280, 2]] as const) {
+  test(`event calendar week on ${name}: the strip, cells at least 48 by 64, a press selects the day, nothing sideways, no axe violations`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(calendarStory('week'));
+    if (scale === 2) await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+    const grid = page.getByRole('grid', { name: 'Week of 7 December' });
+    await expect(grid).toHaveAttribute('data-layout', 'strip');
+    await expect(grid.locator('.kit-event')).toHaveCount(0);
+    const sizes = await grid.locator('.kit-event-calendar__head').evaluateAll((heads) => heads.map((head) => [head.getBoundingClientRect().width, head.getBoundingClientRect().height]));
+    for (const [w, h] of sizes) {
+      expect(w).toBeGreaterThanOrEqual(48);
+      expect(h).toBeGreaterThanOrEqual(64);
+    }
+    await grid.getByRole('button', { name: /December 12/ }).click();
+    await expect(grid.getByRole('gridcell').nth(5)).toHaveAttribute('aria-selected', 'true');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    await page.addScriptTag({ path: axePath });
+    expect(await runAxe(page, '.kit-event-calendar')).toEqual([]);
+  });
+}
+
+test('event calendar month: the five weeks December spans, outside days marked, two entries and +9 more, keyboard moves by day, week and month and Tab enters the day, no axe violations', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 1100 });
+  await page.goto(calendarStory('month'));
+  const grid = page.getByRole('grid', { name: 'December 2026' });
+  await expect(grid.locator('.kit-event-calendar__row')).toHaveCount(5);
+  await expect(grid.locator('[data-outside]')).toHaveCount(4);
+  const thursday = grid.getByRole('gridcell').filter({ has: page.getByRole('button', { name: /December 10/ }) });
+  await expect(thursday.locator('.kit-event')).toHaveCount(2);
+  await expect(thursday.getByRole('button', { name: '+9 more' })).toBeVisible();
+  await page.addScriptTag({ path: axePath });
+  expect(await runAxe(page, '.kit-event-calendar')).toEqual([]);
+  // The selected day (15th, after the story's own press) holds the grid's one tab stop.
+  await page.mouse.click(2, 2);
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('button', { name: /December 15/ })).toBeFocused();
+  await page.keyboard.press('ArrowRight');
+  await expect(page.getByRole('button', { name: /December 16/ })).toBeFocused();
+  await page.keyboard.press('ArrowUp');
+  await expect(page.getByRole('button', { name: /December 9/ })).toBeFocused();
+  await page.keyboard.press('End');
+  await expect(page.getByRole('button', { name: /December 13/ })).toBeFocused();
+  await page.keyboard.press('Home');
+  await expect(page.getByRole('button', { name: /December 7/ })).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('link', { name: /Holiday hours/ })).toBeFocused();
+  await page.keyboard.press('Shift+Tab');
+  await page.keyboard.press('PageDown');
+  await expect(page.getByRole('button', { name: /January 7/ })).toBeFocused();
+});
+
+test('event calendar month at 200% text in a 390px window: seven columns of at least 48px, counts and glyphs instead of entries, nothing sideways, no axe violations', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 1400 });
+  await page.goto(calendarStory('month'));
+  // A phone calendar spans the window; Storybook's own 1rem frame padding would not be there.
+  await page.addStyleTag({ content: 'html { font-size: 200% !important; } .sb-main-padded { padding: 0 !important; }' });
+  const grid = page.getByRole('grid', { name: 'December 2026' });
+  await expect(grid).toBeVisible();
+  await expect(grid.locator('.kit-event:visible')).toHaveCount(0);
+  const heads = await grid.locator('.kit-event-calendar__head').evaluateAll((items) => items.map((item) => [item.getBoundingClientRect().width, item.getBoundingClientRect().height]));
+  expect(heads).toHaveLength(35);
+  for (const [w, h] of heads) {
+    expect(w).toBeGreaterThanOrEqual(48);
+    expect(h).toBeGreaterThanOrEqual(48);
+  }
+  const second = grid.getByRole('gridcell').filter({ has: page.getByRole('button', { name: /December 2,/ }) });
+  await expect(second.locator('.kit-event-calendar__glyph[data-status="attention"]')).toBeVisible();
+  await expect(second.locator('.kit-event-calendar__count')).toHaveText('1');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  await page.addScriptTag({ path: axePath });
+  expect(await runAxe(page, '.kit-event-calendar')).toEqual([]);
+});
+
+const agendaStory = (id: string) => `/iframe.html?id=components-agenda--${id}&viewMode=story&globals=mode:light;contrast:medium`;
+
+test('agenda: today at the top on mount, an unbroken spine, the now line between earlier and later rows, earlier rows in secondary ink, 48px rows, no axe violations', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto(agendaStory('default'));
+  const today = page.getByRole('heading', { level: 3, name: /Wednesday 9 December/ });
+  await expect(today).toContainText('Today');
+  await expect.poll(async () => Math.abs((await today.boundingBox())!.y)).toBeLessThan(24);
+  const days = page.locator('.kit-agenda__day, .kit-agenda__run');
+  const look = await days.evaluateAll((sections) => {
+    const gaps = sections.slice(1).map((section, index) => section.getBoundingClientRect().top - sections[index]!.getBoundingClientRect().bottom);
+    const runs = [...document.querySelectorAll('.kit-agenda__run')].length;
+    const todayNode = document.querySelector('.kit-agenda__day[data-today] .kit-agenda__node')!;
+    return { gaps, runs, ring: getComputedStyle(todayNode).outlineWidth };
+  });
+  // Days and empty-run lines stack edge to edge, so the spine drawn in each never breaks.
+  for (const gap of look.gaps) expect(Math.abs(gap)).toBeLessThanOrEqual(1);
+  expect(look.ring).toBe('2px');
+  const todayRows = page.locator('.kit-agenda__day[data-today] .kit-agenda__rows > li');
+  await expect(todayRows.nth(2)).toHaveClass(/kit-agenda__now/);
+  await expect(todayRows.nth(2)).toHaveText('Now 2:40 PM');
+  const inks = await todayRows.evaluateAll((items) => items.filter((item) => item.querySelector('.kit-event')).map((item) => [item.hasAttribute('data-past'), getComputedStyle(item.querySelector('.kit-event')!).color]));
+  expect(inks.map(([past]) => past)).toEqual([true, true, false, false]);
+  expect(inks[0]![1]).not.toBe(inks[2]![1]);
+  const heights = await page.locator('.kit-agenda .kit-event').evaluateAll((rows) => rows.map((row) => row.getBoundingClientRect().height));
+  expect(Math.min(...heights)).toBeGreaterThanOrEqual(48);
+  await page.addScriptTag({ path: axePath });
+  expect(await runAxe(page, '.kit-agenda')).toEqual([]);
+});
+
+test('agenda: loading earlier days keeps what is on screen exactly where it was, and announces them', async ({ page }) => {
+  // Loading starts only from the button here: an observer that never fires holds back the automatic load.
+  await page.addInitScript(() => {
+    window.IntersectionObserver = class {
+      observe() {}
+      disconnect() {}
+    } as unknown as typeof IntersectionObserver;
+  });
+  await page.setViewportSize({ width: 1280, height: 700 });
+  await page.goto(agendaStory('default'));
+  const first = page.getByRole('heading', { level: 3, name: /Wednesday 2 December/ });
+  await expect(page.getByRole('heading', { level: 3, name: /Wednesday 9 December/ })).toBeInViewport();
+  await page.evaluate(() => window.scrollTo(0, 0));
+  const before = (await first.boundingBox())!.y;
+  await page.getByRole('button', { name: 'Load earlier' }).click();
+  await expect(page.getByRole('heading', { level: 3, name: /Tuesday 1 December/ })).toBeAttached();
+  expect(Math.abs((await first.boundingBox())!.y - before)).toBeLessThanOrEqual(1);
+  expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+  await expect(page.locator('.kit-agenda [aria-live="polite"]')).toHaveText('Loaded 2 earlier days');
+  await expect(page.getByText('Nothing earlier')).toBeAttached();
+});
+
+test('agenda keyboard and jump: one row in the tab order, arrows and Home and End move between rows, and Jump to today returns', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 700 });
+  await page.goto(agendaStory('default'));
+  await expect(page.getByRole('heading', { level: 3, name: /Wednesday 9 December/ })).toBeInViewport();
+  await page.locator('.kit-agenda').evaluate((agenda) => agenda.querySelectorAll<HTMLElement>('.kit-event[tabindex="0"]').length).then((count) => expect(count).toBe(1));
+  await page.getByRole('link', { name: /Ovens on since 4/ }).focus();
+  await page.keyboard.press('ArrowDown');
+  await expect(page.getByRole('link', { name: /Sourdough is back/ })).toBeFocused();
+  await page.keyboard.press('End');
+  await expect(page.getByRole('link', { name: /Happy new year/ })).toBeFocused();
+  const jump = page.getByRole('button', { name: 'Jump to today' });
+  await expect(jump).toBeVisible();
+  await jump.click();
+  await expect.poll(async () => Math.abs((await page.getByRole('heading', { level: 3, name: /Wednesday 9 December/ }).boundingBox())!.y)).toBeLessThan(24);
+  await expect(jump).toBeHidden();
+  await page.keyboard.press('Home');
+});
+
+test('agenda at 200% text in a 390px window: stacked rows, status words whole, a 32px node, nothing sideways, no axe violations', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 900 });
+  await page.goto(agendaStory('default'));
+  await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+  await expect(page.locator('.kit-agenda')).toBeVisible();
+  const look = await page.locator('.kit-agenda').evaluate((agenda) => ({
+    node: agenda.querySelector('.kit-agenda__node')!.getBoundingClientRect().width,
+    cut: [...agenda.querySelectorAll('.kit-event__status-word, .kit-event__time')].filter((word) => word.scrollWidth > word.clientWidth + 1 || word.getBoundingClientRect().right > agenda.getBoundingClientRect().right + 0.5).length,
+  }));
+  expect(look.node).toBe(32);
+  expect(look.cut).toBe(0);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  await page.addScriptTag({ path: axePath });
+  expect(await runAxe(page, '.kit-agenda')).toEqual([]);
+});
+
 test('navigation footer menu button: drawn like the link footer, opens its menu above the bar', async ({ page }) => {
   await page.setViewportSize({ width: 412, height: 800 });
   const measure = () =>

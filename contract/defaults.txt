@@ -1,3 +1,5 @@
+Agenda.emptyRuns	'hide'
+Agenda.maxMarks	4
 Badge.status	'neutral'
 Button.size	'default'
 Button.variant	'filled'
@@ -64,6 +66,10 @@ Dialog.role	'dialog'
 Disclosure.headingLevel	3
 Divider.inset	false
 Divider.orientation	'horizontal'
+EventCalendar.firstDayOfWeek	'mon'
+EventCalendar.maxMarks	4
+EventCalendar.meter	{ max: 10 }
+EventCalendar.weekLayout	'auto'
 ExpandableListItem.current	false
 FileDrop.actionPlacement	'start'
 FileDrop.buttonVariant	'tonal'
@@ -107,6 +113,7 @@ Sheet.size	'default'
 SnackbarHost.closeLabel	'Close'
 StackedMeter.formatLine	defaultLine
 StackedMeter.showLine	false
+StatusGlyph.className	'kit-event__glyph'
 Steps.stateLabels	defaultStateLabels
 TabLinks.keepCurrentInView	variant === 'primary'
 TabLinks.overflowHint	'auto'

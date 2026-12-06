@@ -2,6 +2,20 @@
 
 All notable changes to this kit. Versions follow semantic versioning.
 
+## 9.24.0
+
+- `EventCalendar`: new component, a calendar the app feeds with dated entries (#150, consumer-h). `view="week"` shows seven day columns, or the same week as a strip (`weekLayout`, `auto` by default: the strip when a column would be under 7.5rem, so on a phone or at large text); `view="month"` a month grid.
+  - Each day shows its `summarize` line and a meter on one fixed scale (`meter.max`, 10). An empty week day shows `emptyDayLabel`; an empty month day only its numeral.
+  - Today is the visible `todayLabel` and a 2px outline, plus the tertiary head strip in columns and wide month cells. Selected is the secondary-container fill, an outline and a check.
+  - A day over `maxPerDay` (6 in the week, 3 in the month) lists one fewer and a `viewAll` or `more` button that calls `onOpenDay`. Month cells under 7.5rem show the count and the most urgent status glyph.
+  - Entries (`EventEntry`) have a time, a title, marks folding past `maxMarks`, and a status glyph with its word. `draft` and `projected` add a dashed outline. Each is one link or button at least 48px; `renderEntry` replaces it.
+  - `role="grid"`: arrow keys, Home and End, Page Up and Page Down; one tab stop, and Tab enters the focused day's entries. A move past the span calls the new `onAnchorChange`. `isLoading` draws skeletons; `error` replaces the grid.
+- `Agenda`: new component, the same entries as one list through time (#151, consumer-h). A spine with a node per day; each day a section with a sticky h3 band (the date once, its count) under `--kit-comp-agenda-sticky-top` (the app sets it to its own sticky bars' height; the issue's `--kit-sticky-top` would be the kit's first token no theme defines).
+  - Rows are one line when wide, two lines on a phone, stacked at large text; `entryAction` sits outside the row's link. Rows before now are in secondary ink, and the now line (`nowMinutes`, `nowLabel`) crosses the spine. Today is its word and a ringed node.
+  - Both ends load (`hasEarlier`, `onLoadEarlier` and so on), from a button or when the end scrolls into view, with skeletons, errors in place and end labels. Loading earlier days keeps the reading position, which the agenda holds itself rather than relying on browser scroll anchoring. `loadedLabel` is announced politely.
+  - `emptyRuns="collapse"` shows a run of empty days as one line. "Jump to today" floats while today is out of view. Arrow keys, Home and End move between rows, with one row in the tab order.
+  - Additions to the issue's API: `loadedLabel`, for the announcement, and `maxMarks`.
+
 ## 9.23.0
 
 - `TabLinks` as primary navigation (#152, consumer-h):

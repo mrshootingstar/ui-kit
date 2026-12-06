@@ -1,0 +1,178 @@
+{
+  "comp": {
+    "agenda": {
+      "spine": {
+        "$type": "color",
+        "$value": "{sys.color.tertiary}"
+      },
+      "spine-width": {
+        "$type": "dimension",
+        "$value": "0.25rem"
+      },
+      "node": {
+        "$type": "color",
+        "$value": "{sys.color.tertiary}"
+      },
+      "node-label": {
+        "$type": "color",
+        "$value": "{sys.color.on-tertiary}"
+      },
+      "node-size": {
+        "$type": "dimension",
+        "$value": "2.5rem"
+      },
+      "node-size-compact": {
+        "$type": "dimension",
+        "$value": "32px",
+        "$description": "The node in a narrow agenda (a phone, or large text)."
+      },
+      "node-step-marker-shape": {
+        "$type": "dimension",
+        "$value": "{sys.shape.round.step-marker}"
+      },
+      "today-ring": {
+        "$type": "color",
+        "$value": "{sys.color.tertiary}",
+        "$description": "Today's node ring, with the today word; never a colour of its own."
+      },
+      "today-ring-width": {
+        "$type": "dimension",
+        "$value": "{sys.border.thick}"
+      },
+      "band": {
+        "$type": "color",
+        "$value": "{sys.color.tertiary-container}"
+      },
+      "band-label": {
+        "$type": "color",
+        "$value": "{sys.color.on-tertiary-container}"
+      },
+      "band-corner-shape": {
+        "$type": "dimension",
+        "$value": "{sys.shape.corner}"
+      },
+      "row": {
+        "$type": "color",
+        "$value": "{sys.color.surface-container-low}"
+      },
+      "row-label": {
+        "$type": "color",
+        "$value": "{sys.color.on-surface}"
+      },
+      "past-label": {
+        "$type": "color",
+        "$value": "{sys.color.on-surface-variant}",
+        "$description": "Rows before now, in secondary ink."
+      },
+      "now": {
+        "$type": "color",
+        "$value": "{sys.color.tertiary}"
+      },
+      "now-width": {
+        "$type": "dimension",
+        "$value": "{sys.border.thick}"
+      },
+      "run-label": {
+        "$type": "color",
+        "$value": "{sys.color.on-surface-variant}"
+      },
+      "skeleton": {
+        "$type": "color",
+        "$value": "{sys.color.surface-container-highest}"
+      },
+      "column-gap": {
+        "$type": "dimension",
+        "$value": "{sys.space.150}"
+      },
+      "row-gap": {
+        "$type": "dimension",
+        "$value": "{sys.space.100}"
+      },
+      "day-gap": {
+        "$type": "dimension",
+        "$value": "{sys.space.300}"
+      },
+      "time-column": {
+        "$type": "dimension",
+        "$value": "6rem"
+      },
+      "status-column": {
+        "$type": "dimension",
+        "$value": "11rem"
+      },
+      "skeleton-height": {
+        "$type": "dimension",
+        "$value": "3rem"
+      },
+      "header-font": {
+        "$type": "fontFamily",
+        "$value": "{sys.typescale.title-medium.font}"
+      },
+      "header-width": {
+        "$type": "number",
+        "$value": "{sys.typescale.title-medium.width}"
+      },
+      "header-size": {
+        "$type": "dimension",
+        "$value": "{sys.typescale.title-medium.size}"
+      },
+      "header-weight": {
+        "$type": "fontWeight",
+        "$value": "{sys.typescale.title-medium.weight}"
+      },
+      "header-line-height": {
+        "$type": "dimension",
+        "$value": "{sys.typescale.title-medium.line-height}"
+      },
+      "header-tracking": {
+        "$type": "dimension",
+        "$value": "{sys.typescale.title-medium.tracking}"
+      },
+      "now-text-font": {
+        "$type": "fontFamily",
+        "$value": "{sys.typescale.label-large.font}"
+      },
+      "now-text-size": {
+        "$type": "dimension",
+        "$value": "{sys.typescale.label-large.size}"
+      },
+      "now-text-weight": {
+        "$type": "fontWeight",
+        "$value": "{sys.typescale.label-large.weight}"
+      },
+      "now-text-line-height": {
+        "$type": "dimension",
+        "$value": "{sys.typescale.label-large.line-height}"
+      },
+      "now-text-tracking": {
+        "$type": "dimension",
+        "$value": "{sys.typescale.label-large.tracking}"
+      },
+      "run-font": {
+        "$type": "fontFamily",
+        "$value": "{sys.typescale.body-small.font}"
+      },
+      "run-size": {
+        "$type": "dimension",
+        "$value": "{sys.typescale.body-small.size}"
+      },
+      "run-weight": {
+        "$type": "fontWeight",
+        "$value": "{sys.typescale.body-small.weight}"
+      },
+      "run-line-height": {
+        "$type": "dimension",
+        "$value": "{sys.typescale.body-small.line-height}"
+      },
+      "run-tracking": {
+        "$type": "dimension",
+        "$value": "{sys.typescale.body-small.tracking}"
+      },
+      "sticky-top": {
+        "$type": "dimension",
+        "$value": "0rem",
+        "$description": "Where day headers stick; set it to the height of the app's own sticky bars."
+      }
+    }
+  }
+}

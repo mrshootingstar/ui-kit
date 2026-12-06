@@ -49,6 +49,21 @@ export type BandPosition = {
 /** Watches `band` scroll under `bar` in any scrolling ancestor; calls `onChange` now and on every scroll or resize. Returns a function that stops. */
 export type ScrollPort = { watchBand: (bar: Element, band: Element, onChange: (position: BandPosition) => void) => () => void };
 
+/** Watches an element's inline size in rem (its CSS pixels over the root font size); calls `onChange` now and on every change. Returns a function that stops. */
+export type InlineSizePort = { watchRem: (element: Element, onChange: (rem: number) => void) => () => void };
+
+export type ListScrollPort = {
+  /** Watches whether `element` shows in its scroller's view; calls `onChange` now and on every change. Returns a function that stops. */
+  watchVisible: (element: Element, onChange: (visible: boolean) => void) => () => void;
+  /**
+   * Notes where `element` sits in the view now and whenever its scroller scrolls. `restore` then scrolls so it sits
+   * there again, after content was added above it. Returns `restore` and a function that stops.
+   */
+  hold: (element: Element) => { restore: () => void; stop: () => void };
+  /** Scrolls `element`'s scrollers until it shows at the top of the view, clear of any scroll padding; `animate` unless the reader asked for reduced motion. */
+  bringToTop: (element: Element, animate: boolean) => void;
+};
+
 /** Whether a sideways-scrolling row has more content past its start and its end edges. */
 export type RowEdges = { start: boolean; end: boolean };
 

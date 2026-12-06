@@ -1,0 +1,286 @@
+{
+  "comp": {
+    "event-calendar": {
+      "container": {
+        "$type": "color",
+        "$value": "{sys.color.surface-container-low}",
+        "$description": "Behind the grid; the gaps between days show it."
+      },
+      "day": {
+        "$type": "color",
+        "$value": "{sys.color.surface-container}"
+      },
+      "day-outside": {
+        "$type": "color",
+        "$value": "{sys.color.surface-container-lowest}",
+        "$description": "Days outside the month, a lower tier."
+      },
+      "label": {
+        "$type": "color",
+        "$value": "{sys.color.on-surface}"
+      },
+      "label-variant": {
+        "$type": "color",
+        "$value": "{sys.color.on-surface-variant}"
+      },
+      "today-head": {
+        "$type": "color",
+        "$value": "{sys.color.tertiary-container}",
+        "$description": "Today's head strip in week columns and wide month cells; never today's only mark."
+      },
+      "today-head-label": {
+        "$type": "color",
+        "$value": "{sys.color.on-tertiary-container}"
+      },
+      "today-outline": {
+        "$type": "color",
+        "$value": "{sys.color.tertiary}"
+      },
+      "selected": {
+        "$type": "color",
+        "$value": "{sys.color.secondary-container}",
+        "$description": "Selection only, with its outline and check."
+      },
+      "selected-label": {
+        "$type": "color",
+        "$value": "{sys.color.on-secondary-container}"
+      },
+      "selected-outline": {
+        "$type": "color",
+        "$value": "{sys.color.secondary}"
+      },
+      "outline-width": {
+        "$type": "dimension",
+        "$value": "{sys.border.thick}"
+      },
+      "meter": {
+        "$type": "color",
+        "$value": "{sys.color.primary}"
+      },
+      "meter-empty": {
+        "$type": "color",
+        "$value": "{sys.color.outline-variant}"
+      },
+      "meter-step": {
+        "$type": "dimension",
+        "$value": "0.5rem"
+      },
+      "meter-gap": {
+        "$type": "dimension",
+        "$value": "0.125rem"
+      },
+      "strip-meter-height": {
+        "$type": "dimension",
+        "$value": "0.25rem"
+      },
+      "entry": {
+        "$type": "color",
+        "$value": "{sys.color.surface-container-lowest}"
+      },
+      "entry-outline": {
+        "$type": "color",
+        "$value": "{sys.color.outline}",
+        "$description": "The dashed outline of draft and projected entries."
+      },
+      "attention": {
+        "$type": "color",
+        "$value": "{sys.color.error}"
+      },
+      "skeleton": {
+        "$type": "color",
+        "$value": "{sys.color.surface-container-highest}"
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": "{sys.space.050}",
+        "$description": "Between days."
+      },
+      "padding": {
+        "$type": "dimension",
+        "$value": "{sys.space.100}",
+        "$description": "Inside a day and an entry."
+      },
+      "entry-gap": {
+        "$type": "dimension",
+        "$value": "{sys.space.100}",
+        "$description": "Between a day's entries."
+      },
+      "glyph-size": {
+        "$type": "dimension",
+        "$value": "1rem"
+      },
+      "mark-size": {
+        "$type": "dimension",
+        "$value": "1.25rem"
+      },
+      "weekday-font": {
+        "$type": "fontFamily",
+        "$value": "{sys.typescale.label-medium.font}"
+      },
+      "weekday-size": {
+        "$type": "dimension",
+        "$value": "{sys.typescale.label-medium.size}"
+      },
+      "weekday-weight": {
+        "$type": "fontWeight",
+        "$value": "{sys.typescale.label-medium.weight}"
+      },
+      "weekday-line-height": {
+        "$type": "dimension",
+        "$value": "{sys.typescale.label-medium.line-height}"
+      },
+      "weekday-tracking": {
+        "$type": "dimension",
+        "$value": "{sys.typescale.label-medium.tracking}"
+      },
+      "numeral-font": {
+        "$type": "fontFamily",
+        "$value": "{sys.typescale.headline-small.font}"
+      },
+      "numeral-width": {
+        "$type": "number",
+        "$value": "{sys.typescale.headline-small.width}"
+      },
+      "numeral-size": {
+        "$type": "dimension",
+        "$value": "{sys.typescale.headline-small.size}"
+      },
+      "numeral-weight": {
+        "$type": "fontWeight",
+        "$value": "{sys.typescale.headline-small.weight}"
+      },
+      "numeral-line-height": {
+        "$type": "dimension",
+        "$value": "{sys.typescale.headline-small.line-height}"
+      },
+      "numeral-tracking": {
+        "$type": "dimension",
+        "$value": "{sys.typescale.headline-small.tracking}"
+      },
+      "summary-font": {
+        "$type": "fontFamily",
+        "$value": "{sys.typescale.body-small.font}"
+      },
+      "summary-size": {
+        "$type": "dimension",
+        "$value": "{sys.typescale.body-small.size}"
+      },
+      "summary-weight": {
+        "$type": "fontWeight",
+        "$value": "{sys.typescale.body-small.weight}"
+      },
+      "summary-line-height": {
+        "$type": "dimension",
+        "$value": "{sys.typescale.body-small.line-height}"
+      },
+      "summary-tracking": {
+        "$type": "dimension",
+        "$value": "{sys.typescale.body-small.tracking}"
+      },
+      "today-font": {
+        "$type": "fontFamily",
+        "$value": "{sys.typescale.label-small.font}"
+      },
+      "today-size": {
+        "$type": "dimension",
+        "$value": "{sys.typescale.label-small.size}"
+      },
+      "today-weight": {
+        "$type": "fontWeight",
+        "$value": "{sys.typescale.label-small.weight}"
+      },
+      "today-line-height": {
+        "$type": "dimension",
+        "$value": "{sys.typescale.label-small.line-height}"
+      },
+      "today-tracking": {
+        "$type": "dimension",
+        "$value": "{sys.typescale.label-small.tracking}"
+      },
+      "time-font": {
+        "$type": "fontFamily",
+        "$value": "{sys.typescale.label-large.font}"
+      },
+      "time-size": {
+        "$type": "dimension",
+        "$value": "{sys.typescale.label-large.size}"
+      },
+      "time-weight": {
+        "$type": "fontWeight",
+        "$value": "{sys.typescale.label-large.weight}"
+      },
+      "time-line-height": {
+        "$type": "dimension",
+        "$value": "{sys.typescale.label-large.line-height}"
+      },
+      "time-tracking": {
+        "$type": "dimension",
+        "$value": "{sys.typescale.label-large.tracking}"
+      },
+      "title-font": {
+        "$type": "fontFamily",
+        "$value": "{sys.typescale.body-medium.font}"
+      },
+      "title-size": {
+        "$type": "dimension",
+        "$value": "{sys.typescale.body-medium.size}"
+      },
+      "title-weight": {
+        "$type": "fontWeight",
+        "$value": "{sys.typescale.body-medium.weight}"
+      },
+      "title-line-height": {
+        "$type": "dimension",
+        "$value": "{sys.typescale.body-medium.line-height}"
+      },
+      "title-tracking": {
+        "$type": "dimension",
+        "$value": "{sys.typescale.body-medium.tracking}"
+      },
+      "status-font": {
+        "$type": "fontFamily",
+        "$value": "{sys.typescale.label-medium.font}"
+      },
+      "status-size": {
+        "$type": "dimension",
+        "$value": "{sys.typescale.label-medium.size}"
+      },
+      "status-weight": {
+        "$type": "fontWeight",
+        "$value": "{sys.typescale.label-medium.weight}"
+      },
+      "status-line-height": {
+        "$type": "dimension",
+        "$value": "{sys.typescale.label-medium.line-height}"
+      },
+      "status-tracking": {
+        "$type": "dimension",
+        "$value": "{sys.typescale.label-medium.tracking}"
+      },
+      "time-weight-strong": {
+        "$type": "fontWeight",
+        "$value": "{ref.weight.bold}"
+      },
+      "corner-shape": {
+        "$type": "dimension",
+        "$value": "{sys.shape.corner}",
+        "$description": "Days and entries."
+      },
+      "strip-min-height": {
+        "$type": "dimension",
+        "$value": "4rem",
+        "$description": "A strip cell's least height, with the 48px target floor."
+      },
+      "month-day-min-height": {
+        "$type": "dimension",
+        "$value": "7rem",
+        "$description": "A wide month cell's least height."
+      },
+      "strip-gap": {
+        "$type": "dimension",
+        "$value": "{sys.border.thin}",
+        "$description": "Between strip cells: a hairline, so seven 48px cells fit a 360px phone."
+      }
+    }
+  }
+}

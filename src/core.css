@@ -57,6 +57,7 @@
 @import "./components/Tabs/Tabs.css";
 @import "./components/TileGrid/TileGrid.css";
 @import "./components/DataTable/DataTable.css";
+@import "./components/EventCalendar/EventCalendar.css";
 @import "./components/TopAppBar/TopAppBar.css";
 @import "./components/BottomAppBar/BottomAppBar.css";
 @import "./components/Fab/Fab.css";
