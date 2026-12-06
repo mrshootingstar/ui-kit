@@ -1,0 +1,319 @@
+@layer kit;
+
+/*
+ * The kit's three accessibility fallbacks: the only built-in sizes in core, a documented exception to
+ * the no-literal rule. They take effect only where no token file supplies a value, so a project's
+ * tokens always decide the look.
+ * 1. Target floor: targets stay at least 24px square.
+ * 2. Focus: keyboard focus always draws a visible ring.
+ * 3. Reduced motion: kit animations and transitions stop when the person asks for less motion.
+ */
+/* stylelint-disable unit-disallowed-list, color-no-hex -- the documented fallbacks above */
+@layer kit {
+  @property --kit-sys-target-floor {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 24px;
+  }
+
+  @property --kit-sys-target-min {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 24px;
+  }
+
+  @property --kit-sys-focus-width {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 2px;
+  }
+
+  @property --kit-sys-focus-offset {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 2px;
+  }
+
+  @property --kit-sys-focus-color {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: #000;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :where([class^="kit-"], [class*=" kit-"]),
+    :where([class^="kit-"], [class*=" kit-"])::before,
+    :where([class^="kit-"], [class*=" kit-"])::after {
+      /* Important in a layer: a person's motion setting outranks any styling. */
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+    }
+  }
+}
+/* stylelint-enable unit-disallowed-list, color-no-hex */
+
+@layer kit {
+  .kit-tabs {
+    --_kit-tabs-selected-label: var(--kit-comp-tabs-primary-selected-label);
+    --_kit-tabs-indicator: var(--kit-comp-tabs-primary-indicator);
+    --_kit-tabs-indicator-height: var(--kit-comp-tabs-primary-indicator-height);
+
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+  }
+
+  .kit-tabs[data-variant="secondary"] {
+    --_kit-tabs-selected-label: var(--kit-comp-tabs-secondary-selected-label);
+    --_kit-tabs-indicator: var(--kit-comp-tabs-secondary-indicator);
+    --_kit-tabs-indicator-height: var(--kit-comp-tabs-secondary-indicator-height);
+  }
+
+  /* Tabs keep their natural width and the row scrolls sideways once they no longer fit. */
+  .kit-tabs__list {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    overflow-x: auto;
+    background-color: var(--kit-comp-tabs-container);
+    box-shadow: inset 0 calc(-1 * var(--kit-comp-tabs-divider-width)) 0 0 var(--kit-comp-tabs-divider);
+    list-style: none;
+    scrollbar-width: thin;
+  }
+
+  .kit-tabs__entry {
+    display: flex;
+    flex: 1 0 auto;
+  }
+
+  .kit-tabs__tab {
+    --_kit-tabs-state: transparent;
+    --_kit-tabs-mark: transparent;
+
+    position: relative;
+    display: flex;
+    flex: 1 0 auto;
+    justify-content: center;
+    box-sizing: border-box;
+    min-inline-size: max(var(--kit-sys-target-min), var(--kit-sys-target-floor));
+    min-block-size: max(var(--kit-sys-target-min), var(--kit-sys-target-floor));
+    padding-block: var(--kit-comp-tabs-padding-block);
+    padding-inline: var(--kit-comp-tabs-padding-inline);
+    outline: none;
+    background-image: linear-gradient(var(--_kit-tabs-state), var(--_kit-tabs-state));
+    color: var(--kit-comp-tabs-label);
+    font-family: var(--kit-comp-tabs-label-font);
+    font-size: var(--kit-comp-tabs-label-size);
+    font-weight: var(--kit-comp-tabs-label-weight);
+    font-stretch: var(--kit-comp-tabs-label-width);
+    line-height: var(--kit-comp-tabs-label-line-height);
+    letter-spacing: var(--kit-comp-tabs-label-tracking);
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* The primary indicator spans the label and count; the secondary one spans the whole tab. */
+  .kit-tabs__content {
+    position: relative;
+    display: flex;
+    gap: var(--kit-comp-tabs-gap);
+    align-items: center;
+  }
+
+  .kit-tabs[data-variant="primary"] .kit-tabs__content::after,
+  .kit-tabs[data-variant="secondary"] .kit-tabs__tab::after {
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline: 0;
+    block-size: var(--_kit-tabs-indicator-height);
+    border-start-start-radius: var(--kit-comp-tabs-indicator-shape);
+    border-start-end-radius: var(--kit-comp-tabs-indicator-shape);
+    background-color: var(--_kit-tabs-mark);
+    content: "";
+  }
+
+  .kit-tabs__count {
+    box-sizing: border-box;
+    min-inline-size: var(--kit-comp-tabs-count-min-width);
+    padding-inline: var(--kit-comp-tabs-count-padding-inline);
+    border-radius: var(--kit-comp-tabs-count-shape);
+    background-color: var(--kit-comp-tabs-count-container);
+    color: var(--kit-comp-tabs-count-label);
+    font-family: var(--kit-comp-tabs-count-font);
+    font-size: var(--kit-comp-tabs-count-size);
+    font-weight: var(--kit-comp-tabs-count-weight);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--kit-comp-tabs-count-line-height);
+    letter-spacing: var(--kit-comp-tabs-count-tracking);
+    text-align: center;
+  }
+
+  /* A neutral badge is the count's tonal pill; an error badge adds the error glyph to the error fill. */
+  .kit-tabs__badge {
+    display: inline-flex;
+    gap: var(--kit-sys-space-050);
+    align-items: center;
+    box-sizing: border-box;
+    min-inline-size: var(--kit-comp-tabs-count-min-width);
+    padding-inline: var(--kit-comp-tabs-count-padding-inline);
+    border-radius: var(--kit-comp-tabs-count-shape);
+    background-color: var(--kit-comp-tabs-count-container);
+    color: var(--kit-comp-tabs-count-label);
+    font-family: var(--kit-comp-tabs-count-font);
+    font-size: var(--kit-comp-tabs-count-size);
+    font-weight: var(--kit-comp-tabs-count-weight);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--kit-comp-tabs-count-line-height);
+    letter-spacing: var(--kit-comp-tabs-count-tracking);
+  }
+
+  .kit-tabs__badge[data-status="error"] {
+    background-color: var(--kit-comp-tabs-badge-error-container);
+    color: var(--kit-comp-tabs-badge-error-label);
+  }
+
+  .kit-tabs__badge[data-dot] {
+    min-inline-size: var(--kit-comp-tabs-badge-dot-size);
+    block-size: var(--kit-comp-tabs-badge-dot-size);
+    padding: 0;
+  }
+
+  .kit-tabs__badge-glyph {
+    flex: none;
+    inline-size: var(--kit-comp-tabs-badge-glyph-size);
+    block-size: var(--kit-comp-tabs-badge-glyph-size);
+  }
+
+  /* Chosen differs by an indicator and weight as well as colour. */
+  .kit-tabs__tab:is([data-selected], [data-current]) {
+    --_kit-tabs-mark: var(--_kit-tabs-indicator);
+
+    color: var(--_kit-tabs-selected-label);
+    font-weight: var(--kit-comp-tabs-selected-weight);
+  }
+
+  .kit-tabs__tab[data-hovered] {
+    --_kit-tabs-state: color-mix(in srgb, currentcolor var(--kit-sys-state-hover), transparent);
+  }
+
+  .kit-tabs__tab[data-pressed] {
+    --_kit-tabs-state: color-mix(in srgb, currentcolor var(--kit-sys-state-pressed), transparent);
+  }
+
+  .kit-tabs__tab[data-focus-visible] {
+    --_kit-tabs-state: color-mix(in srgb, currentcolor var(--kit-sys-state-focus), transparent);
+
+    outline: var(--kit-sys-focus-width) solid var(--kit-sys-focus-color);
+    outline-offset: calc(-1 * var(--kit-sys-focus-width));
+  }
+
+  .kit-tabs__tab[data-disabled] {
+    color: color-mix(in srgb, var(--kit-comp-tabs-disabled) var(--kit-sys-state-disabled-content), transparent);
+    outline: var(--kit-sys-border-thin) var(--kit-sys-state-disabled-outline-style) currentcolor;
+    outline-offset: calc(-1 * var(--kit-sys-border-thin));
+    cursor: default;
+  }
+
+  .kit-tabs__panel {
+    outline: none;
+  }
+
+  .kit-tabs__panel[data-focus-visible] {
+    outline: var(--kit-sys-focus-width) solid var(--kit-sys-focus-color);
+    outline-offset: var(--kit-sys-focus-offset);
+  }
+
+  /*
+   * A tab link row with more tabs past an edge fades that edge, and on a fine pointer shows a button there that
+   * scrolls the row. Scroll padding keeps a revealed tab clear of the fade.
+   */
+  .kit-tab-links__row {
+    --_kit-tab-links-fade-start: 0%;
+    --_kit-tab-links-fade-end: 0%;
+
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--kit-comp-tabs-container);
+    box-shadow: inset 0 calc(-1 * var(--kit-comp-tabs-divider-width)) 0 0 var(--kit-comp-tabs-divider);
+  }
+
+  /* The row draws the fill and the divider, so the fade and the scroll buttons never cut them. */
+  .kit-tab-links__row > .kit-tabs__list {
+    --_kit-tab-links-fade-left: var(--_kit-tab-links-fade-start);
+    --_kit-tab-links-fade-right: var(--_kit-tab-links-fade-end);
+
+    background-color: transparent;
+    box-shadow: none;
+    scroll-padding-inline: var(--kit-comp-tabs-fade-size);
+    mask-image: linear-gradient(to right, transparent 0%, var(--kit-sys-color-on-surface) var(--_kit-tab-links-fade-left), var(--kit-sys-color-on-surface) calc(100% - var(--_kit-tab-links-fade-right)), transparent 100%);
+  }
+
+  .kit-tab-links__row > .kit-tabs__list:dir(rtl) {
+    --_kit-tab-links-fade-left: var(--_kit-tab-links-fade-end);
+    --_kit-tab-links-fade-right: var(--_kit-tab-links-fade-start);
+  }
+
+  .kit-tab-links__row[data-overflow-start] {
+    --_kit-tab-links-fade-start: var(--kit-comp-tabs-fade-size);
+  }
+
+  .kit-tab-links__row[data-overflow-end] {
+    --_kit-tab-links-fade-end: var(--kit-comp-tabs-fade-size);
+  }
+
+  .kit-tab-links__scroll {
+    --_kit-tabs-state: transparent;
+
+    position: absolute;
+    z-index: 1;
+    inset-block: 0 var(--kit-comp-tabs-divider-width);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    inline-size: max(var(--kit-sys-target-min), var(--kit-sys-target-floor));
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background-color: var(--kit-comp-tabs-scroll-button-container);
+    background-image: linear-gradient(var(--_kit-tabs-state), var(--_kit-tabs-state));
+    color: var(--kit-comp-tabs-scroll-button-icon);
+    cursor: pointer;
+  }
+
+  .kit-tab-links__scroll[data-toward="start"] {
+    inset-inline-start: 0;
+  }
+
+  .kit-tab-links__scroll[data-toward="end"] {
+    inset-inline-end: 0;
+  }
+
+  .kit-tab-links__scroll:hover {
+    --_kit-tabs-state: color-mix(in srgb, currentcolor var(--kit-sys-state-hover), transparent);
+  }
+
+  .kit-tab-links__scroll:active {
+    --_kit-tabs-state: color-mix(in srgb, currentcolor var(--kit-sys-state-pressed), transparent);
+  }
+
+  .kit-tab-links__scroll-glyph {
+    inline-size: var(--kit-comp-tabs-scroll-button-icon-size);
+    block-size: var(--kit-comp-tabs-scroll-button-icon-size);
+  }
+
+  .kit-tab-links__scroll-glyph:dir(rtl) {
+    transform: scaleX(-1);
+  }
+
+  @media (pointer: fine) {
+    .kit-tab-links__row[data-overflow-start] > .kit-tab-links__scroll[data-toward="start"],
+    .kit-tab-links__row[data-overflow-end] > .kit-tab-links__scroll[data-toward="end"] {
+      display: flex;
+    }
+  }
+}

@@ -1,0 +1,59 @@
+/**
+ * One reading: `x` is a day (a `Date`) or a number, `y` the value, or `null` where it is missing. A missing reading
+ * keeps its place on the x axis but draws nothing (a gap in a line, no bar), unlike 0.
+ */
+export type ChartPoint = {
+    x: Date | number;
+    y: number | null;
+};
+/** One named line or set of bars. */
+export type ChartSeries = {
+    label: string;
+    points: readonly ChartPoint[];
+};
+export type ChartKind = 'line' | 'bar';
+/** A tick: its value, and its place along the axis as a percent from the start (x) or the bottom (y). */
+export type Tick<T> = {
+    value: T;
+    at: number;
+};
+/** One x value with the reading of each series there (`null` where it is missing), and its column. */
+export type Slot = {
+    x: Date | number;
+    ys: (number | null)[];
+    /** Where the slot's x sits, in percent from the start. */
+    at: number;
+    /** The slot's column, in percent from the start, for hovering and for bars. */
+    from: number;
+    to: number;
+    /** Each series' reading as a percent from the bottom, `null` where it is missing. */
+    heights: (number | null)[];
+    /** Per series: a reading with no reading beside it, drawn as a lone marker since no line reaches it. */
+    alone: boolean[];
+};
+/** A labelled reading: the highest bar, or a line's last reading. */
+export type Callout = {
+    series: number;
+    slot: number;
+};
+export type ChartLayout = {
+    slots: Slot[];
+    xTicks: Tick<Date | number>[];
+    yTicks: Tick<number>[];
+    /** Each series' path in a 100 × 100 box, y down, broken at missing readings; empty for bars. */
+    paths: string[];
+    /** The height of zero, in percent from the bottom. */
+    zero: number;
+    /** For one series: the highest bar, or the line's last reading. */
+    callout: Callout | null;
+};
+export declare const maxSeries = 3;
+/** The least distance between two neighbouring ticks, in percent of the axis: each label's room. 100 for one tick. */
+export declare const tickRoom: (ticks: readonly Tick<unknown>[]) => number;
+/**
+ * Lays a chart out in percents, so the markup is complete without measuring and the browser scales it. Bars start
+ * at zero on a linear, uncapped axis; a line spans its readings. Both round the value axis to nice ticks and keep
+ * room above the highest reading for its label. The x axis spans every x given, missing readings included, so
+ * passing a range's x values with `y: null` spans the whole range.
+ */
+export declare function layoutChart(kind: ChartKind, series: readonly ChartSeries[]): ChartLayout;
