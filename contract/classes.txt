@@ -81,7 +81,9 @@ kit-chart__legend
 kit-chart__legend-item
 kit-chart__line
 kit-chart__lines
+kit-chart__loading
 kit-chart__marker
+kit-chart__placeholder
 kit-chart__plot
 kit-chart__readout
 kit-chart__readout-value
@@ -94,6 +96,7 @@ kit-chart__table-scroll
 kit-chart__tick
 kit-chart__toggle
 kit-chart__toggle-chart
+kit-chart__toggle-room
 kit-chart__toggle-table
 kit-chart__x-axis
 kit-chart__y-axis
@@ -200,6 +203,7 @@ kit-data-table__head
 kit-data-table__next
 kit-data-table__next-mark
 kit-data-table__paging
+kit-data-table__placeholder
 kit-data-table__previous
 kit-data-table__previous-mark
 kit-data-table__range
@@ -402,6 +406,7 @@ kit-page-section__body
 kit-page-section__header
 kit-page-section__label
 kit-page-section__title
+kit-placeholder
 kit-press-target
 kit-radio
 kit-radio-group

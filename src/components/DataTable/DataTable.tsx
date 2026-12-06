@@ -1,16 +1,7 @@
 import type { ComponentProps, ReactNode, Ref } from 'react';
-import {
-  Cell,
-  Column,
-  Row,
-  Table,
-  TableBody,
-  TableHeader,
-  useLocale,
-  type SortDescriptor,
-} from 'react-aria-components';
+import { Cell, Column, Row, type SortDescriptor, Table, TableBody, TableHeader, useLocale, VisuallyHidden } from 'react-aria-components';
 import { IconButton } from '../IconButton';
-import { cx, Mark } from '../../internal';
+import { cx, LoadingStatus, Mark, Placeholder } from '../../internal';
 import { Stacked } from './Stacked';
 import type { DataTableLayout, DataTableSortLabels, DataTableStackedRole } from './types';
 import type { DataTableSpan } from './types';
@@ -92,9 +83,17 @@ export type DataTableProps<T extends object> = {
    * `columns` (the columns' own order).
    */
   cardOrder?: 'grouped' | 'columns';
+  /**
+   * While the rows load: words such as "Loading accounts", announced as a status. The table keeps its headers and
+   * shows three placeholder rows (or cards) in place of `rows`, marked busy.
+   */
+  loading?: string;
   className?: string;
   ref?: Ref<HTMLDivElement>;
 };
+
+/** The placeholder rows or cards shown while the rows load. */
+const placeholderRows = 3;
 
 const defaultRange = ({ start, end, total }: DataTableRange) => `${start}–${end} of ${total}`;
 const defaultSortLabels: DataTableSortLabels = { ascending: 'sorted ascending', descending: 'sorted descending' };
@@ -175,9 +174,11 @@ export function DataTable<T extends object>({
   layout = 'table',
   sortLabels = defaultSortLabels,
   cardOrder = 'grouped',
+  loading,
   className,
   ref,
 }: DataTableProps<T>) {
+  const isLoading = loading !== undefined;
   const idOf = (row: T, index: number) => (getRowId ? getRowId(row) : index);
   const tableColumns = columns.filter((column) => !column.cardOnly);
   const validSpan = (row: T) => {
@@ -185,12 +186,14 @@ export function DataTable<T extends object>({
     return spanRange(tableColumns, span) ? span : undefined;
   };
   return (
-    <div ref={ref} className={cx('kit-data-table', className)} data-layout={layout}>
+    <div ref={ref} className={cx('kit-data-table', className)} data-layout={layout} data-loading={isLoading || undefined} aria-busy={isLoading || undefined}>
+      {isLoading && <LoadingStatus words={loading} />}
       {layout !== 'table' && (
         <Stacked
           caption={caption}
           columns={columns}
-          rows={rows}
+          rows={isLoading ? [] : rows}
+          placeholders={isLoading ? placeholderRows : 0}
           idOf={idOf}
           contentOf={contentOf}
           rowHref={rowHref}
@@ -228,7 +231,16 @@ export function DataTable<T extends object>({
             ))}
           </TableHeader>
           <TableBody className="kit-data-table__body">
-            {rows.map((row, rowIndex) => {
+            {isLoading &&
+              Array.from({ length: placeholderRows }, (_, index) => (
+                <Row key={`placeholder-${index}`} id={`placeholder-${index}`} className="kit-data-table__row" data-placeholder>
+                  <Cell className="kit-data-table__cell" colSpan={tableColumns.length}>
+                    <Placeholder className="kit-data-table__placeholder" />
+                    <VisuallyHidden elementType="span">{loading}</VisuallyHidden>
+                  </Cell>
+                </Row>
+              ))}
+            {(isLoading ? [] : rows).map((row, rowIndex) => {
               const id = idOf(row, rowIndex);
               const isCurrent = currentRowId !== undefined && id === currentRowId;
               const span = validSpan(row);

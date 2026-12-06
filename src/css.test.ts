@@ -54,7 +54,7 @@ describe('CSS entry points', () => {
 
   it('lists every component CSS file in core.css and in the per-component build, and nothing else', () => {
     const components = readdirSync(join(srcDir, 'components')).map((name) => `components/${name}/${name}.css`);
-    const shipped = [...components, 'internal/Mark.css', 'internal/Spinner.css', 'internal/fallbacks.css'].sort();
+    const shipped = [...components, 'internal/Mark.css', 'internal/Placeholder.css', 'internal/Spinner.css', 'internal/fallbacks.css'].sort();
     expect([...imports('core.css')].sort()).toEqual(shipped);
     for (const folder of readdirSync(join(srcDir, 'components'))) expect(Object.keys(componentCss)).toContain(folder);
     for (const [name, files] of Object.entries(componentCss)) {

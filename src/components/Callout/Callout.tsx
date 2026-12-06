@@ -16,6 +16,11 @@ export type CalloutProps = {
    * errors that block the task). Left out, the callout is static content.
    */
   announce?: 'polite' | 'assertive';
+  /**
+   * `high` (the default) fills the status container; `low` is a pale wash of the status colour with on-surface words
+   * and a start-edge bar in the status colour, for a message that must not be the loudest thing on the page.
+   */
+  emphasis?: 'high' | 'low';
   className?: string;
   ref?: Ref<HTMLDivElement>;
 };
@@ -23,9 +28,9 @@ export type CalloutProps = {
 const roles = { polite: 'status', assertive: 'alert' } as const;
 
 /** An inline message on a tonal container: a note, a result, a warning or an error. */
-export function Callout({ status = 'neutral', title, icon, children, action, announce, className, ref }: CalloutProps) {
+export function Callout({ status = 'neutral', title, icon, children, action, announce, emphasis = 'high', className, ref }: CalloutProps) {
   return (
-    <div ref={ref} role={announce && roles[announce]} className={cx('kit-callout', className)} data-status={status}>
+    <div ref={ref} role={announce && roles[announce]} className={cx('kit-callout', className)} data-status={status} data-emphasis={emphasis}>
       {icon && (
         <span className="kit-callout__icon" aria-hidden="true">
           {icon}

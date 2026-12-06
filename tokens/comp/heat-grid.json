@@ -25,6 +25,10 @@
         "$type": "dimension",
         "$value": "{sys.typescale.title-small.tracking}"
       },
+      "label-width": {
+        "$type": "number",
+        "$value": "{sys.typescale.title-small.width}"
+      },
       "label": {
         "$type": "color",
         "$value": "{sys.color.on-surface}"

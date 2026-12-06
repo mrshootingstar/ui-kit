@@ -55,6 +55,7 @@
       "card-title-weight": { "$type": "fontWeight", "$value": "{sys.typescale.title-medium.weight}" },
       "card-title-line-height": { "$type": "dimension", "$value": "{sys.typescale.title-medium.line-height}" },
       "card-title-tracking": { "$type": "dimension", "$value": "{sys.typescale.title-medium.tracking}" },
+      "card-title-width": { "$type": "number", "$value": "{sys.typescale.title-medium.width}" },
       "card-label": { "$type": "color", "$value": "{sys.color.on-surface-variant}" },
       "card-label-font": { "$type": "fontFamily", "$value": "{sys.typescale.label-medium.font}" },
       "card-label-size": { "$type": "dimension", "$value": "{sys.typescale.label-medium.size}" },

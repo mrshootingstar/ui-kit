@@ -494,6 +494,10 @@
         "spin": {
           "$type": "duration",
           "$value": "{ref.motion.period.spin}"
+        },
+        "pulse": {
+          "$type": "duration",
+          "$value": "{ref.motion.period.pulse}"
         }
       }
     },

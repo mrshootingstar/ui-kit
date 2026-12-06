@@ -37,6 +37,39 @@
     --kit-comp-button-text-label: var(--kit-comp-callout-error-label);
   }
 
+  /*
+   * Low emphasis: a pale wash of the status colour, on-surface words, links and buttons in their own ink, and a
+   * start-edge bar in the status colour, for a message that must not be the loudest thing on the page.
+   */
+  .kit-callout[data-emphasis="low"] {
+    --_kit-callout-label: var(--kit-comp-callout-low-label);
+    --kit-comp-link-label: var(--kit-comp-callout-low-action);
+    --kit-comp-button-outlined-label: var(--kit-comp-callout-low-action);
+    --kit-comp-button-text-label: var(--kit-comp-callout-low-action);
+
+    border-inline-start: var(--kit-comp-callout-low-edge-width) solid var(--_kit-callout-edge);
+  }
+
+  .kit-callout[data-emphasis="low"][data-status="neutral"] {
+    --_kit-callout-container: var(--kit-comp-callout-neutral-low-container);
+    --_kit-callout-edge: var(--kit-comp-callout-neutral-low-edge);
+  }
+
+  .kit-callout[data-emphasis="low"][data-status="success"] {
+    --_kit-callout-container: var(--kit-comp-callout-success-low-container);
+    --_kit-callout-edge: var(--kit-comp-callout-success-low-edge);
+  }
+
+  .kit-callout[data-emphasis="low"][data-status="warning"] {
+    --_kit-callout-container: var(--kit-comp-callout-warning-low-container);
+    --_kit-callout-edge: var(--kit-comp-callout-warning-low-edge);
+  }
+
+  .kit-callout[data-emphasis="low"][data-status="error"] {
+    --_kit-callout-container: var(--kit-comp-callout-error-low-container);
+    --_kit-callout-edge: var(--kit-comp-callout-error-low-edge);
+  }
+
   .kit-callout__icon {
     display: inline-flex;
     flex: none;
@@ -47,6 +80,10 @@
   .kit-callout__icon > :is(svg, .kit-icon) {
     inline-size: 100%;
     block-size: 100%;
+  }
+
+  .kit-callout[data-emphasis="low"] .kit-callout__icon {
+    color: var(--_kit-callout-edge);
   }
 
   /*

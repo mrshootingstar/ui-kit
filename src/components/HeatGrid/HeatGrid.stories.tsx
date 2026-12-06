@@ -8,7 +8,7 @@ Values over two dimensions, such as weekday by hour, as a native table. It rende
 
 **Accessibility:** the figure, the scroll region and the table are named by the caption (\`label\`). The table has row and column headers and is described by the legend. The scroll region is focusable, so a keyboard can scroll it.
 
-**Props:** \`label\`, \`subtitle?\`, \`headingLevel?\` (2 to 6), \`figures?\` (\`all\` | \`marked\`), \`shortRows?\`, \`shortColumns?\`, \`rows\` and \`columns\` (header words), \`cells\` (one array per row of \`{ value: number | null, label }\`), \`formatValue(value)\`, \`legendLabel\`, \`missingLabel?\`, \`emptyRunLabel?(from, to)\`, \`className\`, \`ref\`. A cell is \`{ value: number | null, label, marked? }\`.
+**Props:** \`label\`, \`subtitle?\`, \`headingLevel?\` (2 to 6), \`figures?\` (\`all\` | \`marked\`), \`shortRows?\`, \`shortColumns?\`, \`loading?\` (words such as "Loading activity": the grid is busy, its words a status, its headers stay and its cells pulse as placeholders, still under reduced motion, its legend keeps its room unseen), \`columnLabelEvery?\` (show every nth column header in the wide form, such as 3; the rest keep their words for assistive technology), \`rows\` and \`columns\` (header words), \`cells\` (one array per row of \`{ value: number | null, label }\`), \`formatValue(value)\`, \`legendLabel\`, \`missingLabel?\`, \`emptyRunLabel?(from, to)\`, \`className\`, \`ref\`. A cell is \`{ value: number | null, label, marked? }\`.
 
 **Classes:** \`kit-heat-grid\`, \`__caption\`, \`__label\`, \`__subtitle\`, \`__fold\`, \`__scroll\`, \`__table\`, \`__header\`, \`__cell\`, \`__legend\`, \`__legend-label\`, \`__keys\`, \`__key-item\`, \`__key\`.
 
@@ -47,6 +47,9 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const WeekByHour: Story = {};
+/** While the data loads: the headers stay, the cells pulse, the legend keeps its room unseen. */
+export const Loading: Story = { args: { loading: 'Loading activity' } };
+export const EveryThirdHour: Story = { args: { columnLabelEvery: 3 } };
 export const FoldedNight: Story = { args: { emptyRunLabel: (from: string, to: string) => `${from}–${to}, no data` } };
 export const Narrow: Story = {
   decorators: [(Story) => <div style={{ inlineSize: '22rem' }}><Story /></div>],

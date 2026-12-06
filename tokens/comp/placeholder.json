@@ -1,0 +1,20 @@
+{
+  "comp": {
+    "placeholder": {
+      "container": {
+        "$type": "color",
+        "$value": "{sys.color.surface-container-highest}",
+        "$description": "The block that holds a component's place while its data loads."
+      },
+      "shape": {
+        "$type": "dimension",
+        "$value": "{sys.shape.corner}"
+      },
+      "period": {
+        "$type": "duration",
+        "$value": "{sys.motion.period.pulse}",
+        "$description": "One pulse of a loading placeholder; it holds still under reduced motion."
+      }
+    }
+  }
+}

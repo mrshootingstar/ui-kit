@@ -1,5 +1,5 @@
 import { useId, type CSSProperties, type Ref } from 'react';
-import { Caption, cx, type HeadingLevel } from '../../internal';
+import { CaptionWithAside, cx, type HeadingLevel, LoadingStatus, Placeholder } from '../../internal';
 import { layoutChart, tickRoom, type ChartKind, type ChartPoint, type ChartSeries, type Slot } from './layout';
 
 export type { ChartPoint, ChartSeries };
@@ -33,6 +33,16 @@ export type ChartProps = {
   tableLabel: string;
   /** The toggle's words while the table shows, such as "Show as chart". */
   chartLabel: string;
+  /**
+   * For a phone's first screen: the toggle sits at the end of the caption row rather than on its own row, and the
+   * readout takes one line, cut with an ellipsis when it is longer (the table has every value).
+   */
+  compact?: boolean;
+  /**
+   * While the data loads: words such as "Loading followers", announced as a status. The chart keeps its caption and
+   * holds the plot's place with a placeholder of the same size, marked busy, so nothing shifts when the data arrives.
+   */
+  loading?: string;
   className?: string;
   ref?: Ref<HTMLElement>;
 };
@@ -60,7 +70,7 @@ function Readout({ slot, series, formatX, formatY, missingLabel }: Words & { slo
   );
 }
 
-function XYChart({ kind, label, subtitle, headingLevel, series, formatX, formatY, missingLabel = '', xLabel, yLabel, emptyLabel, tableLabel, chartLabel, className, ref }: ChartProps & { kind: ChartKind }) {
+function XYChart({ kind, compact, loading, label, subtitle, headingLevel, series, formatX, formatY, missingLabel = '', xLabel, yLabel, emptyLabel, tableLabel, chartLabel, className, ref }: ChartProps & { kind: ChartKind }) {
   const labelId = useId();
   const subtitleId = useId();
   const { slots, xTicks, yTicks, paths, zero, callout } = layoutChart(kind, series);
@@ -69,9 +79,24 @@ function XYChart({ kind, label, subtitle, headingLevel, series, formatX, formatY
   const called = callout ? slots[callout.slot]! : null;
 
   return (
-    <figure ref={ref} className={cx('kit-chart', className)} data-kind={kind} aria-labelledby={labelId} aria-describedby={subtitle ? subtitleId : undefined}>
-      <Caption id={labelId} label={label} subtitle={subtitle} subtitleId={subtitleId} headingLevel={headingLevel} block="kit-chart" />
-      {slots.length === 0 ? (
+    <figure ref={ref} className={cx('kit-chart', className)} data-kind={kind} data-compact={compact || undefined} data-loading={loading !== undefined || undefined} aria-busy={loading !== undefined || undefined} aria-labelledby={labelId} aria-describedby={subtitle ? subtitleId : undefined}>
+      <CaptionWithAside id={labelId} label={label} subtitle={subtitle} subtitleId={subtitleId} headingLevel={headingLevel}
+        block="kit-chart"
+        aside={
+          compact && (slots.length > 0 || loading !== undefined) ? (
+            <span className="kit-chart__toggle-room" aria-hidden="true">
+              <span>{tableLabel}</span>
+              <span>{chartLabel}</span>
+            </span>
+          ) : undefined
+        }
+      />
+      {loading !== undefined ? (
+        <div className="kit-chart__loading" style={{ '--_kit-chart-readout-lines': compact ? 1 : Math.max(series.length, 1) + 1 } as CSSProperties}>
+          <LoadingStatus words={loading} />
+          <Placeholder className="kit-chart__placeholder" />
+        </div>
+      ) : slots.length === 0 ? (
         <p className="kit-chart__empty">{emptyLabel}</p>
       ) : (
         <>
@@ -117,7 +142,7 @@ function XYChart({ kind, label, subtitle, headingLevel, series, formatX, formatY
             </ul>
           )}
           {yLabel && <p className="kit-chart__y-label">{yLabel}</p>}
-          <div className="kit-chart__frame" aria-hidden="true" data-callout={(called && kind === 'bar') || undefined} style={{ '--_kit-chart-readout-lines': series.length + 1 } as CSSProperties}>
+          <div className="kit-chart__frame" aria-hidden="true" data-callout={(called && kind === 'bar') || undefined} style={{ '--_kit-chart-readout-lines': compact ? 1 : series.length + 1 } as CSSProperties}>
             {called && kind === 'bar' && (
               <div className="kit-chart__callout-row">
                 <span

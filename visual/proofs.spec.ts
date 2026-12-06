@@ -1314,6 +1314,100 @@ for (const width of [360, 600, 1000]) {
   });
 }
 
+for (const scale of [100, 200]) {
+  test(`compact chart on a 390px phone at ${scale}% text: the toggle shares the caption row without covering it, the plot starts high, the table opens`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(chartStory('chart--compact'));
+    await page.addStyleTag({ content: `html { font-size: ${scale}% !important; }` });
+    const figure = page.locator('figure');
+    await expect(figure).toBeVisible();
+    const look = await figure.evaluate((node) => {
+      const box = (selector: string) => node.querySelector(selector)!.getBoundingClientRect();
+      const toggle = box('.kit-chart__toggle');
+      const covers = ['.kit-chart__label', '.kit-chart__subtitle'].some((selector) => {
+        const other = box(selector);
+        return toggle.left < other.right && other.left < toggle.right && toggle.top < other.bottom && other.top < toggle.bottom;
+      });
+      const outer = node.getBoundingClientRect();
+      return { covers, inside: toggle.right <= outer.right + 0.5 && toggle.left >= outer.left - 0.5, above: box('.kit-chart__plot').top - outer.top, target: toggle.height, size: parseFloat(getComputedStyle(document.documentElement).fontSize) };
+    });
+    expect(look.covers).toBe(false);
+    expect(look.inside).toBe(true);
+    expect(look.target).toBeGreaterThanOrEqual(24);
+    if (scale === 100) expect(look.above).toBeLessThanOrEqual(88);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
+    await page.locator('.kit-chart__toggle').click();
+    await expect(page.locator('.kit-chart__table')).toBeVisible();
+    await expect(page.locator('.kit-chart__frame')).toBeHidden();
+  });
+}
+
+const loadingPairs = [
+  { loaded: 'chart--line', loading: 'chart--loading', root: 'figure' },
+  { loaded: 'chart--bars-30-days', loading: 'chart--bars-loading', root: 'figure' },
+  { loaded: 'chart--compact', loading: 'chart--compact-loading', root: 'figure' },
+  { loaded: 'heatgrid--week-by-hour', loading: 'heatgrid--loading', root: 'figure' },
+];
+for (const width of [390, 1280]) {
+  for (const pair of loadingPairs) {
+    test(`${pair.loading} at ${width}px takes the loaded ${pair.loaded}'s height, so nothing shifts when the data arrives`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      const heightOf = async (id: string) => {
+        await page.goto(chartStory(id));
+        const root = page.locator(pair.root).first();
+        await expect(root).toBeVisible();
+        return root.evaluate((node) => node.getBoundingClientRect().height);
+      };
+      const loaded = await heightOf(pair.loaded);
+      const loading = await heightOf(pair.loading);
+      expect(Math.abs(loading - loaded)).toBeLessThanOrEqual(2);
+    });
+  }
+}
+
+test('card titles, chart and heat grid captions take the theme title widths', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  const condensed = '--kit-sys-typescale-title-medium-width: 75% !important; --kit-sys-typescale-title-small-width: 80% !important;';
+  const widthOf = async (selector: string, token: string) => {
+    await page.addStyleTag({ content: `:root, [class] { ${condensed} }` });
+    return page.locator(selector).first().evaluate((node, name) => ({ actual: getComputedStyle(node).fontStretch, expected: name.includes('medium') ? '75%' : '80%' }), token);
+  };
+  await page.goto(chartStory('datatable--stacked-when-narrow'));
+  const card = await widthOf('.kit-data-table__card-title', '--kit-sys-typescale-title-medium-width');
+  await page.goto(chartStory('chart--line'));
+  const chart = await widthOf('.kit-chart__label', '--kit-sys-typescale-title-small-width');
+  await page.goto(chartStory('heatgrid--week-by-hour'));
+  const grid = await widthOf('.kit-heat-grid__label', '--kit-sys-typescale-title-small-width');
+  for (const pair of [card, chart, grid]) expect(pair.actual).toBe(pair.expected);
+});
+
+test('a loading table row and card are as tall as loaded ones', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto(chartStory('datatable--basic'));
+  const row = await page.locator('.kit-data-table__body .kit-data-table__row').first().evaluate((node) => node.getBoundingClientRect().height);
+  await page.goto(chartStory('datatable--loading'));
+  await expect(page.locator('.kit-data-table__row[data-placeholder]').first()).toBeVisible();
+  const rows = await page.locator('.kit-data-table__row[data-placeholder]').evaluateAll((nodes) => nodes.map((node) => node.getBoundingClientRect().height));
+  expect(rows).toHaveLength(3);
+  for (const height of rows) expect(Math.abs(height - row)).toBeLessThanOrEqual(1);
+  const card = page.locator('.kit-data-table__card[data-placeholder]').first();
+  const parts = await card.evaluate((node) => [...node.querySelectorAll('.kit-placeholder')].map((part) => part.getBoundingClientRect().height));
+  expect(parts.every((height) => height >= 16)).toBe(true);
+});
+
+for (const motion of ['no-preference', 'reduce'] as const) {
+  test(`loading placeholders pulse only without reduced motion (${motion})`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: motion });
+    const names: string[] = [];
+    for (const [id, selector] of [['chart--loading', '.kit-placeholder'], ['heatgrid--loading', '.kit-heat-grid__cell'], ['datatable--loading', '.kit-placeholder']] as const) {
+      await page.goto(chartStory(id));
+      await expect(page.locator(selector).first()).toBeAttached();
+      names.push(await page.locator(selector).first().evaluate((node) => getComputedStyle(node).animationName));
+    }
+    expect(names.every((name) => (motion === 'reduce' ? name === 'none' : name === 'kit-placeholder-pulse'))).toBe(true);
+  });
+}
+
 test('heat grid turned at 200% text on a phone: a fold spans its row and never widens the header column', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 900 });
   await page.goto(chartStory('heatgrid--narrow-compact'));
@@ -1358,6 +1452,19 @@ test('heat grid in a narrow container turns, columns becoming rows, and folds th
 
 for (const mode of ['light', 'dark']) {
   for (const contrast of ['standard', 'medium', 'high']) {
+    test(`low-emphasis callouts, ${mode} ${contrast}: words, links and buttons at 4.5:1 on the wash, the edge at 3:1`, async ({ page }) => {
+      await page.goto(chartStory('callout--low-emphasis', mode, contrast));
+      await expect(page.locator('.kit-callout').first()).toBeVisible();
+      const inks = await contrastOf(page, [
+        { selector: '.kit-callout[data-emphasis="low"]', ink: 'color', against: 'background-color' },
+        { selector: '.kit-callout[data-emphasis="low"] :is(.kit-button, .kit-link)', ink: 'color', against: 'background-color', from: '.kit-callout' },
+      ]);
+      expect(inks.length).toBe(4 + 12);
+      expect(Math.min(...inks.map((pair) => pair.ratio))).toBeGreaterThanOrEqual(4.5);
+      const edges = await contrastOf(page, [{ selector: '.kit-callout[data-emphasis="low"]', ink: 'border-inline-start-color', against: 'background-color' }]);
+      expect(Math.min(...edges.map((pair) => pair.ratio))).toBeGreaterThanOrEqual(3);
+    });
+
     test(`outlined and text buttons in status callouts, ${mode} ${contrast}: the label reads at 4.5:1 on the callout`, async ({ page }) => {
       await page.goto(chartStory('callout--status-actions', mode, contrast));
       await expect(page.locator('.kit-callout').first()).toBeVisible();

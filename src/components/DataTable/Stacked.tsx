@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Link as AriaLink, VisuallyHidden } from 'react-aria-components';
+import { Placeholder } from '../../internal';
 import type { DataTableSortLabels, DataTableSpan, DataTableStackedRole } from './types';
 
 /** The parts of a column a card reads; `DataTableColumn` fits it. */
@@ -10,6 +11,8 @@ export type StackedProps<T extends object> = {
   caption: string;
   columns: readonly StackedColumn<T>[];
   rows: readonly T[];
+  /** Placeholder cards shown before the rows, while they load. */
+  placeholders?: number;
   idOf: (row: T, index: number) => string | number;
   contentOf: (row: T, column: StackedColumn<T>) => ReactNode;
   rowHref?: (row: T) => string;
@@ -32,7 +35,7 @@ export function roleOf<T>(column: StackedColumn<T>, index: number): DataTableSta
 }
 
 /** One card per row: the title column, then the lines, then the figures with the sorted one first. */
-export function Stacked<T extends object>({ caption, columns, rows, idOf, contentOf, rowHref, currentRowId, spanOf, sortDescriptor, sortLabels, order }: StackedProps<T>) {
+export function Stacked<T extends object>({ caption, columns, rows, placeholders = 0, idOf, contentOf, rowHref, currentRowId, spanOf, sortDescriptor, sortLabels, order }: StackedProps<T>) {
   const roles = columns.map((column, index) => ({ column, role: roleOf(column, index) }));
   const title = roles.find((entry) => entry.role === 'title')?.column ?? columns[0];
   const lines = roles.filter((entry) => entry.role === 'line').map((entry) => entry.column);
@@ -43,6 +46,12 @@ export function Stacked<T extends object>({ caption, columns, rows, idOf, conten
     .sort((a, b) => Number(b.key === sorted) - Number(a.key === sorted));
   return (
     <ul className="kit-data-table__cards" aria-label={caption}>
+      {Array.from({ length: placeholders }, (_, index) => (
+        <li key={`placeholder-${index}`} className="kit-data-table__card" data-placeholder>
+          <Placeholder className="kit-data-table__placeholder kit-data-table__card-title" />
+          <Placeholder className="kit-data-table__placeholder kit-data-table__card-line" />
+        </li>
+      ))}
       {rows.map((row, index) => {
         const id = idOf(row, index);
         const isCurrent = currentRowId !== undefined && id === currentRowId;

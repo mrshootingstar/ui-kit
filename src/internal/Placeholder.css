@@ -1,0 +1,20 @@
+@layer kit {
+  .kit-placeholder {
+    display: block;
+    border-radius: var(--kit-comp-placeholder-shape);
+    background: var(--kit-comp-placeholder-container);
+    animation: kit-placeholder-pulse var(--kit-comp-placeholder-period) var(--kit-sys-motion-easing-standard) infinite alternate;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .kit-placeholder {
+      animation: none;
+    }
+  }
+
+  @keyframes kit-placeholder-pulse {
+    to {
+      opacity: 0.5;
+    }
+  }
+}

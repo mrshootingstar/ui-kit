@@ -7,6 +7,7 @@ Calendar.nextLabel	'Next month'
 Calendar.previousLabel	'Previous month'
 Calendar.value	none
 CalendarMonth.header	'default'
+Callout.emphasis	'high'
 Callout.status	'neutral'
 Card.variant	'filled'
 CheckboxGroup.orientation	'vertical'
@@ -115,6 +116,7 @@ Select.requiredLabel	'required'
 Sheet.isDismissable	true
 Sheet.size	'default'
 SnackbarHost.closeLabel	'Close'
+Stacked.placeholders	0
 StackedMeter.formatLine	defaultLine
 StackedMeter.showLine	false
 StatusGlyph.className	'kit-event__glyph'

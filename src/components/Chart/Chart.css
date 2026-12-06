@@ -29,6 +29,7 @@
     color: var(--kit-comp-chart-label);
     font-family: var(--kit-comp-chart-label-font);
     font-size: var(--kit-comp-chart-label-size);
+    font-stretch: var(--kit-comp-chart-label-width);
     font-weight: var(--kit-comp-chart-label-weight);
     line-height: var(--kit-comp-chart-label-line-height);
     letter-spacing: var(--kit-comp-chart-label-tracking);
@@ -321,6 +322,18 @@
     font-variant-numeric: tabular-nums;
   }
 
+  /* A compact chart's readout takes one line, cut with an ellipsis; the table has every value. */
+  .kit-chart[data-compact] .kit-chart__readout {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .kit-chart[data-compact] .kit-chart__readout > * {
+    margin-inline-end: var(--kit-comp-chart-legend-gap);
+  }
+
   .kit-chart__readout-value {
     display: inline-flex;
     gap: var(--kit-comp-chart-key-gap);
@@ -395,6 +408,30 @@
     visibility: hidden;
   }
 
+  /*
+   * Loading: a placeholder in the plot's place, in a frame of the loaded chart's rows (readout, plot, axis, and a
+   * bar chart's callout), below room for the toggle, so nothing shifts when the data arrives.
+   */
+  .kit-chart__loading {
+    --_kit-chart-readout-lines: 2;
+
+    display: grid;
+    grid-template-rows: [readout] calc(var(--_kit-chart-readout-lines) * var(--kit-comp-chart-readout-line-height)) [plot] var(--kit-comp-chart-plot-height) [axis] var(--kit-comp-chart-axis-line-height);
+    gap: var(--kit-comp-chart-axis-gap);
+  }
+
+  .kit-chart:not([data-compact]) > .kit-chart__loading {
+    margin-block-start: calc(max(var(--kit-sys-target-min), var(--kit-sys-target-floor)) + var(--kit-comp-chart-gap));
+  }
+
+  .kit-chart[data-kind="bar"] > .kit-chart__loading {
+    grid-template-rows: [callout] var(--kit-comp-chart-axis-line-height) [readout] calc(var(--_kit-chart-readout-lines) * var(--kit-comp-chart-readout-line-height)) [plot] var(--kit-comp-chart-plot-height) [axis] var(--kit-comp-chart-axis-line-height);
+  }
+
+  .kit-chart__placeholder {
+    grid-row: plot;
+  }
+
   .kit-chart__empty {
     display: grid;
     place-items: center;
@@ -427,6 +464,47 @@
     letter-spacing: var(--kit-comp-chart-toggle-tracking);
   }
 
+  /*
+   * Compact: the toggle sits over the end of the caption row, where an invisible copy of its words keeps room for it,
+   * so the caption never runs under it; the readout takes one line.
+   */
+  .kit-chart[data-compact] {
+    position: relative;
+  }
+
+  .kit-chart[data-compact] .kit-chart__caption {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: var(--kit-comp-chart-legend-gap);
+    align-items: center;
+  }
+
+  .kit-chart[data-compact] .kit-chart__subtitle {
+    grid-column: 1;
+  }
+
+  .kit-chart__toggle-room {
+    display: grid;
+    grid-row: 1 / span 2;
+    grid-column: 2;
+    align-items: center;
+    min-block-size: max(var(--kit-sys-target-min), var(--kit-sys-target-floor));
+    visibility: hidden;
+    font-family: var(--kit-comp-chart-toggle-font);
+    font-size: var(--kit-comp-chart-toggle-size);
+    font-weight: var(--kit-comp-chart-toggle-weight);
+    line-height: var(--kit-comp-chart-toggle-line-height);
+    letter-spacing: var(--kit-comp-chart-toggle-tracking);
+  }
+
+  .kit-chart__toggle-room > span {
+    grid-area: 1 / 1;
+  }
+
+  .kit-chart[data-compact] > .kit-chart__data:not([open]) {
+    margin-block-start: calc(-1 * var(--kit-comp-chart-gap));
+  }
+
   .kit-chart__table-scroll {
     overflow-x: auto;
   }
@@ -435,6 +513,12 @@
   .kit-chart__table-scroll:focus-visible {
     outline: var(--kit-sys-focus-width) solid var(--kit-sys-focus-color);
     outline-offset: var(--kit-sys-focus-offset);
+  }
+
+  .kit-chart[data-compact] .kit-chart__toggle {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: 0;
   }
 
   .kit-chart__table {

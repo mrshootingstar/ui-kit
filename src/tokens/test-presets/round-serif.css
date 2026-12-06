@@ -29,6 +29,7 @@
     --kit-ref-motion-easing-emphasized: cubic-bezier(0.05, 0.7, 0.1, 1);
     --kit-ref-motion-easing-linear: linear;
     --kit-ref-motion-period-spin: 1000ms;
+    --kit-ref-motion-period-pulse: 1600ms;
     --kit-sys-typescale-display-large-size: 3.5625rem;
     --kit-sys-typescale-display-large-line-height: 4rem;
     --kit-sys-typescale-display-large-tracking: -0.0156rem;
@@ -331,6 +332,7 @@
     --kit-sys-motion-easing-emphasized: var(--kit-ref-motion-easing-emphasized);
     --kit-sys-motion-easing-linear: var(--kit-ref-motion-easing-linear);
     --kit-sys-motion-period-spin: var(--kit-ref-motion-period-spin);
+    --kit-sys-motion-period-pulse: var(--kit-ref-motion-period-pulse);
     --kit-sys-elevation-level1: 0 1px 2px 0 color-mix(in srgb, var(--kit-sys-color-shadow) 30%, transparent), 0 1px 3px 1px color-mix(in srgb, var(--kit-sys-color-shadow) 15%, transparent);
     --kit-sys-elevation-level2: 0 1px 2px 0 color-mix(in srgb, var(--kit-sys-color-shadow) 30%, transparent), 0 2px 6px 2px color-mix(in srgb, var(--kit-sys-color-shadow) 15%, transparent);
     --kit-sys-elevation-level3: 0 4px 8px 3px color-mix(in srgb, var(--kit-sys-color-shadow) 15%, transparent), 0 1px 3px 0 color-mix(in srgb, var(--kit-sys-color-shadow) 30%, transparent);
@@ -483,6 +485,17 @@
     --kit-comp-callout-body-size: var(--kit-sys-typescale-body-medium-size);
     --kit-comp-callout-body-line-height: var(--kit-sys-typescale-body-medium-line-height);
     --kit-comp-callout-body-tracking: var(--kit-sys-typescale-body-medium-tracking);
+    --kit-comp-callout-neutral-low-container: var(--kit-sys-color-surface-container-low); /** A low-emphasis neutral callout: a pale wash of the status colour on a low surface tier. */
+    --kit-comp-callout-neutral-low-edge: var(--kit-sys-color-outline); /** The start-edge bar of a low-emphasis callout. */
+    --kit-comp-callout-success-low-container: color-mix(in oklab, var(--kit-sys-color-success) 10%, var(--kit-sys-color-surface-container-low)); /** A low-emphasis success callout: a pale wash of the status colour on a low surface tier. */
+    --kit-comp-callout-success-low-edge: var(--kit-sys-color-success); /** The start-edge bar of a low-emphasis callout. */
+    --kit-comp-callout-warning-low-container: color-mix(in oklab, var(--kit-sys-color-warning) 10%, var(--kit-sys-color-surface-container-low)); /** A low-emphasis warning callout: a pale wash of the status colour on a low surface tier. */
+    --kit-comp-callout-warning-low-edge: var(--kit-sys-color-warning); /** The start-edge bar of a low-emphasis callout. */
+    --kit-comp-callout-error-low-container: color-mix(in oklab, var(--kit-sys-color-error) 10%, var(--kit-sys-color-surface-container-low)); /** A low-emphasis error callout: a pale wash of the status colour on a low surface tier. */
+    --kit-comp-callout-error-low-edge: var(--kit-sys-color-error); /** The start-edge bar of a low-emphasis callout. */
+    --kit-comp-callout-low-label: var(--kit-sys-color-on-surface); /** Words on a low-emphasis callout. */
+    --kit-comp-callout-low-action: var(--kit-sys-color-primary); /** Links and outlined or text buttons on a low-emphasis callout. */
+    --kit-comp-callout-low-edge-width: var(--kit-sys-border-thick);
     --kit-comp-card-filled-container: var(--kit-sys-color-surface-container-highest);
     --kit-comp-card-outlined-container: var(--kit-sys-color-surface);
     --kit-comp-card-outlined-outline: var(--kit-sys-color-outline-variant);
@@ -945,6 +958,7 @@
     --kit-comp-page-section-secondary-label: var(--kit-sys-color-on-secondary-container);
     --kit-comp-page-section-tertiary-container: var(--kit-sys-color-tertiary-container);
     --kit-comp-page-section-tertiary-label: var(--kit-sys-color-on-tertiary-container);
+    --kit-comp-placeholder-container: var(--kit-sys-color-surface-container-highest); /** The block that holds a component's place while its data loads. */
     --kit-comp-press-target-focus-offset: var(--kit-sys-focus-offset);
     --kit-comp-press-target-disabled-opacity: var(--kit-sys-state-disabled-content);
     --kit-comp-radio-outline: var(--kit-sys-color-on-surface-variant);
@@ -1237,6 +1251,7 @@
     --kit-comp-card-gap: var(--kit-sys-space-100);
     --kit-comp-chart-gap: var(--kit-sys-space-100); /** Between the caption, legend, plot and table toggle. */
     --kit-comp-chart-label-weight: var(--kit-sys-typescale-title-small-weight);
+    --kit-comp-chart-label-width: var(--kit-sys-typescale-title-small-width);
     --kit-comp-chart-caption-gap: var(--kit-sys-space-050); /** Between the caption's label and its subtitle. */
     --kit-comp-chart-subtitle-weight: var(--kit-sys-typescale-body-medium-weight);
     --kit-comp-chart-axis-weight: var(--kit-sys-typescale-label-small-weight);
@@ -1327,6 +1342,7 @@
     --kit-comp-data-table-card-padding: var(--kit-sys-space-200);
     --kit-comp-data-table-card-gap: var(--kit-sys-space-100);
     --kit-comp-data-table-card-title-weight: var(--kit-sys-typescale-title-medium-weight);
+    --kit-comp-data-table-card-title-width: var(--kit-sys-typescale-title-medium-width);
     --kit-comp-data-table-card-label-weight: var(--kit-sys-typescale-label-medium-weight);
     --kit-comp-data-table-card-figure-padding: var(--kit-sys-space-100);
     --kit-comp-data-table-card-figure-shape: var(--kit-sys-shape-corner);
@@ -1379,6 +1395,7 @@
     --kit-comp-grid-row-gap: var(--kit-sys-space-200);
     --kit-comp-heat-grid-gap: var(--kit-sys-space-100);
     --kit-comp-heat-grid-label-weight: var(--kit-sys-typescale-title-small-weight);
+    --kit-comp-heat-grid-label-width: var(--kit-sys-typescale-title-small-width);
     --kit-comp-heat-grid-caption-gap: var(--kit-sys-space-050); /** Between the caption's label and its subtitle. */
     --kit-comp-heat-grid-subtitle-weight: var(--kit-sys-typescale-body-medium-weight);
     --kit-comp-heat-grid-header-weight: var(--kit-sys-typescale-label-small-weight);
@@ -1445,6 +1462,8 @@
     --kit-comp-page-section-band-padding-block: var(--kit-sys-space-300);
     --kit-comp-page-section-band-padding-inline: var(--kit-sys-space-200);
     --kit-comp-page-section-band-shape: var(--kit-sys-shape-bar);
+    --kit-comp-placeholder-shape: var(--kit-sys-shape-corner);
+    --kit-comp-placeholder-period: var(--kit-sys-motion-period-pulse); /** One pulse of a loading placeholder; it holds still under reduced motion. */
     --kit-comp-radio-shape: var(--kit-sys-shape-round-radio);
     --kit-comp-radio-gap: var(--kit-sys-space-050);
     --kit-comp-radio-group-label-width: var(--kit-sys-typescale-title-small-width);

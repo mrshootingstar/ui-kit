@@ -233,4 +233,13 @@ describe('DataTable', () => {
       expect(container.querySelector('.kit-data-table__cards')).toBeNull();
     });
   });
+
+  it('shows three placeholder rows and cards in place of its rows while loading, busy, with its words a status', () => {
+    const { container } = render(<Example layout="auto" loading="Loading items" />);
+    expect(container.querySelector('.kit-data-table')).toHaveAttribute('aria-busy', 'true');
+    expect(screen.getByRole('status')).toHaveTextContent('Loading items');
+    expect(container.querySelectorAll('.kit-data-table__row[data-placeholder]')).toHaveLength(3);
+    expect(container.querySelectorAll('.kit-data-table__card[data-placeholder]')).toHaveLength(3);
+    expect(container.querySelectorAll('.kit-data-table__row:not([data-placeholder]), .kit-data-table__card:not([data-placeholder])')).toHaveLength(0);
+  });
 });

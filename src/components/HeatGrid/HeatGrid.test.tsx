@@ -91,4 +91,20 @@ describe('HeatGrid', () => {
     const { container: withZero } = render(<HeatGrid {...props} />);
     expect(withZero.querySelector('.kit-heat-grid__key[data-step="none"]')).not.toBeNull();
   });
+
+  it('shows every nth column header in the wide form, keeping every name for assistive technology', () => {
+    const { container } = render(<HeatGrid {...props} columns={['00', '01', '02', '03']} cells={[[0, 1, 2, 3].map((v) => ({ value: v, label: String(v) }))]} rows={['Mon']} columnLabelEvery={2} />);
+    const headers = [...container.querySelectorAll('[data-form="wide"] thead th')];
+    expect(headers.map((cell) => cell.textContent)).toEqual(['00', '01', '02', '03']);
+    expect(headers.map((cell) => cell.firstElementChild === null)).toEqual([true, false, true, false]);
+    expect([...container.querySelectorAll('[data-form="turned"] tbody th')].map((cell) => cell.firstElementChild === null)).toEqual([true, true, true, true]);
+  });
+
+  it('keeps its headers while loading, busy, with its words a status and no cell values or folds', () => {
+    const { container } = render(<HeatGrid {...props} loading="Loading activity" emptyRunLabel={(from, to) => `${from}–${to}`} />);
+    expect(screen.getByRole('figure')).toHaveAttribute('aria-busy', 'true');
+    expect(screen.getByRole('status')).toHaveTextContent('Loading activity');
+    expect(container.querySelector('[data-fold]')).toBeNull();
+    expect([...container.querySelectorAll('[data-form="wide"] .kit-heat-grid__cell')].every((cell) => cell.textContent === '')).toBe(true);
+  });
 });

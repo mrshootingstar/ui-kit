@@ -1,6 +1,6 @@
 import { useId, type Ref } from 'react';
 import { VisuallyHidden } from 'react-aria-components';
-import { Caption, cx, type HeadingLevel } from '../../internal';
+import { Caption, cx, type HeadingLevel, LoadingStatus } from '../../internal';
 import { heatSteps, heatStep, type HeatStep } from './steps';
 
 export type HeatGridCell = {
@@ -31,6 +31,17 @@ export type HeatGridProps = {
   /** Short column headers shown in place of `columns`; assistive technology reads `columns`. */
   shortColumns?: readonly string[];
   /**
+   * Shows the words of every nth column header only, from the first, such as 3 for every third hour, so a wide grid
+   * reads cleanly. The other headers keep their words for assistive technology. It applies to the wide form only; in
+   * the turned form every row header shows its words.
+   */
+  columnLabelEvery?: number;
+  /**
+   * While the data loads: words such as "Loading activity", announced as a status. The grid keeps its caption and
+   * headers, its cells pulse as placeholders and its legend keeps its room unseen, marked busy, so nothing shifts.
+   */
+  loading?: string;
+  /**
    * `all` shows every cell's words; `marked` shows them on marked cells only, the rest keeping them for assistive
    * technology, so the cells can be narrower. Default `all`.
    */
@@ -58,7 +69,8 @@ type Line = { kind: 'row'; header: HeatGridHeader; cells: (HeatGridCell | undefi
 const headersOf = (labels: readonly string[], shorts: readonly string[] | undefined): HeatGridHeader[] =>
   labels.map((label, index) => ({ label, short: shorts?.[index] }));
 
-function HeaderWords({ header }: { header: HeatGridHeader }) {
+function HeaderWords({ header, hidden }: { header: HeatGridHeader; hidden?: boolean }) {
+  if (hidden) return <VisuallyHidden elementType="span">{header.label}</VisuallyHidden>;
   if (!header.short) return header.label;
   return (
     <>
@@ -83,7 +95,7 @@ function linesOf(headers: readonly HeatGridHeader[], cellAt: (row: number, colum
   return lines;
 }
 
-function Table({ form, headers, lines, labelId, legendId, steps, figures }: { form: 'wide' | 'turned'; headers: readonly HeatGridHeader[]; lines: Line[]; labelId: string; legendId: string; steps: HeatStep[]; figures: 'all' | 'marked' }) {
+function Table({ form, headers, lines, labelId, legendId, steps, figures, labelEvery = 1 }: { form: 'wide' | 'turned'; headers: readonly HeatGridHeader[]; lines: Line[]; labelId: string; legendId: string; steps: HeatStep[]; figures: 'all' | 'marked'; labelEvery?: number }) {
   return (
     <table className="kit-heat-grid__table" data-form={form} aria-labelledby={labelId} aria-describedby={legendId}>
       <thead>
@@ -91,7 +103,7 @@ function Table({ form, headers, lines, labelId, legendId, steps, figures }: { fo
           <td />
           {headers.map((header, index) => (
             <th key={index} scope="col" className="kit-heat-grid__header">
-              <HeaderWords header={header} />
+              <HeaderWords header={header} hidden={index % labelEvery !== 0} />
             </th>
           ))}
         </tr>
@@ -132,7 +144,7 @@ function Table({ form, headers, lines, labelId, legendId, steps, figures }: { fo
  * with more columns than rows turns in a narrow container, so its columns become rows. A wide grid scrolls inside
  * its own region; the legend names each step's range. Cells are not focus stops.
  */
-export function HeatGrid({ label, subtitle, headingLevel, rows, columns, shortRows, shortColumns, figures = 'all', cells, formatValue, legendLabel, missingLabel, emptyRunLabel, className, ref }: HeatGridProps) {
+export function HeatGrid({ label, subtitle, headingLevel, rows, columns, shortRows, shortColumns, columnLabelEvery, loading, figures = 'all', cells, formatValue, legendLabel, missingLabel, emptyRunLabel, className, ref }: HeatGridProps) {
   const labelId = useId();
   const subtitleId = useId();
   const legendId = useId();
@@ -141,6 +153,7 @@ export function HeatGrid({ label, subtitle, headingLevel, rows, columns, shortRo
   const hasZero = values.some((value) => !(value > 0));
   const hasMissing = rows.some((_, row) => columns.some((__, column) => cells[row]?.[column]?.value == null));
   const turns = columns.length > rows.length;
+  const cellAt = (row: number, column: number) => (loading === undefined ? cells[row]?.[column] : undefined);
   const rowHeaders = headersOf(rows, shortRows);
   const columnHeaders = headersOf(columns, shortColumns);
 
@@ -150,14 +163,17 @@ export function HeatGrid({ label, subtitle, headingLevel, rows, columns, shortRo
       className={cx('kit-heat-grid', className)}
       data-turns={turns || undefined}
       data-figures={figures}
+      data-loading={loading !== undefined || undefined}
+      aria-busy={loading !== undefined || undefined}
       aria-labelledby={labelId}
       aria-describedby={subtitle ? subtitleId : undefined}
     >
       <Caption id={labelId} label={label} subtitle={subtitle} subtitleId={subtitleId} headingLevel={headingLevel} block="kit-heat-grid" />
+      {loading !== undefined && <LoadingStatus words={loading} />}
       <div className="kit-heat-grid__scroll" role="region" aria-labelledby={labelId} tabIndex={0}>
-        <Table form="wide" headers={columnHeaders} lines={linesOf(rowHeaders, (row, column) => cells[row]?.[column], columns.length, emptyRunLabel)} labelId={labelId} legendId={legendId} steps={steps} figures={figures} />
+        <Table form="wide" labelEvery={Math.max(1, Math.floor(columnLabelEvery ?? 1))} headers={columnHeaders} lines={linesOf(rowHeaders, (row, column) => cellAt(row, column), columns.length, loading === undefined ? emptyRunLabel : undefined)} labelId={labelId} legendId={legendId} steps={steps} figures={figures} />
         {turns && (
-          <Table form="turned" headers={rowHeaders} lines={linesOf(columnHeaders, (column, row) => cells[row]?.[column], rows.length, emptyRunLabel)} labelId={labelId} legendId={legendId} steps={steps} figures={figures} />
+          <Table form="turned" headers={rowHeaders} lines={linesOf(columnHeaders, (column, row) => cellAt(row, column), rows.length, loading === undefined ? emptyRunLabel : undefined)} labelId={labelId} legendId={legendId} steps={steps} figures={figures} />
         )}
       </div>
       <div className="kit-heat-grid__legend" id={legendId}>

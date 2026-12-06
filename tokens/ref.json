@@ -102,6 +102,9 @@
         "$type": "duration",
         "spin": {
           "$value": "1000ms"
+        },
+        "pulse": {
+          "$value": "1600ms"
         }
       }
     }

@@ -97,6 +97,60 @@
         "$type": "dimension",
         "$value": "16rem",
         "$description": "The least width of the text beside the action; narrower, the action moves under the text."
+      },
+      "neutral-low-container": {
+        "$type": "color",
+        "$value": "{sys.color.surface-container-low}",
+        "$description": "A low-emphasis neutral callout: a pale wash of the status colour on a low surface tier."
+      },
+      "neutral-low-edge": {
+        "$type": "color",
+        "$value": "{sys.color.outline}",
+        "$description": "The start-edge bar of a low-emphasis callout."
+      },
+      "success-low-container": {
+        "$type": "color",
+        "$value": "color-mix(in oklab, {sys.color.success} 10%, {sys.color.surface-container-low})",
+        "$description": "A low-emphasis success callout: a pale wash of the status colour on a low surface tier."
+      },
+      "success-low-edge": {
+        "$type": "color",
+        "$value": "{sys.color.success}",
+        "$description": "The start-edge bar of a low-emphasis callout."
+      },
+      "warning-low-container": {
+        "$type": "color",
+        "$value": "color-mix(in oklab, {sys.color.warning} 10%, {sys.color.surface-container-low})",
+        "$description": "A low-emphasis warning callout: a pale wash of the status colour on a low surface tier."
+      },
+      "warning-low-edge": {
+        "$type": "color",
+        "$value": "{sys.color.warning}",
+        "$description": "The start-edge bar of a low-emphasis callout."
+      },
+      "error-low-container": {
+        "$type": "color",
+        "$value": "color-mix(in oklab, {sys.color.error} 10%, {sys.color.surface-container-low})",
+        "$description": "A low-emphasis error callout: a pale wash of the status colour on a low surface tier."
+      },
+      "error-low-edge": {
+        "$type": "color",
+        "$value": "{sys.color.error}",
+        "$description": "The start-edge bar of a low-emphasis callout."
+      },
+      "low-label": {
+        "$type": "color",
+        "$value": "{sys.color.on-surface}",
+        "$description": "Words on a low-emphasis callout."
+      },
+      "low-action": {
+        "$type": "color",
+        "$value": "{sys.color.primary}",
+        "$description": "Links and outlined or text buttons on a low-emphasis callout."
+      },
+      "low-edge-width": {
+        "$type": "dimension",
+        "$value": "{sys.border.thick}"
       }
     }
   }

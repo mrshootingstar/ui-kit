@@ -38,6 +38,12 @@
     vertical-align: middle;
   }
 
+  /* A placeholder takes one line of the text it stands for, so a loading row or card is as tall as a loaded one. */
+  .kit-data-table__placeholder {
+    block-size: 1lh;
+    max-inline-size: 60%;
+  }
+
   /* Dense rows stay one line; a table wider than its space scrolls in its own region. */
   .kit-data-table__cell {
     white-space: nowrap;
@@ -281,6 +287,7 @@
     color: inherit;
     font-family: var(--kit-comp-data-table-card-title-font);
     font-size: var(--kit-comp-data-table-card-title-size);
+    font-stretch: var(--kit-comp-data-table-card-title-width);
     font-weight: var(--kit-comp-data-table-card-title-weight);
     line-height: var(--kit-comp-data-table-card-title-line-height);
     letter-spacing: var(--kit-comp-data-table-card-title-tracking);

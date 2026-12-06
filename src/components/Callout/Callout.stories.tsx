@@ -7,11 +7,13 @@ import { Callout } from './Callout';
 const docs = `
 An inline message on a tonal container. \`status\` sets the tone (neutral, success, warning, error); the words carry the meaning, never the colour alone. \`announce\` makes it a live region: \`polite\` (\`role="status"\`) or \`assertive\` (\`role="alert"\`, for errors that block the task).
 
-**Props:** \`status\`, \`title\`, \`icon\` (decorative), \`children\`, \`action\` (one action, such as a Button), \`announce\`, \`className\`, \`ref\`.
+**Props:** \`status\`, \`emphasis\` (\`high\` | \`low\`), \`title\`, \`icon\` (decorative), \`children\`, \`action\` (one action, such as a Button), \`announce\`, \`className\`, \`ref\`.
 
 **Classes:** \`kit-callout\`, \`kit-callout__icon\`, \`kit-callout__main\` (the text and the action, wrapping), \`kit-callout__content\`, \`kit-callout__title\`, \`kit-callout__body\`, \`kit-callout__action\`.
 
-**State hooks:** \`[data-status]\`.
+**State hooks:** \`[data-status]\`, \`[data-emphasis]\`.
+
+**Emphasis:** \`high\` (the default) fills the status container. \`low\` is a pale wash of the status colour (10% over the low surface tier) with on-surface words, links and buttons in their own ink, and a start-edge bar in the status colour, for a message that must not be the loudest thing on the page. \`Banner\` takes it too. Tokens \`--kit-comp-callout-{neutral,success,warning,error}-low-{container,edge}\`, \`-low-label\`, \`-low-action\`, \`-low-edge-width\`.
 
 **Actions:** in a success, warning or error callout, a \`Link\` and an outlined or text \`Button\` take the callout's label ink, so they read at 4.5:1 on its container.
 
@@ -76,7 +78,7 @@ export const StatusActions: Story = {
         <Callout
           key={status}
           status={status}
-          title={`A ${status} message`}
+          title={`${status[0]!.toUpperCase()}${status.slice(1)} message`}
           action={
             <span style={{ display: 'flex', gap: '0.5rem' }}>
               <Button variant="outlined">Retry</Button>
@@ -85,6 +87,30 @@ export const StatusActions: Story = {
           }
         >
           What happened and what to do next.
+        </Callout>
+      ))}
+    </div>
+  ),
+};
+
+/** Low emphasis: a pale wash, on-surface words and a status-coloured edge, with a link and buttons in their own ink. */
+export const LowEmphasis: Story = {
+  render: () => (
+    <div style={{ display: 'grid', gap: '1rem' }}>
+      {(['neutral', 'success', 'warning', 'error'] as const).map((status) => (
+        <Callout
+          key={status}
+          status={status}
+          emphasis="low"
+          title={`A ${status} message`}
+          action={
+            <span style={{ display: 'flex', gap: '0.5rem' }}>
+              <Button variant="outlined">Retry</Button>
+              <Button variant="text">Details</Button>
+            </span>
+          }
+        >
+          What happened. <Link href="#more">Read more</Link>
         </Callout>
       ))}
     </div>

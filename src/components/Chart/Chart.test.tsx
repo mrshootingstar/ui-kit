@@ -166,4 +166,21 @@ describe('LineChart and BarChart', () => {
     expect(low.slots[2]!.heights[0]).toBeGreaterThanOrEqual(19.9);
     expect(low.yTicks[0]!.value).toBeGreaterThanOrEqual(10);
   });
+
+  it('puts the toggle in the caption row when compact, keeping hidden room for its words, with a one-line readout', () => {
+    const { container } = render(<LineChart {...props} compact />);
+    const room = container.querySelector('figcaption .kit-chart__toggle-room')!;
+    expect(room).toHaveAttribute('aria-hidden', 'true');
+    expect(room).toHaveTextContent('Show as tableShow as chart');
+    expect(container.querySelector<HTMLElement>('.kit-chart__frame')!.style.getPropertyValue('--_kit-chart-readout-lines')).toBe('1');
+    expect(screen.getByRole('figure', { name: 'Followers' })).toBeInTheDocument();
+  });
+
+  it('holds the plot\'s place while loading: busy, its words a status, no plot, table or toggle', () => {
+    const { container } = render(<LineChart {...props} loading="Loading followers" />);
+    expect(screen.getByRole('figure', { name: 'Followers' })).toHaveAttribute('aria-busy', 'true');
+    expect(screen.getByRole('status')).toHaveTextContent('Loading followers');
+    expect(container.querySelector('.kit-chart__placeholder')).toHaveAttribute('aria-hidden', 'true');
+    expect(container.querySelector('.kit-chart__frame, .kit-chart__table, .kit-chart__toggle')).toBeNull();
+  });
 });

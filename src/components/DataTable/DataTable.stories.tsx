@@ -6,7 +6,7 @@ import { DataTable, type DataTableColumn, type DataTableProps, type DataTableSor
 const docs = `
 Dense records in rows and columns on React Aria \`Table\`. The header sits on a surface-container tier, rows are split by a divider, and numeric columns use tabular figures aligned to the end. Arrow keys move between rows and cells; Home and End jump to the ends. The table scrolls sideways inside its own region, so the page never does, even at 200% text.
 
-**Props:** \`caption\` (required; the table's accessible name), \`columns\`, \`rows\` (the current page), \`getRowId(row)\` (default: the row's position), \`rowHref(row)\`, \`currentRowId\` (an id from \`getRowId\`), \`spanCell(row)\` (\`{ from, to, content }\` or \`undefined\`), \`sortDescriptor\` (\`{ column, direction }\`), \`onSortChange(sort)\`, \`pagination\`, \`layout\` (\`table\` | \`stacked\` | \`auto\`), \`sortLabels\`, \`cardOrder\` (\`grouped\` | \`columns\`), \`className\`, \`ref\`. A column also takes \`wrap\` and \`cardOnly\`.
+**Props:** \`caption\` (required; the table's accessible name), \`columns\`, \`rows\` (the current page), \`getRowId(row)\` (default: the row's position), \`rowHref(row)\`, \`currentRowId\` (an id from \`getRowId\`), \`spanCell(row)\` (\`{ from, to, content }\` or \`undefined\`), \`sortDescriptor\` (\`{ column, direction }\`), \`onSortChange(sort)\`, \`pagination\`, \`layout\` (\`table\` | \`stacked\` | \`auto\`), \`sortLabels\`, \`cardOrder\` (\`grouped\` | \`columns\`), \`loading\` (words such as "Loading entries": the table is busy, its words a status, its headers stay and three pulsing placeholder rows or cards stand in for \`rows\`, still under reduced motion; hook \`[data-loading]\`, rows \`[data-placeholder]\`), \`className\`, \`ref\`. A column also takes \`wrap\` and \`cardOnly\`.
 
 **Columns:** \`{ key, header, align?, numeric?, truncate?, sortable?, render?(row), stackedRole? }\`. A cell shows \`row[key]\` unless \`render\` is given; format numbers and dates before passing them. \`align\` is \`start\` | \`end\` (default \`end\` for \`numeric\`, else \`start\`). The first column is the row header.
 
@@ -104,6 +104,19 @@ export const Basic: Story = {
     await expect(canvas.getByRole('grid', { name: 'Entries' })).toBeInTheDocument();
     await expect(canvas.getByRole('gridcell', { name: '0.00' })).toHaveAttribute('data-numeric', 'true');
   },
+};
+
+/** While the rows load: the headers stay, three placeholder rows (or cards) pulse, the table is busy. */
+export const Loading: Story = {
+  parameters: { wide: true },
+  render: () => (
+    <div style={{ display: 'grid', gap: '2rem' }}>
+      <DataTable caption="Entries" columns={columns} rows={[]} getRowId={(row) => row.id} loading="Loading entries" />
+      <div style={{ maxInlineSize: '22rem' }}>
+        <DataTable caption="Accounts" columns={accountColumns} rows={[]} getRowId={(row) => row.id} layout="stacked" loading="Loading accounts" />
+      </div>
+    </div>
+  ),
 };
 
 /** Sorting and paging owned by the story, as a caller would. */

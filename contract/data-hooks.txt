@@ -87,13 +87,19 @@ CalendarMonth emits data-out-of-range
 CalendarMonth emits data-out-of-range="true"
 CalendarMonth emits data-today
 CalendarMonth emits data-today="true"
+Callout emits data-emphasis
+Callout emits data-emphasis="high"
+Callout emits data-emphasis="low"
 Callout emits data-status
 Callout emits data-status="error"
 Callout emits data-status="neutral"
 Callout emits data-status="success"
 Callout emits data-status="warning"
+Callout styles data-emphasis
+Callout styles data-emphasis="low"
 Callout styles data-status
 Callout styles data-status="error"
+Callout styles data-status="neutral"
 Callout styles data-status="success"
 Callout styles data-status="warning"
 Card emits data-actionable={action ? true : undefined}
@@ -132,6 +138,7 @@ Chart emits data-alone={slot.alone[index] || undefined}
 Chart emits data-baseline={tick.value === 0 || undefined}
 Chart emits data-before-end={(index > 0 && index === xTicks.length - 2) || undefined}
 Chart emits data-callout={(called && kind === 'bar') || undefined}
+Chart emits data-compact={compact || undefined}
 Chart emits data-edge
 Chart emits data-edge="end"
 Chart emits data-edge="start"
@@ -140,6 +147,7 @@ Chart emits data-kind
 Chart emits data-kind="bar"
 Chart emits data-kind="line"
 Chart emits data-last={slotIndex === slots.length - 1 || undefined}
+Chart emits data-loading={loading !== undefined || undefined}
 Chart emits data-minor={(index % 2 === 1 && index !== xTicks.length - 1) || undefined}
 Chart emits data-negative={height < zero || undefined}
 Chart emits data-series={index + 1}
@@ -153,6 +161,7 @@ Chart styles data-alone
 Chart styles data-baseline
 Chart styles data-before-end
 Chart styles data-callout
+Chart styles data-compact
 Chart styles data-edge
 Chart styles data-edge="end"
 Chart styles data-edge="start"
@@ -285,7 +294,9 @@ DataTable emits data-layout
 DataTable emits data-layout="auto"
 DataTable emits data-layout="stacked"
 DataTable emits data-layout="table"
+DataTable emits data-loading={isLoading || undefined}
 DataTable emits data-numeric={column.numeric || undefined}
+DataTable emits data-placeholder
 DataTable emits data-span
 DataTable emits data-truncate={column.truncate || undefined}
 DataTable emits data-wrap={column.wrap || undefined}
@@ -402,6 +413,7 @@ HeatGrid emits data-fold
 HeatGrid emits data-form
 HeatGrid emits data-form="turned"
 HeatGrid emits data-form="wide"
+HeatGrid emits data-loading={loading !== undefined || undefined}
 HeatGrid emits data-marked={cell?.marked || undefined}
 HeatGrid emits data-step
 HeatGrid emits data-step="1"
@@ -416,6 +428,7 @@ HeatGrid styles data-figures="marked"
 HeatGrid styles data-form
 HeatGrid styles data-form="turned"
 HeatGrid styles data-form="wide"
+HeatGrid styles data-loading
 HeatGrid styles data-marked
 HeatGrid styles data-step
 HeatGrid styles data-step="1"
@@ -575,6 +588,7 @@ SnackbarHostView emits data-open={shown ? true : undefined}
 SnackbarHostView emits data-react-aria-top-layer="true"
 Stacked emits data-current={isCurrent || undefined}
 Stacked emits data-link={href ? true : undefined}
+Stacked emits data-placeholder
 Stacked emits data-sorted={column.key === sorted || undefined}
 StackedMeter emits data-pattern
 StackedMeter emits data-pattern="dots"

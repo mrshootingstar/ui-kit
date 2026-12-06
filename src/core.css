@@ -9,6 +9,7 @@
 @import "./components/Icon/Icon.css";
 @import "./internal/Spinner.css";
 @import "./internal/Mark.css";
+@import "./internal/Placeholder.css";
 @import "./components/Button/Button.css";
 @import "./components/IconButton/IconButton.css";
 @import "./components/TextField/TextField.css";

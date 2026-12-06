@@ -14,7 +14,11 @@ const docs = `
 
 **Accessibility:** the figure is named by its caption (\`label\`). The plot is hidden from assistive technology; its values are a table, with \`xLabel\` and the series labels as headers, behind a native toggle that swaps the plot for the table (\`tableLabel\`, then \`chartLabel\` to go back). Rows are one per x value, as a CSV export of the same series would be; a missing reading reads \`missingLabel\`. The table scrolls inside its own focusable region.
 
-**Props:** \`label\`, \`subtitle?\` (a line under the caption that describes the figure), \`headingLevel?\` (2 to 6: the caption's label becomes that heading), \`series\` (\`{ label, points: { x: Date | number, y: number | null }[] }[]\`, 1 to 3; more throw), \`formatX(x)\`, \`formatY(y)\`, \`xLabel\`, \`yLabel?\`, \`emptyLabel\` (shown in place of the plot when there are no readings), \`tableLabel\`, \`chartLabel\`, \`missingLabel?\`, \`className\`, \`ref\`.
+**Compact:** \`compact\` puts the toggle at the end of the caption row (an invisible copy of its words, \`__toggle-room\`, keeps room for it) and gives the readout one line, cut with an ellipsis when longer, so the plot starts about 50px higher on a phone. Hook \`kit-chart[data-compact]\`.
+
+**Loading:** \`loading\` (words such as "Loading followers") keeps the caption, marks the figure \`aria-busy\`, announces the words as a status, and holds the plot's place (readout, plot, axis, the toggle's row) with a pulsing placeholder that holds still under reduced motion, so nothing shifts when the data arrives. Hook \`[data-loading]\`; tokens \`--kit-comp-placeholder-{container,shape,period}\`.
+
+**Props:** \`label\`, \`compact?\`, \`loading?\`, \`subtitle?\` (a line under the caption that describes the figure), \`headingLevel?\` (2 to 6: the caption's label becomes that heading), \`series\` (\`{ label, points: { x: Date | number, y: number | null }[] }[]\`, 1 to 3; more throw), \`formatX(x)\`, \`formatY(y)\`, \`xLabel\`, \`yLabel?\`, \`emptyLabel\` (shown in place of the plot when there are no readings), \`tableLabel\`, \`chartLabel\`, \`missingLabel?\`, \`className\`, \`ref\`.
 
 **Classes:** \`kit-chart\`, \`__caption\`, \`__label\`, \`__subtitle\`, \`__legend\`, \`__legend-item\`, \`__key\`, \`__y-label\`, \`__frame\`, \`__y-axis\`, \`__x-axis\`, \`__tick\`, \`__plot\`, \`__grid\`, \`__lines\`, \`__line\`, \`__slot\`, \`__crosshair\`, \`__marker\`, \`__bar\`, \`__readout\`, \`__readout-x\`, \`__readout-value\`, \`__empty\`, \`__data\`, \`__toggle\`, \`__toggle-table\`, \`__toggle-chart\`, \`__callout\`, \`__table-scroll\`, \`__table\`, \`__table-caption\`.
 
@@ -82,4 +86,10 @@ export const BarsLongLabels: Story = {
 export const BarsAllZero: Story = { render: (args) => <BarChart {...args} label="Posts, last 2 weeks" series={zeros} /> };
 const falling: ChartSeries[] = [{ label: 'Followers', points: days(14, (index) => 2900 - Math.round(index ** 2 * 3.5)) }];
 export const LineFalling: Story = { args: { label: 'Followers, falling', series: falling } };
+/** For a phone's first screen: the toggle in the caption row and a one-line readout. */
+export const Compact: Story = { args: { label: 'Followers', subtitle: 'Last 30 days', compact: true } };
+/** While the data loads: a placeholder of the loaded plot's size, the figure busy, its words a status. */
+export const Loading: Story = { args: { loading: 'Loading followers' } };
+export const BarsLoading: Story = { render: (args) => <BarChart {...args} label="Reach, last 30 days" series={reach30} loading="Loading reach" /> };
+export const CompactLoading: Story = { args: { label: 'Followers', subtitle: 'Last 30 days', compact: true, loading: 'Loading followers' } };
 export const Empty: Story = { args: { label: 'Followers', series: [{ label: 'Followers', points: [] }] } };

@@ -2,6 +2,21 @@
 
 All notable changes to this kit. Versions follow semantic versioning.
 
+## 10.5.0
+
+Loading states (#172), a compact chart header, a pale callout, theme title widths, and HeatGrid column labels at an interval (#174, #175, from consumer-h).
+
+- **Loading** (#172): `LineChart`, `BarChart`, `HeatGrid` and `DataTable` take `loading?: string`, words such as "Loading followers". While it is set, the component is marked `aria-busy`, announces the words as a status, and keeps its loaded size so nothing shifts when the data arrives:
+  - Charts keep the caption and hold the readout, plot, axis and toggle row with a placeholder.
+  - `HeatGrid` keeps its headers, its cells become placeholders, and its legend keeps its room unseen.
+  - `DataTable` keeps its headers and shows three placeholder rows or cards in place of `rows`.
+
+  The placeholders pulse, and hold still under reduced motion. Proofs check that loading and loaded heights match at 390px and 1280px, that a placeholder row is as tall as a loaded one, and that the pulse stops under reduced motion. New: an internal `Placeholder`; the tokens `--kit-comp-placeholder-{container,shape,period}` and `sys.motion.period.pulse` (1600ms); hooks `[data-loading]` and `[data-placeholder]`.
+- **Compact charts** (#175): `compact` on `LineChart` and `BarChart` puts the Table toggle at the end of the caption row and gives the readout one line, cut with an ellipsis (the table has every value). On a 390px phone the plot starts within 88px of the figure's top, against 124px before. An invisible copy of the toggle's words keeps room for it, so the caption never runs under it; a proof checks this at 100% and 200% text.
+- **Low-emphasis callouts** (#175): `Callout` and `Banner` take `emphasis="low"`. It gives a pale wash of the status colour, on-surface words, links and buttons in the primary ink, and a start-edge bar in the status colour. A proof checks the words, links and buttons at 4.5:1 and the edge at 3:1, in every mode and contrast. Tokens: `--kit-comp-callout-{status}-low-{container,edge}`, `-low-label`, `-low-action`, `-low-edge-width`.
+- **Title widths** (#175): `DataTable` card titles take `--kit-sys-typescale-title-medium-width` (new token `--kit-comp-data-table-card-title-width`). Chart and heat grid captions take the title-small width (`--kit-comp-{chart,heat-grid}-label-width`).
+- **HeatGrid** `columnLabelEvery` (#174): shows the words of every nth column header in the wide form, such as 3 for every third hour. The other headers keep their words for assistive technology. In the turned form, every header shows its words.
+
 ## 10.4.0
 
 Fixes from consumer-h's theme proof on 10.3.0 (#173):

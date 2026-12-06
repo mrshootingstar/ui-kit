@@ -10,6 +10,7 @@ const fallbacks = 'internal/fallbacks.css';
 const field = own('TextField');
 const spinner = 'internal/Spinner.css';
 const mark = 'internal/Mark.css';
+const placeholder = 'internal/Placeholder.css';
 
 export const componentCss: Record<string, string[]> = {
   Avatar: [fallbacks, own('Avatar')],
@@ -19,7 +20,7 @@ export const componentCss: Record<string, string[]> = {
   Button: [fallbacks, spinner, own('Button')],
   Calendar: [fallbacks, field, mark, spinner, own('IconButton'), own('Calendar')],
   Callout: [fallbacks, own('Callout')],
-  Chart: [fallbacks, own('Chart')],
+  Chart: [fallbacks, placeholder, own('Chart')],
   Card: [fallbacks, mark, own('Card')],
   Checkbox: [fallbacks, mark, own('Checkbox')],
   CheckboxGroup: [fallbacks, field, mark, own('Checkbox'), own('CheckboxGroup')],
@@ -32,7 +33,7 @@ export const componentCss: Record<string, string[]> = {
   ColorSwatches: [fallbacks, mark, own('ColorSwatches')],
   ComboBox: [fallbacks, field, mark, spinner, own('ComboBox')],
   ConnectedButtonGroup: [fallbacks, mark, own('ConnectedButtonGroup')],
-  DataTable: [fallbacks, mark, spinner, own('IconButton'), own('DataTable')],
+  DataTable: [fallbacks, mark, placeholder, spinner, own('IconButton'), own('DataTable')],
   EventCalendar: [fallbacks, spinner, mark, own('Button'), own('IconButton'), own('EventCalendar')],
   DateField: [fallbacks, field, own('Calendar')],
   DatePicker: [fallbacks, field, mark, spinner, own('IconButton'), own('Calendar')],
@@ -44,7 +45,7 @@ export const componentCss: Record<string, string[]> = {
   Fab: [fallbacks, own('Fab')],
   FileDrop: [fallbacks, spinner, own('Button'), own('FileDrop')],
   Grid: [fallbacks, own('Grid')],
-  HeatGrid: [fallbacks, own('HeatGrid')],
+  HeatGrid: [fallbacks, placeholder, own('HeatGrid')],
   Icon: [fallbacks, own('Icon')],
   IconButton: [fallbacks, spinner, own('IconButton')],
   LargeTopAppBar: [fallbacks, own('TopAppBar')],
