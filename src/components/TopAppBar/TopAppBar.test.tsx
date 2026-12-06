@@ -25,3 +25,14 @@ describe('TopAppBar', () => {
     expect(heading.compareDocumentPosition(search!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 });
+
+describe('TopAppBar title as a label', () => {
+  it('is plain text with titleAs="label" and carries its hide threshold', () => {
+    const { container } = render(<TopAppBar title="Week" titleAs="label" hideTitleBelow="24rem" />);
+    expect(screen.queryByRole('heading')).toBeNull();
+    expect(screen.getByText('Week')).toHaveClass('kit-top-app-bar__title');
+    const bar = container.querySelector('.kit-top-app-bar') as HTMLElement;
+    expect(bar).toHaveAttribute('data-hide-title');
+    expect(bar.style.getPropertyValue('--_kit-top-app-bar-hide-title-below')).toBe('24rem');
+  });
+});

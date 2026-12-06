@@ -99,3 +99,37 @@ describe('TabLinks', () => {
     expect(onNavigate).not.toHaveBeenCalled();
   });
 });
+
+describe('TabLinks badges and overflow hints', () => {
+  const items: TabLink[] = [
+    { id: 'today', label: 'Today', href: '#today' },
+    { id: 'week', label: 'Week', href: '#week', badge: { label: '2 need you', count: 2, status: 'error' } },
+    { id: 'posts', label: 'Posts', href: '#posts', count: 3, badge: { label: 'new' } },
+  ];
+
+  it('reads a badge label after the name, shows its tone with a glyph, and puts it in place of the count', () => {
+    const { container } = render(<TabLinks label="Main" items={items} current="today" />);
+    expect(screen.getByRole('link', { name: 'Week, 2 need you' })).toBeInTheDocument();
+    const posts = screen.getByRole('link', { name: 'Posts, new' });
+    expect(posts.querySelector('.kit-tabs__count')).toBeNull();
+    const badges = [...container.querySelectorAll('.kit-tabs__badge')];
+    expect(badges.map((badge) => [badge.getAttribute('data-status'), badge.hasAttribute('data-dot'), badge.textContent])).toEqual([
+      ['error', false, '2'],
+      ['neutral', true, ''],
+    ]);
+    expect(badges[0]!.querySelector('.kit-tabs__badge-glyph')).not.toBeNull();
+  });
+
+  it('keeps the scroll buttons out of the tab order and the accessibility tree, and drops them with overflowHint none', () => {
+    const { container, rerender } = render(<TabLinks label="Main" items={items} current="today" />);
+    const buttons = [...container.querySelectorAll('.kit-tab-links__scroll')];
+    expect(buttons).toHaveLength(2);
+    for (const button of buttons) {
+      expect(button).toHaveAttribute('tabindex', '-1');
+      expect(button).toHaveAttribute('aria-hidden', 'true');
+    }
+    expect(screen.queryByRole('button')).toBeNull();
+    rerender(<TabLinks label="Main" items={items} current="today" overflowHint="none" />);
+    expect(container.querySelector('.kit-tab-links__scroll')).toBeNull();
+  });
+});

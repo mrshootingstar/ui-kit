@@ -1,4 +1,6 @@
 import type { ReactNode, Ref } from 'react';
+import { browserRowScroll } from '../../adapters';
+import { iconPath, iconViewBox } from '../../icons';
 import {
   Link as AriaLink,
   RouterProvider,
@@ -10,6 +12,7 @@ import {
   type Key,
 } from 'react-aria-components';
 import { cx } from '../../internal';
+import { useRowOverflow } from './rowOverflow';
 
 /** `primary` sits under a top app bar and switches main views; `secondary` splits the content within one view. */
 export type TabsVariant = 'primary' | 'secondary';
@@ -54,6 +57,17 @@ export type TabPanelProps = {
   className?: string;
 };
 
+/**
+ * A badge after a tab link's label. `label` is read after the link's name, such as "2 need you" in
+ * "Week, 2 need you", and is never shown. With a `count` the badge shows the number (999+ above 999);
+ * without one it is a dot. `error` adds the error glyph as well as the error colour.
+ */
+export type TabLinkBadge = {
+  label: string;
+  count?: number;
+  status?: 'neutral' | 'error';
+};
+
 /** A link destination in a `TabLinks` row. */
 export type TabLink = {
   id: string;
@@ -61,6 +75,8 @@ export type TabLink = {
   href: string;
   /** A number shown after the label; it is read as part of the link's name. */
   count?: number;
+  /** A badge with its own words and tone, in place of `count`. */
+  badge?: TabLinkBadge;
 };
 
 export type TabLinksProps = {
@@ -76,18 +92,49 @@ export type TabLinksProps = {
    * use real links, or a React Aria `RouterProvider` the app already has.
    */
   onNavigate?: (id: string) => void;
+  /** Scrolls the current tab into view on mount and whenever `current` changes; on by default for `primary`. */
+  keepCurrentInView?: boolean;
+  /**
+   * `auto` (the default) fades an edge that has more tabs past it and, on a fine pointer, shows a button
+   * there that scrolls the row; the buttons are for pointers only, since Tab reaches every link.
+   */
+  overflowHint?: 'auto' | 'none';
   className?: string;
   ref?: Ref<HTMLElement>;
 };
 
-/** The label and optional count; a space between them keeps the two words apart in the accessible name. */
-function TabContent({ children, count }: { children: ReactNode; count?: number }) {
+const badgeCap = 999;
+
+const glyph = (name: 'error' | 'chevron_left' | 'chevron_right', className: string) => (
+  <svg className={className} viewBox={iconViewBox} fill="currentColor" aria-hidden="true">
+    <path d={iconPath(name)} />
+  </svg>
+);
+
+function BadgeMark({ badge }: { badge: TabLinkBadge }) {
   const { locale } = useLocale();
+  const format = new Intl.NumberFormat(locale);
+  const text = badge.count === undefined ? undefined : badge.count > badgeCap ? `${format.format(badgeCap)}+` : format.format(badge.count);
+  const status = badge.status ?? 'neutral';
+  return (
+    <span className="kit-tabs__badge" data-status={status} data-dot={text === undefined && status === 'neutral' ? '' : undefined} aria-hidden="true">
+      {status === 'error' && glyph('error', 'kit-tabs__badge-glyph')}
+      {text}
+    </span>
+  );
+}
+
+/** The label and optional count; a space between them keeps the two words apart in the accessible name. */
+function TabContent({ children, count, badge }: { children: ReactNode; count?: number; badge?: TabLinkBadge }) {
+  const { locale } = useLocale();
+  const shownCount = badge ? undefined : count;
   return (
     <span className="kit-tabs__content">
       <span className="kit-tabs__label">{children}</span>
-      {count !== undefined && ' '}
-      {count !== undefined && <span className="kit-tabs__count">{new Intl.NumberFormat(locale).format(count)}</span>}
+      {shownCount !== undefined && ' '}
+      {shownCount !== undefined && <span className="kit-tabs__count">{new Intl.NumberFormat(locale).format(shownCount)}</span>}
+      {badge && ' '}
+      {badge && <BadgeMark badge={badge} />}
     </span>
   );
 }
@@ -129,17 +176,36 @@ export const Tabs = /*#__PURE__*/ Object.assign(TabsRoot, { List, Tab, Panel });
  * A tab row whose tabs are links to their own pages, inside a navigation landmark. The current one
  * is marked `aria-current="page"`; the browser's back button and new-tab clicks keep working.
  */
-export function TabLinks({ label, variant = 'primary', items, current, onNavigate, className, ref }: TabLinksProps) {
+export function TabLinks({ label, variant = 'primary', items, current, onNavigate, keepCurrentInView = variant === 'primary', overflowHint = 'auto', className, ref }: TabLinksProps) {
+  const { rowRef, edges, page } = useRowOverflow<HTMLUListElement>(browserRowScroll, current, keepCurrentInView, '[aria-current="page"]');
+  const hints = overflowHint === 'auto';
+  const scrollButton = (toward: 'start' | 'end') =>
+    hints && (
+      <button type="button" tabIndex={-1} aria-hidden="true" className="kit-tab-links__scroll" data-toward={toward} onClick={() => page(toward)}>
+        {glyph(toward === 'start' ? 'chevron_left' : 'chevron_right', 'kit-tab-links__scroll-glyph')}
+      </button>
+    );
   const list = (
-    <ul className="kit-tabs__list">
-      {items.map((item) => (
-        <li key={item.id} className="kit-tabs__entry">
-          <AriaLink href={item.href} aria-current={item.id === current ? 'page' : undefined} className="kit-tabs__tab">
-            <TabContent count={item.count}>{item.label}</TabContent>
-          </AriaLink>
-        </li>
-      ))}
-    </ul>
+    <div className="kit-tab-links__row" data-overflow-start={(hints && edges.start) || undefined} data-overflow-end={(hints && edges.end) || undefined}>
+      {scrollButton('start')}
+      <ul ref={rowRef} className="kit-tabs__list">
+        {items.map((item) => (
+          <li key={item.id} className="kit-tabs__entry">
+            <AriaLink
+              href={item.href}
+              aria-current={item.id === current ? 'page' : undefined}
+              aria-label={item.badge ? `${item.label}, ${item.badge.label}` : undefined}
+              className="kit-tabs__tab"
+            >
+              <TabContent count={item.count} badge={item.badge}>
+                {item.label}
+              </TabContent>
+            </AriaLink>
+          </li>
+        ))}
+      </ul>
+      {scrollButton('end')}
+    </div>
   );
   const byHref = (href: string) => items.find((item) => item.href === href)?.id;
   return (

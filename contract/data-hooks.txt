@@ -498,15 +498,33 @@ Switch styles data-focus-visible
 Switch styles data-hovered
 Switch styles data-pressed
 Switch styles data-selected
+Tabs emits data-dot
+Tabs emits data-dot=""
+Tabs emits data-overflow-end={(hints && edges.end) || undefined}
+Tabs emits data-overflow-start={(hints && edges.start) || undefined}
+Tabs emits data-status
+Tabs emits data-status="error"
+Tabs emits data-status="neutral"
+Tabs emits data-toward
+Tabs emits data-toward="end"
+Tabs emits data-toward="start"
 Tabs emits data-variant
 Tabs emits data-variant="primary"
 Tabs emits data-variant="secondary"
 Tabs styles data-current
 Tabs styles data-disabled
+Tabs styles data-dot
 Tabs styles data-focus-visible
 Tabs styles data-hovered
+Tabs styles data-overflow-end
+Tabs styles data-overflow-start
 Tabs styles data-pressed
 Tabs styles data-selected
+Tabs styles data-status
+Tabs styles data-status="error"
+Tabs styles data-toward
+Tabs styles data-toward="end"
+Tabs styles data-toward="start"
 Tabs styles data-variant
 Tabs styles data-variant="primary"
 Tabs styles data-variant="secondary"
@@ -547,8 +565,11 @@ TooltiplessIconButton emits data-variant="filled"
 TooltiplessIconButton emits data-variant="outlined"
 TooltiplessIconButton emits data-variant="standard"
 TooltiplessIconButton emits data-variant="tonal"
+TopAppBar emits data-hide-title
+TopAppBar emits data-hide-title=""
 TopAppBar emits data-title-wrap={titleWrap || undefined}
 TopAppBar styles data-collapsed
+TopAppBar styles data-hide-title
 TopAppBar styles data-title-wrap
 theme styles data-contrast
 theme styles data-contrast="high"

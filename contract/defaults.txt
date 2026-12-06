@@ -108,6 +108,8 @@ SnackbarHost.closeLabel	'Close'
 StackedMeter.formatLine	defaultLine
 StackedMeter.showLine	false
 Steps.stateLabels	defaultStateLabels
+TabLinks.keepCurrentInView	variant === 'primary'
+TabLinks.overflowHint	'auto'
 TabLinks.variant	'primary'
 Tabs.variant	'primary'
 TextArea.autoGrow	false
@@ -124,3 +126,4 @@ Toolbar.orientation	'horizontal'
 Tooltip.placement	'top'
 TooltiplessIconButton.variant	'standard'
 TopAppBar.headingLevel	1
+TopAppBar.titleAs	'heading'

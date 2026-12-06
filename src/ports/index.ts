@@ -49,6 +49,18 @@ export type BandPosition = {
 /** Watches `band` scroll under `bar` in any scrolling ancestor; calls `onChange` now and on every scroll or resize. Returns a function that stops. */
 export type ScrollPort = { watchBand: (bar: Element, band: Element, onChange: (position: BandPosition) => void) => () => void };
 
+/** Whether a sideways-scrolling row has more content past its start and its end edges. */
+export type RowEdges = { start: boolean; end: boolean };
+
+export type RowScrollPort = {
+  /** Watches `row`'s scroll position and size; calls `onChange` now and on every change. Returns a function that stops. */
+  watchRow: (row: Element, onChange: (edges: RowEdges) => void) => () => void;
+  /** Scrolls `row` alone, never the page, until its first item matching `selector` sits inside it, clear of the row's inline scroll padding. */
+  reveal: (row: Element, selector: string) => void;
+  /** Scrolls `row` most of its width toward its start or end edge, in its writing direction. */
+  page: (row: Element, toward: 'start' | 'end') => void;
+};
+
 /** What a row of labels needs to fit its longest words, in CSS pixels at the labels' current size. */
 export type WordMeasure = {
   /** The narrowest room any label has on one line. */

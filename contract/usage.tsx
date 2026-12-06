@@ -1386,3 +1386,18 @@ export function Consumer9220() {
     </>
   );
 }
+
+// 9.23.0: TabLinks as primary navigation, TopAppBar label title (#152).
+import { TabLinks as TabLinks9230, TopAppBar as TopAppBar9230, type TabLink as TabLink9230, type TabLinkBadge as TabLinkBadge9230 } from '../src/index.ts';
+
+export const badge9230: TabLinkBadge9230 = { label: '2 need you', count: 2, status: 'error' };
+export const links9230: TabLink9230[] = [{ id: 'week', label: 'Week', href: '#week', badge: badge9230 }];
+
+export function Consumer9230() {
+  return (
+    <>
+      <TopAppBar9230 title="Week" titleAs="label" hideTitleBelow="24rem" />
+      <TabLinks9230 label="Main" items={links9230} current="week" keepCurrentInView overflowHint="auto" />
+    </>
+  );
+}

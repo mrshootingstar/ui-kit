@@ -43,6 +43,7 @@
     box-sizing: border-box;
     min-inline-size: max(var(--kit-sys-target-min), var(--kit-sys-target-floor));
     min-block-size: max(var(--kit-sys-target-min), var(--kit-sys-target-floor));
+    padding-block: var(--kit-comp-tabs-padding-block);
     padding-inline: var(--kit-comp-tabs-padding-inline);
     outline: none;
     background-image: linear-gradient(var(--_kit-tabs-state), var(--_kit-tabs-state));
@@ -95,6 +96,42 @@
     text-align: center;
   }
 
+  /* A neutral badge is the count's tonal pill; an error badge adds the error glyph to the error fill. */
+  .kit-tabs__badge {
+    display: inline-flex;
+    gap: var(--kit-sys-space-050);
+    align-items: center;
+    box-sizing: border-box;
+    min-inline-size: var(--kit-comp-tabs-count-min-width);
+    padding-inline: var(--kit-comp-tabs-count-padding-inline);
+    border-radius: var(--kit-comp-tabs-count-shape);
+    background-color: var(--kit-comp-tabs-count-container);
+    color: var(--kit-comp-tabs-count-label);
+    font-family: var(--kit-comp-tabs-count-font);
+    font-size: var(--kit-comp-tabs-count-size);
+    font-weight: var(--kit-comp-tabs-count-weight);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--kit-comp-tabs-count-line-height);
+    letter-spacing: var(--kit-comp-tabs-count-tracking);
+  }
+
+  .kit-tabs__badge[data-status="error"] {
+    background-color: var(--kit-comp-tabs-badge-error-container);
+    color: var(--kit-comp-tabs-badge-error-label);
+  }
+
+  .kit-tabs__badge[data-dot] {
+    min-inline-size: var(--kit-comp-tabs-badge-dot-size);
+    block-size: var(--kit-comp-tabs-badge-dot-size);
+    padding: 0;
+  }
+
+  .kit-tabs__badge-glyph {
+    flex: none;
+    inline-size: var(--kit-comp-tabs-badge-glyph-size);
+    block-size: var(--kit-comp-tabs-badge-glyph-size);
+  }
+
   /* Chosen differs by an indicator and weight as well as colour. */
   .kit-tabs__tab:is([data-selected], [data-current]) {
     --_kit-tabs-mark: var(--_kit-tabs-indicator);
@@ -132,5 +169,96 @@
   .kit-tabs__panel[data-focus-visible] {
     outline: var(--kit-sys-focus-width) solid var(--kit-sys-focus-color);
     outline-offset: var(--kit-sys-focus-offset);
+  }
+
+  /*
+   * A tab link row with more tabs past an edge fades that edge, and on a fine pointer shows a button there that
+   * scrolls the row. Scroll padding keeps a revealed tab clear of the fade.
+   */
+  .kit-tab-links__row {
+    --_kit-tab-links-fade-start: 0%;
+    --_kit-tab-links-fade-end: 0%;
+
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--kit-comp-tabs-container);
+    box-shadow: inset 0 calc(-1 * var(--kit-comp-tabs-divider-width)) 0 0 var(--kit-comp-tabs-divider);
+  }
+
+  /* The row draws the fill and the divider, so the fade and the scroll buttons never cut them. */
+  .kit-tab-links__row > .kit-tabs__list {
+    --_kit-tab-links-fade-left: var(--_kit-tab-links-fade-start);
+    --_kit-tab-links-fade-right: var(--_kit-tab-links-fade-end);
+
+    background-color: transparent;
+    box-shadow: none;
+    scroll-padding-inline: var(--kit-comp-tabs-fade-size);
+    mask-image: linear-gradient(to right, transparent 0%, var(--kit-sys-color-on-surface) var(--_kit-tab-links-fade-left), var(--kit-sys-color-on-surface) calc(100% - var(--_kit-tab-links-fade-right)), transparent 100%);
+  }
+
+  .kit-tab-links__row > .kit-tabs__list:dir(rtl) {
+    --_kit-tab-links-fade-left: var(--_kit-tab-links-fade-end);
+    --_kit-tab-links-fade-right: var(--_kit-tab-links-fade-start);
+  }
+
+  .kit-tab-links__row[data-overflow-start] {
+    --_kit-tab-links-fade-start: var(--kit-comp-tabs-fade-size);
+  }
+
+  .kit-tab-links__row[data-overflow-end] {
+    --_kit-tab-links-fade-end: var(--kit-comp-tabs-fade-size);
+  }
+
+  .kit-tab-links__scroll {
+    --_kit-tabs-state: transparent;
+
+    position: absolute;
+    z-index: 1;
+    inset-block: 0 var(--kit-comp-tabs-divider-width);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    inline-size: max(var(--kit-sys-target-min), var(--kit-sys-target-floor));
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background-color: var(--kit-comp-tabs-scroll-button-container);
+    background-image: linear-gradient(var(--_kit-tabs-state), var(--_kit-tabs-state));
+    color: var(--kit-comp-tabs-scroll-button-icon);
+    cursor: pointer;
+  }
+
+  .kit-tab-links__scroll[data-toward="start"] {
+    inset-inline-start: 0;
+  }
+
+  .kit-tab-links__scroll[data-toward="end"] {
+    inset-inline-end: 0;
+  }
+
+  .kit-tab-links__scroll:hover {
+    --_kit-tabs-state: color-mix(in srgb, currentcolor var(--kit-sys-state-hover), transparent);
+  }
+
+  .kit-tab-links__scroll:active {
+    --_kit-tabs-state: color-mix(in srgb, currentcolor var(--kit-sys-state-pressed), transparent);
+  }
+
+  .kit-tab-links__scroll-glyph {
+    inline-size: var(--kit-comp-tabs-scroll-button-icon-size);
+    block-size: var(--kit-comp-tabs-scroll-button-icon-size);
+  }
+
+  .kit-tab-links__scroll-glyph:dir(rtl) {
+    transform: scaleX(-1);
+  }
+
+  @media (pointer: fine) {
+    .kit-tab-links__row[data-overflow-start] > .kit-tab-links__scroll[data-toward="start"],
+    .kit-tab-links__row[data-overflow-end] > .kit-tab-links__scroll[data-toward="end"] {
+      display: flex;
+    }
   }
 }

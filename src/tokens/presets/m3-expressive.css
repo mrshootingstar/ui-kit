@@ -178,6 +178,9 @@
     --kit-comp-switch-icon-size: 1rem;
     --kit-comp-tabs-primary-indicator-height: 0.1875rem;
     --kit-comp-tabs-count-min-width: 1rem;
+    --kit-comp-tabs-badge-dot-size: 0.375rem;
+    --kit-comp-tabs-badge-glyph-size: 0.875rem;
+    --kit-comp-tabs-scroll-button-icon-size: 1.5rem;
     --kit-comp-text-field-container-height: 3.5rem;
     --kit-comp-tile-grid-text-size: 3rem; /** The tile size the label and icon need, in rem so tiles grow with the text size. */
     --kit-comp-tile-grid-icon-size: 0.875rem;
@@ -846,6 +849,10 @@
     --kit-comp-tabs-label-size: var(--kit-sys-typescale-title-small-size);
     --kit-comp-tabs-label-line-height: var(--kit-sys-typescale-title-small-line-height);
     --kit-comp-tabs-label-tracking: var(--kit-sys-typescale-title-small-tracking);
+    --kit-comp-tabs-badge-error-container: var(--kit-sys-color-error);
+    --kit-comp-tabs-badge-error-label: var(--kit-sys-color-on-error);
+    --kit-comp-tabs-scroll-button-container: var(--kit-sys-color-surface-container-low);
+    --kit-comp-tabs-scroll-button-icon: var(--kit-sys-color-on-surface-variant);
     --kit-comp-text-field-container: var(--kit-sys-color-surface-container-highest);
     --kit-comp-text-field-input: var(--kit-sys-color-on-surface);
     --kit-comp-text-field-label: var(--kit-sys-color-on-surface-variant);
@@ -1224,6 +1231,8 @@
     --kit-comp-tabs-count-weight: var(--kit-sys-typescale-label-small-weight);
     --kit-comp-tabs-label-width: var(--kit-sys-typescale-title-small-width);
     --kit-comp-tabs-label-weight: var(--kit-sys-typescale-title-small-weight);
+    --kit-comp-tabs-padding-block: var(--kit-sys-space-050); /** Above and below the label, so a tab at large text sizes is its line plus 8px, never under the 48px target. */
+    --kit-comp-tabs-fade-size: var(--kit-sys-space-500); /** How far an edge with more tabs past it fades out. */
     --kit-comp-text-field-shape: var(--kit-sys-shape-corner);
     --kit-comp-text-field-padding-inline: var(--kit-sys-space-200);
     --kit-comp-text-field-padding-block: var(--kit-sys-space-100);

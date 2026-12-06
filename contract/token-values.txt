@@ -1041,6 +1041,10 @@
 --kit-comp-switch-track @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-surface-container-highest)
 --kit-comp-switch-track-height @ :root	2rem
 --kit-comp-switch-track-width @ :root	3.25rem
+--kit-comp-tabs-badge-dot-size @ :root	0.375rem
+--kit-comp-tabs-badge-error-container @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-error)
+--kit-comp-tabs-badge-error-label @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-on-error)
+--kit-comp-tabs-badge-glyph-size @ :root	0.875rem
 --kit-comp-tabs-container @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-surface-container-low)
 --kit-comp-tabs-count-container @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-secondary-container)
 --kit-comp-tabs-count-font @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-typescale-label-small-font)
@@ -1055,6 +1059,7 @@
 --kit-comp-tabs-disabled @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-on-surface)
 --kit-comp-tabs-divider @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-outline-variant)
 --kit-comp-tabs-divider-width @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-border-thin)
+--kit-comp-tabs-fade-size @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-space-500)
 --kit-comp-tabs-gap @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-space-100)
 --kit-comp-tabs-indicator-shape @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-shape-bar)
 --kit-comp-tabs-label @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-on-surface-variant)
@@ -1064,10 +1069,14 @@
 --kit-comp-tabs-label-tracking @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-typescale-title-small-tracking)
 --kit-comp-tabs-label-weight @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-typescale-title-small-weight)
 --kit-comp-tabs-label-width @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-typescale-title-small-width)
+--kit-comp-tabs-padding-block @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-space-050)
 --kit-comp-tabs-padding-inline @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-space-200)
 --kit-comp-tabs-primary-indicator @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-primary)
 --kit-comp-tabs-primary-indicator-height @ :root	0.1875rem
 --kit-comp-tabs-primary-selected-label @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-primary)
+--kit-comp-tabs-scroll-button-container @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-surface-container-low)
+--kit-comp-tabs-scroll-button-icon @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-on-surface-variant)
+--kit-comp-tabs-scroll-button-icon-size @ :root	1.5rem
 --kit-comp-tabs-secondary-indicator @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-primary)
 --kit-comp-tabs-secondary-indicator-height @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-border-thick)
 --kit-comp-tabs-secondary-selected-label @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-on-surface)

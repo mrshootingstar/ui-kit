@@ -2,6 +2,17 @@
 
 All notable changes to this kit. Versions follow semantic versioning.
 
+## 9.23.0
+
+- `TabLinks` as primary navigation (#152, consumer-h):
+  - `keepCurrentInView` (on by default for `primary`) scrolls the current tab into view on mount and whenever `current` changes; the row scrolls alone, never the page.
+  - `overflowHint` (`auto` by default, or `none`): an edge with more tabs past it fades, and on a fine pointer a 48px button there scrolls the row. The buttons are out of the tab order and hidden from assistive technology, since Tab reaches every link.
+  - `TabLink.badge` (`{ label, count?, status? }`) takes the place of `count`: it shows the number (999+ above 999), or a dot without one, and its `label` is read after the name ("Week, 2 need you"). `status: 'error'` adds the error glyph to the error fill, so the tone never rests on colour alone.
+  - A tab is its line plus 8px tall at large text sizes, never under 48px (`--kit-comp-tabs-padding-block`).
+  - The links row now draws the fill and the divider on `kit-tab-links__row`, around the list. New tokens `--kit-comp-tabs-badge-*`, `--kit-comp-tabs-fade-size` and `--kit-comp-tabs-scroll-button-*`.
+- `TopAppBar` (#152, consumer-h): `titleAs="label"` shows the title as plain text, not a heading, for a page with its own h1; `hideTitleBelow` (a width in rem) hides the title on a narrower bar instead of shortening it, by CSS alone, with the actions kept at the bar's end. Hook `[data-hide-title]`.
+- `ui-kit/icons`: new glyph `chevron_left`.
+
 ## 9.22.0
 
 - `TopAppBar`: optional `titleWrap` lets the title wrap onto more lines, with the bar growing, instead of ending in an ellipsis, so every word stays readable at large text sizes. A bar under 20rem wide (a phone at large text) gives the title its own row under the navigation and actions, as M3's medium bar does; at default text a phone bar keeps its one row. Hook `[data-title-wrap]`, token `--kit-comp-top-app-bar-title-wrap-padding-block` (#110, consumer-a).

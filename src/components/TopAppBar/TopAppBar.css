@@ -36,6 +36,22 @@
   }
 
   /*
+   * A title that hides below a width: the bar is a size container, and the title's width collapses to nothing when the
+   * bar is narrower than the threshold (any difference times a large factor, clamped), with no script.
+   */
+  .kit-top-app-bar[data-hide-title] {
+    container: kit-top-app-bar / inline-size;
+  }
+
+  .kit-top-app-bar[data-hide-title] .kit-top-app-bar__title {
+    max-inline-size: clamp(0%, (100cqi - var(--_kit-top-app-bar-hide-title-below)) * 1000, 100%);
+  }
+
+  .kit-top-app-bar[data-hide-title] .kit-top-app-bar__actions {
+    margin-inline-start: auto;
+  }
+
+  /*
    * A wrapping title: every word readable at any text size, and the bar grows. A bar under 20rem wide (a phone
    * at large text) gives the title a row of its own under the navigation and actions, as M3's medium bar does.
    */

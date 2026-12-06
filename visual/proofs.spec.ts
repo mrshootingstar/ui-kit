@@ -800,6 +800,87 @@ test('chip group at 200% text in a 390px window: four chips and "+5 more", then 
   expect(await runAxe(page, '.kit-chip-group')).toEqual([]);
 });
 
+for (const scale of [1, 2]) {
+  test(`tab links as primary navigation at ${scale * 100}% text on a phone: the current tab starts in view, the cut edge fades, the start button pages the row, tabs stay one line and at least 48px, no axe violations`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 600 });
+    await page.goto('/iframe.html?id=components-tabs--links-as-navigation&viewMode=story&globals=mode:light;contrast:medium');
+    if (scale === 2) await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+    const nav = page.getByRole('navigation', { name: 'Main' });
+    await expect(nav).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    const row = nav.locator('.kit-tab-links__row');
+    const look = await nav.evaluate((node) => {
+      const list = node.querySelector('ul')!;
+      const box = list.getBoundingClientRect();
+      const current = node.querySelector('[aria-current="page"]')!.getBoundingClientRect();
+      const fade = parseFloat(getComputedStyle(list).scrollPaddingInlineStart);
+      const tabs = [...node.querySelectorAll('.kit-tabs__tab')].map((tab) => {
+        const label = tab.querySelector('.kit-tabs__label')!;
+        const lineHeight = parseFloat(getComputedStyle(label).lineHeight);
+        return { height: tab.getBoundingClientRect().height, labelLines: Math.round(label.getBoundingClientRect().height / lineHeight), lineHeight };
+      });
+      return { inView: current.left >= box.left + fade - 1 && current.right <= box.right - fade + 1, mask: getComputedStyle(list).maskImage, tabs, scrolled: list.scrollLeft };
+    });
+    expect(look.inView).toBe(true);
+    expect(look.scrolled).toBeGreaterThan(0);
+    for (const tab of look.tabs) {
+      expect(tab.labelLines).toBe(1);
+      expect(tab.height).toBeGreaterThanOrEqual(Math.max(48, tab.lineHeight + 8) - 0.5);
+    }
+    await expect(row).toHaveAttribute('data-overflow-start', 'true');
+    expect(look.mask).toContain('linear-gradient');
+    // The divider runs the row's whole width, under the fade and the buttons.
+    const divider = await row.evaluate((node) => {
+      const box = node.getBoundingClientRect();
+      const y = box.bottom - 0.5;
+      return [box.left + 2, box.left + box.width / 2, box.right - 2].map((x) => document.elementFromPoint(x, y)?.closest('.kit-tab-links__row') === node && getComputedStyle(node.querySelector('ul')!).backgroundColor);
+    });
+    expect(divider).toEqual(['rgba(0, 0, 0, 0)', 'rgba(0, 0, 0, 0)', 'rgba(0, 0, 0, 0)']);
+    const start = row.locator('.kit-tab-links__scroll[data-toward="start"]');
+    await expect(start).toBeVisible();
+    const before = await nav.locator('ul').evaluate((list) => list.scrollLeft);
+    await start.click();
+    await expect.poll(() => nav.locator('ul').evaluate((list) => list.scrollLeft)).toBeLessThan(before);
+    await expect(page.getByRole('button')).toHaveCount(0);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+    await page.addScriptTag({ path: axePath });
+    expect(await runAxe(page, '.kit-tab-links')).toEqual([]);
+    if (scale === 2) {
+      // Past 200% the line outgrows the 48px floor: the tab is still its line plus 8px.
+      await page.addStyleTag({ content: 'html { font-size: 300% !important; }' });
+      const heights = await nav.locator('.kit-tabs__tab').evaluateAll((tabs) =>
+        tabs.map((tab) => tab.getBoundingClientRect().height - parseFloat(getComputedStyle(tab.querySelector('.kit-tabs__label')!).lineHeight)),
+      );
+      for (const extra of heights) expect(extra).toBeGreaterThanOrEqual(7.5);
+    }
+  });
+}
+
+test('top app bar label title hides below 24rem and shows whole above it; it is never a heading', async ({ page }) => {
+  for (const [width, shown] of [[320, false], [900, true]] as const) {
+    await page.setViewportSize({ width, height: 400 });
+    await page.goto('/iframe.html?id=components-topappbar--label-title&viewMode=story&globals=mode:light;contrast:medium');
+    const title = page.locator('.kit-top-app-bar__title');
+    await expect(title).toHaveText('Week of 7 December');
+    await expect(page.getByRole('heading')).toHaveCount(0);
+    const look = await title.evaluate((node) => ({ width: node.getBoundingClientRect().width, clipped: node.scrollWidth > node.clientWidth + 1 }));
+    if (shown) {
+      expect(look.width).toBeGreaterThan(0);
+      expect(look.clipped).toBe(false);
+    } else {
+      expect(look.width).toBe(0);
+    }
+    for (const name of ['Back', 'Search', 'More actions']) {
+      const box = await page.getByRole('button', { name }).boundingBox();
+      expect(box!.x + box!.width).toBeLessThanOrEqual(width + 0.5);
+    }
+    // The actions keep to the bar's end whether or not the title shows.
+    const bar = (await page.locator('.kit-top-app-bar').boundingBox())!;
+    const more = (await page.getByRole('button', { name: 'More actions' }).boundingBox())!;
+    expect(bar.x + bar.width - (more.x + more.width)).toBeLessThan(32);
+  }
+});
+
 test('navigation footer menu button: drawn like the link footer, opens its menu above the bar', async ({ page }) => {
   await page.setViewportSize({ width: 412, height: 800 });
   const measure = () =>

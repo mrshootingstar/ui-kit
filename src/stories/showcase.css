@@ -128,6 +128,11 @@
     background-color: var(--kit-sys-color-surface-container-highest);
   }
 
+  /* A phone-width column. */
+  .kit-showcase__phone {
+    max-inline-size: 22.5rem;
+  }
+
   /* A narrow card, about a 4-column grid cell on a phone. */
   .kit-showcase__narrow-card {
     box-sizing: border-box;

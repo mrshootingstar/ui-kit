@@ -3,7 +3,7 @@
  * which inject them into internals. Each touches browser globals only when called.
  */
 import { getLocalTimeZone, today } from '@internationalized/date';
-import { themeAttributes, type ClipboardPort, type Clock, type DayClock, type FocusPort, type PickerPort, type Scheduler, type ScrollPort, type ThemeContainerPort, type WordMeasure, type WordMeasurePort } from '../ports';
+import { themeAttributes, type ClipboardPort, type Clock, type DayClock, type FocusPort, type PickerPort, type RowEdges, type RowScrollPort, type Scheduler, type ScrollPort, type ThemeContainerPort, type WordMeasure, type WordMeasurePort } from '../ports';
 
 export const browserClock: Clock = { now: () => Date.now() };
 
@@ -80,6 +80,60 @@ export const browserScroll: ScrollPort = {
       resize?.disconnect();
       if (frame) view?.cancelAnimationFrame(frame);
     };
+  },
+};
+
+const isRtl = (row: Element) => row.ownerDocument.defaultView?.getComputedStyle(row).direction === 'rtl';
+
+function rowEdges(row: Element): RowEdges {
+  // In a right-to-left row scrollLeft runs from 0 at the start to negative values toward the end.
+  const fromStart = Math.abs(row.scrollLeft);
+  const room = row.scrollWidth - row.clientWidth;
+  return { start: fromStart > 1, end: fromStart < room - 1 };
+}
+
+const smooth = (row: Element): ScrollBehavior =>
+  row.ownerDocument.defaultView?.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+
+export const browserRowScroll: RowScrollPort = {
+  watchRow: (row, onChange) => {
+    const view = row.ownerDocument.defaultView;
+    let frame = 0;
+    const schedule = () => {
+      if (frame || !view) return;
+      frame = view.requestAnimationFrame(() => {
+        frame = 0;
+        onChange(rowEdges(row));
+      });
+    };
+    row.addEventListener('scroll', schedule, { passive: true });
+    const resize = typeof ResizeObserver === 'function' ? new ResizeObserver(schedule) : undefined;
+    resize?.observe(row);
+    for (const child of row.children) resize?.observe(child);
+    onChange(rowEdges(row));
+    return () => {
+      row.removeEventListener('scroll', schedule);
+      resize?.disconnect();
+      if (frame) view?.cancelAnimationFrame(frame);
+    };
+  },
+  reveal: (row, selector) => {
+    const item = row.querySelector(selector);
+    if (!item) return;
+    const style = row.ownerDocument.defaultView?.getComputedStyle(row);
+    const padStart = parseFloat(style?.scrollPaddingInlineStart ?? '') || 0;
+    const padEnd = parseFloat(style?.scrollPaddingInlineEnd ?? '') || 0;
+    const [padLeft, padRight] = isRtl(row) ? [padEnd, padStart] : [padStart, padEnd];
+    const rowBox = row.getBoundingClientRect();
+    const box = item.getBoundingClientRect();
+    if (box.left < rowBox.left + padLeft) row.scrollBy({ left: box.left - rowBox.left - padLeft, behavior: 'auto' });
+    else if (box.right > rowBox.right - padRight) row.scrollBy({ left: box.right - rowBox.right + padRight, behavior: 'auto' });
+  },
+  page: (row, toward) => {
+    const step = row.clientWidth * 0.8;
+    const startIsLeft = !isRtl(row);
+    const left = (toward === 'start') === startIsLeft ? -step : step;
+    row.scrollBy({ left, behavior: smooth(row) });
   },
 };
 

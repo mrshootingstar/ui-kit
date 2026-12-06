@@ -380,7 +380,12 @@ kit-switch__icon
 kit-switch__label
 kit-switch__track
 kit-tab-links
+kit-tab-links__row
+kit-tab-links__scroll
+kit-tab-links__scroll-glyph
 kit-tabs
+kit-tabs__badge
+kit-tabs__badge-glyph
 kit-tabs__content
 kit-tabs__count
 kit-tabs__entry
