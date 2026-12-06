@@ -1,0 +1,7 @@
+{
+  "comp": {
+    "chip-group": {
+      "gap": { "$type": "dimension", "$value": "{sys.space.100}", "$description": "Between chips, between rows when they wrap, and above the fold button." }
+    }
+  }
+}

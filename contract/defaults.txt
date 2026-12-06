@@ -10,6 +10,10 @@ Card.variant	'filled'
 CheckboxGroup.orientation	'vertical'
 CheckboxGroup.requiredLabel	'required'
 Chip.status	'neutral'
+ChipGroup.foldFrom	6
+ChipGroup.lessLabel	'Show fewer'
+ChipGroup.maxVisible	4
+ChipGroup.moreLabel	defaultMore
 ChoiceList.defaultValue	null
 ChoiceList.emphasizeRight	true
 ChoiceList.isDisabled	false
@@ -114,6 +118,8 @@ TileGrid.Tile.current	false
 TileGrid.Tile.next	false
 TimeField.defaultValue	null
 TimeField.requiredLabel	'required'
+Timeline.Node.marker	'ring'
+Timeline.markerLabels	defaultMarkerLabels
 Toolbar.orientation	'horizontal'
 Tooltip.placement	'top'
 TooltiplessIconButton.variant	'standard'

@@ -243,6 +243,7 @@
 --kit-comp-chip-container @ :root	transparent
 --kit-comp-chip-disabled @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-on-surface)
 --kit-comp-chip-gap @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-space-100)
+--kit-comp-chip-group-gap @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-space-100)
 --kit-comp-chip-height @ :root	2rem
 --kit-comp-chip-icon @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-primary)
 --kit-comp-chip-icon-size @ :root	1.125rem
@@ -1130,6 +1131,24 @@
 --kit-comp-tile-grid-title-tracking @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-typescale-title-small-tracking)
 --kit-comp-tile-grid-title-weight @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-typescale-title-small-weight)
 --kit-comp-tile-grid-title-width @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-typescale-title-small-width)
+--kit-comp-timeline-body-gap @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-space-100)
+--kit-comp-timeline-column-gap @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-space-150)
+--kit-comp-timeline-marker @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-primary)
+--kit-comp-timeline-marker-end @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-on-surface-variant)
+--kit-comp-timeline-marker-error @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-error)
+--kit-comp-timeline-marker-ring @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-outline)
+--kit-comp-timeline-marker-ring-width @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-border-thick)
+--kit-comp-timeline-marker-size @ :root	1rem
+--kit-comp-timeline-node-gap @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-space-300)
+--kit-comp-timeline-progress-dot-shape @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-shape-round-progress-dot)
+--kit-comp-timeline-rail-color @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-outline-variant)
+--kit-comp-timeline-rail-width @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-border-thick)
+--kit-comp-timeline-time @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-tertiary)
+--kit-comp-timeline-time-font @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-typescale-label-large-font)
+--kit-comp-timeline-time-line-height @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-typescale-label-large-line-height)
+--kit-comp-timeline-time-size @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-typescale-label-large-size)
+--kit-comp-timeline-time-tracking @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-typescale-label-large-tracking)
+--kit-comp-timeline-time-weight @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-typescale-label-large-weight)
 --kit-comp-toolbar-gap @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-space-100)
 --kit-comp-toolbar-separator-color @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-outline-variant)
 --kit-comp-toolbar-separator-spacing @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-space-100)
@@ -1173,6 +1192,7 @@
 --kit-comp-top-app-bar-title-tracking @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-typescale-title-large-tracking)
 --kit-comp-top-app-bar-title-weight @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-typescale-title-large-weight)
 --kit-comp-top-app-bar-title-width @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-typescale-title-large-width)
+--kit-comp-top-app-bar-title-wrap-padding-block @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-space-150)
 --kit-ref-motion-duration-long @ :root	500ms
 --kit-ref-motion-duration-long @ @media (prefers-reduced-motion: reduce) / :root	0.01ms
 --kit-ref-motion-duration-medium @ :root	250ms

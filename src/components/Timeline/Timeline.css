@@ -1,0 +1,96 @@
+@layer kit {
+  .kit-timeline {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* A node: the rail column, then its content; a connector takes a row of its own above the marker. */
+  .kit-timeline__node {
+    display: grid;
+    grid-template-columns: var(--kit-comp-timeline-marker-size) minmax(0, 1fr);
+    column-gap: var(--kit-comp-timeline-column-gap);
+  }
+
+  .kit-timeline__rail {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .kit-timeline__line,
+  .kit-timeline__rail--connector {
+    inline-size: var(--kit-comp-timeline-rail-width);
+    background-color: var(--kit-comp-timeline-rail-color);
+  }
+
+  /* The marker sits level with the first line of the time. */
+  .kit-timeline__line--before {
+    flex: none;
+    block-size: calc((var(--kit-comp-timeline-time-line-height) - var(--kit-comp-timeline-marker-size)) / 2);
+  }
+
+  .kit-timeline__line--after {
+    flex: 1;
+  }
+
+  .kit-timeline__rail--connector {
+    justify-self: center;
+  }
+
+  .kit-timeline__node:first-child:not(:has(> .kit-timeline__connector)) .kit-timeline__line--before,
+  .kit-timeline__node:last-child .kit-timeline__line--after {
+    visibility: hidden;
+  }
+
+  .kit-timeline__marker {
+    flex: none;
+    box-sizing: border-box;
+    inline-size: var(--kit-comp-timeline-marker-size);
+    block-size: var(--kit-comp-timeline-marker-size);
+  }
+
+  /* Filled: a disc. Ring: a hollow ring. Error: a square. End: a bar across the rail. */
+  .kit-timeline__node[data-marker="filled"] .kit-timeline__marker {
+    border-radius: var(--kit-comp-timeline-progress-dot-shape);
+    background-color: var(--kit-comp-timeline-marker);
+  }
+
+  .kit-timeline__node[data-marker="ring"] .kit-timeline__marker {
+    border: var(--kit-comp-timeline-marker-ring-width) solid var(--kit-comp-timeline-marker-ring);
+    border-radius: var(--kit-comp-timeline-progress-dot-shape);
+  }
+
+  .kit-timeline__node[data-marker="error"] .kit-timeline__marker {
+    background-color: var(--kit-comp-timeline-marker-error);
+  }
+
+  .kit-timeline__node[data-marker="end"] .kit-timeline__marker {
+    background: linear-gradient(var(--kit-comp-timeline-marker-end), var(--kit-comp-timeline-marker-end)) center / 100% calc(2 * var(--kit-comp-timeline-rail-width)) no-repeat;
+  }
+
+  .kit-timeline__connector,
+  .kit-timeline__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--kit-comp-timeline-body-gap);
+    min-inline-size: 0;
+    padding-block-end: var(--kit-comp-timeline-node-gap);
+  }
+
+  .kit-timeline__node:last-child > .kit-timeline__body {
+    padding-block-end: 0;
+  }
+
+  .kit-timeline__time {
+    color: var(--kit-comp-timeline-time);
+    font-family: var(--kit-comp-timeline-time-font);
+    font-size: var(--kit-comp-timeline-time-size);
+    font-weight: var(--kit-comp-timeline-time-weight);
+    line-height: var(--kit-comp-timeline-time-line-height);
+    letter-spacing: var(--kit-comp-timeline-time-tracking);
+    overflow-wrap: anywhere;
+  }
+}

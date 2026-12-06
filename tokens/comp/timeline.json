@@ -1,0 +1,24 @@
+{
+  "comp": {
+    "timeline": {
+      "rail-width": { "$type": "dimension", "$value": "{sys.border.thick}" },
+      "rail-color": { "$type": "color", "$value": "{sys.color.outline-variant}" },
+      "marker-size": { "$type": "dimension", "$value": "1rem" },
+      "marker": { "$type": "color", "$value": "{sys.color.primary}" },
+      "marker-ring": { "$type": "color", "$value": "{sys.color.outline}" },
+      "marker-error": { "$type": "color", "$value": "{sys.color.error}" },
+      "marker-end": { "$type": "color", "$value": "{sys.color.on-surface-variant}" },
+      "marker-ring-width": { "$type": "dimension", "$value": "{sys.border.thick}" },
+      "progress-dot-shape": { "$type": "dimension", "$value": "{sys.shape.round.progress-dot}", "$description": "The filled and ring markers' rounding." },
+      "column-gap": { "$type": "dimension", "$value": "{sys.space.150}" },
+      "node-gap": { "$type": "dimension", "$value": "{sys.space.300}", "$description": "Space under a node's content before the next node; the rail runs through it." },
+      "body-gap": { "$type": "dimension", "$value": "{sys.space.100}" },
+      "time": { "$type": "color", "$value": "{sys.color.tertiary}" },
+      "time-font": { "$type": "fontFamily", "$value": "{sys.typescale.label-large.font}" },
+      "time-size": { "$type": "dimension", "$value": "{sys.typescale.label-large.size}" },
+      "time-weight": { "$type": "fontWeight", "$value": "{sys.typescale.label-large.weight}" },
+      "time-line-height": { "$type": "dimension", "$value": "{sys.typescale.label-large.line-height}" },
+      "time-tracking": { "$type": "dimension", "$value": "{sys.typescale.label-large.tracking}" }
+    }
+  }
+}

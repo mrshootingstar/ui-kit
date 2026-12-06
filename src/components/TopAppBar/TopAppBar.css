@@ -35,6 +35,40 @@
     white-space: nowrap;
   }
 
+  /*
+   * A wrapping title: every word readable at any text size, and the bar grows. A bar under 20rem wide (a phone
+   * at large text) gives the title a row of its own under the navigation and actions, as M3's medium bar does.
+   */
+  .kit-top-app-bar[data-title-wrap] {
+    container: kit-top-app-bar / inline-size;
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+
+  .kit-top-app-bar[data-title-wrap] > :is(.kit-top-app-bar__leading, .kit-top-app-bar__actions) {
+    min-block-size: var(--kit-comp-top-app-bar-height);
+  }
+
+  .kit-top-app-bar[data-title-wrap] .kit-top-app-bar__title {
+    padding-block: var(--kit-comp-top-app-bar-title-wrap-padding-block);
+    overflow: visible;
+    overflow-wrap: break-word;
+    text-overflow: clip;
+    white-space: normal;
+  }
+
+  @container kit-top-app-bar (inline-size < 20rem) {
+    .kit-top-app-bar[data-title-wrap] .kit-top-app-bar__title {
+      flex-basis: 100%;
+      order: 1;
+      padding-block-start: 0;
+    }
+
+    .kit-top-app-bar[data-title-wrap] .kit-top-app-bar__actions {
+      margin-inline-start: auto;
+    }
+  }
+
   .kit-top-app-bar:not(:has(.kit-top-app-bar__leading)) .kit-top-app-bar__title {
     padding-inline-start: var(--kit-comp-top-app-bar-padding-inline);
   }

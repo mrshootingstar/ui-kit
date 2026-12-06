@@ -23,6 +23,7 @@
 @import "./components/Slider/Slider.css";
 @import "./components/ConnectedButtonGroup/ConnectedButtonGroup.css";
 @import "./components/Chip/Chip.css";
+@import "./components/ChipGroup/ChipGroup.css";
 @import "./components/Link/Link.css";
 @import "./components/PressTarget/PressTarget.css";
 @import "./components/Badge/Badge.css";
@@ -41,6 +42,7 @@
 @import "./components/LinearProgress/LinearProgress.css";
 @import "./components/StackedMeter/StackedMeter.css";
 @import "./components/Steps/Steps.css";
+@import "./components/Timeline/Timeline.css";
 @import "./components/Divider/Divider.css";
 @import "./components/Callout/Callout.css";
 @import "./components/Banner/Banner.css";

@@ -110,6 +110,11 @@
           "$type": "dimension",
           "$value": "{sys.typescale.headline-medium.tracking}"
         }
+      },
+      "title-wrap-padding-block": {
+        "$type": "dimension",
+        "$value": "{sys.space.150}",
+        "$description": "Space above and below a wrapping title, so its first line sits where the one-line title sits."
       }
     }
   }

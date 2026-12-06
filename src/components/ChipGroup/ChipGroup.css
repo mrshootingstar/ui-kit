@@ -1,0 +1,31 @@
+@layer kit {
+  .kit-chip-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--kit-comp-chip-group-gap);
+    min-inline-size: 0;
+  }
+
+  .kit-chip-group__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--kit-comp-chip-group-gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* A long label wraps inside its chip, so the row never scrolls sideways (200% text). */
+  .kit-chip-group__item {
+    display: flex;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .kit-chip-group__item > .kit-chip,
+  .kit-chip-group__item .kit-chip__container {
+    max-inline-size: 100%;
+  }
+}

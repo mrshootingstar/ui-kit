@@ -128,6 +128,14 @@
     background-color: var(--kit-sys-color-surface-container-highest);
   }
 
+  /* A narrow card, about a 4-column grid cell on a phone. */
+  .kit-showcase__narrow-card {
+    box-sizing: border-box;
+    max-inline-size: 22rem;
+    padding: var(--kit-sys-space-200);
+    background-color: var(--kit-sys-color-surface-container-low);
+  }
+
   /* A sticky phone bar: one flexible control beside a fixed-width action. */
   .kit-showcase__bar-row {
     display: flex;

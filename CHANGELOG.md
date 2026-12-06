@@ -2,6 +2,13 @@
 
 All notable changes to this kit. Versions follow semantic versioning.
 
+## 9.22.0
+
+- `TopAppBar`: optional `titleWrap` lets the title wrap onto more lines, with the bar growing, instead of ending in an ellipsis, so every word stays readable at large text sizes. A bar under 20rem wide (a phone at large text) gives the title its own row under the navigation and actions, as M3's medium bar does; at default text a phone bar keeps its one row. Hook `[data-title-wrap]`, token `--kit-comp-top-app-bar-title-wrap-padding-block` (#110, consumer-a).
+- `Timeline`: new component, an ordered sequence on a vertical rail whose nodes hold fields. `Timeline.Node` has a `marker` (`filled` disc, `ring`, `error` square, `end` bar), an optional `time` line in tertiary text, content, and an optional `connector`: content on the rail before the node, such as the wait since the one above, inside that node's list item. Markers are `aria-hidden`; their meaning is read as a word (`markerLabels`, or a node's `markerLabel`). Content sets the height and the rail stretches with it. Tokens `--kit-comp-timeline-*` (#148, consumer-h).
+- `ChipGroup`: new component, a wrapping list of chips that folds a set of `foldFrom` (6) or more to its first `maxVisible` (4), with a text button, "+N more" then "Show fewer" (`moreLabel`, `lessLabel`), that shows the rest in place; it has `aria-expanded` and `aria-controls` and keeps focus. Folded chips are not rendered. A smaller set shows whole, so it never offers "+1 more". Token `--kit-comp-chip-group-gap` (#149, consumer-h).
+- `ui-kit/icons`: new glyphs `schedule`, `edit_note`, `call_split`, `block`, `arrow_downward` and `add` (#147, consumer-h). A two-glyph Chip `icon` was not added; `call_split` covers the case.
+
 ## 9.21.0
 
 - `CheckboxGroup`: new component, several independent choices under one label (React Aria `CheckboxGroup`). The label names the group in the same type role as a `RadioGroup`'s (title-small), with an optional `description`, `error`, `isRequired`, `isDisabled` and `orientation`; `value`, `defaultValue` and `onChange` take the chosen items' values. The items are kit `Checkbox` elements with a `value` and an optional `description`. React Aria reads the group's description after each item's own. Tokens `--kit-comp-checkbox-group-gap`, `--kit-comp-checkbox-group-label`, `--kit-comp-checkbox-group-label-*` (#146, consumer-h).

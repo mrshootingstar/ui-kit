@@ -520,6 +520,16 @@ TileGrid styles data-focus-visible
 TileGrid styles data-hovered
 TileGrid styles data-next
 TileGrid styles data-pressed
+Timeline emits data-marker
+Timeline emits data-marker="end"
+Timeline emits data-marker="error"
+Timeline emits data-marker="filled"
+Timeline emits data-marker="ring"
+Timeline styles data-marker
+Timeline styles data-marker="end"
+Timeline styles data-marker="error"
+Timeline styles data-marker="filled"
+Timeline styles data-marker="ring"
 Toolbar emits data-orientation
 Toolbar emits data-orientation="horizontal"
 Toolbar emits data-orientation="vertical"
@@ -537,7 +547,9 @@ TooltiplessIconButton emits data-variant="filled"
 TooltiplessIconButton emits data-variant="outlined"
 TooltiplessIconButton emits data-variant="standard"
 TooltiplessIconButton emits data-variant="tonal"
+TopAppBar emits data-title-wrap={titleWrap || undefined}
 TopAppBar styles data-collapsed
+TopAppBar styles data-title-wrap
 theme styles data-contrast
 theme styles data-contrast="high"
 theme styles data-contrast="medium"

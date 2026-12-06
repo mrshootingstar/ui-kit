@@ -1349,3 +1349,40 @@ export function Consumer9210() {
     </CheckboxGroup9210>
   );
 }
+
+// 9.22.0: TopAppBar titleWrap, Timeline, ChipGroup, six icons (#110, #147 to #149).
+import {
+  Chip as Chip9220,
+  ChipGroup as ChipGroup9220,
+  Timeline as Timeline9220,
+  TopAppBar as TopAppBar9220,
+  type ChipGroupProps as ChipGroupProps9220,
+  type TimelineMarker as TimelineMarker9220,
+  type TimelineMarkerLabels as TimelineMarkerLabels9220,
+  type TimelineNodeProps as TimelineNodeProps9220,
+  type TimelineProps as TimelineProps9220,
+} from '../src/index.ts';
+import type { IconName as IconName9220 } from '../src/icons.ts';
+
+export const markers9220: TimelineMarker9220[] = ['filled', 'ring', 'error', 'end'];
+export const markerLabels9220: TimelineMarkerLabels9220 = { filled: 'done', ring: 'upcoming', error: 'needs attention', end: 'end' };
+export const timelineLabel9220: TimelineProps9220['label'] = 'Follow-ups';
+export const node9220: Pick<TimelineNodeProps9220, 'marker' | 'markerLabel'> = { marker: 'ring', markerLabel: 'next' };
+export const chipGroup9220: Pick<ChipGroupProps9220, 'maxVisible' | 'foldFrom' | 'lessLabel'> = { maxVisible: 4, foldFrom: 6, lessLabel: 'Show fewer' };
+export const icons9220: IconName9220[] = ['schedule', 'edit_note', 'call_split', 'block', 'arrow_downward', 'add'];
+
+export function Consumer9220() {
+  return (
+    <>
+      <TopAppBar9220 title="Posts" titleWrap />
+      <Timeline9220 label="Follow-ups" markerLabels={markerLabels9220}>
+        <Timeline9220.Node marker="filled" time="9:00" connector="Wait 1 day">
+          First
+        </Timeline9220.Node>
+      </Timeline9220>
+      <ChipGroup9220 label="Accounts" maxVisible={4} foldFrom={6} moreLabel={(n) => `+${n} more`} lessLabel="Show fewer">
+        <Chip9220 kind="status">Studio</Chip9220>
+      </ChipGroup9220>
+    </>
+  );
+}

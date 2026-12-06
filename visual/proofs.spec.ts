@@ -707,6 +707,99 @@ test('checkbox group: the label in the radio group label role, items on its star
   expect(await runAxe(page, '.kit-checkbox-group')).toEqual([]);
 });
 
+test('top app bar with titleWrap at 200% text in a 390px window: every word of the title shows whole, the bar grows, the actions stay in the window', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/iframe.html?id=components-topappbar--wrapping-title&viewMode=story&globals=mode:light;contrast:medium');
+  await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+  const title = page.getByRole('heading', { level: 1, name: 'Scheduled posts' });
+  await expect(title).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  const look = await title.evaluate((node) => {
+    const bar = node.closest('.kit-top-app-bar')!;
+    const range = document.createRange();
+    range.selectNodeContents(node);
+    const text = range.getBoundingClientRect();
+    const box = node.getBoundingClientRect();
+    // A word split across lines has more than one box.
+    const words = node.textContent!.split(' ');
+    const textNode = [...node.childNodes].find((child) => child.nodeType === Node.TEXT_NODE)!;
+    let offset = 0;
+    const split = words.filter((word) => {
+      const wordRange = document.createRange();
+      wordRange.setStart(textNode, offset);
+      wordRange.setEnd(textNode, offset + word.length);
+      offset += word.length + 1;
+      return new Set([...wordRange.getClientRects()].map((rect) => Math.round(rect.top))).size > 1;
+    });
+    return { clipped: node.scrollWidth > node.clientWidth + 1 || text.right > box.right + 1, split, bar: bar.getBoundingClientRect().height, rowHeight: parseFloat(getComputedStyle(bar).minBlockSize) };
+  });
+  expect(look.clipped).toBe(false);
+  expect(look.split).toEqual([]);
+  expect(look.bar).toBeGreaterThan(look.rowHeight);
+  for (const name of ['Back', 'Search', 'More actions']) {
+    const box = await page.getByRole('button', { name }).boundingBox();
+    expect(box!.x + box!.width).toBeLessThanOrEqual(390.5);
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+});
+
+for (const scale of [1, 2]) {
+  test(`timeline in a narrow card at ${scale * 100}% text: an unbroken rail through every node and connector, a different marker per state, nothing overflows, no axe violations`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 1400 });
+    await page.goto('/iframe.html?id=components-timeline--with-fields&viewMode=story&globals=mode:light;contrast:medium');
+    if (scale === 2) await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+    const list = page.getByRole('list', { name: 'Follow-ups' });
+    await expect(list).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    const look = await list.evaluate((node) => {
+      const visible = [...node.querySelectorAll('.kit-timeline__line, .kit-timeline__rail--connector, .kit-timeline__marker')]
+        .filter((part) => getComputedStyle(part).visibility !== 'hidden' && part.getBoundingClientRect().height > 0)
+        .map((part) => part.getBoundingClientRect())
+        .sort((a, b) => a.top - b.top);
+      const gaps = visible.slice(1).map((box, index) => box.top - visible[index]!.bottom);
+      const markers = [...node.querySelectorAll('.kit-timeline__marker')].map((marker) => {
+        const style = getComputedStyle(marker);
+        return `${style.borderTopWidth} ${style.backgroundColor} ${style.backgroundImage} ${style.borderTopLeftRadius}`;
+      });
+      // Every marker paints something: a ring its border, the others a fill or the end bar.
+      const painted = [...node.querySelectorAll('.kit-timeline__marker')].every((marker) => {
+        const style = getComputedStyle(marker);
+        return style.borderTopWidth !== '0px' || style.backgroundColor !== 'rgba(0, 0, 0, 0)' || style.backgroundImage !== 'none';
+      });
+      const box = node.getBoundingClientRect();
+      const overflow = [...node.querySelectorAll('.kit-timeline__body *, .kit-timeline__connector *')].some((child) => child.getBoundingClientRect().right > box.right + 0.5);
+      return { maxGap: Math.max(...gaps), markers, painted, overflow, centres: [...new Set(visible.map((part) => Math.round(part.left + part.width / 2)))].length };
+    });
+    expect(look.maxGap).toBeLessThanOrEqual(1);
+    expect(look.centres).toBe(1);
+    expect(new Set(look.markers).size).toBe(4);
+    expect(look.painted).toBe(true);
+    expect(look.overflow).toBe(false);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+    await page.addScriptTag({ path: axePath });
+    expect(await runAxe(page, '.kit-timeline')).toEqual([]);
+  });
+}
+
+test('chip group at 200% text in a 390px window: four chips and "+5 more", then all nine wrapping in place, nothing sideways, no axe violations', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 1400 });
+  await page.goto('/iframe.html?id=components-chipgroup--folded&viewMode=story&globals=mode:light;contrast:medium');
+  await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+  const list = page.getByRole('list', { name: 'Accounts' });
+  await expect(list.getByRole('listitem')).toHaveCount(4);
+  const toggle = page.getByRole('button', { name: '+5 more' });
+  const target = await toggle.boundingBox();
+  expect(target!.height).toBeGreaterThanOrEqual(48);
+  await toggle.click();
+  await expect(list.getByRole('listitem')).toHaveCount(9);
+  const box = await list.boundingBox();
+  const right = await list.getByRole('listitem').evaluateAll((items) => Math.max(...items.map((item) => item.getBoundingClientRect().right)));
+  expect(right).toBeLessThanOrEqual(box!.x + box!.width + 0.5);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  await page.addScriptTag({ path: axePath });
+  expect(await runAxe(page, '.kit-chip-group')).toEqual([]);
+});
+
 test('navigation footer menu button: drawn like the link footer, opens its menu above the bar', async ({ page }) => {
   await page.setViewportSize({ width: 412, height: 800 });
   const measure = () =>
