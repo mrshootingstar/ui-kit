@@ -138,6 +138,7 @@ export function HeatGrid({ label, subtitle, headingLevel, rows, columns, shortRo
   const legendId = useId();
   const values = cells.flatMap((row) => row.map((cell) => cell.value).filter((value): value is number => value !== null));
   const steps = heatSteps(Math.max(0, ...values));
+  const hasZero = values.some((value) => !(value > 0));
   const hasMissing = rows.some((_, row) => columns.some((__, column) => cells[row]?.[column]?.value == null));
   const turns = columns.length > rows.length;
   const rowHeaders = headersOf(rows, shortRows);
@@ -168,7 +169,7 @@ export function HeatGrid({ label, subtitle, headingLevel, rows, columns, shortRo
               {missingLabel}
             </li>
           )}
-          {steps.map((step) => (
+          {steps.filter((step) => step.step !== 'none' || hasZero).map((step) => (
             <li key={step.step} className="kit-heat-grid__key-item">
               <span className="kit-heat-grid__key" data-step={step.step} aria-hidden="true" />
               {legendWords(step, formatValue)}

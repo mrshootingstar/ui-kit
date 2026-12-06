@@ -27,7 +27,7 @@ export type DataTableColumn<T> = {
   numeric?: boolean;
   /** One line with an ellipsis; the full text shows on hover and on keyboard focus of the cell. */
   truncate?: boolean;
-  /** The cell's text wraps onto more lines rather than widening the table; it keeps a least width. */
+  /** The cell's text and its header wrap onto more lines rather than widening the table; the cells keep a least width. */
   wrap?: boolean;
   /** Shown on stacked cards only, never as a table column. */
   cardOnly?: boolean;
@@ -218,6 +218,7 @@ export function DataTable<T extends object>({
                 allowsSorting={column.sortable}
                 className="kit-data-table__column"
                 data-align={alignOf(column)}
+                data-wrap={column.wrap || undefined}
               >
                 <span className="kit-data-table__column-content">
                   <span className="kit-data-table__column-label">{column.header}</span>

@@ -193,7 +193,8 @@ function XYChart({ kind, label, subtitle, headingLevel, series, formatX, formatY
                 <span
                   className="kit-chart__callout"
                   data-align={called.at < 50 ? 'start' : 'end'}
-                  style={{ insetInlineStart: at(called.at), insetBlockEnd: at(Math.max(called.heights[0]!, zero)), maxInlineSize: at(called.at < 50 ? 100 - called.at : called.at) }}
+                  data-side={callout?.side}
+                  style={{ insetInlineStart: at(called.at), insetBlockEnd: at(called.heights[0]!), maxInlineSize: at(called.at < 50 ? 100 - called.at : called.at) }}
                 >
                   {formatY(called.ys[0]!)}
                 </span>

@@ -143,6 +143,8 @@ Chart emits data-last={slotIndex === slots.length - 1 || undefined}
 Chart emits data-minor={(index % 2 === 1 && index !== xTicks.length - 1) || undefined}
 Chart emits data-negative={height < zero || undefined}
 Chart emits data-series={index + 1}
+Chart emits data-side
+Chart emits data-side="below"
 Chart emits data-zero={slot.ys[index] === 0 || undefined}
 Chart styles data-align
 Chart styles data-align="end"
@@ -163,6 +165,8 @@ Chart styles data-negative
 Chart styles data-series
 Chart styles data-series="2"
 Chart styles data-series="3"
+Chart styles data-side
+Chart styles data-side="below"
 Chart styles data-zero
 Checkbox emits data-disabled={rest.isDisabled || undefined}
 Checkbox styles data-disabled

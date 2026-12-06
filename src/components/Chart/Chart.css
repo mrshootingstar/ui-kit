@@ -356,6 +356,27 @@
     text-align: end;
   }
 
+  /*
+   * A line's end label sits beside its end dot, on the side away from the line coming into it: above a rising line,
+   * below a falling one. It steps clear of the dot by half the dot's size as well as the gap.
+   */
+  .kit-chart__plot > .kit-chart__callout {
+    --_kit-chart-callout-x: calc(var(--kit-comp-chart-marker-size) / 2);
+    --_kit-chart-callout-y: calc(-1 * (var(--kit-comp-chart-callout-gap) + var(--kit-comp-chart-marker-size) / 2));
+  }
+
+  .kit-chart__plot > .kit-chart__callout[data-side="below"] {
+    --_kit-chart-callout-y: calc(100% + var(--kit-comp-chart-callout-gap) + var(--kit-comp-chart-marker-size) / 2);
+  }
+
+  .kit-chart__plot > .kit-chart__callout[data-align="start"] {
+    translate: var(--_kit-chart-callout-x) var(--_kit-chart-callout-y);
+  }
+
+  .kit-chart__plot > .kit-chart__callout[data-align="end"] {
+    translate: calc(-100% - var(--_kit-chart-callout-x)) var(--_kit-chart-callout-y);
+  }
+
   .kit-chart__callout-row .kit-chart__callout[data-align="start"] {
     translate: 0 0;
   }

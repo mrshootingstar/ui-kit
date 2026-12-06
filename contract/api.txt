@@ -137,7 +137,7 @@ components/Chart/Chart.d.ts#import { type Ref } from 'react';	import { type Ref 
 components/Chart/index.d.ts#export type { ChartPoint, ChartProps, ChartSeries } from './Chart';	export type { ChartPoint, ChartProps, ChartSeries } from './Chart';
 components/Chart/index.d.ts#export type { HeadingLevel } from './Chart';	export type { HeadingLevel } from './Chart';
 components/Chart/index.d.ts#export { BarChart, LineChart } from './Chart';	export { BarChart, LineChart } from './Chart';
-components/Chart/layout.d.ts#Callout	export type Callout = { series: number; slot: number; };
+components/Chart/layout.d.ts#Callout	export type Callout = { series: number; slot: number; side?: 'below'; };
 components/Chart/layout.d.ts#ChartKind	export type ChartKind = 'line' | 'bar';
 components/Chart/layout.d.ts#ChartLayout	export type ChartLayout = { slots: Slot[]; xTicks: Tick<Date | number>[]; yTicks: Tick<number>[]; paths: string[]; zero: number; callout: Callout | null; };
 components/Chart/layout.d.ts#ChartPoint	export type ChartPoint = { x: Date | number; y: number | null; };

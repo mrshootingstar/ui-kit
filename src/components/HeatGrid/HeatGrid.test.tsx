@@ -83,4 +83,12 @@ describe('HeatGrid', () => {
     expect(screen.getByRole('heading', { level: 3, name: 'Engagement by hour' })).toBeInTheDocument();
     expect(screen.getByRole('figure', { name: 'Engagement by hour' })).toHaveAccessibleDescription('Last 4 weeks');
   });
+
+  it('lists the 0 step in the legend only when some cell is 0', () => {
+    const cells = props.cells.map((row) => row.map((cell) => (cell.value === 0 ? { value: 5, label: '5' } : cell)));
+    const { container } = render(<HeatGrid {...props} cells={cells} />);
+    expect(container.querySelector('.kit-heat-grid__key[data-step="none"]')).toBeNull();
+    const { container: withZero } = render(<HeatGrid {...props} />);
+    expect(withZero.querySelector('.kit-heat-grid__key[data-step="none"]')).not.toBeNull();
+  });
 });

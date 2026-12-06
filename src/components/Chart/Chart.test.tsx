@@ -153,4 +153,17 @@ describe('LineChart and BarChart', () => {
     expect(screen.getByText('No readings')).toBeInTheDocument();
     expect(screen.queryByRole('table', { hidden: true })).toBeNull();
   });
+
+  it('puts a line\'s end label below a falling line, with room kept under it, and above a rising one', () => {
+    const side = (ys: number[]) => {
+      const { container } = render(<LineChart {...props} series={[{ label: 'a', points: ys.map((y, x) => ({ x, y })) }]} />);
+      return container.querySelector('.kit-chart__callout')!.getAttribute('data-side');
+    };
+    expect(side([10, 40, 30])).toBe('below');
+    expect(side([10, 20, 30])).toBeNull();
+    expect(side([40, 30, 10])).toBe('below');
+    const low = layoutChart('line', [{ label: 'a', points: [40, 30, 10].map((y, x) => ({ x, y })) }]);
+    expect(low.slots[2]!.heights[0]).toBeGreaterThanOrEqual(19.9);
+    expect(low.yTicks[0]!.value).toBeGreaterThanOrEqual(10);
+  });
 });

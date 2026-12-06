@@ -20,7 +20,7 @@ Dense records in rows and columns on React Aria \`Table\`. The header sits on a 
 
 **Truncation:** \`truncate\` cuts the cell to one line with an ellipsis. The full text shows over the cell on hover (after a short delay) and at once when the cell has keyboard focus (arrow right into a row). The cell's own text stays whole in the DOM, so screen readers hear it all; the visible copy is \`aria-hidden\`. The kit \`Tooltip\` is not used because grid cells take focus from the table's keyboard navigation rather than from a focusable trigger, and a \`title\` attribute never appears on keyboard focus.
 
-**Wrapping and card-only columns:** a column with \`wrap\` lets its text take more lines (at least \`--kit-comp-data-table-wrap-min-width\`, 10rem) rather than widening the table; its cells have \`[data-wrap]\`. A column with \`cardOnly\` shows on stacked cards only. \`cardOrder="columns"\` lays a card's fields in the columns' own order, rather than lines then figures with the sorted one first (\`grouped\`, the default).
+**Wrapping and card-only columns:** a column with \`wrap\` lets its text take more lines (at least \`--kit-comp-data-table-wrap-min-width\`, 10rem) rather than widening the table; its cells have \`[data-wrap]\`. A column with \`cardOnly\` shows on stacked cards only. A wrapping column's header wraps too. On a card, a field whose value is empty (\`null\`, \`undefined\`, \`''\` or a boolean) is left out, label included. \`cardOrder="columns"\` lays a card's fields in the columns' own order, rather than lines then figures with the sorted one first (\`grouped\`, the default).
 
 **Stacked layout:** \`layout="stacked"\` shows each row as a card in a list; \`layout="auto"\` does so while the table's own width is under 40rem (640px at default text, so larger text stacks sooner) and shows the table above it. A column's \`stackedRole\` places it: \`title\` (the first column by default; the card's one link with \`rowHref\`, stretched over the whole card), \`line\` (other text columns: label then text), \`figure\` (numeric columns: a label over a tabular number, in columns that wrap) or \`hidden\`. The sorted column's figure comes first on a filled container, and its label is followed by a hidden "sorted ascending" or "sorted descending" (\`sortLabels\`, translate it). Cards have no header, so sort a stacked table with a control of your own. The current row's card gets \`aria-current\` on its title, the selected tier and a start-edge bar. Classes \`kit-data-table__cards\`, \`kit-data-table__card\`, \`kit-data-table__card-title\`, \`kit-data-table__card-link\`, \`kit-data-table__card-fields\`, \`kit-data-table__card-line\`, \`kit-data-table__card-figure\`; hooks root \`[data-layout]\`, card \`[data-current]\`, \`[data-link]\`, figure \`[data-sorted]\`; tokens \`--kit-comp-data-table-cards-*\`, \`--kit-comp-data-table-card-*\`, \`--kit-comp-data-table-sorted-figure-*\`.
 
@@ -255,16 +255,16 @@ export const StackedWhenNarrow: Story = {
 
 const wrapColumns: DataTableColumn<Account>[] = [
   { key: 'name', header: 'Account', wrap: true, render: (row) => `${row.name}, ${row.handle}, a longer account name that wraps` },
-  { key: 'stage', header: 'Availability', cardOnly: true },
-  figure('posts', 'Posts'),
-  figure('reach', 'Reach'),
-  figure('views', 'Views'),
+  { key: 'stage', header: 'Availability', cardOnly: true, render: (row) => (row.stage === 'Active' ? null : row.stage) },
+  { ...figure('posts', 'Posts published this month'), wrap: true },
+  { ...figure('reach', 'Accounts reached this month'), wrap: true },
+  { ...figure('views', 'Profile and post views this month'), wrap: true },
 ];
 
 /** A wrapping first column keeps a five-column table inside 8 of 12 columns; a card-only field; cards in column order. */
 export const WrapAndCardOnly: Story = {
   render: () => (
-    <div style={{ maxInlineSize: '48rem' }}>
+    <div style={{ maxInlineSize: '50rem' }}>
       <DataTable caption="Accounts" columns={wrapColumns} rows={accounts.slice(0, 3)} getRowId={(row) => row.id} layout="auto" cardOrder="columns" />
     </div>
   ),

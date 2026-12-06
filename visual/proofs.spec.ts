@@ -1290,6 +1290,30 @@ test('long x labels at 100% to 200% text, from 360px to 1400px: at least the fir
   expect(failures).toEqual([]);
 });
 
+for (const width of [360, 600, 1000]) {
+  test(`a falling line's end label at ${width}px keeps clear of the line and its end dot, inside the plot`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto(chartStory('chart--line-falling'));
+    await expect(page.locator('.kit-chart__callout')).toBeVisible();
+    const clash = await page.locator('.kit-chart__plot').evaluate((plot) => {
+      const label = plot.querySelector('.kit-chart__callout')!.getBoundingClientRect();
+      const centres = [...plot.querySelectorAll('.kit-chart__marker')].map((marker) => {
+        const box = marker.getBoundingClientRect();
+        return { x: box.left + box.width / 2, y: box.top + box.height / 2, box };
+      });
+      const inside = (x: number, y: number) => x > label.left && x < label.right && y > label.top && y < label.bottom;
+      const [from, to] = centres.slice(-2) as [(typeof centres)[number], (typeof centres)[number]];
+      const onLine = Array.from({ length: 41 }, (_, step) => step / 40).some((t) => inside(from.x + (to.x - from.x) * t, from.y + (to.y - from.y) * t));
+      const dot = to.box;
+      const onDot = dot.left < label.right && label.left < dot.right && dot.top < label.bottom && label.top < dot.bottom;
+      const box = plot.getBoundingClientRect();
+      const outside = label.top < box.top - 0.5 || label.bottom > box.bottom + 0.5 || label.left < box.left - 0.5 || label.right > box.right + 0.5;
+      return { onLine, onDot, outside };
+    });
+    expect(clash).toEqual({ onLine: false, onDot: false, outside: false });
+  });
+}
+
 test('heat grid turned at 200% text on a phone: a fold spans its row and never widens the header column', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 900 });
   await page.goto(chartStory('heatgrid--narrow-compact'));
@@ -1311,7 +1335,7 @@ test('heat grid turned at 200% text on a phone: a fold spans its row and never w
   expect(look.column).toBeLessThanOrEqual(look.widest + 48);
 });
 
-test('a wrapping column keeps a five-column table inside 8 of 12 columns at 1280px', async ({ page }) => {
+test('wrapping columns, headers included, keep a five-column table with long headers inside an 800px column', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto(chartStory('datatable--wrap-and-card-only'));
   const scroller = page.locator('.kit-data-table__scroller');

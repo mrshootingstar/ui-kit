@@ -208,6 +208,19 @@ describe('DataTable', () => {
       expect(Array.from(card.querySelectorAll('dt'), (node) => node.textContent)).toEqual(['Posts', 'Stage', 'Views']);
     });
 
+    it('leaves an empty field off a card, label included, and wraps a wrapping column\'s header', () => {
+      const columns: DataTableColumn<Account>[] = [
+        { key: 'name', header: 'Name' },
+        { key: 'stage', header: 'Availability', cardOnly: true, render: (row) => (row.id === 'a' ? null : row.stage) },
+        { key: 'views', header: 'Views', numeric: true, wrap: true },
+      ];
+      const { container } = render(<DataTable caption="Accounts" columns={columns} rows={rows} layout="auto" />);
+      const cards = container.querySelectorAll('.kit-data-table__card');
+      expect(Array.from(cards[0]!.querySelectorAll('dt'), (node) => node.textContent)).toEqual(['Views']);
+      expect(Array.from(cards[1]!.querySelectorAll('dt'), (node) => node.textContent)).toEqual(['Availability', 'Views']);
+      expect(container.querySelector('.kit-data-table__column[data-wrap]')).toHaveTextContent('Views');
+    });
+
     it('renders both layouts for auto, so a container query picks one', () => {
       const { container } = render(<DataTable caption="Accounts" columns={stackedColumns} rows={rows} layout="auto" />);
       expect(container.firstElementChild).toHaveAttribute('data-layout', 'auto');

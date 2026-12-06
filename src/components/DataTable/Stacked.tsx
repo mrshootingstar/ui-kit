@@ -22,6 +22,9 @@ export type StackedProps<T extends object> = {
   order: 'grouped' | 'columns';
 };
 
+/** A value with nothing to show: its field, label included, is left off the card. */
+const isEmpty = (content: ReactNode) => content === null || content === undefined || content === '' || typeof content === 'boolean';
+
 export function roleOf<T>(column: StackedColumn<T>, index: number): DataTableStackedRole {
   if (column.stackedRole) return column.stackedRole;
   if (index === 0) return 'title';
@@ -51,7 +54,7 @@ export function Stacked<T extends object>({ caption, columns, rows, idOf, conten
           order === 'columns'
             ? roles.filter((entry) => entry.role === 'line' || entry.role === 'figure')
             : [...lines.map((column) => ({ column, role: 'line' as const })), ...figures.map((column) => ({ column, role: 'figure' as const }))]
-        ).filter((entry) => !spanned.has(entry.column.key));
+        ).filter((entry) => !spanned.has(entry.column.key) && !isEmpty(contentOf(row, entry.column)));
         return (
           <li key={id} className="kit-data-table__card" data-current={isCurrent || undefined} data-link={href ? true : undefined}>
             {href ? (

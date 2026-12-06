@@ -30,8 +30,11 @@ export type Slot = {
   alone: boolean[];
 };
 
-/** A labelled reading: the highest bar, or a line's last reading. */
-export type Callout = { series: number; slot: number };
+/**
+ * A labelled reading: the highest bar, or a line's last reading. `side` is `below` when a line falls into its last
+ * reading, so the label sits away from the line; the value axis then keeps room under that reading for it.
+ */
+export type Callout = { series: number; slot: number; side?: 'below' };
 
 export type ChartLayout = {
   slots: Slot[];
@@ -50,6 +53,8 @@ const yTickCount = 4;
 const xTickCount = 6;
 /** The share of the value axis kept clear above the highest reading, for its label. */
 const headroom = 0.15;
+/** The share of the value axis kept clear under a falling line's last reading, for its label. */
+const footroom = 0.2;
 
 /** Up to six x labels, evenly spread over the readings' own x values, first and last included, so a label is never between two days. */
 function pickTicks(slots: readonly Slot[]): Tick<Date | number>[] {
@@ -96,12 +101,17 @@ export function layoutChart(kind: ChartKind, series: readonly ChartSeries[]): Ch
     const step = Math.max(y.ticks(yTickCount)[1]! - y.ticks(yTickCount)[0]!, whole ? 1 : 0);
     y.domain([bottom, top + step]);
   }
+  const tickValues = y.ticks(yTickCount).filter((value) => !whole || Number.isInteger(value));
+  const readings = columns.map((column) => column.ys[0]).filter((value): value is number => value !== null && value !== undefined);
+  const falls = kind === 'line' && series.length === 1 && readings.length > 1 && readings.at(-2)! > readings.at(-1)!;
+  if (falls) {
+    const [floor, ceiling] = y.domain() as [number, number];
+    const last = readings.at(-1)!;
+    if (last - floor < footroom * (ceiling - floor)) y.domain([(last - footroom * ceiling) / (1 - footroom), ceiling]);
+  }
   y.range([0, 100]);
   const height = (value: number) => y(value);
-  const yTicks = y
-    .ticks(yTickCount)
-    .filter((value) => !whole || Number.isInteger(value))
-    .map((value) => ({ value, at: height(value) }));
+  const yTicks = tickValues.map((value) => ({ value, at: height(value) }));
   const zero = Math.max(0, Math.min(100, height(0)));
   const heightsOf = (ys: (number | null)[]) => ys.map((value) => (value === null ? null : height(value)));
 
@@ -138,5 +148,5 @@ export function layoutChart(kind: ChartKind, series: readonly ChartSeries[]): Ch
       .y((slot) => 100 - slot.heights[index]!)(slots) ?? '',
   );
   const lastReading = slots.findLastIndex((slot) => slot.ys[0] !== null);
-  return { slots, xTicks, yTicks, paths, zero, callout: single && lastReading >= 0 ? { series: 0, slot: lastReading } : null };
+  return { slots, xTicks, yTicks, paths, zero, callout: single && lastReading >= 0 ? { series: 0, slot: lastReading, ...(falls ? { side: 'below' as const } : {}) } : null };
 }

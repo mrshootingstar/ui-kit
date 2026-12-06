@@ -8,7 +8,7 @@ const docs = `
 
 **Missing and zero:** a reading of \`y: null\` keeps its place on the x axis but draws nothing: a line breaks there and a bar is absent, while a 0 bar is a tick on the baseline. A reading with no neighbour shows as a lone marker. To span a whole range, give its x values with \`y: null\`. The bar axis is linear and uncapped.
 
-**Callout:** with one series, the highest bar is labelled with its value and x (none when it is 0), and a line's last reading with its value. The label reads away from the nearer edge of the plot and wraps within the room on that side, so it never leaves the plot. Each line ends in a dot at its last reading. The value axis keeps room above the highest reading for it.
+**Callout:** with one series, the highest bar is labelled with its value and x (none when it is 0), and a line's last reading with its value, beside its end dot on the side away from the line coming into it (below a falling line, with room kept under its last reading, and above a rising one). The label reads away from the nearer edge of the plot and wraps within the room on that side, so it never leaves the plot. Each line ends in a dot at its last reading. The value axis keeps room above the highest reading for it.
 
 **Readout:** a row reserved above the plot shows the latest reading. Hovering a column shows that column's values instead, with a crosshair and markers, so the hovered words never cover anything.
 
@@ -80,4 +80,6 @@ export const BarsLongLabels: Story = {
   ),
 };
 export const BarsAllZero: Story = { render: (args) => <BarChart {...args} label="Posts, last 2 weeks" series={zeros} /> };
+const falling: ChartSeries[] = [{ label: 'Followers', points: days(14, (index) => 2900 - Math.round(index ** 2 * 3.5)) }];
+export const LineFalling: Story = { args: { label: 'Followers, falling', series: falling } };
 export const Empty: Story = { args: { label: 'Followers', series: [{ label: 'Followers', points: [] }] } };

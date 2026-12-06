@@ -2,6 +2,15 @@
 
 All notable changes to this kit. Versions follow semantic versioning.
 
+## 10.4.0
+
+Fixes from consumer-h's theme proof on 10.3.0 (#173):
+
+- `DataTable`: a `wrap` column's header now wraps too (`__column[data-wrap]`), so a table with long headers fits its column rather than scrolling. A proof fits five columns with long headers in an 800px column.
+- `DataTable` stacked cards: a field whose value is empty (`null`, `undefined`, `''` or a boolean) is left off the card, label included.
+- `LineChart`: the end label sits beside the end dot on the side away from the line coming into it: below a falling line, above a rising one. It steps clear of the dot by half the dot's size. When a line falls into its last reading, the value axis keeps a fifth of its height clear under that reading for the label, with no extra ticks. A proof checks the label against the last segment, the dot and the plot's edges at three widths. The layout's `Callout` gains `side?: 'below'`.
+- `HeatGrid`: the legend lists the 0 step only when some cell is 0, as it already did for no data.
+
 ## 10.3.0
 
 - Fix: an outlined or text `Button` inside a success, warning or error `Callout` (and so `Banner`) takes the callout's label ink, as `Link` does, so it reads at 4.5:1 on the status container. A proof measures it for all three statuses in light and dark at every contrast level (#168, consumer-h).
