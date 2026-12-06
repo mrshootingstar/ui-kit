@@ -1067,6 +1067,52 @@ test('agenda at 200% text in a 390px window: stacked rows, status words whole, a
   expect(await runAxe(page, '.kit-agenda')).toEqual([]);
 });
 
+const componentStory = (id: string) => `/iframe.html?id=components-${id}&viewMode=story&globals=mode:light;contrast:medium`;
+
+test('callout at 200% text on a phone: the action moves under the text, flush with it, nothing sideways, the link in the callout ink, no axe violations', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(componentStory('callout--link-and-action'));
+  await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+  const callout = page.locator('.kit-callout');
+  await expect(callout).toBeVisible();
+  const box = async (selector: string) => (await callout.locator(selector).boundingBox())!;
+  const [content, action] = [await box('.kit-callout__content'), await box('.kit-callout__action')];
+  expect(action.y).toBeGreaterThanOrEqual(content.y + content.height - 1);
+  expect(Math.abs(action.x - content.x)).toBeLessThanOrEqual(1);
+  const outer = (await callout.boundingBox())!;
+  expect(action.x + action.width).toBeLessThanOrEqual(outer.x + outer.width + 0.5);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
+  const inks = await callout.evaluate((node) => [getComputedStyle(node).color, getComputedStyle(node.querySelector('a')!).color]);
+  expect(inks[1]).toBe(inks[0]);
+  await page.addScriptTag({ path: axePath });
+  expect(await runAxe(page, '.kit-callout')).toEqual([]);
+});
+
+test('callout in a wide window: the action stays beside the text', async ({ page }) => {
+  await page.setViewportSize({ width: 1100, height: 600 });
+  await page.goto(componentStory('callout--link-and-action'));
+  await page.addStyleTag({ content: '.kit-showcase__field { max-inline-size: none !important; }' });
+  const callout = page.locator('.kit-callout');
+  const content = (await callout.locator('.kit-callout__content').boundingBox())!;
+  const action = (await callout.locator('.kit-callout__action').boundingBox())!;
+  expect(action.x).toBeGreaterThan(content.x + content.width);
+});
+
+test('top app bar at 200% text on a phone: stays near its default height, with 48px targets', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(componentStory('topappbar--with-actions'));
+  await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+  const bar = page.locator('.kit-top-app-bar');
+  await expect(bar).toBeVisible();
+  const height = (await bar.boundingBox())!.height;
+  expect(height).toBeLessThanOrEqual(72);
+  for (const button of await bar.getByRole('button').all()) {
+    const target = (await button.boundingBox())!;
+    expect(Math.min(target.width, target.height)).toBeGreaterThanOrEqual(48);
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
+});
+
 test('navigation footer menu button: drawn like the link footer, opens its menu above the bar', async ({ page }) => {
   await page.setViewportSize({ width: 412, height: 800 });
   const measure = () =>

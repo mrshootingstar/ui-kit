@@ -15,7 +15,8 @@
       },
       "height": {
         "$type": "dimension",
-        "$value": "4rem"
+        "$value": "64px",
+        "$description": "The bar's least height, in px so large root text doesn't double it; the bar still grows to fit its content."
       },
       "padding-inline": {
         "$type": "dimension",

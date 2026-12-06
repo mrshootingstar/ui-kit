@@ -54,7 +54,6 @@ export const textPairs = [
   ['on-surface', 'surface-container-highest'],
   ['on-surface-variant', 'surface'],
   ['on-surface-variant', 'surface-container-highest'],
-  ['primary', 'surface'],
   ['error', 'surface'],
   ['inverse-on-surface', 'inverse-surface'],
   ['inverse-primary', 'inverse-surface'],
@@ -69,6 +68,9 @@ export const textPairs = [
   ['on-tertiary-fixed', 'tertiary-fixed'],
 ] as const;
 
+/** Primary is the link ink, so it reads at 4.5:1 on every surface tier a link can sit on (#161). */
+export const primaryPairs = surfaceTiers.map((tier): [string, string] => ['primary', tier]);
+
 /** Pairs for each accent the scheme holds: its ink on every surface tier and both text pairs. */
 export function accentPairs(scheme: Scheme): [string, string][] {
   const names = Object.keys(scheme).flatMap((role) => /^accent-(.+)-container$/.exec(role)?.slice(1) ?? []);
@@ -81,7 +83,7 @@ export function accentPairs(scheme: Scheme): [string, string][] {
 
 /** Every text pair (with the scheme's accents) below 4.5:1, and every collapsed container tier, as readable lines; empty when all pass. */
 export function contrastFailures(scheme: Scheme): string[] {
-  const text = [...textPairs, ...accentPairs(scheme)].flatMap(([fg, bg]) => {
+  const text = [...textPairs, ...primaryPairs, ...accentPairs(scheme)].flatMap(([fg, bg]) => {
     const value = ratio(scheme[fg]!, scheme[bg]!);
     return value >= 4.5 ? [] : [`${fg} on ${bg} is ${value.toFixed(2)}:1, below 4.5:1`];
   });

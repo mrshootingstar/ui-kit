@@ -55,6 +55,7 @@ kit-callout__action
 kit-callout__body
 kit-callout__content
 kit-callout__icon
+kit-callout__main
 kit-callout__title
 kit-card
 kit-card__action

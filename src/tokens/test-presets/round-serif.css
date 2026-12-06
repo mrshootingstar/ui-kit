@@ -166,6 +166,7 @@
     --kit-comp-month-grid-marks-icon-size: 0.875rem;
     --kit-comp-month-grid-marks-repeat-size: 0.875rem;
     --kit-comp-month-grid-preview-max-width: 16rem;
+    --kit-comp-callout-content-min-size: 16rem; /** The least width of the text beside the action; narrower, the action moves under the text. */
     --kit-comp-card-empty-outline-style: dashed;
     --kit-comp-checkbox-box-size: 1.125rem;
     --kit-comp-chip-height: 2rem;
@@ -258,7 +259,7 @@
     --kit-comp-tile-grid-next-outline-style: dashed; /** Line style of the next tile's outline, so next differs from current (solid) by more than colour. */
     --kit-comp-timeline-marker-size: 1rem;
     --kit-comp-tooltip-max-width: 20rem;
-    --kit-comp-top-app-bar-height: 4rem;
+    --kit-comp-top-app-bar-height: 64px; /** The bar's least height, in px so large root text doesn't double it; the bar still grows to fit its content. */
     --kit-comp-top-app-bar-large-layer: 10;
     --kit-sys-typeface-brand: var(--kit-ref-typeface-brand);
     --kit-sys-typeface-plain: var(--kit-ref-typeface-plain);

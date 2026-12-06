@@ -16,16 +16,19 @@
   .kit-callout[data-status="success"] {
     --_kit-callout-container: var(--kit-comp-callout-success-container);
     --_kit-callout-label: var(--kit-comp-callout-success-label);
+    --kit-comp-link-label: var(--kit-comp-callout-success-label);
   }
 
   .kit-callout[data-status="warning"] {
     --_kit-callout-container: var(--kit-comp-callout-warning-container);
     --_kit-callout-label: var(--kit-comp-callout-warning-label);
+    --kit-comp-link-label: var(--kit-comp-callout-warning-label);
   }
 
   .kit-callout[data-status="error"] {
     --_kit-callout-container: var(--kit-comp-callout-error-container);
     --_kit-callout-label: var(--kit-comp-callout-error-label);
+    --kit-comp-link-label: var(--kit-comp-callout-error-label);
   }
 
   .kit-callout__icon {
@@ -40,9 +43,22 @@
     block-size: 100%;
   }
 
-  .kit-callout__content {
+  /*
+   * The text and the action share a wrapping row: when the text would get narrower than its least
+   * width (a phone, or large text), the action moves under it, flush with the text.
+   */
+  .kit-callout__main {
     display: flex;
     flex: 1;
+    flex-wrap: wrap;
+    gap: var(--kit-comp-callout-gap);
+    align-items: center;
+    min-inline-size: 0;
+  }
+
+  .kit-callout__content {
+    display: flex;
+    flex: 1 1 var(--kit-comp-callout-content-min-size);
     flex-direction: column;
     gap: var(--kit-sys-space-050);
     min-inline-size: 0;
@@ -72,6 +88,6 @@
     --kit-comp-icon-button-standard-icon: var(--_kit-callout-label);
 
     flex: none;
-    align-self: center;
+    max-inline-size: 100%;
   }
 }

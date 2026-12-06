@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { argbFromHex, Hct } from '@material/material-color-utilities';
-import { contrastFailures, outlineWarnings, ratio, tierFailures } from './contrast';
+import { contrastFailures, outlineWarnings, ratio, surfaceTiers, tierFailures } from './contrast';
 import { contrasts, generateScheme, modes, type Seeds } from './schemes';
 
 const presetsDir = join(import.meta.dirname, '..', '..', 'tokens', 'presets');
@@ -205,5 +205,29 @@ describe('scheme options', () => {
   it('reports an accent ink tone that fails', () => {
     const scheme = generateScheme(seeds, 'light', 'medium', { accents: { pale: { seed: '#4a7398', ink: { light: 90, dark: 10 } } } });
     expect(contrastFailures(scheme).some((line) => line.startsWith('accent-pale on surface'))).toBe(true);
+  });
+});
+
+describe('primary as link ink (#161)', () => {
+  it('reads at 4.5:1 on every surface tier, for seeds all round the hue circle, in every mode and contrast', () => {
+    const failures: string[] = [];
+    for (let hue = 0; hue < 360; hue += 15)
+      for (const mode of modes)
+        for (const contrast of contrasts) {
+          const scheme = generateScheme({ primary: { hue, chroma: 48 }, secondary: '#6b5f3a', tertiary: '#3d6e6a' }, mode, contrast);
+          for (const tier of surfaceTiers) if (ratio(scheme.primary!, scheme[tier]!) < 4.5) failures.push(`${hue} ${mode} ${contrast} on ${tier}`);
+        }
+    expect(failures).toEqual([]);
+  });
+
+  it('steps away from pinned darker card tiers too, and leaves a pinned primary to the check', () => {
+    const seeds: Seeds = { primary: '#e2a97c', secondary: '#ecc1f3', tertiary: '#174b32' };
+    const tones = { surface: { light: 94 }, 'surface-container-high': { light: 88 }, 'surface-container-highest': { light: 86.5 } };
+    for (const contrast of contrasts) {
+      const scheme = generateScheme(seeds, 'light', contrast, { neutral: '#faebdb', tones });
+      for (const tier of surfaceTiers) expect(ratio(scheme.primary!, scheme[tier]!), `${contrast} on ${tier}`).toBeGreaterThanOrEqual(4.5);
+    }
+    const pinned = generateScheme(seeds, 'light', 'standard', { neutral: '#faebdb', tones: { ...tones, primary: { light: 50 } } });
+    expect(contrastFailures(pinned).some((line) => line.startsWith('primary on surface-container-highest'))).toBe(true);
   });
 });

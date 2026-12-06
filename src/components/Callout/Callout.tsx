@@ -31,11 +31,13 @@ export function Callout({ status = 'neutral', title, icon, children, action, ann
           {icon}
         </span>
       )}
-      <div className="kit-callout__content">
-        {title && <p className="kit-callout__title">{title}</p>}
-        {children && <div className="kit-callout__body">{children}</div>}
+      <div className="kit-callout__main">
+        <div className="kit-callout__content">
+          {title && <p className="kit-callout__title">{title}</p>}
+          {children && <div className="kit-callout__body">{children}</div>}
+        </div>
+        {action && <div className="kit-callout__action">{action}</div>}
       </div>
-      {action && <div className="kit-callout__action">{action}</div>}
     </div>
   );
 }

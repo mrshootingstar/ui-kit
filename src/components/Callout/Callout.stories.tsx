@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, within } from 'storybook/test';
 import { Button } from '../Button';
+import { Link } from '../Link';
 import { Callout } from './Callout';
 
 const docs = `
@@ -8,7 +9,7 @@ An inline message on a tonal container. \`status\` sets the tone (neutral, succe
 
 **Props:** \`status\`, \`title\`, \`icon\` (decorative), \`children\`, \`action\` (one action, such as a Button), \`announce\`, \`className\`, \`ref\`.
 
-**Classes:** \`kit-callout\`, \`kit-callout__icon\`, \`kit-callout__content\`, \`kit-callout__title\`, \`kit-callout__body\`, \`kit-callout__action\`.
+**Classes:** \`kit-callout\`, \`kit-callout__icon\`, \`kit-callout__main\` (the text and the action, wrapping), \`kit-callout__content\`, \`kit-callout__title\`, \`kit-callout__body\`, \`kit-callout__action\`.
 
 **State hooks:** \`[data-status]\`.
 
@@ -50,3 +51,18 @@ export const ErrorStatus: Story = {
     await expect(within(canvasElement).getByRole('alert')).toHaveAttribute('data-status', 'error');
   },
 };
+
+/** A link in a status callout takes the callout's ink, and on a phone or at large text the action moves under the text. */
+export const LinkAndAction: Story = {
+  args: {
+    status: 'warning',
+    title: 'Reconnect needed',
+    children: (
+      <>
+        Posting paused for two accounts. <Link href="#accounts">See which accounts</Link>
+      </>
+    ),
+    action: <Button variant="text">Reconnect</Button>,
+  },
+};
+

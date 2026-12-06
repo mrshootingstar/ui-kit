@@ -146,6 +146,18 @@ function accentRoles(name: string, accent: Accent, mode: Mode, contrast: Contras
   return [[`accent-${name}`, tone(inkTone)], [`on-accent-${name}`, tone(onToneFor(inkTone))], ...containerRoles];
 }
 
+/**
+ * Steps a generated ink away from the surfaces, one tone at a time, until it reads at 4.5:1 on every
+ * tier: links and other primary text sit on cards and bars, not only on the page (#161).
+ */
+function readableOnEvery(hex: string, palette: TonalPalette, mode: Mode, surfaces: string[]) {
+  const readable = (value: string) => surfaces.every((surface) => ratio(value, surface) >= 4.5);
+  if (readable(hex)) return hex;
+  let tone = Math.round(Hct.fromInt(argbFromHex(hex)).tone);
+  while (!readable(hexFromArgb(palette.tone(tone))) && tone > 0 && tone < 100) tone += mode === 'light' ? -1 : 1;
+  return hexFromArgb(palette.tone(tone));
+}
+
 const isSurface = (role: string): role is SurfaceTier => (surfaceTiers as readonly string[]).includes(role);
 
 const statusNames = ['success', 'warning', 'error'] as const;
@@ -247,6 +259,7 @@ export function generateScheme(seeds: Seeds, mode: Mode, contrast: Contrast, opt
   };
   const base = Object.fromEntries([...brand, ...inverseRoles(inverseScheme, colors), ...status, ...pinnedRoles(options.tones, palettes, mode, contrast)]);
   const surfaces = surfaceTiers.map((tier) => base[tier]!);
+  if (options.tones?.primary === undefined) base.primary = readableOnEvery(base.primary!, scheme.primaryPalette, mode, surfaces);
   const accents = Object.entries(options.accents ?? {}).flatMap(([name, accent]) => accentRoles(name, accent, mode, contrast, colors, surfaces));
   return applyFloor({ ...base, ...Object.fromEntries(accents) }, options.floor?.darkest, palettes);
 }

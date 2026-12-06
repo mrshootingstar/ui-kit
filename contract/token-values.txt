@@ -204,6 +204,7 @@
 --kit-comp-callout-body-size @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-typescale-body-medium-size)
 --kit-comp-callout-body-tracking @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-typescale-body-medium-tracking)
 --kit-comp-callout-body-weight @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-typescale-body-medium-weight)
+--kit-comp-callout-content-min-size @ :root	16rem
 --kit-comp-callout-error-container @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-error-container)
 --kit-comp-callout-error-label @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-on-error-container)
 --kit-comp-callout-gap @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-space-150)
@@ -734,6 +735,9 @@
 --kit-comp-link-disabled @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-on-surface)
 --kit-comp-link-icon-gap @ :root	0.125em
 --kit-comp-link-icon-size @ :root	1.25em
+--kit-comp-link-label @ .kit-callout[data-status="error"]	var(--kit-comp-callout-error-label)
+--kit-comp-link-label @ .kit-callout[data-status="success"]	var(--kit-comp-callout-success-label)
+--kit-comp-link-label @ .kit-callout[data-status="warning"]	var(--kit-comp-callout-warning-label)
 --kit-comp-link-label @ .kit-card[data-variant="inverse"]:not([data-selected], [data-disabled]) .kit-card__content	var(--kit-comp-card-inverse-action)
 --kit-comp-link-label @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-primary)
 --kit-comp-link-shape @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-shape-corner)
@@ -1285,7 +1289,7 @@
 --kit-comp-tooltip-shape @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-shape-corner)
 --kit-comp-top-app-bar-container @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-surface-container)
 --kit-comp-top-app-bar-gap @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-space-100)
---kit-comp-top-app-bar-height @ :root	4rem
+--kit-comp-top-app-bar-height @ :root	64px
 --kit-comp-top-app-bar-icon @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-on-surface-variant)
 --kit-comp-top-app-bar-large-band-padding-block-end @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-space-300)
 --kit-comp-top-app-bar-large-band-padding-block-start @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-space-100)

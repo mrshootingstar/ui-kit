@@ -2,6 +2,13 @@
 
 All notable changes to this kit. Versions follow semantic versioning.
 
+## 9.26.0
+
+- `Link` inside a success, warning or error `Callout` (and so `Banner`) takes the callout's label ink, so it keeps 4.5:1 on the status container. It stays underlined, so it never relies on colour alone (#158, consumer-h).
+- `Callout`: the text and the action now share a wrapping row (`kit-callout__main`). When the text would get narrower than `--kit-comp-callout-content-min-size` (16rem), the action moves under it, flush with the text, so a phone at 200% text no longer scrolls sideways. In `Banner` the dismiss control moves with the action (#159, consumer-h).
+- `TopAppBar`: `--kit-comp-top-app-bar-height` is now 64px rather than 4rem, so large root text no longer doubles the bar. It's still a least height: the bar grows to fit its content, and targets stay 48px (#160, consumer-h).
+- `ui-kit-theme`: a generated `primary`, the link ink, now steps away from the surfaces until it reads at 4.5:1 on every surface tier, not only on `surface`. Themes that pin darker container tiers no longer drop links under 4.5:1 on cards. A pinned `primary` is used as given, and the tool now fails it, naming the tier, when it's under 4.5:1 on any surface tier. The kit's own presets are unchanged (#161, consumer-h).
+
 ## 9.25.0
 
 - `TopAppBar` and `TabLinks` on pages that run no script (#157, consumer-h): both are now stated, in the README, and tested to render complete markup with `renderToStaticMarkup`. That covers real links, `aria-current`, badge names and a natively scrolling tab row, with no hydration.
