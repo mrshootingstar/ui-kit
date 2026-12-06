@@ -13,6 +13,7 @@ import { IconButton } from '../IconButton';
 import { cx, Mark } from '../../internal';
 import { Stacked } from './Stacked';
 import type { DataTableLayout, DataTableSortLabels, DataTableStackedRole } from './types';
+import type { DataTableSpan } from './types';
 
 export type DataTableAlign = 'start' | 'end';
 
@@ -37,6 +38,7 @@ export type DataTableColumn<T> = {
 export type DataTableSort = { column: string; direction: 'ascending' | 'descending' };
 
 export type { DataTableLayout, DataTableSortLabels, DataTableStackedRole } from './types';
+export type { DataTableSpan } from './types';
 
 /** The numbers of a page range, already formatted for the locale. */
 export type DataTableRange = { start: string; end: string; total: string };
@@ -66,8 +68,13 @@ export type DataTableProps<T extends object> = {
   getRowId?: (row: T) => string | number;
   /** Makes each row one link to its detail view. A React Aria `RouterProvider` routes it client side. */
   rowHref?: (row: T) => string;
-  /** The id (from `getRowId`) of the reader's current record: its row is marked as current. */
+  /**
+   * The id (from `getRowId`) of the reader's current record, such as the row whose details are open beside the
+   * table: its row takes the selected fill and a start-edge bar, with `aria-current`.
+   */
   currentRowId?: string | number;
+  /** A row's cell across several columns, or `undefined` for none; see `DataTableSpan`. */
+  spanCell?: (row: T) => DataTableSpan | undefined;
   sortDescriptor?: DataTableSort;
   onSortChange?: (sort: DataTableSort) => void;
   /** Shows a footer with the range and previous and next buttons. */
@@ -90,6 +97,14 @@ const defaultSortLabels: DataTableSortLabels = { ascending: 'sorted ascending', 
 const currentRow = (props: ComponentProps<'tr'> | ComponentProps<'div'>) => (
   <tr {...(props as ComponentProps<'tr'>)} aria-current="true" />
 );
+
+/** A span's column indexes, or `null` when its keys are unknown, out of order, or include the row header. */
+function spanRange(columns: readonly { key: string }[], span: DataTableSpan | undefined): { first: number; last: number } | null {
+  if (!span) return null;
+  const first = columns.findIndex((column) => column.key === span.from);
+  const last = columns.findIndex((column) => column.key === span.to);
+  return first > 0 && last >= first ? { first, last } : null;
+}
 
 const alignOf =<T,>(column: DataTableColumn<T>): DataTableAlign => column.align ?? (column.numeric ? 'end' : 'start');
 
@@ -144,6 +159,7 @@ export function DataTable<T extends object>({
   getRowId,
   rowHref,
   currentRowId,
+  spanCell,
   sortDescriptor,
   onSortChange,
   pagination,
@@ -153,6 +169,10 @@ export function DataTable<T extends object>({
   ref,
 }: DataTableProps<T>) {
   const idOf = (row: T, index: number) => (getRowId ? getRowId(row) : index);
+  const validSpan = (row: T) => {
+    const span = spanCell?.(row);
+    return spanRange(columns, span) ? span : undefined;
+  };
   return (
     <div ref={ref} className={cx('kit-data-table', className)} data-layout={layout}>
       {layout !== 'table' && (
@@ -164,6 +184,7 @@ export function DataTable<T extends object>({
           contentOf={contentOf}
           rowHref={rowHref}
           currentRowId={currentRowId}
+          spanOf={validSpan}
           sortDescriptor={sortDescriptor}
           sortLabels={sortLabels}
         />
@@ -197,6 +218,8 @@ export function DataTable<T extends object>({
             {rows.map((row, rowIndex) => {
               const id = idOf(row, rowIndex);
               const isCurrent = currentRowId !== undefined && id === currentRowId;
+              const span = validSpan(row);
+              const range = spanRange(columns, span);
               return (
                 <Row
                   key={id}
@@ -206,7 +229,15 @@ export function DataTable<T extends object>({
                   data-current={isCurrent || undefined}
                   render={isCurrent ? currentRow : undefined}
                 >
-                  {columns.map((column) => {
+                  {columns.map((column, index) => {
+                    if (range && index > range.first && index <= range.last) return null;
+                    if (range && index === range.first) {
+                      return (
+                        <Cell key={column.key} className="kit-data-table__cell" colSpan={range.last - range.first + 1} data-span>
+                          {span!.content}
+                        </Cell>
+                      );
+                    }
                     const content = contentOf(row, column);
                     return (
                       <Cell

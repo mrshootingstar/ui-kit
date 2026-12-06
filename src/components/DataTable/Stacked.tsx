@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { Link as AriaLink, VisuallyHidden } from 'react-aria-components';
-import type { DataTableSortLabels, DataTableStackedRole } from './types';
+import type { DataTableSortLabels, DataTableSpan, DataTableStackedRole } from './types';
 
 /** The parts of a column a card reads; `DataTableColumn` fits it. */
 type StackedColumn<T> = { key: string; header: ReactNode; numeric?: boolean; render?: (row: T) => ReactNode; stackedRole?: DataTableStackedRole };
@@ -14,6 +14,8 @@ export type StackedProps<T extends object> = {
   contentOf: (row: T, column: StackedColumn<T>) => ReactNode;
   rowHref?: (row: T) => string;
   currentRowId?: string | number;
+  /** The row's valid span, if any: its columns give way to one line. */
+  spanOf: (row: T) => DataTableSpan | undefined;
   sortDescriptor?: StackedSort;
   sortLabels: DataTableSortLabels;
 };
@@ -25,7 +27,7 @@ export function roleOf<T>(column: StackedColumn<T>, index: number): DataTableSta
 }
 
 /** One card per row: the title column, then the lines, then the figures with the sorted one first. */
-export function Stacked<T extends object>({ caption, columns, rows, idOf, contentOf, rowHref, currentRowId, sortDescriptor, sortLabels }: StackedProps<T>) {
+export function Stacked<T extends object>({ caption, columns, rows, idOf, contentOf, rowHref, currentRowId, spanOf, sortDescriptor, sortLabels }: StackedProps<T>) {
   const roles = columns.map((column, index) => ({ column, role: roleOf(column, index) }));
   const title = roles.find((entry) => entry.role === 'title')?.column ?? columns[0];
   const lines = roles.filter((entry) => entry.role === 'line').map((entry) => entry.column);
@@ -41,6 +43,10 @@ export function Stacked<T extends object>({ caption, columns, rows, idOf, conten
         const isCurrent = currentRowId !== undefined && id === currentRowId;
         const href = rowHref?.(row);
         const heading = title ? contentOf(row, title) : null;
+        const span = spanOf(row);
+        const spanned = new Set(span ? columns.slice(columns.findIndex((column) => column.key === span.from), columns.findIndex((column) => column.key === span.to) + 1).map((column) => column.key) : []);
+        const rowLines = lines.filter((column) => !spanned.has(column.key));
+        const rowFigures = figures.filter((column) => !spanned.has(column.key));
         return (
           <li key={id} className="kit-data-table__card" data-current={isCurrent || undefined} data-link={href ? true : undefined}>
             {href ? (
@@ -52,15 +58,16 @@ export function Stacked<T extends object>({ caption, columns, rows, idOf, conten
                 {heading}
               </span>
             )}
-            {(lines.length > 0 || figures.length > 0) && (
+            {span && <p className="kit-data-table__card-span">{span.content}</p>}
+            {(rowLines.length > 0 || rowFigures.length > 0) && (
               <dl className="kit-data-table__card-fields">
-                {lines.map((column) => (
+                {rowLines.map((column) => (
                   <div key={column.key} className="kit-data-table__card-line">
                     <dt>{column.header}</dt>
                     <dd>{contentOf(row, column)}</dd>
                   </div>
                 ))}
-                {figures.map((column) => (
+                {rowFigures.map((column) => (
                   <div key={column.key} className="kit-data-table__card-figure" data-sorted={column.key === sorted || undefined}>
                     <dt>
                       {column.header}

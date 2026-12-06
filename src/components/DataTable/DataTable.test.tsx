@@ -122,6 +122,22 @@ describe('DataTable', () => {
     expect(other).not.toHaveAttribute('data-current');
   });
 
+  it('merges a row\'s span of columns into one cell, keeping the other cells and the row header', () => {
+    render(<Example spanCell={(row) => (row.id === 'b' ? { from: 'note', to: 'amount', content: 'Not available here' } : undefined)} />);
+    const spanned = screen.getByRole('rowheader', { name: 'Second item' }).closest<HTMLElement>('[role="row"]')!;
+    const cells = within(spanned).getAllByRole('gridcell');
+    expect(cells.map((cell) => cell.textContent)).toEqual(['Not available here']);
+    expect(cells[0]).toHaveAttribute('colspan', '2');
+    expect(cells[0]).toHaveAttribute('data-span', 'true');
+    const plain = screen.getByRole('rowheader', { name: 'First item' }).closest<HTMLElement>('[role="row"]')!;
+    expect(within(plain).getAllByRole('gridcell')).toHaveLength(2);
+  });
+
+  it('ignores a span whose columns are unknown or out of order', () => {
+    render(<Example spanCell={() => ({ from: 'amount', to: 'note', content: 'x' })} />);
+    expect(screen.queryByText('x')).toBeNull();
+  });
+
   describe('stacked layout', () => {
     type Account = { id: string; name: string; stage: string; posts: number; views: number; secret: string };
     const rows: Account[] = [
@@ -159,6 +175,23 @@ describe('DataTable', () => {
       expect(labels).toEqual(['Stage', 'Views, sorted descending', 'Posts']);
       expect(cards[0]!.querySelector('[data-sorted]')).toHaveTextContent('90');
       expect(cards[0]).not.toHaveTextContent('x');
+    });
+
+    it('shows a span as one line in place of its columns on a card', () => {
+      render(
+        <DataTable
+          caption="Accounts"
+          columns={stackedColumns}
+          rows={rows}
+          getRowId={(row) => row.id}
+          spanCell={(row) => (row.id === 'a' ? { from: 'posts', to: 'views', content: 'Not available here' } : undefined)}
+          layout="stacked"
+        />,
+      );
+      const cards = screen.getAllByRole('listitem');
+      expect(Array.from(cards[0]!.querySelectorAll('dt'), (node) => node.textContent)).toEqual(['Stage']);
+      expect(cards[0]!.querySelector('.kit-data-table__card-span')).toHaveTextContent('Not available here');
+      expect(Array.from(cards[1]!.querySelectorAll('dt'), (node) => node.textContent)).toEqual(['Stage', 'Posts', 'Views']);
     });
 
     it('renders both layouts for auto, so a container query picks one', () => {

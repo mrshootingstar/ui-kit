@@ -276,6 +276,7 @@ DataTable emits data-layout="auto"
 DataTable emits data-layout="stacked"
 DataTable emits data-layout="table"
 DataTable emits data-numeric={column.numeric || undefined}
+DataTable emits data-span
 DataTable emits data-truncate={column.truncate || undefined}
 DataTable styles data-align
 DataTable styles data-align="end"

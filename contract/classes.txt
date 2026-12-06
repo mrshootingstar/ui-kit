@@ -185,6 +185,7 @@ kit-data-table__card-fields
 kit-data-table__card-figure
 kit-data-table__card-line
 kit-data-table__card-link
+kit-data-table__card-span
 kit-data-table__card-title
 kit-data-table__cards
 kit-data-table__cell

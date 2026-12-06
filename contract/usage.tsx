@@ -1542,3 +1542,19 @@ export function Charts10100() {
     </>
   );
 }
+
+// 10.2.0: DataTable spanCell (#167).
+import { DataTable as DataTable10200, type DataTableSpan as DataTableSpan10200 } from '../src/index.ts';
+
+const span10200: DataTableSpan10200 = { from: 'b', to: 'c', content: 'None' };
+
+export function DataTableSpan10200Usage() {
+  return (
+    <DataTable10200
+      caption="Rows"
+      columns={[{ key: 'a', header: 'A' }, { key: 'b', header: 'B' }, { key: 'c', header: 'C' }]}
+      rows={[{ a: 1, b: 2, c: 3 }]}
+      spanCell={() => span10200}
+    />
+  );
+}

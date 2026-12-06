@@ -2,6 +2,11 @@
 
 All notable changes to this kit. Versions follow semantic versioning.
 
+## 10.2.0
+
+- `DataTable` `spanCell(row)` (#167, consumer-h): returns `{ from, to, content }` to merge that row's columns from `from` to `to` (column keys, inclusive) into one cell, such as "Not available for this network" across the figures. The cell has `colSpan` and `[data-span]`; the row header stays. A span with unknown or reversed keys, or one that starts at the row header, is ignored. On a stacked card the spanned columns give way to one line, `kit-data-table__card-span`. New type `DataTableSpan`.
+- Docs: `currentRowId` is the selected-row treatment for the row whose details are open beside the table (the selected tier, a start-edge bar and `aria-current`).
+
 ## 10.1.0
 
 - `LineChart` and `BarChart` (#166, consumer-h): 1 to 3 series of `{ x: Date | number, y: number | null }` points, `formatX`, `formatY`, `xLabel`, `yLabel?`, `emptyLabel`, `tableLabel`, `chartLabel` and `missingLabel?`. They render complete markup without script.

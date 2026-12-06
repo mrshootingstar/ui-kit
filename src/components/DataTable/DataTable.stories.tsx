@@ -6,7 +6,7 @@ import { DataTable, type DataTableColumn, type DataTableProps, type DataTableSor
 const docs = `
 Dense records in rows and columns on React Aria \`Table\`. The header sits on a surface-container tier, rows are split by a divider, and numeric columns use tabular figures aligned to the end. Arrow keys move between rows and cells; Home and End jump to the ends. The table scrolls sideways inside its own region, so the page never does, even at 200% text.
 
-**Props:** \`caption\` (required; the table's accessible name), \`columns\`, \`rows\` (the current page), \`getRowId(row)\` (default: the row's position), \`rowHref(row)\`, \`currentRowId\` (an id from \`getRowId\`), \`sortDescriptor\` (\`{ column, direction }\`), \`onSortChange(sort)\`, \`pagination\`, \`layout\` (\`table\` | \`stacked\` | \`auto\`), \`sortLabels\`, \`className\`, \`ref\`.
+**Props:** \`caption\` (required; the table's accessible name), \`columns\`, \`rows\` (the current page), \`getRowId(row)\` (default: the row's position), \`rowHref(row)\`, \`currentRowId\` (an id from \`getRowId\`), \`spanCell(row)\` (\`{ from, to, content }\` or \`undefined\`), \`sortDescriptor\` (\`{ column, direction }\`), \`onSortChange(sort)\`, \`pagination\`, \`layout\` (\`table\` | \`stacked\` | \`auto\`), \`sortLabels\`, \`className\`, \`ref\`.
 
 **Columns:** \`{ key, header, align?, numeric?, truncate?, sortable?, render?(row), stackedRole? }\`. A cell shows \`row[key]\` unless \`render\` is given; format numbers and dates before passing them. \`align\` is \`start\` | \`end\` (default \`end\` for \`numeric\`, else \`start\`). The first column is the row header.
 
@@ -14,7 +14,9 @@ Dense records in rows and columns on React Aria \`Table\`. The header sits on a 
 
 **Row links:** with \`rowHref\`, each row is one link to its detail view: a press, or Enter on a focused row or cell, opens it. Hover and press show a state layer. An app-wide React Aria \`RouterProvider\` routes it client side.
 
-**Current row:** \`currentRowId\` marks the reader's current record (the one they are working in): the row gets \`aria-current="true"\` and \`[data-current]\`, the selected-row container tier with its on-container label colour, and a start-edge bar in secondary (on the inline start, so it flips in right-to-left). It is a marker only, not a selection.
+**Current row:** \`currentRowId\` marks the reader's current record (the one they are working in): the row gets \`aria-current="true"\` and \`[data-current]\`, the selected-row container tier with its on-container label colour, and a start-edge bar in secondary (on the inline start, so it flips in right-to-left). Use it for the row whose details are open beside the table. It is a marker, not a multiple selection.
+
+**Spanning cell:** \`spanCell(row)\` returns \`{ from, to, content }\` to merge that row's columns from \`from\` to \`to\` (keys, inclusive) into one cell (\`colSpan\`, \`[data-span]\`), such as "Not available for this network" across the figures; the row header stays. A span with unknown or reversed keys, or one that starts at the row header, is ignored. On a stacked card the spanned columns give way to one line, \`kit-data-table__card-span\`.
 
 **Truncation:** \`truncate\` cuts the cell to one line with an ellipsis. The full text shows over the cell on hover (after a short delay) and at once when the cell has keyboard focus (arrow right into a row). The cell's own text stays whole in the DOM, so screen readers hear it all; the visible copy is \`aria-hidden\`. The kit \`Tooltip\` is not used because grid cells take focus from the table's keyboard navigation rather than from a focusable trigger, and a \`title\` attribute never appears on keyboard focus.
 
@@ -24,7 +26,7 @@ Dense records in rows and columns on React Aria \`Table\`. The header sits on a 
 
 **Classes:** \`kit-data-table\`, \`kit-data-table__scroller\`, \`kit-data-table__table\`, \`kit-data-table__head\`, \`kit-data-table__column\`, \`kit-data-table__column-content\`, \`kit-data-table__column-label\`, \`kit-data-table__sort-mark\`, \`kit-data-table__body\`, \`kit-data-table__row\`, \`kit-data-table__cell\`, \`kit-data-table__text\`, \`kit-data-table__reveal\`, \`kit-data-table__footer\`, \`kit-data-table__range\`, \`kit-data-table__paging\`, \`kit-data-table__previous\`, \`kit-data-table__next\`, \`kit-data-table__previous-mark\`, \`kit-data-table__next-mark\`.
 
-**State hooks:** column \`[data-align]\` (\`start\` | \`end\`), \`[data-allows-sorting]\`, \`[data-sort-direction]\` (\`ascending\` | \`descending\`), \`[data-hovered]\`, \`[data-pressed]\`, \`[data-focus-visible]\`; row \`[data-current]\`, \`[data-hovered]\`, \`[data-pressed]\` (linked rows), \`[data-focus-visible]\`; cell \`[data-align]\`, \`[data-numeric]\`, \`[data-truncate]\`, \`[data-focus-visible]\`.
+**State hooks:** column \`[data-align]\` (\`start\` | \`end\`), \`[data-allows-sorting]\`, \`[data-sort-direction]\` (\`ascending\` | \`descending\`), \`[data-hovered]\`, \`[data-pressed]\`, \`[data-focus-visible]\`; row \`[data-current]\`, \`[data-hovered]\`, \`[data-pressed]\` (linked rows), \`[data-focus-visible]\`; cell \`[data-align]\`, \`[data-numeric]\`, \`[data-span]\`, \`[data-truncate]\`, \`[data-focus-visible]\`.
 
 **Custom properties:** \`--kit-comp-data-table-container\`, \`--kit-comp-data-table-shape\`, \`--kit-comp-data-table-divider\`, \`--kit-comp-data-table-divider-width\`, \`--kit-comp-data-table-padding-block\`, \`--kit-comp-data-table-padding-inline\`, \`--kit-comp-data-table-header-container\`, \`--kit-comp-data-table-header-label\`, \`--kit-comp-data-table-header-*\` (type, with \`-width\`), \`--kit-comp-data-table-sorted-label\`, \`--kit-comp-data-table-sorted-weight\`, \`--kit-comp-data-table-sort-gap\`, \`--kit-comp-data-table-cell-label\`, \`--kit-comp-data-table-cell-*\` (type), \`--kit-comp-data-table-truncate-max-width\`, \`--kit-comp-data-table-current-row-container\`, \`--kit-comp-data-table-current-row-label\`, \`--kit-comp-data-table-current-row-edge\`, \`--kit-comp-data-table-current-row-edge-width\`, \`--kit-comp-data-table-reveal-container\`, \`--kit-comp-data-table-reveal-label\`, \`--kit-comp-data-table-reveal-elevation\`, \`--kit-comp-data-table-reveal-max-width\`, \`--kit-comp-data-table-reveal-delay\`, \`--kit-comp-data-table-footer-container\`, \`--kit-comp-data-table-footer-label\`, \`--kit-comp-data-table-footer-gap\`, \`--kit-comp-data-table-footer-*\` (type).
 `;
@@ -166,6 +168,25 @@ export const TranslatedFooter: Story = {
       }}
     />
   ),
+};
+
+/** One row says it has no figures, in one cell across them, beside the current row. */
+export const SpanningCell: Story = {
+  render: () => (
+    <DataTable
+      caption="Entries"
+      columns={columns}
+      rows={entries.slice(0, 4)}
+      getRowId={(row) => row.id}
+      currentRowId="entry-1"
+      spanCell={(row) => (row.id === 'entry-3' ? { from: 'note', to: 'amount', content: 'Not available for this source' } : undefined)}
+    />
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const cell = canvas.getByRole('gridcell', { name: 'Not available for this source' });
+    await expect(cell).toHaveAttribute('colspan', '3');
+  },
 };
 
 /** The reader's current record, marked by the selected-row tier, a start-edge bar and `aria-current`. */

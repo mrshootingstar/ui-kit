@@ -317,6 +317,11 @@
     letter-spacing: var(--kit-comp-data-table-card-label-tracking);
   }
 
+  /* A span: one sentence in place of its columns, such as "Not available for this network". */
+  .kit-data-table__card-span {
+    margin: 0;
+  }
+
   /* A line: its label then its text, across the card. */
   .kit-data-table__card-line {
     display: flex;
