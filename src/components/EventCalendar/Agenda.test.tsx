@@ -1,4 +1,5 @@
 import { render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { Agenda, type AgendaProps } from './Agenda';
 import type { EventEntry } from './Entry';
@@ -68,5 +69,37 @@ describe('Agenda', () => {
     render(<Agenda {...base} />);
     const tabbable = screen.getAllByRole('link').filter((link) => link.tabIndex === 0);
     expect(tabbable.map((link) => link.textContent)).toEqual(['8:00Post earlyscheduled']);
+  });
+
+  it('loads an end on sight by default, and only from its button when autoLoad turns it off', async () => {
+    const onLoadEarlier = vi.fn();
+    const onLoadLater = vi.fn();
+    render(<Agenda {...base} hasEarlier hasLater onLoadEarlier={onLoadEarlier} onLoadLater={onLoadLater} autoLoad={{ later: false }} />);
+    expect(onLoadEarlier).toHaveBeenCalledTimes(1);
+    expect(onLoadLater).not.toHaveBeenCalled();
+    await userEvent.setup().click(screen.getByRole('button', { name: 'Load later' }));
+    expect(onLoadLater).toHaveBeenCalledTimes(1);
+  });
+
+  it('collapses only the empty days the app has read whole', () => {
+    render(
+      <Agenda
+        {...base}
+        entries={[entry('a', '2026-12-09', 600), entry('b', '2026-12-15', 600)]}
+        emptyRuns="collapse"
+        emptyRunLabel={(from, to) => `Nothing ${from} to ${to}`}
+        coveredDays={(day) => day !== '2026-12-12'}
+      />,
+    );
+    expect(screen.getAllByText(/^Nothing /).map((line) => line.textContent)).toEqual(['Nothing 2026-12-10 to 2026-12-11', 'Nothing 2026-12-13 to 2026-12-14']);
+  });
+
+  it('says a repeating entry repeats after its status, with one repeat glyph even when projected', () => {
+    const { container } = render(<Agenda {...base} entries={[{ ...entry('r', '2026-12-09', 600), repeats: 'Repeats' }, { ...entry('p', '2026-12-09', 700, 'projected'), repeats: 'Repeats' }]} />);
+    expect(screen.getByRole('link', { name: /Post r/ }).textContent).toMatch(/scheduled, Repeats$/);
+    const glyphs = (id: string) => screen.getByRole('link', { name: new RegExp(`Post ${id}`) }).querySelectorAll('svg[data-status="projected"]').length;
+    expect(glyphs('r')).toBe(1);
+    expect(glyphs('p')).toBe(1);
+    expect(container.querySelectorAll('.kit-event__repeats')).toHaveLength(1);
   });
 });

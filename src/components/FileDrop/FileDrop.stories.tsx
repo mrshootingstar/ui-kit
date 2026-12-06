@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { expect, fireEvent, fn, waitFor, within } from 'storybook/test';
 import { TextArea } from '../TextField';
-import { FileDrop, type FileDropProps, type FileDropRejection } from '.';
+import { FileButton, FileDrop, type FileDropProps, type FileDropRejection } from '.';
 
 const docs = `
 A page region that takes files dropped anywhere on it, built on React Aria \`DropZone\` and \`FileTrigger\`. It wraps the page content (\`children\`) and puts a tonal kit \`Button\` first, which opens the file picker: the keyboard and touch path. While files are dragged over the region, an overlay draws a scrim, a dashed outline and the drop label over it, so the state shows by more than colour. The drop target itself is a visually hidden button named \`label\`: keyboard drag and drop and pasting files (with it focused) go through it, and its focus rings the region.
@@ -138,3 +138,13 @@ export const DragOver: Story = {
     </div>
   ),
 };
+
+/** `FileButton`: one header button that opens the picker and applies the same type and size rules, with no drop region. */
+export const AButtonAlone: Story = {
+  render: (args) => (
+    <FileButton variant="filled" accept={['image/*', '.pdf']} maxSize={10_000_000} multiple onFiles={args.onFiles} onReject={args.onReject}>
+      Upload
+    </FileButton>
+  ),
+};
+

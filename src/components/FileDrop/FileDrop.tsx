@@ -2,7 +2,7 @@ import type { ReactNode, Ref } from 'react';
 import { DropZone, FileTrigger, isFileDropItem, type DropItem } from 'react-aria-components';
 import { cx } from '../../internal';
 import { Button } from '../Button';
-import { filterFiles, type FileDropRejection } from './filterFiles';
+import { sortFiles, type FileDropRejection } from './filterFiles';
 
 /** Where the file picker button sits: before the wrapped content (`start`) or after it (`end`). */
 export type FileDropActionPlacement = 'start' | 'end';
@@ -46,11 +46,7 @@ export type FileDropProps = {
  * can also be pasted into the focused drop target. Every path goes through the same type and size rules.
  */
 export function FileDrop({ accept, multiple = false, maxSize, onFiles, onReject, label, buttonLabel, dropLabel, children, actionPlacement = 'start', layout = 'stack', buttonVariant = 'tonal', className, ref }: FileDropProps) {
-  const take = (files: File[]) => {
-    const { accepted, rejected } = filterFiles(multiple ? files : files.slice(0, 1), { accept, maxSize });
-    if (accepted.length > 0) onFiles(accepted);
-    if (rejected.length > 0) onReject?.(rejected);
-  };
+  const take = (files: File[]) => sortFiles(files, { accept, maxSize, multiple, onFiles, onReject });
 
   const onDrop = async (event: { items: DropItem[] }) => {
     take(await Promise.all(event.items.filter(isFileDropItem).map((item) => item.getFile())));

@@ -40,7 +40,7 @@ export const entries: EventEntry[] = [
   entry(11, '9:00 AM', 540, 'Friday bread list.', 'projected', 'Repeats', 2),
   entry(12, '9:00 AM', 540, 'Holiday market at Old Town, 10 to 4.', 'scheduled', 'Scheduled', 4),
   entry(2, '2:00 PM', 840, 'Gift guide', 'attention', 'Needs attention', 4),
-  entry(14, '9:00 AM', 540, 'Weekly bread list', 'projected', 'Repeats', 1),
+  { ...entry(14, '9:00 AM', 540, 'Weekly bread list', 'scheduled', 'Scheduled', 1), repeats: 'Repeats' },
   entry(31, '6:00 PM', 1080, 'Happy new year from both shops', 'scheduled', 'Scheduled', 2),
 ];
 

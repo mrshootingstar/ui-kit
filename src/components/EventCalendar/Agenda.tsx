@@ -26,9 +26,11 @@ export type AgendaProps = {
   entryAction?: (entry: EventEntry) => ReactNode;
   hasEarlier?: boolean;
   hasLater?: boolean;
-  /** Called when the earlier end scrolls into view, and by its button. */
+  /** Called by the earlier end's button, and when that end scrolls into view unless `autoLoad.earlier` is false. */
   onLoadEarlier?: () => void;
   onLoadLater?: () => void;
+  /** Set an end to false to load it only from its button, such as after a budget of pages; both load on sight by default. */
+  autoLoad?: { earlier?: boolean; later?: boolean };
   isLoadingEarlier?: boolean;
   isLoadingLater?: boolean;
   /** Shown in place at that end, with its own retry. */
@@ -38,6 +40,8 @@ export type AgendaProps = {
   emptyRuns?: 'hide' | 'collapse';
   /** A collapsed run's line, such as "Nothing planned 24 – 27 December". */
   emptyRunLabel?: (from: string, to: string) => string;
+  /** With `collapse`, only days this returns true for count as read and empty; others are left out. Every day counts by default. */
+  coveredDays?: (day: string) => boolean;
   /** A day's count line in its header, such as "12 entries · 1 draft". */
   summarize: (day: string, entries: readonly EventEntry[]) => string;
   /** A day's date in its header, said once, such as "Thursday 10 December". */
@@ -66,24 +70,41 @@ export type AgendaProps = {
 
 type Item = { kind: 'day'; day: string; list: EventEntry[] } | { kind: 'run'; from: string; to: string };
 
-function items(groups: Map<string, EventEntry[]>, collapse: boolean): Item[] {
+/** The covered empty days strictly between two days, as runs of consecutive days. */
+function runsBetween(previous: string, day: string, covered: (day: string) => boolean): Item[] {
+  const runs: Item[] = [];
+  let from: string | null = null;
+  let last = '';
+  for (let date = parseDate(previous).add({ days: 1 }); date.compare(parseDate(day)) < 0; date = date.add({ days: 1 })) {
+    const key = date.toString();
+    if (covered(key)) {
+      from ??= key;
+      last = key;
+    } else if (from) {
+      runs.push({ kind: 'run', from, to: last });
+      from = null;
+    }
+  }
+  if (from) runs.push({ kind: 'run', from, to: last });
+  return runs;
+}
+
+const everyDay = () => true;
+
+function items(groups: Map<string, EventEntry[]>, collapse: boolean, covered: (day: string) => boolean = everyDay): Item[] {
   const days = [...groups.keys()].sort();
   const out: Item[] = [];
   days.forEach((day, index) => {
     const previous = days[index - 1];
-    if (collapse && previous) {
-      const from = parseDate(previous).add({ days: 1 });
-      const to = parseDate(day).subtract({ days: 1 });
-      if (from.compare(to) <= 0) out.push({ kind: 'run', from: from.toString(), to: to.toString() });
-    }
+    if (collapse && previous) out.push(...runsBetween(previous, day, covered));
     out.push({ kind: 'day', day, list: groups.get(day)! });
   });
   return out;
 }
 
-function EndOfList({ end, has, isLoading, error, onLoad, label, doneLabel }: { end: End; has?: boolean; isLoading?: boolean; error?: ReactNode; onLoad?: () => void; label: string; doneLabel?: string }) {
+function EndOfList({ end, has, auto, isLoading, error, onLoad, label, doneLabel }: { end: End; has?: boolean; auto: boolean; isLoading?: boolean; error?: ReactNode; onLoad?: () => void; label: string; doneLabel?: string }) {
   const sentinel = useRef<HTMLDivElement>(null);
-  const canLoad = has && !isLoading && !error && onLoad;
+  const canLoad = auto && has && !isLoading && !error && onLoad;
   const load = useRef(onLoad);
   useLayoutEffect(() => {
     load.current = onLoad;
@@ -138,6 +159,8 @@ export function Agenda({
   earlierError,
   laterError,
   emptyRuns = 'hide',
+  coveredDays,
+  autoLoad,
   emptyRunLabel,
   summarize,
   dayLabel,
@@ -157,7 +180,7 @@ export function Agenda({
 }: AgendaProps) {
   const { locale } = useLocale();
   const groups = useMemo(() => byDay(entries), [entries]);
-  const list = useMemo(() => items(groups, emptyRuns === 'collapse' && !!emptyRunLabel), [groups, emptyRuns, emptyRunLabel]);
+  const list = useMemo(() => items(groups, emptyRuns === 'collapse' && !!emptyRunLabel, coveredDays), [groups, emptyRuns, emptyRunLabel, coveredDays]);
   const days = list.flatMap((item) => (item.kind === 'day' ? [item.day] : []));
   const ordered = list.flatMap((item) => (item.kind === 'day' ? item.list : []));
   const idPrefix = useId();
@@ -295,7 +318,7 @@ export function Agenda({
       <VisuallyHidden elementType="div" aria-live="polite">
         {announcement}
       </VisuallyHidden>
-      <EndOfList end="earlier" has={hasEarlier} isLoading={isLoadingEarlier} error={earlierError} onLoad={onLoadEarlier} label={earlierLabel} doneLabel={endEarlierLabel} />
+      <EndOfList end="earlier" has={hasEarlier} auto={autoLoad?.earlier ?? true} isLoading={isLoadingEarlier} error={earlierError} onLoad={onLoadEarlier} label={earlierLabel} doneLabel={endEarlierLabel} />
       {list.length === 0 && !isLoadingEarlier && !isLoadingLater ? (
         <div className="kit-agenda__empty">{empty}</div>
       ) : (
@@ -309,7 +332,7 @@ export function Agenda({
           ),
         )
       )}
-      <EndOfList end="later" has={hasLater} isLoading={isLoadingLater} error={laterError} onLoad={onLoadLater} label={laterLabel} doneLabel={endLaterLabel} />
+      <EndOfList end="later" has={hasLater} auto={autoLoad?.later ?? true} isLoading={isLoadingLater} error={laterError} onLoad={onLoadLater} label={laterLabel} doneLabel={endLaterLabel} />
       {shownToday && (
         <div className="kit-agenda__jump">
           <Button

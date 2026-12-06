@@ -31,3 +31,13 @@ export function filterFiles(files: readonly File[], { accept, maxSize }: FileRul
   }
   return result;
 }
+
+/** Applies the rules to a pick or drop (only the first file unless `multiple`) and reports each side; neither callback gets an empty list. */
+export function sortFiles(
+  files: readonly File[],
+  { multiple, onFiles, onReject, ...rules }: FileRules & { multiple: boolean; onFiles: (files: File[]) => void; onReject?: (rejections: FileDropRejection[]) => void },
+) {
+  const { accepted, rejected } = filterFiles(multiple ? files : files.slice(0, 1), rules);
+  if (accepted.length > 0) onFiles(accepted);
+  if (rejected.length > 0) onReject?.(rejected);
+}

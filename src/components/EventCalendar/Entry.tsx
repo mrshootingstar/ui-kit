@@ -1,5 +1,5 @@
 import type { MouseEvent, ReactNode, Ref } from 'react';
-import { Button as AriaButton } from 'react-aria-components';
+import { Button as AriaButton, VisuallyHidden } from 'react-aria-components';
 import { iconPath, iconViewBox, type IconName } from '../../icons';
 import type { EventStatus } from './days';
 
@@ -20,6 +20,11 @@ export type EventEntry = {
   status: EventStatus;
   /** The visible word for the status, such as "Needs attention" or "1 of 10 needs you". */
   statusLabel: string;
+  /**
+   * Marks an entry made by a repeating rule: the word, such as "Repeats", said after the status and
+   * drawn as the repeat glyph (once only, when the status is already `projected`). Translate it.
+   */
+  repeats?: string;
   href?: string;
 };
 
@@ -84,6 +89,12 @@ export function DefaultEntry({
       <span className="kit-event__status">
         <StatusGlyph status={entry.status} />
         <span className="kit-event__status-word">{entry.statusLabel}</span>
+        {entry.repeats && (
+          <>
+            {entry.status !== 'projected' && <StatusGlyph status="projected" className="kit-event__glyph kit-event__repeats" />}
+            <VisuallyHidden elementType="span">{`, ${entry.repeats}`}</VisuallyHidden>
+          </>
+        )}
       </span>
     </>
   );

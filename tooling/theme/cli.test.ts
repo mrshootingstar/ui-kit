@@ -24,10 +24,24 @@ describe('ui-kit-theme', () => {
     expect(css).toContain('--kit-sys-color-on-accent-water-container:');
     expect(css).toContain('[data-mode="dark"][data-contrast="high"]');
     expect(css).not.toContain('[data-example]');
+    expect(css).not.toContain('prefers-color-scheme');
+  });
+
+  it('with systemMode, follows the system dark setting wherever no data-mode is set, after the light defaults', async () => {
+    const css = await themeFile(write('system.json', { seeds }), base, { systemMode: true });
+    const media = css.indexOf('@media (prefers-color-scheme: dark) {');
+    expect(media).toBeGreaterThan(css.indexOf(':not([data-mode]):not([data-contrast]),'));
+    const inside = css.slice(media, css.indexOf('\n  }\n', css.lastIndexOf('[data-contrast="high"] {')));
+    const value = (text: string, selector: string) => new RegExp(`${selector.replace(/[[\]()":]/g, '\\$&')}[^{]*\\{[^}]*--kit-sys-color-surface: ([^;]+);`).exec(text)?.[1];
+    const darkMedium = value(css, '[data-mode="dark"]:not([data-contrast])');
+    expect(darkMedium).toBeDefined();
+    expect(value(inside, ':not([data-mode]):not([data-contrast])')).toBe(darkMedium);
+    expect(inside).not.toContain('[data-mode="light"]');
+    expect(inside).not.toContain('[data-mode="dark"]');
   });
 
   it('re-resolves aliases on a scope', async () => {
-    const css = await themeFile(write('scoped.json', { seeds }), base, '[data-example]');
+    const css = await themeFile(write('scoped.json', { seeds }), base, { scope: '[data-example]' });
     expect(css).toMatch(/:where\(:root, \[data-theme\], \[data-mode\], \[data-contrast\], \[data-density\], \[data-example\]\) \{\n\s+--kit-sys-typeface-brand: var\(/);
   });
 

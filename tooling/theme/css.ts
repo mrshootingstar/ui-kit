@@ -93,7 +93,13 @@ export function sharedBlocks(base: Tree, densities: Record<string, number>) {
   ];
 }
 
-export type FileOptions = { base: Tree; attributes: readonly string[]; densities: Record<string, number>; scope?: string };
+export type FileOptions = { base: Tree; attributes: readonly string[]; densities: Record<string, number>; scope?: string; systemMode?: boolean };
+
+/** Under the system's dark setting, the dark scheme also applies wherever no `data-mode` is set. */
+const systemDarkSelector = (contrast: Contrast) =>
+  (contrast === defaultContrast ? [':not([data-contrast])', `[data-contrast="${contrast}"]`] : [`[data-contrast="${contrast}"]`])
+    .map((level) => `:is(:root, [data-theme], [data-mode], [data-contrast]):not([data-mode])${level}`)
+    .join(',\n');
 
 /** One preset's own tokens: the base with the preset's overrides and its default scheme. */
 export const ownTokens = (preset: Preset, base: Tree) => merge(merge(base, preset.tokens), colorTokens(presetScheme(preset, defaultMode, defaultContrast)));
@@ -101,8 +107,9 @@ export const ownTokens = (preset: Preset, base: Tree) => merge(merge(base, prese
 /**
  * One preset as a stand-alone token file: its values apply without a data-theme attribute.
  * `scope` adds a selector on which alias tokens resolve again, for projects whose schemes live on their own elements.
+ * `systemMode` makes a missing `data-mode` follow `prefers-color-scheme`, for pages that run no script.
  */
-export async function presetBlocks(preset: Preset, { base, attributes, densities, scope }: FileOptions) {
+export async function presetBlocks(preset: Preset, { base, attributes, densities, scope, systemMode }: FileOptions) {
   const own = ownTokens(preset, base);
   const boundaries = [...attributes.map((name) => `[${name}]`), ...(scope ? [scope] : [])].join(', ');
   const result = [
@@ -112,6 +119,11 @@ export async function presetBlocks(preset: Preset, { base, attributes, densities
   for (const mode of modes)
     for (const contrast of contrasts)
       result.push(await block(merge(own, colorTokens(presetScheme(preset, mode, contrast))), schemeSelector(null, mode, contrast), isColor));
+  if (systemMode) {
+    const dark: string[] = [];
+    for (const contrast of contrasts) dark.push(await block(merge(own, colorTokens(presetScheme(preset, 'dark', contrast))), systemDarkSelector(contrast), isColor));
+    result.push(`@media (prefers-color-scheme: dark) {\n${indent(dark.join('\n\n'))}\n}`);
+  }
   return [...result, ...sharedBlocks(base, densities)];
 }
 

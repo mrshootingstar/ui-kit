@@ -1464,3 +1464,36 @@ export function Consumer9240() {
     </>
   );
 }
+
+// 9.25.0: FileButton, Agenda autoLoad and coveredDays, EventEntry.repeats (#154-#156).
+import { Agenda as Agenda9250, FileButton as FileButton9250, type EventEntry as EventEntry9250, type FileButtonProps as FileButtonProps9250 } from '../src/index.ts';
+
+export const repeating9250: EventEntry9250 = { id: 'r', day: '2026-12-14', time: '9:00 AM', minutes: 540, title: 'Weekly', marks: [], status: 'scheduled', statusLabel: 'Scheduled', repeats: 'Repeats' };
+export const fileVariant9250: FileButtonProps9250['variant'] = 'filled';
+
+export function Consumer9250() {
+  return (
+    <>
+      <FileButton9250 accept={['image/*']} multiple maxSize={1000} onFiles={() => undefined} onReject={() => undefined} variant="filled" isDisabled={false} className="x">
+        Upload
+      </FileButton9250>
+      <Agenda9250
+        entries={[repeating9250]}
+        today="2026-12-09"
+        hasLater
+        onLoadLater={() => undefined}
+        autoLoad={{ earlier: true, later: false }}
+        emptyRuns="collapse"
+        emptyRunLabel={(from, to) => `${from} to ${to}`}
+        coveredDays={(day) => day < '2026-12-20'}
+        summarize={(_day, list) => `${list.length}`}
+        dayLabel={(day) => day}
+        todayLabel="Today"
+        earlierLabel="Earlier"
+        laterLabel="Later"
+        jumpToTodayLabel="Today"
+        label="Agenda"
+      />
+    </>
+  );
+}

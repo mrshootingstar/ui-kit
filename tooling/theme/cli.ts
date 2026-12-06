@@ -1,6 +1,6 @@
 #!/usr/bin/env tsx
 /**
- * ui-kit-theme <preset.json> -o <theme.css> [--scope <selector>]
+ * ui-kit-theme <preset.json> -o <theme.css> [--scope <selector>] [--system-mode]
  * Writes a project's preset as a stand-alone token file: the kit's base tokens with the preset's
  * overrides, and its colour roles at every mode and contrast. Fails when a text pair is below 4.5:1.
  * Run it from the project, where `ui-kit` is installed. The kit package also ships it prebuilt

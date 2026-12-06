@@ -8,7 +8,7 @@ cascade layers. See [AGENTS.md](AGENTS.md) for goals, rules and the roadmap.
 
 | Group | Components |
 | --- | --- |
-| Actions | `Button` (filled, tonal, danger, outlined, text; icons; link form; pending), `IconButton` (standard, tonal; label shown as a tooltip), `ConnectedButtonGroup` (single or multiple), `Chip` (filter, assist, link; `status` for a non-interactive state), `Fab` (extended: icon and label), `Toolbar` (one tab stop, arrow keys between tools) |
+| Actions | `Button` (filled, tonal, danger, outlined, text; icons; link form; pending), `IconButton` (standard, tonal; label shown as a tooltip), `ConnectedButtonGroup` (single or multiple), `Chip` (filter, assist, link; `status` for a non-interactive state), `Fab` (extended: icon and label), `Toolbar` (one tab stop, arrow keys between tools), `FileDrop` (a page region that takes dropped, pasted or picked files), `FileButton` (a button that opens the file picker with `FileDrop`'s type and size rules, no drop region) |
 | Fields | `CheckboxGroup` (several choices under one label, as `RadioGroup`), `TextField` (prefix, trailing action), `TextArea`, `Select` (listbox, or `native` for the platform picker), `ComboBox` (suggestions, sections, custom values, async), `ColorSwatches`, `Checkbox`, `RadioGroup`, `ChoiceTileGroup` (one-tap single choice as a grid of icon tiles, two or three columns by container width; a tile that reveals more, such as "Other" opening a text field, sets `isExpanded` and `controls`), `Switch`, `Slider` |
 | Dates and times | `Calendar`, `RangeCalendar`, `MonthGrid`, `DateField`, `TimeField`, `DatePicker`, `DateRangePicker`, `DateTimePicker` (a day and a time to the minute; a `display` variant shows the moment as a large figure, with a compact bar option), `DayMarks` (a day's items inside a `MonthGrid` cell) |
 | Text and status | `Link` (`isExternal` for a new-tab link), `Badge` (neutral, success, warning, error), `Icon` (sizes your own glyph; `ui-kit/icons` adds a few Material Symbols paths), `LinearProgress` (determinate, indeterminate), `Steps` (a compact track of done, current and later checkpoints), `Timeline` (a vertical sequence rail whose nodes hold fields), `ChipGroup` (a wrapping row of chips that folds a long set behind "+N more"), `EventCalendar` (week columns, a week strip or a month grid of dated entries the app feeds), `Agenda` (a day-grouped list of the same entries on a spine, loading at both ends) |
@@ -264,6 +264,24 @@ ui-kit-theme theme.preset.json -o src/theme.css --scope '[data-app-scheme]'
 Every built module starts with `"use client"`, so a Next.js App Router server component can
 import the kit directly; the components render as client components.
 
+### Pages that run no script
+
+`TopAppBar` and `TabLinks` render complete markup with `renderToStaticMarkup` and need no
+hydration: real links, `aria-current="page"` on the current tab, badges in the link's name, and
+a tab row that scrolls sideways natively (the scroll buttons and edge fades only appear with
+script). Tests in the kit hold this across releases.
+
+Such a page can't set `data-mode` from the system setting. Generate its theme with
+`--system-mode`, and wherever no `data-mode` is set the dark roles apply under
+`@media (prefers-color-scheme: dark)`; an explicit `data-mode` still wins:
+
+```sh
+ui-kit-theme theme.preset.json -o src/theme.css --system-mode
+```
+
+The same file serves pages with script: they set `data-mode` as usual, or leave it out to follow
+the system.
+
 ### Shape
 
 One house corner, `--kit-sys-shape-corner` (4px), on every component; `--kit-sys-shape-bar`
@@ -426,7 +444,7 @@ pnpm add -D "github:<owner>/ui-kit#v1.0.0&path:/tooling"
 | Theme generator (three seeds to every colour role, light and dark, three contrast levels) | `ui-kit-tooling/theme/schemes` (`generateScheme`) |
 | Token and preset schema (zod; the kit's token build uses the same one) | `ui-kit-tooling/theme/schema` |
 | Drift counter | `ui-kit-drift <path> [--legacy names.txt] [--fail]` |
-| Theme file from a preset (see Seeds); ships in the kit package itself | `ui-kit-theme <preset.json> -o <theme.css> [--scope <selector>]` |
+| Theme file from a preset (see Seeds); ships in the kit package itself | `ui-kit-theme <preset.json> -o <theme.css> [--scope <selector>] [--system-mode]` |
 | Token-only stylelint preset; also ships in the kit package | `ui-kit/stylelint/tokens` or `ui-kit-tooling/stylelint/tokens` |
 
 The two stylelint entries ship in the kit package itself, so npm projects, which can't install

@@ -71,6 +71,8 @@ EventCalendar.maxMarks	4
 EventCalendar.meter	{ max: 10 }
 EventCalendar.weekLayout	'auto'
 ExpandableListItem.current	false
+FileButton.multiple	false
+FileButton.variant	'tonal'
 FileDrop.actionPlacement	'start'
 FileDrop.buttonVariant	'tonal'
 FileDrop.layout	'stack'

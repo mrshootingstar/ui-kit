@@ -2,6 +2,15 @@
 
 All notable changes to this kit. Versions follow semantic versioning.
 
+## 9.25.0
+
+- `TopAppBar` and `TabLinks` on pages that run no script (#157, consumer-h): both are now stated, in the README, and tested to render complete markup with `renderToStaticMarkup`. That covers real links, `aria-current`, badge names and a natively scrolling tab row, with no hydration.
+- `ui-kit-theme --system-mode` (#157): the generated theme also applies its dark roles under `@media (prefers-color-scheme: dark)` wherever no `data-mode` is set, so a page without script follows the system setting. An explicit `data-mode` still wins. Without the flag the output is unchanged.
+- `Agenda` `autoLoad: { earlier?, later? }` (#154, consumer-h): set an end to false and it loads only from its button, which stays. Both ends still load on sight by default.
+- `Agenda` `coveredDays(day)` (#154): with `emptyRuns="collapse"`, only days the app has read whole are shown as empty runs; other gaps are left out.
+- `EventEntry.repeats` (#155, consumer-h): the word, such as "Repeats", said after the status and drawn as the repeat glyph. A `projected` entry, which already shows that glyph, gets only the word. It takes the word, not a boolean, because the kit ships no words of its own.
+- `FileButton` (#156, consumer-h): a button that opens the file picker and sorts the picks by `FileDrop`'s `accept`, `multiple` and `maxSize` rules, calling `onFiles` and `onReject` the same way. It takes `Button`'s `variant` (`tonal` by default) and has no drop region. `FileDrop` now shares its sorting.
+
 ## 9.24.1
 
 - `EventCalendar` and `Agenda`: an entry with both `href` and `onOpenEntry` now calls `onOpenEntry` on a plain click and stops the browser loading the page, so client routing no longer ends in a full navigation. New-tab, new-window and other modified clicks keep the link's own behaviour (#153, consumer-h).
