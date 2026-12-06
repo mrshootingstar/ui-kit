@@ -4,7 +4,7 @@ import { iconNames, iconPath, iconViewBox, type IconName } from './icons';
 describe('ui-kit/icons', () => {
   it('ships exactly the requested Material Symbols glyphs', () => {
     expect(iconNames).toEqual([
-      'add', 'arrow_back', 'arrow_downward', 'arrow_forward', 'bar_chart', 'block', 'call_split', 'check', 'chevron_left', 'chevron_right', 'circle', 'close', 'cloud_off', 'delete', 'edit_note', 'error', 'event_available', 'event_busy', 'expand_less', 'expand_more', 'globe', 'help', 'lock', 'mail', 'menu_book', 'monitoring', 'pause', 'person', 'place', 'play_arrow', 'refresh', 'repeat', 'schedule', 'search', 'sms', 'star', 'sync', 'sync_problem', 'today', 'undo', 'verified', 'videocam', 'warning',
+      'add', 'arrow_back', 'arrow_downward', 'arrow_forward', 'bar_chart', 'block', 'call_split', 'check', 'chevron_left', 'chevron_right', 'circle', 'close', 'cloud_off', 'delete', 'download', 'edit_note', 'error', 'event_available', 'event_busy', 'expand_less', 'expand_more', 'globe', 'help', 'info', 'lock', 'mail', 'menu_book', 'monitoring', 'pause', 'person', 'place', 'play_arrow', 'refresh', 'repeat', 'schedule', 'search', 'sms', 'star', 'sync', 'sync_problem', 'table_chart', 'today', 'trending_down', 'trending_up', 'undo', 'verified', 'videocam', 'warning',
     ] satisfies IconName[]);
   });
 

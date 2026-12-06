@@ -43,6 +43,12 @@
     white-space: nowrap;
   }
 
+  /* A wrapping column: its text takes more lines, never less than its least width. */
+  .kit-data-table__cell[data-wrap] {
+    min-inline-size: var(--kit-comp-data-table-wrap-min-width);
+    white-space: normal;
+  }
+
   :is(.kit-data-table__column, .kit-data-table__cell)[data-align="end"] {
     text-align: end;
   }

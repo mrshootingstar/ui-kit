@@ -1929,6 +1929,35 @@
           "$type": "color",
           "$value": "{sys.color.on-surface}"
         },
+        "caption-gap": {
+          "$type": "dimension",
+          "$value": "{sys.space.050}",
+          "$description": "Between the caption's label and its subtitle."
+        },
+        "subtitle-font": {
+          "$type": "fontFamily",
+          "$value": "{sys.typescale.body-medium.font}"
+        },
+        "subtitle-size": {
+          "$type": "dimension",
+          "$value": "{sys.typescale.body-medium.size}"
+        },
+        "subtitle-weight": {
+          "$type": "fontWeight",
+          "$value": "{sys.typescale.body-medium.weight}"
+        },
+        "subtitle-line-height": {
+          "$type": "dimension",
+          "$value": "{sys.typescale.body-medium.line-height}"
+        },
+        "subtitle-tracking": {
+          "$type": "dimension",
+          "$value": "{sys.typescale.body-medium.tracking}"
+        },
+        "subtitle": {
+          "$type": "color",
+          "$value": "{sys.color.on-surface-variant}"
+        },
         "axis-font": {
           "$type": "fontFamily",
           "$value": "{sys.typescale.label-small.font}"
@@ -3154,6 +3183,11 @@
           "$type": "dimension",
           "$value": "16rem"
         },
+        "wrap-min-width": {
+          "$type": "dimension",
+          "$value": "10rem",
+          "$description": "The least width of a wrapping column's cells."
+        },
         "reveal-container": {
           "$type": "color",
           "$value": "{sys.color.surface-container-highest}"
@@ -4019,6 +4053,35 @@
           "$type": "color",
           "$value": "{sys.color.on-surface}"
         },
+        "caption-gap": {
+          "$type": "dimension",
+          "$value": "{sys.space.050}",
+          "$description": "Between the caption's label and its subtitle."
+        },
+        "subtitle-font": {
+          "$type": "fontFamily",
+          "$value": "{sys.typescale.body-medium.font}"
+        },
+        "subtitle-size": {
+          "$type": "dimension",
+          "$value": "{sys.typescale.body-medium.size}"
+        },
+        "subtitle-weight": {
+          "$type": "fontWeight",
+          "$value": "{sys.typescale.body-medium.weight}"
+        },
+        "subtitle-line-height": {
+          "$type": "dimension",
+          "$value": "{sys.typescale.body-medium.line-height}"
+        },
+        "subtitle-tracking": {
+          "$type": "dimension",
+          "$value": "{sys.typescale.body-medium.tracking}"
+        },
+        "subtitle": {
+          "$type": "color",
+          "$value": "{sys.color.on-surface-variant}"
+        },
         "header-font": {
           "$type": "fontFamily",
           "$value": "{sys.typescale.label-small.font}"
@@ -4181,6 +4244,11 @@
           "$type": "color",
           "$value": "{sys.color.surface}",
           "$description": "A thin ring inside a marked cell's outline, so the outline stands apart from any fill."
+        },
+        "swatch-size": {
+          "$type": "dimension",
+          "$value": "1rem",
+          "$description": "The least width of a cell without visible words, when figures show on marked cells only."
         }
       },
       "icon-button": {

@@ -2,7 +2,7 @@ import { fireEvent, render, screen, within } from '@testing-library/react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { BarChart, LineChart, type ChartProps } from './Chart';
-import { layoutChart } from './layout';
+import { layoutChart, tickRoom } from './layout';
 
 const day = (n: number) => new Date(Date.UTC(2026, 10, n));
 const props: ChartProps = {
@@ -69,6 +69,20 @@ describe('layoutChart', () => {
     expect(layout.callout).toBeNull();
   });
 
+  it('gives whole-number ticks for whole-number readings and no callout for an all-zero series', () => {
+    const zeros = layoutChart('bar', [{ label: 'a', points: [1, 2, 3].map((x) => ({ x, y: 0 })) }]);
+    expect(zeros.yTicks.every((tick) => Number.isInteger(tick.value))).toBe(true);
+    expect(zeros.callout).toBeNull();
+    const small = layoutChart('bar', [{ label: 'a', points: [{ x: 1, y: 1 }, { x: 2, y: 3 }] }]);
+    expect(small.yTicks.map((tick) => tick.value)).toEqual([0, 1, 2, 3, 4]);
+  });
+
+  it('gives each x label the room to its nearest neighbour', () => {
+    const layout = layoutChart('bar', [{ label: 'a', points: Array.from({ length: 11 }, (_, x) => ({ x, y: x })) }]);
+    expect(layout.xTicks.map((tick) => tick.value)).toEqual([0, 2, 4, 6, 8, 10]);
+    expect(tickRoom(layout.xTicks)).toBeCloseTo(100 * (2 / 11));
+  });
+
   it('gives nothing when there are no readings, and takes at most three series', () => {
     expect(layoutChart('bar', [{ label: 'a', points: [{ x: 1, y: null }] }]).slots).toEqual([]);
     const one = { label: 'a', points: [{ x: 1, y: 1 }] };
@@ -103,6 +117,28 @@ describe('LineChart and BarChart', () => {
     expect(within(table).getAllByRole('columnheader', { hidden: true }).map((cell) => cell.textContent)).toEqual(['Day', 'Followers', 'Reach']);
     expect(within(figure).getByRole('list')).toHaveTextContent('FollowersReach');
     expect(figure.querySelector('.kit-chart__callout')).toBeNull();
+  });
+
+  it('marks every series\' last reading as an end dot, keeps the labels shown when narrow two apart, and can head itself', () => {
+    const { container } = render(<LineChart {...props} subtitle="Last 4 days" headingLevel={2} />);
+    expect([...container.querySelectorAll('.kit-chart__marker[data-end]')].map((marker) => marker.closest('.kit-chart__slot')!.hasAttribute('data-last'))).toEqual([true]);
+    for (const count of [2, 3, 4, 5, 6]) {
+      const points = Array.from({ length: count }, (_, x) => ({ x, y: x }));
+      const { container: chart } = render(<BarChart {...props} series={[{ label: 'a', points }]} />);
+      const shown = [...chart.querySelectorAll('.kit-chart__x-axis .kit-chart__tick')].flatMap((tick, index) => (tick.matches('[data-minor], [data-before-end]') ? [] : [index]));
+      expect(shown[0]).toBe(0);
+      expect(shown.at(-1)).toBe(count - 1);
+      if (count > 2) expect(shown.slice(1).every((index, at) => index - shown[at]! >= 2)).toBe(true);
+    }
+    expect(within(container).getByRole('heading', { level: 2, name: 'Followers' })).toBeInTheDocument();
+    expect(within(container).getByRole('figure', { name: 'Followers' })).toHaveAccessibleDescription('Last 4 days');
+  });
+
+  it('flips the callout toward the plot and limits it to the room on that side', () => {
+    const { container } = render(<BarChart {...props} />);
+    const callout = container.querySelector<HTMLElement>('.kit-chart__callout')!;
+    expect(callout).toHaveAttribute('data-align', 'end');
+    expect(callout.style.maxInlineSize).toBe(callout.style.insetInlineStart);
   });
 
   it('opens the table with its native toggle', () => {

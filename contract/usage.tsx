@@ -1558,3 +1558,23 @@ export function DataTableSpan10200Usage() {
     />
   );
 }
+
+// 10.3.0: chart and heat grid captions, short headers, marked figures; DataTable wrap, cardOnly and cardOrder (#169, #170, #171).
+import {
+  BarChart as BarChart10300,
+  DataTable as DataTable10300,
+  HeatGrid as HeatGrid10300,
+  type HeadingLevel as HeadingLevel10300,
+} from '../src/index.ts';
+
+const level10300: HeadingLevel10300 = 3;
+
+export function Additions10300() {
+  return (
+    <>
+      <BarChart10300 label="Bars" subtitle="Daily" headingLevel={level10300} series={[]} formatX={String} formatY={String} xLabel="Day" emptyLabel="None" tableLabel="Table" chartLabel="Chart" />
+      <HeatGrid10300 label="Heat" subtitle="Weeks" headingLevel={2} figures="marked" rows={['Monday']} shortRows={['Mo']} columns={['a']} shortColumns={['A']} cells={[[{ value: 1, label: '1' }]]} formatValue={String} legendLabel="Value" />
+      <DataTable10300 caption="Rows" columns={[{ key: 'a', header: 'A', wrap: true }, { key: 'b', header: 'B', cardOnly: true }]} rows={[{ a: 1, b: 2 }]} cardOrder="columns" />
+    </>
+  );
+}

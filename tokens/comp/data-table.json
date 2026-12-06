@@ -25,6 +25,7 @@
       "cell-line-height": { "$type": "dimension", "$value": "{sys.typescale.body-medium.line-height}" },
       "cell-tracking": { "$type": "dimension", "$value": "{sys.typescale.body-medium.tracking}" },
       "truncate-max-width": { "$type": "dimension", "$value": "16rem" },
+      "wrap-min-width": { "$type": "dimension", "$value": "10rem", "$description": "The least width of a wrapping column's cells." },
       "reveal-container": { "$type": "color", "$value": "{sys.color.surface-container-highest}" },
       "reveal-label": { "$type": "color", "$value": "{sys.color.on-surface}" },
       "reveal-elevation": { "$type": "shadow", "$value": "{sys.elevation.level2}" },

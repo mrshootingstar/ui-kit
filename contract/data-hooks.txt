@@ -130,9 +130,12 @@ Chart emits data-align="end"
 Chart emits data-align="start"
 Chart emits data-alone={slot.alone[index] || undefined}
 Chart emits data-baseline={tick.value === 0 || undefined}
+Chart emits data-before-end={(index > 0 && index === xTicks.length - 2) || undefined}
+Chart emits data-callout={(called && kind === 'bar') || undefined}
 Chart emits data-edge
 Chart emits data-edge="end"
 Chart emits data-edge="start"
+Chart emits data-end={ends[index] === slotIndex || undefined}
 Chart emits data-kind
 Chart emits data-kind="bar"
 Chart emits data-kind="line"
@@ -146,9 +149,12 @@ Chart styles data-align="end"
 Chart styles data-align="start"
 Chart styles data-alone
 Chart styles data-baseline
+Chart styles data-before-end
+Chart styles data-callout
 Chart styles data-edge
 Chart styles data-edge="end"
 Chart styles data-edge="start"
+Chart styles data-end
 Chart styles data-kind
 Chart styles data-kind="bar"
 Chart styles data-last
@@ -278,6 +284,7 @@ DataTable emits data-layout="table"
 DataTable emits data-numeric={column.numeric || undefined}
 DataTable emits data-span
 DataTable emits data-truncate={column.truncate || undefined}
+DataTable emits data-wrap={column.wrap || undefined}
 DataTable styles data-align
 DataTable styles data-align="end"
 DataTable styles data-allows-sorting
@@ -293,6 +300,7 @@ DataTable styles data-sort-direction
 DataTable styles data-sort-direction="ascending"
 DataTable styles data-sorted
 DataTable styles data-truncate
+DataTable styles data-wrap
 DatePicker emits data-range="true"
 DateTimePicker emits data-description
 DateTimePicker emits data-description="inline"
@@ -383,6 +391,9 @@ Grid emits data-span-compact={spanCompact}
 Grid emits data-span-medium={spanMedium}
 Grid emits data-span={span}
 Grid styles data-comfort
+HeatGrid emits data-figures
+HeatGrid emits data-figures="all"
+HeatGrid emits data-figures="marked"
 HeatGrid emits data-fold
 HeatGrid emits data-form
 HeatGrid emits data-form="turned"
@@ -396,6 +407,8 @@ HeatGrid emits data-step="4"
 HeatGrid emits data-step="empty"
 HeatGrid emits data-step="none"
 HeatGrid emits data-turns={turns || undefined}
+HeatGrid styles data-figures
+HeatGrid styles data-figures="marked"
 HeatGrid styles data-form
 HeatGrid styles data-form="turned"
 HeatGrid styles data-form="wide"

@@ -18,6 +18,8 @@ export type StackedProps<T extends object> = {
   spanOf: (row: T) => DataTableSpan | undefined;
   sortDescriptor?: StackedSort;
   sortLabels: DataTableSortLabels;
+  /** `grouped`: lines, then figures with the sorted one first; `columns`: the columns' own order. */
+  order: 'grouped' | 'columns';
 };
 
 export function roleOf<T>(column: StackedColumn<T>, index: number): DataTableStackedRole {
@@ -27,7 +29,7 @@ export function roleOf<T>(column: StackedColumn<T>, index: number): DataTableSta
 }
 
 /** One card per row: the title column, then the lines, then the figures with the sorted one first. */
-export function Stacked<T extends object>({ caption, columns, rows, idOf, contentOf, rowHref, currentRowId, spanOf, sortDescriptor, sortLabels }: StackedProps<T>) {
+export function Stacked<T extends object>({ caption, columns, rows, idOf, contentOf, rowHref, currentRowId, spanOf, sortDescriptor, sortLabels, order }: StackedProps<T>) {
   const roles = columns.map((column, index) => ({ column, role: roleOf(column, index) }));
   const title = roles.find((entry) => entry.role === 'title')?.column ?? columns[0];
   const lines = roles.filter((entry) => entry.role === 'line').map((entry) => entry.column);
@@ -45,8 +47,11 @@ export function Stacked<T extends object>({ caption, columns, rows, idOf, conten
         const heading = title ? contentOf(row, title) : null;
         const span = spanOf(row);
         const spanned = new Set(span ? columns.slice(columns.findIndex((column) => column.key === span.from), columns.findIndex((column) => column.key === span.to) + 1).map((column) => column.key) : []);
-        const rowLines = lines.filter((column) => !spanned.has(column.key));
-        const rowFigures = figures.filter((column) => !spanned.has(column.key));
+        const fields = (
+          order === 'columns'
+            ? roles.filter((entry) => entry.role === 'line' || entry.role === 'figure')
+            : [...lines.map((column) => ({ column, role: 'line' as const })), ...figures.map((column) => ({ column, role: 'figure' as const }))]
+        ).filter((entry) => !spanned.has(entry.column.key));
         return (
           <li key={id} className="kit-data-table__card" data-current={isCurrent || undefined} data-link={href ? true : undefined}>
             {href ? (
@@ -59,25 +64,26 @@ export function Stacked<T extends object>({ caption, columns, rows, idOf, conten
               </span>
             )}
             {span && <p className="kit-data-table__card-span">{span.content}</p>}
-            {(rowLines.length > 0 || rowFigures.length > 0) && (
+            {fields.length > 0 && (
               <dl className="kit-data-table__card-fields">
-                {rowLines.map((column) => (
-                  <div key={column.key} className="kit-data-table__card-line">
-                    <dt>{column.header}</dt>
-                    <dd>{contentOf(row, column)}</dd>
-                  </div>
-                ))}
-                {rowFigures.map((column) => (
-                  <div key={column.key} className="kit-data-table__card-figure" data-sorted={column.key === sorted || undefined}>
-                    <dt>
-                      {column.header}
-                      {column.key === sorted && sortDescriptor && (
-                        <VisuallyHidden elementType="span">{`, ${sortLabels[sortDescriptor.direction]}`}</VisuallyHidden>
-                      )}
-                    </dt>
-                    <dd>{contentOf(row, column)}</dd>
-                  </div>
-                ))}
+                {fields.map(({ column, role }) =>
+                  role === 'line' ? (
+                    <div key={column.key} className="kit-data-table__card-line">
+                      <dt>{column.header}</dt>
+                      <dd>{contentOf(row, column)}</dd>
+                    </div>
+                  ) : (
+                    <div key={column.key} className="kit-data-table__card-figure" data-sorted={column.key === sorted || undefined}>
+                      <dt>
+                        {column.header}
+                        {column.key === sorted && sortDescriptor && (
+                          <VisuallyHidden elementType="span">{`, ${sortLabels[sortDescriptor.direction]}`}</VisuallyHidden>
+                        )}
+                      </dt>
+                      <dd>{contentOf(row, column)}</dd>
+                    </div>
+                  ),
+                )}
               </dl>
             )}
           </li>

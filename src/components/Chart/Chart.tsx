@@ -1,12 +1,17 @@
 import { useId, type CSSProperties, type Ref } from 'react';
-import { cx } from '../../internal';
-import { layoutChart, type ChartKind, type ChartPoint, type ChartSeries, type Slot } from './layout';
+import { Caption, cx, type HeadingLevel } from '../../internal';
+import { layoutChart, tickRoom, type ChartKind, type ChartPoint, type ChartSeries, type Slot } from './layout';
 
 export type { ChartPoint, ChartSeries };
+export type { HeadingLevel };
 
 export type ChartProps = {
   /** The chart's visible caption and accessible name, such as "Followers". */
   label: string;
+  /** A line under the caption, such as "Last 30 days"; it describes the chart. */
+  subtitle?: string;
+  /** Renders the caption as a heading of this level, so the chart joins the page outline. */
+  headingLevel?: HeadingLevel;
   /**
    * 1 to 3 series. Each after the first adds a dash or pattern and a marker shape to its colour. Give a range's x
    * values with `y: null` where a reading is missing, so the axis spans the whole range.
@@ -33,7 +38,7 @@ export type ChartProps = {
 };
 
 const at = (value: number) => `${value}%`;
-const align = (value: number) => (value < 20 ? 'start' : value > 80 ? 'end' : undefined);
+
 
 type Words = Pick<ChartProps, 'formatX' | 'formatY' | 'missingLabel'>;
 
@@ -55,17 +60,17 @@ function Readout({ slot, series, formatX, formatY, missingLabel }: Words & { slo
   );
 }
 
-function XYChart({ kind, label, series, formatX, formatY, missingLabel = '', xLabel, yLabel, emptyLabel, tableLabel, chartLabel, className, ref }: ChartProps & { kind: ChartKind }) {
+function XYChart({ kind, label, subtitle, headingLevel, series, formatX, formatY, missingLabel = '', xLabel, yLabel, emptyLabel, tableLabel, chartLabel, className, ref }: ChartProps & { kind: ChartKind }) {
   const labelId = useId();
+  const subtitleId = useId();
   const { slots, xTicks, yTicks, paths, zero, callout } = layoutChart(kind, series);
+  const ends = series.map((_, index) => slots.findLastIndex((slot) => slot.ys[index] !== null));
   const multiple = series.length > 1;
   const called = callout ? slots[callout.slot]! : null;
 
   return (
-    <figure ref={ref} className={cx('kit-chart', className)} data-kind={kind} aria-labelledby={labelId}>
-      <figcaption id={labelId} className="kit-chart__label">
-        {label}
-      </figcaption>
+    <figure ref={ref} className={cx('kit-chart', className)} data-kind={kind} aria-labelledby={labelId} aria-describedby={subtitle ? subtitleId : undefined}>
+      <Caption id={labelId} label={label} subtitle={subtitle} subtitleId={subtitleId} headingLevel={headingLevel} block="kit-chart" />
       {slots.length === 0 ? (
         <p className="kit-chart__empty">{emptyLabel}</p>
       ) : (
@@ -112,7 +117,18 @@ function XYChart({ kind, label, series, formatX, formatY, missingLabel = '', xLa
             </ul>
           )}
           {yLabel && <p className="kit-chart__y-label">{yLabel}</p>}
-          <div className="kit-chart__frame" aria-hidden="true" style={{ '--_kit-chart-readout-lines': series.length + 1 } as CSSProperties}>
+          <div className="kit-chart__frame" aria-hidden="true" data-callout={(called && kind === 'bar') || undefined} style={{ '--_kit-chart-readout-lines': series.length + 1 } as CSSProperties}>
+            {called && kind === 'bar' && (
+              <div className="kit-chart__callout-row">
+                <span
+                  className="kit-chart__callout"
+                  data-align={called.at < 50 ? 'start' : 'end'}
+                  style={{ insetInlineStart: at(called.at), maxInlineSize: at(called.at < 50 ? 100 - called.at : called.at) }}
+                >
+                  {`${formatY(called.ys[0]!)} · ${formatX(called.x)}`}
+                </span>
+              </div>
+            )}
             <div className="kit-chart__y-axis">
               {yTicks.map((tick) => (
                 <span key={tick.value} className="kit-chart__tick" style={{ insetBlockEnd: at(tick.at) }}>
@@ -146,6 +162,7 @@ function XYChart({ kind, label, series, formatX, formatY, missingLabel = '', xLa
                           className="kit-chart__marker"
                           data-series={index + 1}
                           data-alone={slot.alone[index] || undefined}
+                          data-end={ends[index] === slotIndex || undefined}
                           style={{ insetInlineStart: at(slot.at), insetBlockEnd: at(height) }}
                         />
                       );
@@ -172,19 +189,24 @@ function XYChart({ kind, label, series, formatX, formatY, missingLabel = '', xLa
                   <Readout slot={slot} series={series} formatX={formatX} formatY={formatY} missingLabel={missingLabel} />
                 </span>
               ))}
-              {called && (
-                <span className="kit-chart__callout" data-align={align(called.at)} style={{ insetInlineStart: at(called.at), insetBlockEnd: at(Math.max(called.heights[0]!, zero)) }}>
-                  {kind === 'bar' ? `${formatY(called.ys[0]!)} · ${formatX(called.x)}` : formatY(called.ys[0]!)}
+              {called && kind === 'line' && (
+                <span
+                  className="kit-chart__callout"
+                  data-align={called.at < 50 ? 'start' : 'end'}
+                  style={{ insetInlineStart: at(called.at), insetBlockEnd: at(Math.max(called.heights[0]!, zero)), maxInlineSize: at(called.at < 50 ? 100 - called.at : called.at) }}
+                >
+                  {formatY(called.ys[0]!)}
                 </span>
               )}
             </div>
-            <div className="kit-chart__x-axis">
+            <div className="kit-chart__x-axis" style={{ '--_kit-chart-tick-room': tickRoom(xTicks), '--_kit-chart-tick-span': xTicks.length > 1 ? xTicks.at(-1)!.at - xTicks[0]!.at : 100 } as CSSProperties}>
               {xTicks.map((tick, index) => (
                 <span
                   key={index}
                   className="kit-chart__tick"
                   data-edge={index === 0 ? 'start' : index === xTicks.length - 1 ? 'end' : undefined}
                   data-minor={(index % 2 === 1 && index !== xTicks.length - 1) || undefined}
+                  data-before-end={(index > 0 && index === xTicks.length - 2) || undefined}
                   style={{ insetInlineStart: at(tick.at) }}
                 >
                   {formatX(tick.value)}

@@ -13,6 +13,8 @@ An inline message on a tonal container. \`status\` sets the tone (neutral, succe
 
 **State hooks:** \`[data-status]\`.
 
+**Actions:** in a success, warning or error callout, a \`Link\` and an outlined or text \`Button\` take the callout's label ink, so they read at 4.5:1 on its container.
+
 **Custom properties:** \`--kit-comp-callout-{neutral,success,warning,error}-container\`, \`--kit-comp-callout-{neutral,success,warning,error}-label\`, \`--kit-comp-callout-shape\`, \`--kit-comp-callout-padding\`, \`--kit-comp-callout-gap\`, \`--kit-comp-callout-icon-size\`, \`--kit-comp-callout-title-{font,size,weight,line-height,tracking}\`, \`--kit-comp-callout-body-{font,size,weight,line-height,tracking}\`.
 `;
 
@@ -66,3 +68,25 @@ export const LinkAndAction: Story = {
   },
 };
 
+/** Outlined and text buttons take each status callout's label ink. */
+export const StatusActions: Story = {
+  render: () => (
+    <div style={{ display: 'grid', gap: '1rem' }}>
+      {(['success', 'warning', 'error'] as const).map((status) => (
+        <Callout
+          key={status}
+          status={status}
+          title={`A ${status} message`}
+          action={
+            <span style={{ display: 'flex', gap: '0.5rem' }}>
+              <Button variant="outlined">Retry</Button>
+              <Button variant="text">Details</Button>
+            </span>
+          }
+        >
+          What happened and what to do next.
+        </Callout>
+      ))}
+    </div>
+  ),
+};

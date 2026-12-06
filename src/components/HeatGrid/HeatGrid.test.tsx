@@ -62,7 +62,25 @@ describe('HeatGrid', () => {
       <HeatGrid {...props} rows={['00', '01', '02', '03', '04']} columns={['Mon']} cells={[[empty], [empty], [full], [empty], [full]]} emptyRunLabel={(from, to) => `${from}–${to}, no data`} />,
     );
     expect([...container.querySelectorAll('[data-form="wide"] tbody th')].map((cell) => cell.textContent)).toEqual(['00–01, no data', '02', '03', '04']);
-    expect(container.querySelector('[data-fold]')).toHaveAttribute('colspan', '1');
+    expect(container.querySelector('.kit-heat-grid__fold')).toHaveAttribute('colspan', '2');
     expect(container.querySelector('[data-form="turned"]')).toBeNull();
+  });
+
+  it('shows short headers while naming them in full, and figures on marked cells only when asked', () => {
+    const { container } = render(
+      <HeatGrid {...props} rows={['Monday', 'Tue']} shortRows={['Mo', '']} figures="marked" cells={[props.cells[0]!.map((cell, index) => ({ ...cell, marked: index === 2 })), props.cells[1]!]} />,
+    );
+    const table = container.querySelector('[data-form="wide"]') as HTMLElement;
+    expect(within(table).getByRole('rowheader', { name: 'Monday' })).toHaveTextContent('MoMonday');
+    expect(within(table).getByRole('rowheader', { name: 'Monday' }).querySelector('[aria-hidden="true"]')).toHaveTextContent('Mo');
+    const shown = [...table.querySelectorAll('.kit-heat-grid__cell')].filter((cell) => cell.firstElementChild === null).map((cell) => cell.textContent);
+    expect(shown).toEqual(['40']);
+    expect(within(table).getByRole('cell', { name: '10' })).toBeInTheDocument();
+  });
+
+  it('can show its caption as a heading with a subtitle that describes the figure', () => {
+    render(<HeatGrid {...props} headingLevel={3} subtitle="Last 4 weeks" />);
+    expect(screen.getByRole('heading', { level: 3, name: 'Engagement by hour' })).toBeInTheDocument();
+    expect(screen.getByRole('figure', { name: 'Engagement by hour' })).toHaveAccessibleDescription('Last 4 weeks');
   });
 });

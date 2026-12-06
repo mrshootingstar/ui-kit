@@ -27,6 +27,10 @@ export type DataTableColumn<T> = {
   numeric?: boolean;
   /** One line with an ellipsis; the full text shows on hover and on keyboard focus of the cell. */
   truncate?: boolean;
+  /** The cell's text wraps onto more lines rather than widening the table; it keeps a least width. */
+  wrap?: boolean;
+  /** Shown on stacked cards only, never as a table column. */
+  cardOnly?: boolean;
   /** The header sorts on press; the caller sorts the rows through `onSortChange`. */
   sortable?: boolean;
   /** Custom cell content. */
@@ -83,6 +87,11 @@ export type DataTableProps<T extends object> = {
   layout?: DataTableLayout;
   /** Read after the sorted figure's label on a card: "sorted ascending" and "sorted descending" by default. */
   sortLabels?: DataTableSortLabels;
+  /**
+   * The order of a card's fields: `grouped` (lines, then figures with the sorted one first; the default) or
+   * `columns` (the columns' own order).
+   */
+  cardOrder?: 'grouped' | 'columns';
   className?: string;
   ref?: Ref<HTMLDivElement>;
 };
@@ -165,13 +174,15 @@ export function DataTable<T extends object>({
   pagination,
   layout = 'table',
   sortLabels = defaultSortLabels,
+  cardOrder = 'grouped',
   className,
   ref,
 }: DataTableProps<T>) {
   const idOf = (row: T, index: number) => (getRowId ? getRowId(row) : index);
+  const tableColumns = columns.filter((column) => !column.cardOnly);
   const validSpan = (row: T) => {
     const span = spanCell?.(row);
-    return spanRange(columns, span) ? span : undefined;
+    return spanRange(tableColumns, span) ? span : undefined;
   };
   return (
     <div ref={ref} className={cx('kit-data-table', className)} data-layout={layout}>
@@ -187,6 +198,7 @@ export function DataTable<T extends object>({
           spanOf={validSpan}
           sortDescriptor={sortDescriptor}
           sortLabels={sortLabels}
+          order={cardOrder}
         />
       )}
       {layout !== 'stacked' && (
@@ -198,7 +210,7 @@ export function DataTable<T extends object>({
           onSortChange={onSortChange && ((sort: SortDescriptor) => onSortChange({ column: String(sort.column), direction: sort.direction }))}
         >
           <TableHeader className="kit-data-table__head">
-            {columns.map((column, index) => (
+            {tableColumns.map((column, index) => (
               <Column
                 key={column.key}
                 id={column.key}
@@ -219,7 +231,7 @@ export function DataTable<T extends object>({
               const id = idOf(row, rowIndex);
               const isCurrent = currentRowId !== undefined && id === currentRowId;
               const span = validSpan(row);
-              const range = spanRange(columns, span);
+              const range = spanRange(tableColumns, span);
               return (
                 <Row
                   key={id}
@@ -229,7 +241,7 @@ export function DataTable<T extends object>({
                   data-current={isCurrent || undefined}
                   render={isCurrent ? currentRow : undefined}
                 >
-                  {columns.map((column, index) => {
+                  {tableColumns.map((column, index) => {
                     if (range && index > range.first && index <= range.last) return null;
                     if (range && index === range.first) {
                       return (
@@ -246,6 +258,7 @@ export function DataTable<T extends object>({
                         data-align={alignOf(column)}
                         data-numeric={column.numeric || undefined}
                         data-truncate={column.truncate || undefined}
+                        data-wrap={column.wrap || undefined}
                       >
                         {column.truncate
                           ? ({ isHovered, isFocusVisible }) => (

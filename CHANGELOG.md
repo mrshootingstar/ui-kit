@@ -2,6 +2,28 @@
 
 All notable changes to this kit. Versions follow semantic versioning.
 
+## 10.3.0
+
+- Fix: an outlined or text `Button` inside a success, warning or error `Callout` (and so `Banner`) takes the callout's label ink, as `Link` does, so it reads at 4.5:1 on the status container. A proof measures it for all three statuses in light and dark at every contrast level (#168, consumer-h).
+- Fix, `LineChart` and `BarChart` (#169, consumer-h):
+  - The callout reads away from the nearer edge of the plot and wraps within the room on that side, so it never leaves the plot, at any text size.
+  - Each x label gets the room to its neighbours and wraps within it, so two never overlap. When the chart is narrow, the label before the last is hidden too, so the labels still shown stay two apart. With only the first and last shown, each gets half the distance between them. A proof scans 100% to 200% text from 360px to 1400px.
+  - Whole-number readings get whole-number ticks. There's no callout when the highest bar is 0.
+- `LineChart` and `BarChart` (#169): `subtitle?` (a line under the caption that describes the figure) and `headingLevel?` (2 to 6: the caption's label becomes that heading). Each line ends in a dot at its last reading (`__marker[data-end]`). The caption is now `__caption`, holding `__label` and `__subtitle`.
+- `HeatGrid` (#170, consumer-h):
+  - Fix: a folded run's words now span the whole row (`__fold`), so they never widen the header column.
+  - Fix: hidden header words no longer stretch the page at 200% text; the scroll region holds them.
+  - New: `shortRows?` and `shortColumns?` show short headers ("Mo") in place of `rows` and `columns` ("Monday"), which assistive technology reads.
+  - New: `figures="marked"` shows words on marked cells only; the rest keep them for assistive technology and narrow to a swatch (`--kit-comp-heat-grid-swatch-size`).
+  - New: `subtitle?` and `headingLevel?`, as on the charts.
+- `DataTable` (#171, consumer-h):
+  - A column's `wrap` lets its text take more lines (at least `--kit-comp-data-table-wrap-min-width`, 10rem) rather than widening the table.
+  - A column's `cardOnly` shows it on stacked cards only.
+  - `cardOrder="columns"` lays a card's fields in the columns' own order. The default stays `grouped`.
+- Icons (#171): `info`, `trending_up`, `trending_down`, `download` and `table_chart`, from the same Material Symbols package.
+- New tokens: `--kit-comp-{chart,heat-grid}-caption-gap`, `-subtitle` and `-subtitle-*`, `--kit-comp-heat-grid-swatch-size` and `--kit-comp-data-table-wrap-min-width`.
+- New type: `HeadingLevel`.
+
 ## 10.2.0
 
 - `DataTable` `spanCell(row)` (#167, consumer-h): returns `{ from, to, content }` to merge that row's columns from `from` to `to` (column keys, inclusive) into one cell, such as "Not available for this network" across the figures. The cell has `colSpan` and `[data-span]`; the row header stays. A span with unknown or reversed keys, or one that starts at the row header, is ignored. On a stacked card the spanned columns give way to one line, `kit-data-table__card-span`. New type `DataTableSpan`.

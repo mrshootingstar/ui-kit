@@ -58,6 +58,9 @@ function pickTicks(slots: readonly Slot[]): Tick<Date | number>[] {
   return picked.map((index) => ({ value: slots[index]!.x, at: slots[index]!.at }));
 }
 
+/** The least distance between two neighbouring ticks, in percent of the axis: each label's room. 100 for one tick. */
+export const tickRoom = (ticks: readonly Tick<unknown>[]) => Math.min(100, ...ticks.slice(1).map((tick, index) => tick.at - ticks[index]!.at));
+
 const key = (x: Date | number) => (typeof x === 'number' ? x : x.getTime());
 
 /**
@@ -84,17 +87,21 @@ export function layoutChart(kind: ChartKind, series: readonly ChartSeries[]): Ch
   const low = Math.min(...values);
   const high = Math.max(...values);
   const flat = low === high;
+  const whole = values.every(Number.isInteger);
   const domain = kind === 'bar' || flat ? [Math.min(0, low), Math.max(0, high)] : [low, high];
   if (domain[0] === domain[1]) domain[1] = domain[0]! + 1;
   const y = scaleLinear().domain(domain).nice(yTickCount);
   const [bottom, top] = y.domain() as [number, number];
   if (top - Math.max(...domain) < headroom * (top - bottom)) {
-    const step = y.ticks(yTickCount)[1]! - y.ticks(yTickCount)[0]!;
+    const step = Math.max(y.ticks(yTickCount)[1]! - y.ticks(yTickCount)[0]!, whole ? 1 : 0);
     y.domain([bottom, top + step]);
   }
   y.range([0, 100]);
   const height = (value: number) => y(value);
-  const yTicks = y.ticks(yTickCount).map((value) => ({ value, at: height(value) }));
+  const yTicks = y
+    .ticks(yTickCount)
+    .filter((value) => !whole || Number.isInteger(value))
+    .map((value) => ({ value, at: height(value) }));
   const zero = Math.max(0, Math.min(100, height(0)));
   const heightsOf = (ys: (number | null)[]) => ys.map((value) => (value === null ? null : height(value)));
 
@@ -113,7 +120,7 @@ export function layoutChart(kind: ChartKind, series: readonly ChartSeries[]): Ch
     const width = 100 / columns.length;
     const slots = columnsAt(columns.map((_, index) => (index + 0.5) * width), width);
     const xTicks = pickTicks(slots);
-    const peak = slots.findIndex((slot) => slot.ys[0] === high);
+    const peak = high > 0 ? slots.findIndex((slot) => slot.ys[0] === high) : -1;
     return { slots, xTicks, yTicks, paths: series.map(() => ''), zero, callout: single && peak >= 0 ? { series: 0, slot: peak } : null };
   }
 

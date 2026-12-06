@@ -17,18 +17,24 @@
     --_kit-callout-container: var(--kit-comp-callout-success-container);
     --_kit-callout-label: var(--kit-comp-callout-success-label);
     --kit-comp-link-label: var(--kit-comp-callout-success-label);
+    --kit-comp-button-outlined-label: var(--kit-comp-callout-success-label);
+    --kit-comp-button-text-label: var(--kit-comp-callout-success-label);
   }
 
   .kit-callout[data-status="warning"] {
     --_kit-callout-container: var(--kit-comp-callout-warning-container);
     --_kit-callout-label: var(--kit-comp-callout-warning-label);
     --kit-comp-link-label: var(--kit-comp-callout-warning-label);
+    --kit-comp-button-outlined-label: var(--kit-comp-callout-warning-label);
+    --kit-comp-button-text-label: var(--kit-comp-callout-warning-label);
   }
 
   .kit-callout[data-status="error"] {
     --_kit-callout-container: var(--kit-comp-callout-error-container);
     --_kit-callout-label: var(--kit-comp-callout-error-label);
     --kit-comp-link-label: var(--kit-comp-callout-error-label);
+    --kit-comp-button-outlined-label: var(--kit-comp-callout-error-label);
+    --kit-comp-button-text-label: var(--kit-comp-callout-error-label);
   }
 
   .kit-callout__icon {

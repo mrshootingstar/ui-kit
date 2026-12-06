@@ -40,6 +40,7 @@ ComboBox.requiredLabel	'required'
 ConnectedButtonGroup.requiredLabel	'required'
 ConnectedButtonGroup.segmentWidth	'content'
 ConnectedButtonGroup.selectionMode	'single'
+DataTable.cardOrder	'grouped'
 DataTable.layout	'table'
 DataTable.sortLabels	defaultSortLabels
 DateField.requiredLabel	'required'
@@ -83,6 +84,7 @@ Grid.Item.span	12
 Grid.Item.spanCompact	4
 Grid.Item.spanMedium	8
 Grid.as	'div'
+HeatGrid.figures	'all'
 IconButton.variant	'standard'
 LargeTopAppBar.headingLevel	1
 LinearProgress.percentage	0

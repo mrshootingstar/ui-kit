@@ -9,7 +9,23 @@
     container: kit-chart / inline-size;
   }
 
+  .kit-chart__caption {
+    display: flex;
+    flex-direction: column;
+    gap: var(--kit-comp-chart-caption-gap);
+  }
+
+  .kit-chart__subtitle {
+    color: var(--kit-comp-chart-subtitle);
+    font-family: var(--kit-comp-chart-subtitle-font);
+    font-size: var(--kit-comp-chart-subtitle-size);
+    font-weight: var(--kit-comp-chart-subtitle-weight);
+    line-height: var(--kit-comp-chart-subtitle-line-height);
+    letter-spacing: var(--kit-comp-chart-subtitle-tracking);
+  }
+
   .kit-chart__label {
+    margin: 0;
     color: var(--kit-comp-chart-label);
     font-family: var(--kit-comp-chart-label-font);
     font-size: var(--kit-comp-chart-label-size);
@@ -50,14 +66,28 @@
     font-variant-numeric: tabular-nums;
   }
 
-  /* The readout row is reserved above the plot, so a hovered value never covers anything. */
+  /*
+   * The readout row is reserved above the plot, so a hovered value never covers anything. It holds a line for the
+   * x value and one per series, plus one in a very narrow chart, where the x value wraps.
+   */
   .kit-chart__frame {
     --_kit-chart-readout-lines: 2;
+    --_kit-chart-readout-extra: 0;
 
     display: grid;
-    grid-template-rows: calc(var(--_kit-chart-readout-lines) * var(--kit-comp-chart-readout-line-height)) var(--kit-comp-chart-plot-height) auto;
+    grid-template-rows: [readout] calc((var(--_kit-chart-readout-lines) + var(--_kit-chart-readout-extra)) * var(--kit-comp-chart-readout-line-height)) [plot] var(--kit-comp-chart-plot-height) [axis] auto;
     grid-template-columns: auto minmax(0, 1fr);
     gap: var(--kit-comp-chart-axis-gap);
+  }
+
+  /* A bar chart's callout has its own row above the readout, so it grows with its words and never covers anything. */
+  .kit-chart__frame[data-callout] {
+    grid-template-rows: [callout] auto [readout] calc((var(--_kit-chart-readout-lines) + var(--_kit-chart-readout-extra)) * var(--kit-comp-chart-readout-line-height)) [plot] var(--kit-comp-chart-plot-height) [axis] auto;
+  }
+
+  .kit-chart__callout-row {
+    grid-row: callout;
+    grid-column: 2;
   }
 
   /* Every tick shares one grid cell, so the axis is as wide or tall as its longest label without measuring. */
@@ -66,7 +96,7 @@
   }
 
   .kit-chart__y-axis {
-    grid-row: 2;
+    grid-row: plot;
     grid-column: 1;
   }
 
@@ -77,8 +107,16 @@
     translate: 0 50%;
   }
 
+
+  /*
+   * Each x label gets the room to its neighbours (--_kit-chart-tick-room, in percent of the axis, times the share
+   * kept when labels thin out) and wraps within it, so two labels never overlap. A middle label is centred on its
+   * tick; an edge label leans inward and gets half the room, as its neighbour takes the other half.
+   */
   .kit-chart__x-axis {
-    grid-row: 3;
+    --_kit-chart-tick-spread: 1;
+
+    grid-row: axis;
     grid-column: 2;
   }
 
@@ -86,22 +124,29 @@
     position: relative;
     grid-area: 1 / 1;
     justify-self: start;
+    max-inline-size: calc(var(--_kit-chart-tick-room) * var(--_kit-chart-tick-spread) * 1%);
     translate: -50% 0;
-    white-space: nowrap;
+    text-align: center;
+  }
+
+  .kit-chart__x-axis .kit-chart__tick[data-edge] {
+    max-inline-size: calc(var(--_kit-chart-tick-room) * var(--_kit-chart-tick-spread) * 0.5%);
   }
 
   .kit-chart__x-axis .kit-chart__tick[data-edge="start"] {
     translate: 0 0;
+    text-align: start;
   }
 
   .kit-chart__x-axis .kit-chart__tick[data-edge="end"] {
     translate: -100% 0;
+    text-align: end;
   }
 
   .kit-chart__plot {
     position: relative;
     display: flex;
-    grid-row: 2;
+    grid-row: plot;
     grid-column: 2;
   }
 
@@ -285,7 +330,6 @@
   .kit-chart__callout {
     position: absolute;
     z-index: 1;
-    translate: -50% calc(-1 * var(--kit-comp-chart-callout-gap));
     color: var(--kit-comp-chart-readout-label);
     font-family: var(--kit-comp-chart-axis-font);
     font-size: var(--kit-comp-chart-axis-size);
@@ -293,18 +337,34 @@
     line-height: var(--kit-comp-chart-axis-line-height);
     letter-spacing: var(--kit-comp-chart-axis-tracking);
     font-variant-numeric: tabular-nums;
-    white-space: nowrap;
+  }
+
+  /* The callout reads away from the nearer edge of the plot and wraps within the room left, so it never leaves the plot. */
+  .kit-chart__callout-row .kit-chart__callout {
+    position: relative;
+    display: block;
+    inline-size: max-content;
   }
 
   .kit-chart__callout[data-align="start"] {
     translate: 0 calc(-1 * var(--kit-comp-chart-callout-gap));
+    text-align: start;
   }
 
   .kit-chart__callout[data-align="end"] {
     translate: -100% calc(-1 * var(--kit-comp-chart-callout-gap));
+    text-align: end;
   }
 
-  .kit-chart__marker[data-alone],
+  .kit-chart__callout-row .kit-chart__callout[data-align="start"] {
+    translate: 0 0;
+  }
+
+  .kit-chart__callout-row .kit-chart__callout[data-align="end"] {
+    translate: -100% 0;
+  }
+
+  .kit-chart__marker:is([data-alone], [data-end]),
   .kit-chart__slot[data-last] .kit-chart__readout,
   .kit-chart__slot:hover :is(.kit-chart__readout, .kit-chart__crosshair, .kit-chart__marker) {
     visibility: visible;
@@ -390,14 +450,27 @@
 
   /* A narrow chart (a phone, or large text) keeps every other x label; a very narrow one only the first and last. */
   @container kit-chart (inline-size < 30rem) {
-    .kit-chart__x-axis .kit-chart__tick[data-minor] {
+    .kit-chart__x-axis {
+      --_kit-chart-tick-spread: 2;
+    }
+
+    /* Every other label and the one before the last, so the labels still shown stay at least two apart. */
+    .kit-chart__x-axis .kit-chart__tick:is([data-minor], [data-before-end]) {
       display: none;
     }
   }
 
   @container kit-chart (inline-size < 20rem) {
+    .kit-chart__frame {
+      --_kit-chart-readout-extra: 1;
+    }
+
     .kit-chart__x-axis .kit-chart__tick:not([data-edge]) {
       display: none;
+    }
+
+    .kit-chart__x-axis .kit-chart__tick[data-edge] {
+      max-inline-size: calc(var(--_kit-chart-tick-span) * 0.5%);
     }
   }
 }

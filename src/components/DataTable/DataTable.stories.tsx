@@ -6,7 +6,7 @@ import { DataTable, type DataTableColumn, type DataTableProps, type DataTableSor
 const docs = `
 Dense records in rows and columns on React Aria \`Table\`. The header sits on a surface-container tier, rows are split by a divider, and numeric columns use tabular figures aligned to the end. Arrow keys move between rows and cells; Home and End jump to the ends. The table scrolls sideways inside its own region, so the page never does, even at 200% text.
 
-**Props:** \`caption\` (required; the table's accessible name), \`columns\`, \`rows\` (the current page), \`getRowId(row)\` (default: the row's position), \`rowHref(row)\`, \`currentRowId\` (an id from \`getRowId\`), \`spanCell(row)\` (\`{ from, to, content }\` or \`undefined\`), \`sortDescriptor\` (\`{ column, direction }\`), \`onSortChange(sort)\`, \`pagination\`, \`layout\` (\`table\` | \`stacked\` | \`auto\`), \`sortLabels\`, \`className\`, \`ref\`.
+**Props:** \`caption\` (required; the table's accessible name), \`columns\`, \`rows\` (the current page), \`getRowId(row)\` (default: the row's position), \`rowHref(row)\`, \`currentRowId\` (an id from \`getRowId\`), \`spanCell(row)\` (\`{ from, to, content }\` or \`undefined\`), \`sortDescriptor\` (\`{ column, direction }\`), \`onSortChange(sort)\`, \`pagination\`, \`layout\` (\`table\` | \`stacked\` | \`auto\`), \`sortLabels\`, \`cardOrder\` (\`grouped\` | \`columns\`), \`className\`, \`ref\`. A column also takes \`wrap\` and \`cardOnly\`.
 
 **Columns:** \`{ key, header, align?, numeric?, truncate?, sortable?, render?(row), stackedRole? }\`. A cell shows \`row[key]\` unless \`render\` is given; format numbers and dates before passing them. \`align\` is \`start\` | \`end\` (default \`end\` for \`numeric\`, else \`start\`). The first column is the row header.
 
@@ -20,13 +20,15 @@ Dense records in rows and columns on React Aria \`Table\`. The header sits on a 
 
 **Truncation:** \`truncate\` cuts the cell to one line with an ellipsis. The full text shows over the cell on hover (after a short delay) and at once when the cell has keyboard focus (arrow right into a row). The cell's own text stays whole in the DOM, so screen readers hear it all; the visible copy is \`aria-hidden\`. The kit \`Tooltip\` is not used because grid cells take focus from the table's keyboard navigation rather than from a focusable trigger, and a \`title\` attribute never appears on keyboard focus.
 
+**Wrapping and card-only columns:** a column with \`wrap\` lets its text take more lines (at least \`--kit-comp-data-table-wrap-min-width\`, 10rem) rather than widening the table; its cells have \`[data-wrap]\`. A column with \`cardOnly\` shows on stacked cards only. \`cardOrder="columns"\` lays a card's fields in the columns' own order, rather than lines then figures with the sorted one first (\`grouped\`, the default).
+
 **Stacked layout:** \`layout="stacked"\` shows each row as a card in a list; \`layout="auto"\` does so while the table's own width is under 40rem (640px at default text, so larger text stacks sooner) and shows the table above it. A column's \`stackedRole\` places it: \`title\` (the first column by default; the card's one link with \`rowHref\`, stretched over the whole card), \`line\` (other text columns: label then text), \`figure\` (numeric columns: a label over a tabular number, in columns that wrap) or \`hidden\`. The sorted column's figure comes first on a filled container, and its label is followed by a hidden "sorted ascending" or "sorted descending" (\`sortLabels\`, translate it). Cards have no header, so sort a stacked table with a control of your own. The current row's card gets \`aria-current\` on its title, the selected tier and a start-edge bar. Classes \`kit-data-table__cards\`, \`kit-data-table__card\`, \`kit-data-table__card-title\`, \`kit-data-table__card-link\`, \`kit-data-table__card-fields\`, \`kit-data-table__card-line\`, \`kit-data-table__card-figure\`; hooks root \`[data-layout]\`, card \`[data-current]\`, \`[data-link]\`, figure \`[data-sorted]\`; tokens \`--kit-comp-data-table-cards-*\`, \`--kit-comp-data-table-card-*\`, \`--kit-comp-data-table-sorted-figure-*\`.
 
 **Pagination:** \`{ page (from 1), pageSize, total, onPageChange(page), previousLabel?, nextLabel?, rangeLabel?({ start, end, total }) }\`. The footer shows the range (default "1–50 of 1,318", numbers formatted for the locale and announced politely when they change) and previous and next IconButtons, disabled at the ends. Defaults: \`previousLabel\` "Previous page", \`nextLabel\` "Next page"; translate them with the rest of the UI.
 
 **Classes:** \`kit-data-table\`, \`kit-data-table__scroller\`, \`kit-data-table__table\`, \`kit-data-table__head\`, \`kit-data-table__column\`, \`kit-data-table__column-content\`, \`kit-data-table__column-label\`, \`kit-data-table__sort-mark\`, \`kit-data-table__body\`, \`kit-data-table__row\`, \`kit-data-table__cell\`, \`kit-data-table__text\`, \`kit-data-table__reveal\`, \`kit-data-table__footer\`, \`kit-data-table__range\`, \`kit-data-table__paging\`, \`kit-data-table__previous\`, \`kit-data-table__next\`, \`kit-data-table__previous-mark\`, \`kit-data-table__next-mark\`.
 
-**State hooks:** column \`[data-align]\` (\`start\` | \`end\`), \`[data-allows-sorting]\`, \`[data-sort-direction]\` (\`ascending\` | \`descending\`), \`[data-hovered]\`, \`[data-pressed]\`, \`[data-focus-visible]\`; row \`[data-current]\`, \`[data-hovered]\`, \`[data-pressed]\` (linked rows), \`[data-focus-visible]\`; cell \`[data-align]\`, \`[data-numeric]\`, \`[data-span]\`, \`[data-truncate]\`, \`[data-focus-visible]\`.
+**State hooks:** column \`[data-align]\` (\`start\` | \`end\`), \`[data-allows-sorting]\`, \`[data-sort-direction]\` (\`ascending\` | \`descending\`), \`[data-hovered]\`, \`[data-pressed]\`, \`[data-focus-visible]\`; row \`[data-current]\`, \`[data-hovered]\`, \`[data-pressed]\` (linked rows), \`[data-focus-visible]\`; cell \`[data-align]\`, \`[data-numeric]\`, \`[data-span]\`, \`[data-wrap]\`, \`[data-truncate]\`, \`[data-focus-visible]\`.
 
 **Custom properties:** \`--kit-comp-data-table-container\`, \`--kit-comp-data-table-shape\`, \`--kit-comp-data-table-divider\`, \`--kit-comp-data-table-divider-width\`, \`--kit-comp-data-table-padding-block\`, \`--kit-comp-data-table-padding-inline\`, \`--kit-comp-data-table-header-container\`, \`--kit-comp-data-table-header-label\`, \`--kit-comp-data-table-header-*\` (type, with \`-width\`), \`--kit-comp-data-table-sorted-label\`, \`--kit-comp-data-table-sorted-weight\`, \`--kit-comp-data-table-sort-gap\`, \`--kit-comp-data-table-cell-label\`, \`--kit-comp-data-table-cell-*\` (type), \`--kit-comp-data-table-truncate-max-width\`, \`--kit-comp-data-table-current-row-container\`, \`--kit-comp-data-table-current-row-label\`, \`--kit-comp-data-table-current-row-edge\`, \`--kit-comp-data-table-current-row-edge-width\`, \`--kit-comp-data-table-reveal-container\`, \`--kit-comp-data-table-reveal-label\`, \`--kit-comp-data-table-reveal-elevation\`, \`--kit-comp-data-table-reveal-max-width\`, \`--kit-comp-data-table-reveal-delay\`, \`--kit-comp-data-table-footer-container\`, \`--kit-comp-data-table-footer-label\`, \`--kit-comp-data-table-footer-gap\`, \`--kit-comp-data-table-footer-*\` (type).
 `;
@@ -248,5 +250,22 @@ export const StackedWhenNarrow: Story = {
       onSortChange={() => {}}
       layout="auto"
     />
+  ),
+};
+
+const wrapColumns: DataTableColumn<Account>[] = [
+  { key: 'name', header: 'Account', wrap: true, render: (row) => `${row.name}, ${row.handle}, a longer account name that wraps` },
+  { key: 'stage', header: 'Availability', cardOnly: true },
+  figure('posts', 'Posts'),
+  figure('reach', 'Reach'),
+  figure('views', 'Views'),
+];
+
+/** A wrapping first column keeps a five-column table inside 8 of 12 columns; a card-only field; cards in column order. */
+export const WrapAndCardOnly: Story = {
+  render: () => (
+    <div style={{ maxInlineSize: '48rem' }}>
+      <DataTable caption="Accounts" columns={wrapColumns} rows={accounts.slice(0, 3)} getRowId={(row) => row.id} layout="auto" cardOrder="columns" />
+    </div>
   ),
 };

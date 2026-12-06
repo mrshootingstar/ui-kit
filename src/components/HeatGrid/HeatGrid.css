@@ -9,7 +9,23 @@
     container: kit-heat-grid / inline-size;
   }
 
+  .kit-heat-grid__caption {
+    display: flex;
+    flex-direction: column;
+    gap: var(--kit-comp-heat-grid-caption-gap);
+  }
+
+  .kit-heat-grid__subtitle {
+    color: var(--kit-comp-heat-grid-subtitle);
+    font-family: var(--kit-comp-heat-grid-subtitle-font);
+    font-size: var(--kit-comp-heat-grid-subtitle-size);
+    font-weight: var(--kit-comp-heat-grid-subtitle-weight);
+    line-height: var(--kit-comp-heat-grid-subtitle-line-height);
+    letter-spacing: var(--kit-comp-heat-grid-subtitle-tracking);
+  }
+
   .kit-heat-grid__label {
+    margin: 0;
     color: var(--kit-comp-heat-grid-label);
     font-family: var(--kit-comp-heat-grid-label-font);
     font-size: var(--kit-comp-heat-grid-label-size);
@@ -18,8 +34,9 @@
     letter-spacing: var(--kit-comp-heat-grid-label-tracking);
   }
 
-  /* A grid wider than its column scrolls inside this region, never the page. */
+  /* A grid wider than its column scrolls inside this region, never the page; it holds its hidden header words too. */
   .kit-heat-grid__scroll {
+    position: relative;
     max-inline-size: 100%;
     overflow-x: auto;
   }
@@ -79,12 +96,20 @@
     --_kit-heat-grid-ink: var(--kit-comp-heat-grid-step-4-label);
   }
 
-  :is(.kit-heat-grid__cell, .kit-heat-grid__key)[data-step="empty"] {
+  :is(.kit-heat-grid__cell, .kit-heat-grid__key, .kit-heat-grid__fold)[data-step="empty"] {
     --_kit-heat-grid-fill: var(--kit-comp-heat-grid-step-empty);
     --_kit-heat-grid-ink: var(--kit-comp-heat-grid-step-empty-label);
 
     outline: var(--kit-sys-border-thin) dashed var(--kit-comp-heat-grid-step-empty-edge);
     outline-offset: calc(-1 * var(--kit-sys-border-thin));
+  }
+
+  /* A folded run of empty rows: its words across the whole row, on the no-data look, so they never widen the header column. */
+  .kit-heat-grid__fold {
+    border-radius: var(--kit-comp-heat-grid-cell-shape);
+    background-color: var(--_kit-heat-grid-fill);
+    color: var(--_kit-heat-grid-ink);
+    white-space: normal;
   }
 
   .kit-heat-grid__cell[data-marked] {
@@ -106,6 +131,12 @@
     font-variant-numeric: tabular-nums;
     text-align: center;
     white-space: nowrap;
+  }
+
+  /* With figures on marked cells only, the other cells hold no visible words and narrow to a swatch. */
+  .kit-heat-grid[data-figures="marked"] .kit-heat-grid__cell:not([data-marked]) {
+    min-inline-size: var(--kit-comp-heat-grid-swatch-size);
+    padding: 0;
   }
 
   .kit-heat-grid__legend {

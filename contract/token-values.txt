@@ -109,6 +109,9 @@
 --kit-comp-button-large-label-width @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-typescale-title-medium-width)
 --kit-comp-button-large-padding-inline @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-space-300)
 --kit-comp-button-large-padding-inline-text @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-space-200)
+--kit-comp-button-outlined-label @ .kit-callout[data-status="error"]	var(--kit-comp-callout-error-label)
+--kit-comp-button-outlined-label @ .kit-callout[data-status="success"]	var(--kit-comp-callout-success-label)
+--kit-comp-button-outlined-label @ .kit-callout[data-status="warning"]	var(--kit-comp-callout-warning-label)
 --kit-comp-button-outlined-label @ .kit-card[data-variant="inverse"]:not([data-selected], [data-disabled]) .kit-card__content	var(--kit-comp-card-inverse-action)
 --kit-comp-button-outlined-label @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-primary)
 --kit-comp-button-outlined-outline @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-outline)
@@ -118,6 +121,9 @@
 --kit-comp-button-secondary-container @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-secondary)
 --kit-comp-button-secondary-label @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-on-secondary)
 --kit-comp-button-shape @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-shape-corner)
+--kit-comp-button-text-label @ .kit-callout[data-status="error"]	var(--kit-comp-callout-error-label)
+--kit-comp-button-text-label @ .kit-callout[data-status="success"]	var(--kit-comp-callout-success-label)
+--kit-comp-button-text-label @ .kit-callout[data-status="warning"]	var(--kit-comp-callout-warning-label)
 --kit-comp-button-text-label @ .kit-callout__action	var(--_kit-callout-label)
 --kit-comp-button-text-label @ .kit-card[data-variant="inverse"]:not([data-selected], [data-disabled]) .kit-card__content	var(--kit-comp-card-inverse-action)
 --kit-comp-button-text-label @ .kit-snackbar[data-open]	var(--kit-comp-snackbar-action)
@@ -271,6 +277,7 @@
 --kit-comp-chart-baseline @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-outline)
 --kit-comp-chart-baseline-width @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-border-thin)
 --kit-comp-chart-callout-gap @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-space-050)
+--kit-comp-chart-caption-gap @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-space-050)
 --kit-comp-chart-crosshair @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-outline)
 --kit-comp-chart-dot-size @ :root	0.125rem
 --kit-comp-chart-dot-spacing @ :root	0.375rem
@@ -310,6 +317,12 @@
 --kit-comp-chart-series-1 @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-primary)
 --kit-comp-chart-series-2 @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-tertiary)
 --kit-comp-chart-series-3 @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-secondary)
+--kit-comp-chart-subtitle @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-on-surface-variant)
+--kit-comp-chart-subtitle-font @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-typescale-body-medium-font)
+--kit-comp-chart-subtitle-line-height @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-typescale-body-medium-line-height)
+--kit-comp-chart-subtitle-size @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-typescale-body-medium-size)
+--kit-comp-chart-subtitle-tracking @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-typescale-body-medium-tracking)
+--kit-comp-chart-subtitle-weight @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-typescale-body-medium-weight)
 --kit-comp-chart-table-cell-padding-block @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-space-050)
 --kit-comp-chart-table-cell-padding-inline @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-space-150)
 --kit-comp-chart-table-font @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-typescale-body-small-font)
@@ -607,6 +620,7 @@
 --kit-comp-data-table-sorted-label @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-primary)
 --kit-comp-data-table-sorted-weight @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-ref-weight-bold)
 --kit-comp-data-table-truncate-max-width @ :root	16rem
+--kit-comp-data-table-wrap-min-width @ :root	10rem
 --kit-comp-dialog-actions-gap @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-space-100)
 --kit-comp-dialog-container @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-surface-container-high)
 --kit-comp-dialog-divider @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-outline-variant)
@@ -763,6 +777,7 @@
 --kit-comp-file-drop-shape @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-shape-corner)
 --kit-comp-grid-column-gap @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-space-300)
 --kit-comp-grid-row-gap @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-space-200)
+--kit-comp-heat-grid-caption-gap @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-space-050)
 --kit-comp-heat-grid-cell-font @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-typescale-label-medium-font)
 --kit-comp-heat-grid-cell-gap @ :root	2px
 --kit-comp-heat-grid-cell-line-height @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-typescale-label-medium-line-height)
@@ -809,6 +824,13 @@
 --kit-comp-heat-grid-step-empty-label @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-on-surface-variant)
 --kit-comp-heat-grid-step-none @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-surface-container-highest)
 --kit-comp-heat-grid-step-none-label @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-on-surface)
+--kit-comp-heat-grid-subtitle @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-on-surface-variant)
+--kit-comp-heat-grid-subtitle-font @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-typescale-body-medium-font)
+--kit-comp-heat-grid-subtitle-line-height @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-typescale-body-medium-line-height)
+--kit-comp-heat-grid-subtitle-size @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-typescale-body-medium-size)
+--kit-comp-heat-grid-subtitle-tracking @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-typescale-body-medium-tracking)
+--kit-comp-heat-grid-subtitle-weight @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-typescale-body-medium-weight)
+--kit-comp-heat-grid-swatch-size @ :root	1rem
 --kit-comp-icon-button-avatar-label-line-height @ :root	20px
 --kit-comp-icon-button-avatar-label-size @ :root	14px
 --kit-comp-icon-button-avatar-size @ :root	32px

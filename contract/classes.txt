@@ -68,6 +68,8 @@ kit-card__plus
 kit-chart
 kit-chart__bar
 kit-chart__callout
+kit-chart__callout-row
+kit-chart__caption
 kit-chart__crosshair
 kit-chart__data
 kit-chart__empty
@@ -85,6 +87,7 @@ kit-chart__readout
 kit-chart__readout-value
 kit-chart__readout-x
 kit-chart__slot
+kit-chart__subtitle
 kit-chart__table
 kit-chart__table-caption
 kit-chart__table-scroll
@@ -316,7 +319,9 @@ kit-grid__content
 kit-grid__item
 kit-grid__track
 kit-heat-grid
+kit-heat-grid__caption
 kit-heat-grid__cell
+kit-heat-grid__fold
 kit-heat-grid__header
 kit-heat-grid__key
 kit-heat-grid__key-item
@@ -325,6 +330,7 @@ kit-heat-grid__label
 kit-heat-grid__legend
 kit-heat-grid__legend-label
 kit-heat-grid__scroll
+kit-heat-grid__subtitle
 kit-heat-grid__table
 kit-icon
 kit-icon-button
