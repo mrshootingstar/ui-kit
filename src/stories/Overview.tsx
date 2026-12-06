@@ -34,6 +34,8 @@ import { Icon as KitIcon } from '../components/Icon';
 import { IconButton, TooltiplessIconButton, type IconButtonVariant } from '../components/IconButton';
 import { LinearProgress } from '../components/LinearProgress';
 import { StackedMeter, type StackedMeterSegment } from '../components/StackedMeter';
+import { BarChart, LineChart, type ChartSeries } from '../components/Chart';
+import { HeatGrid } from '../components/HeatGrid';
 import { Link } from '../components/Link';
 import { List, ListFigure, ListItem } from '../components/List';
 import { Menu } from '../components/Menu';
@@ -91,6 +93,30 @@ const tableColumns: DataTableColumn<TableEntry>[] = [
   { key: 'note', header: 'Note', truncate: true },
   { key: 'amount', header: 'Amount', numeric: true, sortable: true },
 ];
+
+const chartDay = (offset: number) => new Date(Date.UTC(2026, 10, 1 + offset));
+const chartSeries: ChartSeries[] = [
+  { label: 'Series A', points: Array.from({ length: 14 }, (_, index) => ({ x: chartDay(index), y: 120 + index * 9 + ((index * 37) % 23) })) },
+];
+const chartTwo: ChartSeries[] = [
+  chartSeries[0]!,
+  { label: 'Series B', points: Array.from({ length: 14 }, (_, index) => ({ x: chartDay(index), y: 90 + ((index * 53) % 41) })) },
+];
+const chartDate = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+const chartText = {
+  formatX: (x: Date | number) => (typeof x === 'number' ? String(x) : chartDate.format(x)),
+  formatY: (y: number) => String(y),
+  xLabel: 'Day',
+  emptyLabel: 'No readings yet',
+  tableLabel: 'Show as table',
+  chartLabel: 'Show as chart',
+};
+const heatRows = ['Mon', 'Tue', 'Wed'];
+const heatColumns = ['06', '09', '12', '15', '18', '21'];
+const heatCells = heatRows.map((_, row) => heatColumns.map((__, column) => {
+  const value = (row * 11 + column * 17) % 40;
+  return { value, label: String(value) };
+}));
 
 const meterSegments: StackedMeterSegment[] = [
   { id: 'done', label: 'done', value: 31, tone: 'success', pattern: 'solid' },
@@ -562,6 +588,13 @@ export function Overview({ title = 'UI kit overview' }: { title?: string }) {
             <StackedMeter label="Stacked meter with line" segments={meterSegments} showLine />
             <StackedMeter label="Stacked meter, accents" segments={accentSegments} showLine />
             <StackedMeter label="Stacked meter without line" segments={meterSegments} />
+          </div>
+        </Group>
+        <Group label="Charts">
+          <div className="kit-showcase__stack">
+            <LineChart label="Line chart" series={chartSeries} {...chartText} />
+            <BarChart label="Bar chart, two series" series={chartTwo} {...chartText} />
+            <HeatGrid label="Heat grid" rows={heatRows} columns={heatColumns} cells={heatCells} formatValue={(value) => String(Math.round(value))} legendLabel="Value" />
           </div>
         </Group>
         <Group label="Circular progress">

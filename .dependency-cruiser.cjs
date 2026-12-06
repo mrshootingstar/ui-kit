@@ -87,13 +87,20 @@ module.exports = {
     },
     {
       name: 'runtime-deps-only-react-and-rac',
-      comment: 'Shipped code depends only on react, react-dom (peers), react-aria-components and its date library.',
+      comment: 'Shipped code depends only on react, react-dom (peers), react-aria-components and its date library, plus the bundled chart maths below.',
       severity: 'error',
       from: shipped,
       to: {
         dependencyTypes: ['npm', 'npm-dev', 'npm-optional', 'npm-peer', 'npm-no-pkg', 'npm-unknown', 'core'],
-        pathNot: 'node_modules/(react|react-dom|react-aria-components|@internationalized/date)/',
+        pathNot: 'node_modules/(react|react-dom|react-aria-components|@internationalized/date|d3-scale|d3-shape)/',
       },
+    },
+    {
+      name: 'd3-only-in-chart-layout',
+      comment: 'd3-scale and d3-shape are bundled dev dependencies (board, 2026-12-06); only the pure chart layout may import them.',
+      severity: 'error',
+      from: { path: 'src/', pathNot: '^src/components/Chart/layout\\.ts$' },
+      to: { path: 'node_modules/d3-(scale|shape)/' },
     },
     {
       name: 'no-unresolvable-in-shipped-code',

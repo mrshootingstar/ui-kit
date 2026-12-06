@@ -76,7 +76,8 @@ it out and ask.
 - **Self-contained.** The package never depends on private or unpublished packages. Runtime
   dependencies are React (peer), React Aria Components and its own date library
   `@internationalized/date` (pinned to the version React Aria resolves); reference libraries
-  are dev-only.
+  are dev-only. The chart maths (`d3-scale`, `d3-shape`, ISC) are dev dependencies bundled into the
+  build, chosen by the advisory board on 2026-12-06; they never become runtime dependencies.
 - **Keep it simple.** Build only components a consumer needs now. No speculative components,
   options or layers.
 - **One source of truth** for each token and each component.

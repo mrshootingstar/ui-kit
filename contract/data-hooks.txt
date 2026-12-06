@@ -125,6 +125,39 @@ Card styles data-variant="inverse"
 Card styles data-variant="outlined"
 Card styles data-variant="secondary"
 Card styles data-variant="tertiary"
+Chart emits data-align
+Chart emits data-align="end"
+Chart emits data-align="start"
+Chart emits data-alone={slot.alone[index] || undefined}
+Chart emits data-baseline={tick.value === 0 || undefined}
+Chart emits data-edge
+Chart emits data-edge="end"
+Chart emits data-edge="start"
+Chart emits data-kind
+Chart emits data-kind="bar"
+Chart emits data-kind="line"
+Chart emits data-last={slotIndex === slots.length - 1 || undefined}
+Chart emits data-minor={(index % 2 === 1 && index !== xTicks.length - 1) || undefined}
+Chart emits data-negative={height < zero || undefined}
+Chart emits data-series={index + 1}
+Chart emits data-zero={slot.ys[index] === 0 || undefined}
+Chart styles data-align
+Chart styles data-align="end"
+Chart styles data-align="start"
+Chart styles data-alone
+Chart styles data-baseline
+Chart styles data-edge
+Chart styles data-edge="end"
+Chart styles data-edge="start"
+Chart styles data-kind
+Chart styles data-kind="bar"
+Chart styles data-last
+Chart styles data-minor
+Chart styles data-negative
+Chart styles data-series
+Chart styles data-series="2"
+Chart styles data-series="3"
+Chart styles data-zero
 Checkbox emits data-disabled={rest.isDisabled || undefined}
 Checkbox styles data-disabled
 Checkbox styles data-focus-visible
@@ -349,6 +382,30 @@ Grid emits data-span-compact={spanCompact}
 Grid emits data-span-medium={spanMedium}
 Grid emits data-span={span}
 Grid styles data-comfort
+HeatGrid emits data-fold
+HeatGrid emits data-form
+HeatGrid emits data-form="turned"
+HeatGrid emits data-form="wide"
+HeatGrid emits data-marked={cell?.marked || undefined}
+HeatGrid emits data-step
+HeatGrid emits data-step="1"
+HeatGrid emits data-step="2"
+HeatGrid emits data-step="3"
+HeatGrid emits data-step="4"
+HeatGrid emits data-step="empty"
+HeatGrid emits data-step="none"
+HeatGrid emits data-turns={turns || undefined}
+HeatGrid styles data-form
+HeatGrid styles data-form="turned"
+HeatGrid styles data-form="wide"
+HeatGrid styles data-marked
+HeatGrid styles data-step
+HeatGrid styles data-step="1"
+HeatGrid styles data-step="2"
+HeatGrid styles data-step="3"
+HeatGrid styles data-step="4"
+HeatGrid styles data-step="empty"
+HeatGrid styles data-turns
 IconButton emits data-variant
 IconButton emits data-variant="filled"
 IconButton emits data-variant="outlined"

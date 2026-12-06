@@ -45,6 +45,7 @@
 @import "./components/Timeline/Timeline.css";
 @import "./components/Divider/Divider.css";
 @import "./components/Callout/Callout.css";
+@import "./components/Chart/Chart.css";
 @import "./components/Banner/Banner.css";
 @import "./components/CodeBlock/CodeBlock.css";
 @import "./components/Avatar/Avatar.css";
@@ -63,4 +64,5 @@
 @import "./components/Fab/Fab.css";
 @import "./components/FileDrop/FileDrop.css";
 @import "./components/Grid/Grid.css";
+@import "./components/HeatGrid/HeatGrid.css";
 @import "./components/PageSection/PageSection.css";

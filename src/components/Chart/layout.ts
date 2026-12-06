@@ -1,0 +1,135 @@
+import { scaleLinear } from 'd3-scale';
+import { line } from 'd3-shape';
+
+/**
+ * One reading: `x` is a day (a `Date`) or a number, `y` the value, or `null` where it is missing. A missing reading
+ * keeps its place on the x axis but draws nothing (a gap in a line, no bar), unlike 0.
+ */
+export type ChartPoint = { x: Date | number; y: number | null };
+
+/** One named line or set of bars. */
+export type ChartSeries = { label: string; points: readonly ChartPoint[] };
+
+export type ChartKind = 'line' | 'bar';
+
+/** A tick: its value, and its place along the axis as a percent from the start (x) or the bottom (y). */
+export type Tick<T> = { value: T; at: number };
+
+/** One x value with the reading of each series there (`null` where it is missing), and its column. */
+export type Slot = {
+  x: Date | number;
+  ys: (number | null)[];
+  /** Where the slot's x sits, in percent from the start. */
+  at: number;
+  /** The slot's column, in percent from the start, for hovering and for bars. */
+  from: number;
+  to: number;
+  /** Each series' reading as a percent from the bottom, `null` where it is missing. */
+  heights: (number | null)[];
+  /** Per series: a reading with no reading beside it, drawn as a lone marker since no line reaches it. */
+  alone: boolean[];
+};
+
+/** A labelled reading: the highest bar, or a line's last reading. */
+export type Callout = { series: number; slot: number };
+
+export type ChartLayout = {
+  slots: Slot[];
+  xTicks: Tick<Date | number>[];
+  yTicks: Tick<number>[];
+  /** Each series' path in a 100 × 100 box, y down, broken at missing readings; empty for bars. */
+  paths: string[];
+  /** The height of zero, in percent from the bottom. */
+  zero: number;
+  /** For one series: the highest bar, or the line's last reading. */
+  callout: Callout | null;
+};
+
+export const maxSeries = 3;
+const yTickCount = 4;
+const xTickCount = 6;
+/** The share of the value axis kept clear above the highest reading, for its label. */
+const headroom = 0.15;
+
+/** Up to six x labels, evenly spread over the readings' own x values, first and last included, so a label is never between two days. */
+function pickTicks(slots: readonly Slot[]): Tick<Date | number>[] {
+  const count = Math.min(slots.length, xTickCount);
+  const picked = count === 1 ? [0] : [...new Set(Array.from({ length: count }, (_, index) => Math.round((index * (slots.length - 1)) / (count - 1))))];
+  return picked.map((index) => ({ value: slots[index]!.x, at: slots[index]!.at }));
+}
+
+const key = (x: Date | number) => (typeof x === 'number' ? x : x.getTime());
+
+/**
+ * Lays a chart out in percents, so the markup is complete without measuring and the browser scales it. Bars start
+ * at zero on a linear, uncapped axis; a line spans its readings. Both round the value axis to nice ticks and keep
+ * room above the highest reading for its label. The x axis spans every x given, missing readings included, so
+ * passing a range's x values with `y: null` spans the whole range.
+ */
+export function layoutChart(kind: ChartKind, series: readonly ChartSeries[]): ChartLayout {
+  if (series.length > maxSeries) throw new Error(`A chart takes 1 to ${maxSeries} series; fold the rest into one, or use more charts.`);
+  const byX = new Map<number, { x: Date | number; ys: (number | null)[] }>();
+  series.forEach((one, index) => {
+    for (const point of one.points) {
+      if (!Number.isFinite(key(point.x))) continue;
+      const entry = byX.get(key(point.x)) ?? { x: point.x, ys: series.map(() => null) };
+      if (point.y !== null && Number.isFinite(point.y)) entry.ys[index] = point.y;
+      byX.set(key(point.x), entry);
+    }
+  });
+  const columns = [...byX.entries()].sort(([a], [b]) => a - b).map(([, entry]) => entry);
+  const values = columns.flatMap((column) => column.ys.filter((y): y is number => y !== null));
+  if (values.length === 0) return { slots: [], xTicks: [], yTicks: [], paths: series.map(() => ''), zero: 0, callout: null };
+
+  const low = Math.min(...values);
+  const high = Math.max(...values);
+  const flat = low === high;
+  const domain = kind === 'bar' || flat ? [Math.min(0, low), Math.max(0, high)] : [low, high];
+  if (domain[0] === domain[1]) domain[1] = domain[0]! + 1;
+  const y = scaleLinear().domain(domain).nice(yTickCount);
+  const [bottom, top] = y.domain() as [number, number];
+  if (top - Math.max(...domain) < headroom * (top - bottom)) {
+    const step = y.ticks(yTickCount)[1]! - y.ticks(yTickCount)[0]!;
+    y.domain([bottom, top + step]);
+  }
+  y.range([0, 100]);
+  const height = (value: number) => y(value);
+  const yTicks = y.ticks(yTickCount).map((value) => ({ value, at: height(value) }));
+  const zero = Math.max(0, Math.min(100, height(0)));
+  const heightsOf = (ys: (number | null)[]) => ys.map((value) => (value === null ? null : height(value)));
+
+  const columnsAt = (ats: number[], width?: number) =>
+    columns.map((column, index) => ({
+      ...column,
+      at: ats[index]!,
+      from: width === undefined ? (index === 0 ? 0 : (ats[index - 1]! + ats[index]!) / 2) : index * width,
+      to: width === undefined ? (index === columns.length - 1 ? 100 : (ats[index]! + ats[index + 1]!) / 2) : (index + 1) * width,
+      heights: heightsOf(column.ys),
+      alone: column.ys.map((value, series) => value !== null && columns[index - 1]?.ys[series] == null && columns[index + 1]?.ys[series] == null),
+    }));
+
+  const single = series.length === 1;
+  if (kind === 'bar') {
+    const width = 100 / columns.length;
+    const slots = columnsAt(columns.map((_, index) => (index + 0.5) * width), width);
+    const xTicks = pickTicks(slots);
+    const peak = slots.findIndex((slot) => slot.ys[0] === high);
+    return { slots, xTicks, yTicks, paths: series.map(() => ''), zero, callout: single && peak >= 0 ? { series: 0, slot: peak } : null };
+  }
+
+  const first = key(columns[0]!.x);
+  const last = key(columns.at(-1)!.x);
+  const span: [number, number] = first === last ? [first - 1, last + 1] : [first, last];
+  const place = scaleLinear().domain(span).range([0, 100]);
+  const position = (value: Date | number) => place(key(value));
+  const slots = columnsAt(columns.map((column) => position(column.x)));
+  const xTicks = pickTicks(slots);
+  const paths = series.map((_, index) =>
+    line<Slot>()
+      .defined((slot) => slot.heights[index] !== null)
+      .x((slot) => slot.at)
+      .y((slot) => 100 - slot.heights[index]!)(slots) ?? '',
+  );
+  const lastReading = slots.findLastIndex((slot) => slot.ys[0] !== null);
+  return { slots, xTicks, yTicks, paths, zero, callout: single && lastReading >= 0 ? { series: 0, slot: lastReading } : null };
+}

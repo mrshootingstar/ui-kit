@@ -58,7 +58,7 @@ describe('CSS entry points', () => {
     expect([...imports('core.css')].sort()).toEqual(shipped);
     for (const folder of readdirSync(join(srcDir, 'components'))) expect(Object.keys(componentCss)).toContain(folder);
     for (const [name, files] of Object.entries(componentCss)) {
-      expect(Object.keys(kit), `${name} is a public component`).toEqual(expect.arrayContaining([name === 'Navigation' ? 'NavigationBar' : name === 'Snackbar' ? 'SnackbarHost' : name]));
+      expect(Object.keys(kit), `${name} is a public component`).toEqual(expect.arrayContaining([name === 'Navigation' ? 'NavigationBar' : name === 'Snackbar' ? 'SnackbarHost' : name === 'Chart' ? 'LineChart' : name]));
       expect(files[0], name).toBe('internal/fallbacks.css');
       expect(files.some((file) => /^components\/[^/]+\/[^/]+\.css$/.test(file)), name).toBe(true);
       for (const file of files) expect(shipped, `${name}: ${file}`).toContain(file);

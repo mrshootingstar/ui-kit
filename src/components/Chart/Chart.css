@@ -1,0 +1,403 @@
+@layer kit {
+  /* LineChart and BarChart: a caption, an optional legend and value label, the plot, and a table behind a toggle. */
+  .kit-chart {
+    display: flex;
+    flex-direction: column;
+    gap: var(--kit-comp-chart-gap);
+    min-inline-size: 0;
+    margin: 0;
+    container: kit-chart / inline-size;
+  }
+
+  .kit-chart__label {
+    color: var(--kit-comp-chart-label);
+    font-family: var(--kit-comp-chart-label-font);
+    font-size: var(--kit-comp-chart-label-size);
+    font-weight: var(--kit-comp-chart-label-weight);
+    line-height: var(--kit-comp-chart-label-line-height);
+    letter-spacing: var(--kit-comp-chart-label-tracking);
+  }
+
+  .kit-chart__legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--kit-comp-chart-key-gap) var(--kit-comp-chart-legend-gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--kit-comp-chart-legend-label);
+    font-family: var(--kit-comp-chart-legend-font);
+    font-size: var(--kit-comp-chart-legend-size);
+    font-weight: var(--kit-comp-chart-legend-weight);
+    line-height: var(--kit-comp-chart-legend-line-height);
+    letter-spacing: var(--kit-comp-chart-legend-tracking);
+  }
+
+  .kit-chart__legend-item {
+    display: flex;
+    gap: var(--kit-comp-chart-key-gap);
+    align-items: center;
+  }
+
+  :is(.kit-chart__y-label, .kit-chart__tick, .kit-chart__empty) {
+    margin: 0;
+    color: var(--kit-comp-chart-axis-label);
+    font-family: var(--kit-comp-chart-axis-font);
+    font-size: var(--kit-comp-chart-axis-size);
+    font-weight: var(--kit-comp-chart-axis-weight);
+    line-height: var(--kit-comp-chart-axis-line-height);
+    letter-spacing: var(--kit-comp-chart-axis-tracking);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* The readout row is reserved above the plot, so a hovered value never covers anything. */
+  .kit-chart__frame {
+    --_kit-chart-readout-lines: 2;
+
+    display: grid;
+    grid-template-rows: calc(var(--_kit-chart-readout-lines) * var(--kit-comp-chart-readout-line-height)) var(--kit-comp-chart-plot-height) auto;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--kit-comp-chart-axis-gap);
+  }
+
+  /* Every tick shares one grid cell, so the axis is as wide or tall as its longest label without measuring. */
+  :is(.kit-chart__y-axis, .kit-chart__x-axis) {
+    display: grid;
+  }
+
+  .kit-chart__y-axis {
+    grid-row: 2;
+    grid-column: 1;
+  }
+
+  .kit-chart__y-axis .kit-chart__tick {
+    position: relative;
+    grid-area: 1 / 1;
+    place-self: end end;
+    translate: 0 50%;
+  }
+
+  .kit-chart__x-axis {
+    grid-row: 3;
+    grid-column: 2;
+  }
+
+  .kit-chart__x-axis .kit-chart__tick {
+    position: relative;
+    grid-area: 1 / 1;
+    justify-self: start;
+    translate: -50% 0;
+    white-space: nowrap;
+  }
+
+  .kit-chart__x-axis .kit-chart__tick[data-edge="start"] {
+    translate: 0 0;
+  }
+
+  .kit-chart__x-axis .kit-chart__tick[data-edge="end"] {
+    translate: -100% 0;
+  }
+
+  .kit-chart__plot {
+    position: relative;
+    display: flex;
+    grid-row: 2;
+    grid-column: 2;
+  }
+
+  .kit-chart__grid {
+    position: absolute;
+    inset-inline: 0;
+    border-block-start: var(--kit-comp-chart-grid-width) solid var(--kit-comp-chart-grid);
+  }
+
+  .kit-chart__grid[data-baseline] {
+    border-block-start: var(--kit-comp-chart-baseline-width) solid var(--kit-comp-chart-baseline);
+  }
+
+  .kit-chart__lines {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    overflow: visible;
+  }
+
+  /* The series: a colour each, and a dash, pattern and marker shape after the first, so none relies on colour. */
+  .kit-chart [data-series] {
+    --_kit-chart-ink: var(--kit-comp-chart-series-1);
+  }
+
+  .kit-chart [data-series="2"] {
+    --_kit-chart-ink: var(--kit-comp-chart-series-2);
+  }
+
+  .kit-chart [data-series="3"] {
+    --_kit-chart-ink: var(--kit-comp-chart-series-3);
+  }
+
+  .kit-chart__line {
+    fill: none;
+    stroke: var(--_kit-chart-ink);
+    stroke-width: var(--kit-comp-chart-line-width);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .kit-chart__line[data-series="2"] {
+    stroke-dasharray: calc(4 * var(--kit-comp-chart-line-width)) calc(2 * var(--kit-comp-chart-line-width));
+  }
+
+  .kit-chart__line[data-series="3"] {
+    stroke-dasharray: var(--kit-comp-chart-line-width) calc(2 * var(--kit-comp-chart-line-width));
+  }
+
+  /* A column's hover target spans the plot's height; its readout, crosshair and markers show while it is hovered. */
+  .kit-chart__slot {
+    flex: none;
+    align-self: stretch;
+  }
+
+  .kit-chart__crosshair {
+    position: absolute;
+    inset-block: 0;
+    visibility: hidden;
+    border-inline-start: var(--kit-comp-chart-grid-width) solid var(--kit-comp-chart-crosshair);
+  }
+
+  .kit-chart[data-kind="bar"] .kit-chart__crosshair {
+    border: 0;
+    background-color: color-mix(in srgb, var(--kit-comp-chart-crosshair) var(--kit-sys-state-hover), transparent);
+  }
+
+  .kit-chart__key {
+    display: inline-block;
+    flex: none;
+    inline-size: var(--kit-comp-chart-marker-size);
+    block-size: var(--kit-comp-chart-marker-size);
+    border-radius: var(--kit-comp-chart-marker-shape);
+    background-color: var(--_kit-chart-ink);
+  }
+
+  .kit-chart__marker {
+    position: absolute;
+    z-index: 1;
+    box-sizing: border-box;
+    inline-size: var(--kit-comp-chart-marker-size);
+    block-size: var(--kit-comp-chart-marker-size);
+    visibility: hidden;
+    translate: -50% 50%;
+    border-radius: var(--kit-comp-chart-marker-shape);
+    outline: var(--kit-comp-chart-marker-ring-width) solid var(--kit-comp-chart-marker-ring);
+    background-color: var(--_kit-chart-ink);
+  }
+
+  :is(.kit-chart__marker, .kit-chart__key)[data-series="2"] {
+    rotate: 45deg;
+    scale: 0.85;
+    border-radius: var(--kit-comp-chart-marker-sharp-shape);
+  }
+
+  :is(.kit-chart__marker, .kit-chart__key)[data-series="3"] {
+    border-radius: var(--kit-comp-chart-marker-sharp-shape);
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  }
+
+  .kit-chart__bar {
+    --_kit-chart-width: calc(((var(--_kit-chart-to) - var(--_kit-chart-from)) * 1% - var(--kit-comp-chart-bar-gap) * var(--_kit-chart-count)) / var(--_kit-chart-count));
+
+    position: absolute;
+    inset-inline-start: calc(var(--_kit-chart-from) * 1% + var(--kit-comp-chart-bar-gap) / 2 + var(--_kit-chart-index) * (var(--_kit-chart-width) + var(--kit-comp-chart-bar-gap)));
+    inline-size: var(--_kit-chart-width);
+    border-start-start-radius: var(--kit-comp-chart-bar-shape);
+    border-start-end-radius: var(--kit-comp-chart-bar-shape);
+    border-end-start-radius: var(--kit-comp-chart-bar-base-shape);
+    border-end-end-radius: var(--kit-comp-chart-bar-base-shape);
+    background-color: var(--_kit-chart-ink);
+  }
+
+  .kit-chart__bar[data-zero] {
+    min-block-size: var(--kit-comp-chart-zero-tick);
+  }
+
+  .kit-chart__bar[data-negative] {
+    border-start-start-radius: var(--kit-comp-chart-bar-base-shape);
+    border-start-end-radius: var(--kit-comp-chart-bar-base-shape);
+    border-end-start-radius: var(--kit-comp-chart-bar-shape);
+    border-end-end-radius: var(--kit-comp-chart-bar-shape);
+  }
+
+  .kit-chart[data-kind="bar"] .kit-chart__key {
+    inline-size: var(--kit-comp-chart-key-size);
+    block-size: var(--kit-comp-chart-key-size);
+    rotate: none;
+    scale: none;
+    clip-path: none;
+    border-start-start-radius: var(--kit-comp-chart-bar-shape);
+    border-start-end-radius: var(--kit-comp-chart-bar-shape);
+    border-end-start-radius: var(--kit-comp-chart-bar-base-shape);
+    border-end-end-radius: var(--kit-comp-chart-bar-base-shape);
+  }
+
+  .kit-chart[data-kind="bar"] :is(.kit-chart__bar, .kit-chart__key)[data-series="2"] {
+    background-color: transparent;
+    background-image: repeating-linear-gradient(
+      45deg,
+      var(--_kit-chart-ink) 0 var(--kit-comp-chart-hatch-width),
+      transparent var(--kit-comp-chart-hatch-width) calc(2 * var(--kit-comp-chart-hatch-width))
+    );
+    box-shadow: inset 0 0 0 var(--kit-comp-chart-line-width) var(--_kit-chart-ink);
+  }
+
+  .kit-chart[data-kind="bar"] :is(.kit-chart__bar, .kit-chart__key)[data-series="3"] {
+    background-color: transparent;
+    background-image: radial-gradient(circle, var(--_kit-chart-ink) var(--kit-comp-chart-dot-size), transparent 0);
+    background-position: center;
+    background-size: var(--kit-comp-chart-dot-spacing) var(--kit-comp-chart-dot-spacing);
+    box-shadow: inset 0 0 0 var(--kit-comp-chart-line-width) var(--_kit-chart-ink);
+  }
+
+  .kit-chart__readout {
+    position: absolute;
+    inset-block-end: calc(100% + var(--kit-comp-chart-axis-gap));
+    inset-inline-start: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--kit-comp-chart-legend-gap);
+    align-items: center;
+    max-inline-size: 100%;
+    visibility: hidden;
+    color: var(--kit-comp-chart-readout-label);
+    font-family: var(--kit-comp-chart-readout-font);
+    font-size: var(--kit-comp-chart-readout-size);
+    font-weight: var(--kit-comp-chart-readout-weight);
+    line-height: var(--kit-comp-chart-readout-line-height);
+    letter-spacing: var(--kit-comp-chart-readout-tracking);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .kit-chart__readout-value {
+    display: inline-flex;
+    gap: var(--kit-comp-chart-key-gap);
+    align-items: center;
+  }
+
+  .kit-chart__callout {
+    position: absolute;
+    z-index: 1;
+    translate: -50% calc(-1 * var(--kit-comp-chart-callout-gap));
+    color: var(--kit-comp-chart-readout-label);
+    font-family: var(--kit-comp-chart-axis-font);
+    font-size: var(--kit-comp-chart-axis-size);
+    font-weight: var(--kit-comp-chart-axis-weight);
+    line-height: var(--kit-comp-chart-axis-line-height);
+    letter-spacing: var(--kit-comp-chart-axis-tracking);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .kit-chart__callout[data-align="start"] {
+    translate: 0 calc(-1 * var(--kit-comp-chart-callout-gap));
+  }
+
+  .kit-chart__callout[data-align="end"] {
+    translate: -100% calc(-1 * var(--kit-comp-chart-callout-gap));
+  }
+
+  .kit-chart__marker[data-alone],
+  .kit-chart__slot[data-last] .kit-chart__readout,
+  .kit-chart__slot:hover :is(.kit-chart__readout, .kit-chart__crosshair, .kit-chart__marker) {
+    visibility: visible;
+  }
+
+  .kit-chart__plot:has(.kit-chart__slot:hover) .kit-chart__slot[data-last]:not(:hover) .kit-chart__readout {
+    visibility: hidden;
+  }
+
+  .kit-chart__empty {
+    display: grid;
+    place-items: center;
+    block-size: var(--kit-comp-chart-plot-height);
+    color: var(--kit-comp-chart-empty-label);
+  }
+
+  /* The toggle swaps the plot for the table and its words for the way back; it needs no script. */
+  .kit-chart:has(> .kit-chart__data[open]) > :is(.kit-chart__legend, .kit-chart__y-label, .kit-chart__frame),
+  .kit-chart__toggle-chart,
+  .kit-chart__data[open] .kit-chart__toggle-table {
+    display: none;
+  }
+
+  .kit-chart__data[open] .kit-chart__toggle-chart {
+    display: inline;
+  }
+
+  .kit-chart__toggle {
+    display: flex;
+    align-items: center;
+    inline-size: fit-content;
+    min-block-size: max(var(--kit-sys-target-min), var(--kit-sys-target-floor));
+    cursor: pointer;
+    color: var(--kit-comp-chart-toggle-label);
+    font-family: var(--kit-comp-chart-toggle-font);
+    font-size: var(--kit-comp-chart-toggle-size);
+    font-weight: var(--kit-comp-chart-toggle-weight);
+    line-height: var(--kit-comp-chart-toggle-line-height);
+    letter-spacing: var(--kit-comp-chart-toggle-tracking);
+  }
+
+  .kit-chart__table-scroll {
+    overflow-x: auto;
+  }
+
+  .kit-chart__toggle:focus-visible,
+  .kit-chart__table-scroll:focus-visible {
+    outline: var(--kit-sys-focus-width) solid var(--kit-sys-focus-color);
+    outline-offset: var(--kit-sys-focus-offset);
+  }
+
+  .kit-chart__table {
+    border-collapse: collapse;
+    color: var(--kit-comp-chart-table-label);
+    font-family: var(--kit-comp-chart-table-font);
+    font-size: var(--kit-comp-chart-table-size);
+    font-weight: var(--kit-comp-chart-table-weight);
+    line-height: var(--kit-comp-chart-table-line-height);
+    letter-spacing: var(--kit-comp-chart-table-tracking);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .kit-chart__table-caption {
+    position: absolute;
+    inline-size: var(--kit-sys-border-thin);
+    block-size: var(--kit-sys-border-thin);
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .kit-chart__table :is(th, td) {
+    padding: var(--kit-comp-chart-table-cell-padding-block) var(--kit-comp-chart-table-cell-padding-inline);
+    border-block-end: var(--kit-comp-chart-grid-width) solid var(--kit-comp-chart-table-rule);
+    text-align: end;
+  }
+
+  .kit-chart__table :is(thead th, tbody th) {
+    color: var(--kit-comp-chart-table-header);
+    font-weight: inherit;
+    text-align: start;
+  }
+
+  /* A narrow chart (a phone, or large text) keeps every other x label; a very narrow one only the first and last. */
+  @container kit-chart (inline-size < 30rem) {
+    .kit-chart__x-axis .kit-chart__tick[data-minor] {
+      display: none;
+    }
+  }
+
+  @container kit-chart (inline-size < 20rem) {
+    .kit-chart__x-axis .kit-chart__tick:not([data-edge]) {
+      display: none;
+    }
+  }
+}

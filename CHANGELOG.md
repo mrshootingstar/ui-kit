@@ -2,6 +2,27 @@
 
 All notable changes to this kit. Versions follow semantic versioning.
 
+## 10.1.0
+
+- `LineChart` and `BarChart` (#166, consumer-h): 1 to 3 series of `{ x: Date | number, y: number | null }` points, `formatX`, `formatY`, `xLabel`, `yLabel?`, `emptyLabel`, `tableLabel`, `chartLabel` and `missingLabel?`. They render complete markup without script.
+  - The axes, readout and callout are HTML, so they grow with the text, and a narrow chart thins its x labels. X labels fall only on the readings' own x values.
+  - A missing reading (`y: null`) keeps its place on the x axis and draws nothing: a line breaks, a bar is absent. A 0 bar is a tick on the baseline. A reading with no neighbour is a lone marker. Giving a range's x values with `y: null` spans the whole range.
+  - Bars start at zero on a linear, uncapped axis. A line spans its readings; a flat line starts at zero. Both round to nice ticks and keep room above the highest reading.
+  - With one series, the highest bar is labelled with its value and x, and a line's last reading with its value.
+  - A row reserved above the plot shows the latest reading, or a hovered column's values with a crosshair and markers. It never covers anything.
+  - After the first series, each adds a dash (lines) or a hatch or dot pattern (bars), plus a marker shape, so no series relies on colour. Two or more series get a legend.
+  - The plot is hidden from assistive technology. A native toggle swaps the plot for a table of the values, one row per x value (`tableLabel`, then `chartLabel`); a missing reading reads `missingLabel`.
+  - A proof measures, in light and dark at every contrast level, that every series mark reads at 3:1 on the page and every axis, readout and callout label at 4.5:1, with no axe violations.
+- `HeatGrid` (#166): `rows`, `columns`, `cells` (`{ value: number | null, label, marked? }`), `formatValue`, `legendLabel`, `missingLabel?` and `emptyRunLabel?`, as a native table with row and column headers.
+  - Every cell shows its value in words, with one of five fill steps as reinforcement: 0, then primary mixed into the top surface tier at 15%, 40%, 90% and 100%. A cell with no data is drawn apart from 0: a lower tier with a dashed edge.
+  - A marked cell adds an outline outside the cell and bold words; pass a rank as its `label` where the figure doesn't fit.
+  - A grid with more columns than rows turns in a container under 36rem, so its columns become rows. With `emptyRunLabel`, a run of two or more rows with no data folds into one labelled row.
+  - A proof measures every cell label at 4.5:1 on its step and the marked outline at 3:1 on the page, in light and dark at every contrast level; another proves the turn.
+  - A wide grid scrolls inside its own focusable region; cells are not focus stops. The legend names each step's range, and no data when there is any.
+- New tokens: `--kit-comp-chart-*` and `--kit-comp-heat-grid-*`. `Chart` and `HeatGrid` each have their own CSS entry point.
+- Fix: the tab row's reveal skips scrolling where the browser has no `scrollBy`, as the other scroll adapters already did.
+- Dependency: none at run time. The chart maths, `d3-scale` 4.0.3 and `d3-shape` 3.2.1 (ISC), are development dependencies bundled into `dist/`. The advisory board chose them unanimously over Recharts and visx, for static markup, token styling and size. They are recorded in LICENSES.md and NOTICE. A boundary rule lets only the chart layout import them.
+
 ## 10.0.0 (2026-12-06)
 
 Upgrade note: the class `kit-agenda__jump-label` and the jump's `--kit-comp-button-padding-inline` and `--kit-comp-button-gap` overrides under 20rem, all added in 9.28.0, are gone: the jump is now an `IconButton`. The gate counts their removal as a major. Code only breaks if it styles that class.

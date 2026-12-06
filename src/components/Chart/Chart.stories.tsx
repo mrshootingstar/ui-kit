@@ -1,0 +1,73 @@
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { BarChart, LineChart, type ChartProps, type ChartSeries } from './Chart';
+
+const docs = `
+\`LineChart\` and \`BarChart\` show 1 to 3 series over days (\`Date\`) or numbers. They render complete markup without script, so they work on pages that run none.
+
+**Look:** the axes and the readout are HTML, so they grow with the text. The lines are a stretched SVG whose strokes keep their 2px width. Bars start at zero, with a 2px gap between them and a rounded data end. A line's value axis spans its readings; both round to nice ticks. The series take \`--kit-comp-chart-series-1\` to \`-3\` (primary, tertiary, secondary by default). After the first, each series adds a dash (lines) or a hatch or dot pattern (bars), plus a marker shape (rounded square, diamond, triangle), so no series relies on colour. Two or more series get a legend. A chart under 30rem wide (a phone, or large text) keeps every other x label.
+
+**Missing and zero:** a reading of \`y: null\` keeps its place on the x axis but draws nothing: a line breaks there and a bar is absent, while a 0 bar is a tick on the baseline. A reading with no neighbour shows as a lone marker. To span a whole range, give its x values with \`y: null\`. The bar axis is linear and uncapped.
+
+**Callout:** with one series, the highest bar is labelled with its value and x, and a line's last reading with its value. The value axis keeps room above the highest reading for it.
+
+**Readout:** a row reserved above the plot shows the latest reading. Hovering a column shows that column's values instead, with a crosshair and markers, so the hovered words never cover anything.
+
+**Accessibility:** the figure is named by its caption (\`label\`). The plot is hidden from assistive technology; its values are a table, with \`xLabel\` and the series labels as headers, behind a native toggle that swaps the plot for the table (\`tableLabel\`, then \`chartLabel\` to go back). Rows are one per x value, as a CSV export of the same series would be; a missing reading reads \`missingLabel\`. The table scrolls inside its own focusable region.
+
+**Props:** \`label\`, \`series\` (\`{ label, points: { x: Date | number, y: number | null }[] }[]\`, 1 to 3; more throw), \`formatX(x)\`, \`formatY(y)\`, \`xLabel\`, \`yLabel?\`, \`emptyLabel\` (shown in place of the plot when there are no readings), \`tableLabel\`, \`chartLabel\`, \`missingLabel?\`, \`className\`, \`ref\`.
+
+**Classes:** \`kit-chart\`, \`__label\`, \`__legend\`, \`__legend-item\`, \`__key\`, \`__y-label\`, \`__frame\`, \`__y-axis\`, \`__x-axis\`, \`__tick\`, \`__plot\`, \`__grid\`, \`__lines\`, \`__line\`, \`__slot\`, \`__crosshair\`, \`__marker\`, \`__bar\`, \`__readout\`, \`__readout-x\`, \`__readout-value\`, \`__empty\`, \`__data\`, \`__toggle\`, \`__toggle-table\`, \`__toggle-chart\`, \`__callout\`, \`__table-scroll\`, \`__table\`, \`__table-caption\`.
+
+**State hooks:** \`kit-chart[data-kind]\` (\`line\` | \`bar\`); \`[data-series]\` (\`1\` | \`2\` | \`3\`) on lines, markers, bars and keys; \`__grid[data-baseline]\` (the zero line); \`__bar[data-negative]\`, \`__bar[data-zero]\`; \`__marker[data-alone]\`; \`__callout[data-align]\` (\`start\` | \`end\`); \`__slot[data-last]\`; \`__tick[data-edge]\` (\`start\` | \`end\`), \`__tick[data-minor]\`.
+
+**Custom properties:** \`--kit-comp-chart-gap\`, \`-label\` and \`-label-*\` (type), \`-axis-label\` and \`-axis-*\`, \`-axis-gap\`, \`-readout-label\` and \`-readout-*\`, \`-plot-height\`, \`-grid\`, \`-grid-width\`, \`-baseline\`, \`-baseline-width\`, \`-crosshair\`, \`-series-1\` to \`-3\`, \`-line-width\`, \`-marker-size\`, \`-marker-shape\`, \`-marker-sharp-shape\`, \`-marker-ring\`, \`-marker-ring-width\`, \`-bar-gap\`, \`-bar-shape\`, \`-bar-base-shape\`, \`-hatch-width\`, \`-dot-size\`, \`-dot-spacing\`, \`-key-size\`, \`-key-gap\`, \`-legend-gap\`, \`-legend-label\` and \`-legend-*\`, \`-toggle-label\` and \`-toggle-*\`, \`-table-label\`, \`-table-*\` (type), \`-table-header\`, \`-table-rule\`, \`-table-cell-padding-block\`, \`-table-cell-padding-inline\`, \`-empty-label\`, \`-zero-tick\`, \`-callout-gap\`; all prefixed \`--kit-comp-chart\`.
+`;
+
+const day = (offset: number) => new Date(Date.UTC(2026, 10, 1 + offset));
+const days = (count: number, value: (index: number) => number | null) => Array.from({ length: count }, (_, index) => ({ x: day(index), y: value(index) }));
+const wave = (index: number, base: number, swing: number) => Math.round(base + swing * Math.sin(index / 3) + (index * 7) % 11);
+
+const followers: ChartSeries[] = [{ label: 'Followers', points: days(30, (index) => 1200 + index * 14 + ((index * 37) % 23)) }];
+const reach30: ChartSeries[] = [{ label: 'Reach', points: days(30, (index) => wave(index, 420, 160)) }];
+const reach90: ChartSeries[] = [{ label: 'Reach', points: days(90, (index) => wave(index, 420, 160)) }];
+const three: ChartSeries[] = [
+  { label: 'Account A', points: days(14, (index) => wave(index, 300, 80)) },
+  { label: 'Account B', points: days(14, (index) => wave(index + 4, 220, 60)) },
+  { label: 'Account C', points: days(14, (index) => wave(index + 8, 140, 50)) },
+];
+
+const short = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+const number = new Intl.NumberFormat('en-GB');
+const shared: Omit<ChartProps, 'label' | 'series'> = {
+  formatX: (x) => (x instanceof Date ? short.format(x) : String(x)),
+  formatY: (y) => number.format(y),
+  xLabel: 'Day',
+  emptyLabel: 'No readings yet',
+  tableLabel: 'Show as table',
+  chartLabel: 'Show as chart',
+};
+
+const meta = {
+  title: 'Components/Chart',
+  component: LineChart,
+  tags: ['autodocs'],
+  args: { ...shared, label: 'Followers', series: followers },
+  parameters: { docs: { description: { component: docs } } },
+} satisfies Meta<typeof LineChart>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+const gappy = (index: number) => (index % 9 === 4 || index === 12 ? null : index % 7 === 3 ? 0 : wave(index, 40, 20));
+const gaps: ChartSeries[] = [{ label: 'Reach', points: days(21, gappy) }];
+const single: ChartSeries[] = [{ label: 'Followers', points: days(14, (index) => (index === 13 ? 1204 : null)) }];
+
+export const Line: Story = {};
+export const LineWithGaps: Story = { args: { label: 'Reach', series: gaps, missingLabel: 'No data' } };
+export const SingleReading: Story = { args: { label: 'Followers, first reading', series: single, missingLabel: 'No data' } };
+export const BarsWithGaps: Story = { render: (args) => <BarChart {...args} label="Reach, with gaps and zeros" series={gaps} missingLabel="No data" /> };
+export const LineThreeSeries: Story = { args: { label: 'Reach by account', series: three, yLabel: 'Reach, people' } };
+export const Bars30Days: Story = { render: (args) => <BarChart {...args} label="Reach, last 30 days" series={reach30} /> };
+export const Bars90Days: Story = { render: (args) => <BarChart {...args} label="Reach, last 90 days" series={reach90} /> };
+export const BarsThreeSeries: Story = { render: (args) => <BarChart {...args} label="Reach by account" series={three} /> };
+export const Empty: Story = { args: { label: 'Followers', series: [{ label: 'Followers', points: [] }] } };

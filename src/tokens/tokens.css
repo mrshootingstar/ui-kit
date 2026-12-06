@@ -111,6 +111,16 @@
     --kit-comp-month-grid-preview-max-width: 16rem;
     --kit-comp-callout-content-min-size: 16rem; /** The least width of the text beside the action; narrower, the action moves under the text. */
     --kit-comp-card-empty-outline-style: dashed;
+    --kit-comp-chart-plot-height: 12rem; /** Grows with the text size, so the plot keeps its proportion beside larger labels. */
+    --kit-comp-chart-line-width: 2px;
+    --kit-comp-chart-marker-size: 8px;
+    --kit-comp-chart-marker-ring-width: 2px;
+    --kit-comp-chart-bar-gap: 2px; /** The surface gap between bars. */
+    --kit-comp-chart-hatch-width: 0.1875rem;
+    --kit-comp-chart-dot-size: 0.125rem;
+    --kit-comp-chart-dot-spacing: 0.375rem;
+    --kit-comp-chart-key-size: 1rem; /** The legend key: a line segment or a bar swatch with its marker. */
+    --kit-comp-chart-zero-tick: 2px; /** A bar for a reading of 0: a tick on the baseline, so a real 0 differs from a missing reading, which draws nothing. */
     --kit-comp-checkbox-box-size: 1.125rem;
     --kit-comp-chip-height: 2rem;
     --kit-comp-chip-icon-size: 1.125rem;
@@ -144,6 +154,9 @@
     --kit-comp-file-drop-scrim-opacity: 32%;
     --kit-comp-file-drop-outline-style: dashed;
     --kit-comp-file-drop-layer: 10;
+    --kit-comp-heat-grid-cell-min-size: 2rem; /** A cell's least width and height; its value stays readable inside it. */
+    --kit-comp-heat-grid-cell-gap: 2px; /** The surface gap between cells. */
+    --kit-comp-heat-grid-key-size: 1rem;
     --kit-comp-icon-button-avatar-size: 32px; /** An Avatar used as an icon button's icon, such as an account menu; in px, so it fits the 48px target and a 64px bar at any text size. */
     --kit-comp-icon-button-avatar-label-size: 14px; /** That avatar's initials, in px so they stay inside it at large text; the button's label carries the name. */
     --kit-comp-icon-button-avatar-label-line-height: 20px; /** That avatar's initials' line height, in px with their size. */
@@ -439,6 +452,42 @@
     --kit-comp-card-included-outline-width: var(--kit-sys-border-thick);
     --kit-comp-card-badge-container: var(--kit-sys-color-secondary);
     --kit-comp-card-badge-icon: var(--kit-sys-color-on-secondary);
+    --kit-comp-chart-label-size: var(--kit-sys-typescale-title-small-size);
+    --kit-comp-chart-label-line-height: var(--kit-sys-typescale-title-small-line-height);
+    --kit-comp-chart-label-tracking: var(--kit-sys-typescale-title-small-tracking);
+    --kit-comp-chart-label: var(--kit-sys-color-on-surface);
+    --kit-comp-chart-axis-size: var(--kit-sys-typescale-label-small-size);
+    --kit-comp-chart-axis-line-height: var(--kit-sys-typescale-label-small-line-height);
+    --kit-comp-chart-axis-tracking: var(--kit-sys-typescale-label-small-tracking);
+    --kit-comp-chart-axis-label: var(--kit-sys-color-on-surface-variant);
+    --kit-comp-chart-readout-size: var(--kit-sys-typescale-label-medium-size);
+    --kit-comp-chart-readout-line-height: var(--kit-sys-typescale-label-medium-line-height);
+    --kit-comp-chart-readout-tracking: var(--kit-sys-typescale-label-medium-tracking);
+    --kit-comp-chart-readout-label: var(--kit-sys-color-on-surface);
+    --kit-comp-chart-grid: var(--kit-sys-color-outline-variant);
+    --kit-comp-chart-grid-width: var(--kit-sys-border-thin);
+    --kit-comp-chart-baseline: var(--kit-sys-color-outline);
+    --kit-comp-chart-baseline-width: var(--kit-sys-border-thin);
+    --kit-comp-chart-crosshair: var(--kit-sys-color-outline);
+    --kit-comp-chart-series-1: var(--kit-sys-color-primary); /** The first series; the second and third add a dash or pattern and a marker shape, never colour alone. */
+    --kit-comp-chart-series-2: var(--kit-sys-color-tertiary);
+    --kit-comp-chart-series-3: var(--kit-sys-color-secondary);
+    --kit-comp-chart-marker-ring: var(--kit-sys-color-surface);
+    --kit-comp-chart-legend-size: var(--kit-sys-typescale-label-medium-size);
+    --kit-comp-chart-legend-line-height: var(--kit-sys-typescale-label-medium-line-height);
+    --kit-comp-chart-legend-tracking: var(--kit-sys-typescale-label-medium-tracking);
+    --kit-comp-chart-legend-label: var(--kit-sys-color-on-surface);
+    --kit-comp-chart-toggle-size: var(--kit-sys-typescale-label-medium-size);
+    --kit-comp-chart-toggle-line-height: var(--kit-sys-typescale-label-medium-line-height);
+    --kit-comp-chart-toggle-tracking: var(--kit-sys-typescale-label-medium-tracking);
+    --kit-comp-chart-toggle-label: var(--kit-sys-color-primary);
+    --kit-comp-chart-table-size: var(--kit-sys-typescale-body-small-size);
+    --kit-comp-chart-table-line-height: var(--kit-sys-typescale-body-small-line-height);
+    --kit-comp-chart-table-tracking: var(--kit-sys-typescale-body-small-tracking);
+    --kit-comp-chart-table-label: var(--kit-sys-color-on-surface);
+    --kit-comp-chart-table-header: var(--kit-sys-color-on-surface-variant);
+    --kit-comp-chart-table-rule: var(--kit-sys-color-outline-variant);
+    --kit-comp-chart-empty-label: var(--kit-sys-color-on-surface-variant);
     --kit-comp-checkbox-group-label: var(--kit-sys-color-on-surface);
     --kit-comp-checkbox-group-label-size: var(--kit-sys-typescale-title-small-size);
     --kit-comp-checkbox-group-label-line-height: var(--kit-sys-typescale-title-small-line-height);
@@ -688,6 +737,37 @@
     --kit-comp-file-drop-label-size: var(--kit-sys-typescale-title-medium-size);
     --kit-comp-file-drop-label-line-height: var(--kit-sys-typescale-title-medium-line-height);
     --kit-comp-file-drop-label-tracking: var(--kit-sys-typescale-title-medium-tracking);
+    --kit-comp-heat-grid-label-size: var(--kit-sys-typescale-title-small-size);
+    --kit-comp-heat-grid-label-line-height: var(--kit-sys-typescale-title-small-line-height);
+    --kit-comp-heat-grid-label-tracking: var(--kit-sys-typescale-title-small-tracking);
+    --kit-comp-heat-grid-label: var(--kit-sys-color-on-surface);
+    --kit-comp-heat-grid-header-size: var(--kit-sys-typescale-label-small-size);
+    --kit-comp-heat-grid-header-line-height: var(--kit-sys-typescale-label-small-line-height);
+    --kit-comp-heat-grid-header-tracking: var(--kit-sys-typescale-label-small-tracking);
+    --kit-comp-heat-grid-header-label: var(--kit-sys-color-on-surface-variant);
+    --kit-comp-heat-grid-cell-size: var(--kit-sys-typescale-label-medium-size);
+    --kit-comp-heat-grid-cell-line-height: var(--kit-sys-typescale-label-medium-line-height);
+    --kit-comp-heat-grid-cell-tracking: var(--kit-sys-typescale-label-medium-tracking);
+    --kit-comp-heat-grid-step-none: var(--kit-sys-color-surface-container-highest); /** A cell whose value is 0. */
+    --kit-comp-heat-grid-step-none-label: var(--kit-sys-color-on-surface);
+    --kit-comp-heat-grid-step-empty: var(--kit-sys-color-surface-container-low); /** A cell with no data: a lower tier with a dashed edge, apart from 0. */
+    --kit-comp-heat-grid-step-empty-label: var(--kit-sys-color-on-surface-variant);
+    --kit-comp-heat-grid-step-empty-edge: var(--kit-sys-color-outline);
+    --kit-comp-heat-grid-marked-edge: var(--kit-sys-color-on-surface); /** The outline of a marked cell, such as a best time, drawn outside the cell against the page; the cell's words carry the mark too. */
+    --kit-comp-heat-grid-step-1: color-mix(in oklab, var(--kit-sys-color-primary) 15%, var(--kit-sys-color-surface-container-highest)); /** Steps mix primary into the top surface tier, so a higher step stands further from the surface in light and dark. The mixes keep the step's label at 4.5:1 or more in every preset, mode and contrast level. */
+    --kit-comp-heat-grid-step-1-label: var(--kit-sys-color-on-surface);
+    --kit-comp-heat-grid-step-2: color-mix(in oklab, var(--kit-sys-color-primary) 40%, var(--kit-sys-color-surface-container-highest));
+    --kit-comp-heat-grid-step-2-label: var(--kit-sys-color-on-surface);
+    --kit-comp-heat-grid-step-3: color-mix(in oklab, var(--kit-sys-color-primary) 90%, var(--kit-sys-color-surface-container-highest));
+    --kit-comp-heat-grid-step-3-label: var(--kit-sys-color-on-primary);
+    --kit-comp-heat-grid-step-4: var(--kit-sys-color-primary);
+    --kit-comp-heat-grid-step-4-label: var(--kit-sys-color-on-primary);
+    --kit-comp-heat-grid-legend-size: var(--kit-sys-typescale-label-medium-size);
+    --kit-comp-heat-grid-legend-line-height: var(--kit-sys-typescale-label-medium-line-height);
+    --kit-comp-heat-grid-legend-tracking: var(--kit-sys-typescale-label-medium-tracking);
+    --kit-comp-heat-grid-legend-label: var(--kit-sys-color-on-surface);
+    --kit-comp-heat-grid-marked-weight: var(--kit-ref-weight-bold);
+    --kit-comp-heat-grid-marked-ring: var(--kit-sys-color-surface); /** A thin ring inside a marked cell's outline, so the outline stands apart from any fill. */
     --kit-comp-icon-button-standard-icon: var(--kit-sys-color-on-surface-variant);
     --kit-comp-icon-button-tonal-container: var(--kit-sys-color-secondary-container);
     --kit-comp-icon-button-tonal-icon: var(--kit-sys-color-on-secondary-container);
@@ -1091,6 +1171,23 @@
     --kit-comp-card-badge-shape: var(--kit-sys-shape-corner);
     --kit-comp-card-padding: var(--kit-sys-space-200);
     --kit-comp-card-gap: var(--kit-sys-space-100);
+    --kit-comp-chart-gap: var(--kit-sys-space-100); /** Between the caption, legend, plot and table toggle. */
+    --kit-comp-chart-label-weight: var(--kit-sys-typescale-title-small-weight);
+    --kit-comp-chart-axis-weight: var(--kit-sys-typescale-label-small-weight);
+    --kit-comp-chart-axis-gap: var(--kit-sys-space-100);
+    --kit-comp-chart-readout-weight: var(--kit-sys-typescale-label-medium-weight);
+    --kit-comp-chart-bar-shape: var(--kit-sys-shape-corner); /** The rounded data end of a bar. */
+    --kit-comp-chart-key-gap: var(--kit-sys-space-100);
+    --kit-comp-chart-legend-gap: var(--kit-sys-space-200);
+    --kit-comp-chart-legend-weight: var(--kit-sys-typescale-label-medium-weight);
+    --kit-comp-chart-toggle-weight: var(--kit-sys-typescale-label-medium-weight);
+    --kit-comp-chart-table-weight: var(--kit-sys-typescale-body-small-weight);
+    --kit-comp-chart-table-cell-padding-block: var(--kit-sys-space-050);
+    --kit-comp-chart-table-cell-padding-inline: var(--kit-sys-space-150);
+    --kit-comp-chart-bar-base-shape: var(--kit-sys-shape-bar); /** The baseline end of a bar, square. */
+    --kit-comp-chart-marker-shape: var(--kit-sys-shape-corner); /** The first series' marker, a rounded square; the second's is a diamond and the third's a triangle. */
+    --kit-comp-chart-marker-sharp-shape: var(--kit-sys-shape-bar);
+    --kit-comp-chart-callout-gap: var(--kit-sys-space-050); /** Between a labelled reading (the highest bar, a line's last reading) and its label. */
     --kit-comp-checkbox-group-gap: var(--kit-sys-space-050);
     --kit-comp-checkbox-group-label-width: var(--kit-sys-typescale-title-small-width);
     --kit-comp-checkbox-group-label-weight: var(--kit-sys-typescale-title-small-weight);
@@ -1214,6 +1311,14 @@
     --kit-comp-file-drop-label-weight: var(--kit-sys-typescale-title-medium-weight);
     --kit-comp-grid-column-gap: var(--kit-sys-space-300);
     --kit-comp-grid-row-gap: var(--kit-sys-space-200);
+    --kit-comp-heat-grid-gap: var(--kit-sys-space-100);
+    --kit-comp-heat-grid-label-weight: var(--kit-sys-typescale-title-small-weight);
+    --kit-comp-heat-grid-header-weight: var(--kit-sys-typescale-label-small-weight);
+    --kit-comp-heat-grid-cell-weight: var(--kit-sys-typescale-label-medium-weight);
+    --kit-comp-heat-grid-cell-shape: var(--kit-sys-shape-corner);
+    --kit-comp-heat-grid-key-gap: var(--kit-sys-space-050);
+    --kit-comp-heat-grid-legend-gap: var(--kit-sys-space-200);
+    --kit-comp-heat-grid-legend-weight: var(--kit-sys-typescale-label-medium-weight);
     --kit-comp-icon-button-shape: var(--kit-sys-shape-corner);
     --kit-comp-icon-button-tooltip-offset: var(--kit-sys-space-050);
     --kit-comp-icon-button-tooltip-shape: var(--kit-sys-shape-corner);
@@ -1391,6 +1496,12 @@
     --kit-comp-month-grid-items-font: var(--kit-sys-typescale-label-small-font);
     --kit-comp-callout-title-font: var(--kit-sys-typescale-title-small-font);
     --kit-comp-callout-body-font: var(--kit-sys-typescale-body-medium-font);
+    --kit-comp-chart-label-font: var(--kit-sys-typescale-title-small-font);
+    --kit-comp-chart-axis-font: var(--kit-sys-typescale-label-small-font);
+    --kit-comp-chart-readout-font: var(--kit-sys-typescale-label-medium-font);
+    --kit-comp-chart-legend-font: var(--kit-sys-typescale-label-medium-font);
+    --kit-comp-chart-toggle-font: var(--kit-sys-typescale-label-medium-font);
+    --kit-comp-chart-table-font: var(--kit-sys-typescale-body-small-font);
     --kit-comp-checkbox-group-label-font: var(--kit-sys-typescale-title-small-font);
     --kit-comp-checkbox-label-font: var(--kit-sys-typescale-body-large-font);
     --kit-comp-checkbox-description-font: var(--kit-sys-typescale-body-medium-font);
@@ -1422,6 +1533,10 @@
     --kit-comp-event-calendar-status-font: var(--kit-sys-typescale-label-medium-font);
     --kit-comp-fab-label-font: var(--kit-sys-typescale-title-medium-font);
     --kit-comp-file-drop-label-font: var(--kit-sys-typescale-title-medium-font);
+    --kit-comp-heat-grid-label-font: var(--kit-sys-typescale-title-small-font);
+    --kit-comp-heat-grid-header-font: var(--kit-sys-typescale-label-small-font);
+    --kit-comp-heat-grid-cell-font: var(--kit-sys-typescale-label-medium-font);
+    --kit-comp-heat-grid-legend-font: var(--kit-sys-typescale-label-medium-font);
     --kit-comp-icon-button-tooltip-label-font: var(--kit-sys-typescale-body-small-font);
     --kit-comp-list-figure-font: var(--kit-sys-typescale-title-large-font);
     --kit-comp-list-label-font: var(--kit-sys-typescale-body-large-font);

@@ -1163,6 +1163,131 @@ test('an avatar account button in a top app bar at 200% text: the avatar fits it
   expect(await bar.locator('.kit-avatar').evaluate((node) => node.scrollWidth <= node.clientWidth && node.scrollHeight <= node.clientHeight)).toBe(true);
 });
 
+const chartStory = (id: string, mode = 'light', contrast = 'medium') => `/iframe.html?id=components-${id}&viewMode=story&globals=mode:${mode};contrast:${contrast}`;
+
+// Resolves any CSS colour (color-mix included) to sRGB through a canvas, then measures WCAG contrast.
+const contrastOf = (page: Page, pairs: { selector: string; ink: string; against: 'background-color' | 'page'; from?: string }[]) =>
+  page.evaluate((list) => {
+    const canvas = document.createElement('canvas').getContext('2d', { willReadFrequently: true })!;
+    const rgb = (css: string) => {
+      canvas.clearRect(0, 0, 1, 1);
+      canvas.fillStyle = '#010203';
+      canvas.fillStyle = css;
+      if (canvas.fillStyle === '#010203') throw new Error(`Unreadable colour: ${css}`);
+      canvas.fillRect(0, 0, 1, 1);
+      return [...canvas.getImageData(0, 0, 1, 1).data.slice(0, 3)];
+    };
+    const luminance = (css: string) => {
+      const [r, g, b] = rgb(css).map((value) => value / 255).map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+      return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
+    };
+    const ratio = (a: string, b: string) => {
+      const [high, low] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+      return (high! + 0.05) / (low! + 0.05);
+    };
+    const page = getComputedStyle(document.body).backgroundColor;
+    return list.flatMap(({ selector, ink, against }) =>
+      [...document.querySelectorAll(selector)].map((node) => {
+        const probe = document.createElement('span');
+        probe.style.color = ink.startsWith('--') ? `var(${ink})` : getComputedStyle(node).getPropertyValue(ink);
+        node.append(probe);
+        const resolved = getComputedStyle(probe).color;
+        probe.remove();
+        return { selector, ratio: ratio(resolved, against === 'page' ? page : getComputedStyle(node).backgroundColor) };
+      }),
+    );
+  }, pairs);
+
+for (const mode of ['light', 'dark']) {
+  for (const contrast of ['standard', 'medium', 'high']) {
+    test(`charts and heat grid in ${mode}, ${contrast} contrast: every heat label reads at 4.5:1 on its step, every series mark at 3:1 on the page, no axe violations`, async ({ page }) => {
+      await page.setViewportSize({ width: 1100, height: 900 });
+      await page.goto(chartStory('heatgrid--week-by-hour', mode, contrast));
+      await expect(page.locator('.kit-heat-grid')).toBeVisible();
+      const wide = '[data-form="wide"] .kit-heat-grid__cell';
+      const heat = await contrastOf(page, [{ selector: wide, ink: 'color', against: 'background-color' }]);
+      expect(heat.length).toBe(7 * 24);
+      expect(Math.min(...heat.map((pair) => pair.ratio))).toBeGreaterThanOrEqual(4.5);
+      expect(new Set(await page.locator(wide).evaluateAll((cells) => cells.map((cell) => cell.getAttribute('data-step'))))).toEqual(new Set(['empty', 'none', '1', '2', '3', '4']));
+      const marked = await contrastOf(page, [{ selector: '[data-form="wide"] .kit-heat-grid__cell[data-marked]', ink: 'outline-color', against: 'page' }]);
+      expect(marked.length).toBe(1);
+      expect(marked[0]!.ratio).toBeGreaterThanOrEqual(3);
+      await page.addScriptTag({ path: axePath });
+      expect(await runAxe(page, '.kit-heat-grid')).toEqual([]);
+
+      for (const id of ['chart--line-three-series', 'chart--bars-three-series']) {
+        await page.goto(chartStory(id, mode, contrast));
+        await expect(page.locator('.kit-chart')).toBeVisible();
+        const marks = await contrastOf(page, [
+          { selector: '.kit-chart__line, .kit-chart__bar', ink: '--_kit-chart-ink', against: 'page' },
+          { selector: '.kit-chart__tick, .kit-chart__readout', ink: 'color', against: 'page' },
+        ]);
+        if (id === 'chart--bars-three-series') {
+          await page.goto(chartStory('chart--bars-with-gaps', mode, contrast));
+          await expect(page.locator('.kit-chart__callout')).toBeVisible();
+          const callout = await contrastOf(page, [{ selector: '.kit-chart__callout', ink: 'color', against: 'page' }]);
+          expect(callout.length).toBe(1);
+          expect(callout[0]!.ratio).toBeGreaterThanOrEqual(4.5);
+          await page.goto(chartStory(id, mode, contrast));
+        }
+        const series = marks.filter((pair) => pair.selector !== '.kit-chart__tick, .kit-chart__readout');
+        expect(series.length).toBeGreaterThan(2);
+        expect(Math.min(...series.map((pair) => pair.ratio))).toBeGreaterThanOrEqual(3);
+        expect(Math.min(...marks.filter((pair) => pair.selector === '.kit-chart__tick, .kit-chart__readout').map((pair) => pair.ratio))).toBeGreaterThanOrEqual(4.5);
+        await page.locator('.kit-chart__toggle').click();
+        await page.addScriptTag({ path: axePath });
+        expect(await runAxe(page, '.kit-chart')).toEqual([]);
+      }
+    });
+  }
+}
+
+for (const id of ['chart--line-three-series', 'chart--bars-90-days', 'heatgrid--week-by-hour']) {
+  test(`${id} at 200% text in a 390px window: nothing sideways on the page, no two x labels overlap, the readout stays inside`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 900 });
+    await page.goto(chartStory(id));
+    await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+    await expect(page.locator('figure')).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+    const look = await page.locator('figure').evaluate((figure) => {
+      const outer = figure.getBoundingClientRect();
+      const ticks = [...figure.querySelectorAll('.kit-chart__x-axis .kit-chart__tick')].map((tick) => tick.getBoundingClientRect()).filter((box) => box.width > 0);
+      const overlaps = ticks.filter((box, index) => ticks.some((other, j) => j > index && box.left < other.right && other.left < box.right)).length;
+      const outside = [...figure.querySelectorAll('.kit-chart__tick, .kit-chart__readout, .kit-heat-grid__legend')]
+        .map((node) => node.getBoundingClientRect())
+        .filter((box) => box.width > 0 && (box.left < outer.left - 0.5 || box.right > outer.right + 0.5)).length;
+      return { overlaps, outside, ticks: ticks.length };
+    });
+    expect(look.overlaps).toBe(0);
+    expect(look.outside).toBe(0);
+  });
+}
+
+test('heat grid in a narrow container turns, columns becoming rows, and folds the empty night into one row', async ({ page }) => {
+  await page.setViewportSize({ width: 900, height: 900 });
+  await page.goto(chartStory('heatgrid--narrow'));
+  const shown = (form: string) => page.locator(`[data-form="${form}"]`).evaluate((table) => getComputedStyle(table).display);
+  expect(await shown('wide')).toBe('none');
+  expect(await shown('turned')).toBe('table');
+  expect(await page.locator('[data-form="turned"] tbody th').first().textContent()).toBe('00–05, no data');
+  await page.goto(chartStory('heatgrid--folded-night'));
+  expect(await shown('wide')).toBe('table');
+  expect(await shown('turned')).toBe('none');
+});
+
+test('chart readout: the latest reading by default, a hovered column instead, always in its reserved row above the plot', async ({ page }) => {
+  await page.setViewportSize({ width: 1000, height: 800 });
+  await page.goto(chartStory('chart--bars-30-days'));
+  const visible = () => page.locator('.kit-chart__readout').evaluateAll((nodes) => nodes.filter((node) => getComputedStyle(node).visibility === 'visible').map((node) => node.textContent));
+  await expect.poll(visible).toEqual([expect.stringMatching(/^30 Nov/)]);
+  const slot = page.locator('.kit-chart__slot').nth(4);
+  await slot.hover();
+  await expect.poll(visible).toEqual([expect.stringMatching(/^5 Nov/)]);
+  const [readout, plot] = await Promise.all([page.locator('.kit-chart__slot').nth(4).locator('.kit-chart__readout').boundingBox(), page.locator('.kit-chart__plot').boundingBox()]);
+  expect(readout!.y + readout!.height).toBeLessThanOrEqual(plot!.y + 0.5);
+  expect(await page.locator('.kit-chart__slot').nth(4).locator('.kit-chart__crosshair').evaluate((node) => getComputedStyle(node).visibility)).toBe('visible');
+});
+
 test('navigation footer menu button: drawn like the link footer, opens its menu above the bar', async ({ page }) => {
   await page.setViewportSize({ width: 412, height: 800 });
   const measure = () =>

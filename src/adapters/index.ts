@@ -193,8 +193,8 @@ export const browserRowScroll: RowScrollPort = {
     const [padLeft, padRight] = isRtl(row) ? [padEnd, padStart] : [padStart, padEnd];
     const rowBox = row.getBoundingClientRect();
     const box = item.getBoundingClientRect();
-    if (box.left < rowBox.left + padLeft) row.scrollBy({ left: box.left - rowBox.left - padLeft, behavior: 'auto' });
-    else if (box.right > rowBox.right - padRight) row.scrollBy({ left: box.right - rowBox.right + padRight, behavior: 'auto' });
+    if (box.left < rowBox.left + padLeft) row.scrollBy?.({ left: box.left - rowBox.left - padLeft, behavior: 'auto' });
+    else if (box.right > rowBox.right - padRight) row.scrollBy?.({ left: box.right - rowBox.right + padRight, behavior: 'auto' });
   },
   page: (row, toward) => {
     const step = row.clientWidth * 0.8;

@@ -1,0 +1,197 @@
+{
+  "comp": {
+    "heat-grid": {
+      "gap": {
+        "$type": "dimension",
+        "$value": "{sys.space.100}"
+      },
+      "label-font": {
+        "$type": "fontFamily",
+        "$value": "{sys.typescale.title-small.font}"
+      },
+      "label-size": {
+        "$type": "dimension",
+        "$value": "{sys.typescale.title-small.size}"
+      },
+      "label-weight": {
+        "$type": "fontWeight",
+        "$value": "{sys.typescale.title-small.weight}"
+      },
+      "label-line-height": {
+        "$type": "dimension",
+        "$value": "{sys.typescale.title-small.line-height}"
+      },
+      "label-tracking": {
+        "$type": "dimension",
+        "$value": "{sys.typescale.title-small.tracking}"
+      },
+      "label": {
+        "$type": "color",
+        "$value": "{sys.color.on-surface}"
+      },
+      "header-font": {
+        "$type": "fontFamily",
+        "$value": "{sys.typescale.label-small.font}"
+      },
+      "header-size": {
+        "$type": "dimension",
+        "$value": "{sys.typescale.label-small.size}"
+      },
+      "header-weight": {
+        "$type": "fontWeight",
+        "$value": "{sys.typescale.label-small.weight}"
+      },
+      "header-line-height": {
+        "$type": "dimension",
+        "$value": "{sys.typescale.label-small.line-height}"
+      },
+      "header-tracking": {
+        "$type": "dimension",
+        "$value": "{sys.typescale.label-small.tracking}"
+      },
+      "header-label": {
+        "$type": "color",
+        "$value": "{sys.color.on-surface-variant}"
+      },
+      "cell-font": {
+        "$type": "fontFamily",
+        "$value": "{sys.typescale.label-medium.font}"
+      },
+      "cell-size": {
+        "$type": "dimension",
+        "$value": "{sys.typescale.label-medium.size}"
+      },
+      "cell-weight": {
+        "$type": "fontWeight",
+        "$value": "{sys.typescale.label-medium.weight}"
+      },
+      "cell-line-height": {
+        "$type": "dimension",
+        "$value": "{sys.typescale.label-medium.line-height}"
+      },
+      "cell-tracking": {
+        "$type": "dimension",
+        "$value": "{sys.typescale.label-medium.tracking}"
+      },
+      "cell-min-size": {
+        "$type": "dimension",
+        "$value": "2rem",
+        "$description": "A cell's least width and height; its value stays readable inside it."
+      },
+      "cell-gap": {
+        "$type": "dimension",
+        "$value": "2px",
+        "$description": "The surface gap between cells."
+      },
+      "cell-shape": {
+        "$type": "dimension",
+        "$value": "{sys.shape.corner}"
+      },
+      "step-none": {
+        "$type": "color",
+        "$value": "{sys.color.surface-container-highest}",
+        "$description": "A cell whose value is 0."
+      },
+      "step-none-label": {
+        "$type": "color",
+        "$value": "{sys.color.on-surface}"
+      },
+      "step-empty": {
+        "$type": "color",
+        "$value": "{sys.color.surface-container-low}",
+        "$description": "A cell with no data: a lower tier with a dashed edge, apart from 0."
+      },
+      "step-empty-label": {
+        "$type": "color",
+        "$value": "{sys.color.on-surface-variant}"
+      },
+      "step-empty-edge": {
+        "$type": "color",
+        "$value": "{sys.color.outline}"
+      },
+      "marked-edge": {
+        "$type": "color",
+        "$value": "{sys.color.on-surface}",
+        "$description": "The outline of a marked cell, such as a best time, drawn outside the cell against the page; the cell's words carry the mark too."
+      },
+      "step-1": {
+        "$type": "color",
+        "$value": "color-mix(in oklab, {sys.color.primary} 15%, {sys.color.surface-container-highest})",
+        "$description": "Steps mix primary into the top surface tier, so a higher step stands further from the surface in light and dark. The mixes keep the step's label at 4.5:1 or more in every preset, mode and contrast level."
+      },
+      "step-1-label": {
+        "$type": "color",
+        "$value": "{sys.color.on-surface}"
+      },
+      "step-2": {
+        "$type": "color",
+        "$value": "color-mix(in oklab, {sys.color.primary} 40%, {sys.color.surface-container-highest})"
+      },
+      "step-2-label": {
+        "$type": "color",
+        "$value": "{sys.color.on-surface}"
+      },
+      "step-3": {
+        "$type": "color",
+        "$value": "color-mix(in oklab, {sys.color.primary} 90%, {sys.color.surface-container-highest})"
+      },
+      "step-3-label": {
+        "$type": "color",
+        "$value": "{sys.color.on-primary}"
+      },
+      "step-4": {
+        "$type": "color",
+        "$value": "{sys.color.primary}"
+      },
+      "step-4-label": {
+        "$type": "color",
+        "$value": "{sys.color.on-primary}"
+      },
+      "key-size": {
+        "$type": "dimension",
+        "$value": "1rem"
+      },
+      "key-gap": {
+        "$type": "dimension",
+        "$value": "{sys.space.050}"
+      },
+      "legend-gap": {
+        "$type": "dimension",
+        "$value": "{sys.space.200}"
+      },
+      "legend-font": {
+        "$type": "fontFamily",
+        "$value": "{sys.typescale.label-medium.font}"
+      },
+      "legend-size": {
+        "$type": "dimension",
+        "$value": "{sys.typescale.label-medium.size}"
+      },
+      "legend-weight": {
+        "$type": "fontWeight",
+        "$value": "{sys.typescale.label-medium.weight}"
+      },
+      "legend-line-height": {
+        "$type": "dimension",
+        "$value": "{sys.typescale.label-medium.line-height}"
+      },
+      "legend-tracking": {
+        "$type": "dimension",
+        "$value": "{sys.typescale.label-medium.tracking}"
+      },
+      "legend-label": {
+        "$type": "color",
+        "$value": "{sys.color.on-surface}"
+      },
+      "marked-weight": {
+        "$type": "fontWeight",
+        "$value": "{ref.weight.bold}"
+      },
+      "marked-ring": {
+        "$type": "color",
+        "$value": "{sys.color.surface}",
+        "$description": "A thin ring inside a marked cell's outline, so the outline stands apart from any fill."
+      }
+    }
+  }
+}

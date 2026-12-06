@@ -1502,3 +1502,43 @@ export function Consumer9250() {
 import type { EventCalendarProps as EventCalendarProps9270 } from '../src/index.ts';
 
 export const emptyDayLabelFor9270: EventCalendarProps9270['emptyDayLabelFor'] = (day) => (day < '2026-12-10' ? 'Nothing planned' : '');
+
+// 10.1.0: LineChart, BarChart and HeatGrid (#166).
+import {
+  BarChart as BarChart10100,
+  HeatGrid as HeatGrid10100,
+  LineChart as LineChart10100,
+  type ChartPoint as ChartPoint10100,
+  type ChartProps as ChartProps10100,
+  type ChartSeries as ChartSeries10100,
+  type HeatGridCell as HeatGridCell10100,
+  type HeatGridProps as HeatGridProps10100,
+} from '../src/index.ts';
+
+const point10100: ChartPoint10100 = { x: 1, y: null };
+const series10100: ChartSeries10100[] = [{ label: 'A', points: [point10100, { x: new Date(0), y: 3 }] }];
+const chart10100: ChartProps10100 = {
+  label: 'Chart',
+  series: series10100,
+  formatX: (x) => String(x),
+  formatY: (y) => String(y),
+  xLabel: 'Day',
+  yLabel: 'Count',
+  emptyLabel: 'None',
+  tableLabel: 'Table',
+  chartLabel: 'Chart',
+  missingLabel: 'None',
+  className: 'x',
+};
+const cell10100: HeatGridCell10100 = { value: null, label: '–', marked: true };
+const heat10100: HeatGridProps10100 = { label: 'Heat', rows: ['a'], columns: ['b'], cells: [[cell10100]], formatValue: (value) => String(value), legendLabel: 'Value', missingLabel: 'No data', emptyRunLabel: (from, to) => `${from}–${to}`, className: 'x' };
+
+export function Charts10100() {
+  return (
+    <>
+      <LineChart10100 {...chart10100} />
+      <BarChart10100 {...chart10100} />
+      <HeatGrid10100 {...heat10100} />
+    </>
+  );
+}
