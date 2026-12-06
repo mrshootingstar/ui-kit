@@ -1,0 +1,21 @@
+dependency @internationalized/date	3.12.4
+dependency react-aria-components	1.22.1
+entry . import	./dist/index.js
+entry . types	./dist/types/index.d.ts
+entry ./core import	./dist/core.js
+entry ./core types	./dist/types/core.d.ts
+entry ./core.css	./dist/core.css
+entry ./css/*.css	./dist/css/*.css
+entry ./headless import	./dist/headless.js
+entry ./headless types	./dist/types/headless.d.ts
+entry ./icons import	./dist/icons.js
+entry ./icons types	./dist/types/icons.d.ts
+entry ./package.json	./package.json
+entry ./presets/*.css	./dist/presets/*.css
+entry ./stylelint/house-shape	./dist/stylelint/house-shape.js
+entry ./stylelint/tokens	./dist/stylelint/tokens.js
+entry ./styles.css	./dist/styles.css
+entry ./tokens.json	./dist/tokens.json
+peer react	>=19
+peer react-dom	>=19
+peer stylelint	>=18
