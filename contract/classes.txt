@@ -9,6 +9,7 @@ kit-agenda__end
 kit-agenda__end-label
 kit-agenda__header
 kit-agenda__jump
+kit-agenda__jump-label
 kit-agenda__node
 kit-agenda__now
 kit-agenda__now-label

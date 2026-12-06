@@ -91,6 +91,7 @@
 --kit-comp-button-filled-label @ .kit-card[data-variant="inverse"]:not([data-selected], [data-disabled]) .kit-card__content	var(--kit-comp-card-inverse-container)
 --kit-comp-button-filled-label @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-on-primary)
 --kit-comp-button-gap @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-space-100)
+--kit-comp-button-gap @ @container kit-agenda (inline-size < 20rem) / .kit-agenda__jump	0
 --kit-comp-button-icon-size @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-icon-size)
 --kit-comp-button-label-font @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-typescale-label-large-font)
 --kit-comp-button-label-line-height @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-typescale-label-large-line-height)
@@ -113,6 +114,7 @@
 --kit-comp-button-outlined-outline @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-outline)
 --kit-comp-button-outlined-outline-width @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-border-thin)
 --kit-comp-button-padding-inline @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-space-300)
+--kit-comp-button-padding-inline @ @container kit-agenda (inline-size < 20rem) / .kit-agenda__jump	calc((var(--kit-sys-target-min) - var(--kit-comp-button-icon-size)) / 2)
 --kit-comp-button-padding-inline-text @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-space-150)
 --kit-comp-button-secondary-container @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-secondary)
 --kit-comp-button-secondary-label @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-on-secondary)

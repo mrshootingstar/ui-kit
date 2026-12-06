@@ -3,7 +3,7 @@
  * which inject them into internals. Each touches browser globals only when called.
  */
 import { getLocalTimeZone, today } from '@internationalized/date';
-import { themeAttributes, type ClipboardPort, type Clock, type DayClock, type FocusPort, type InlineSizePort, type ListScrollPort, type PickerPort, type RowEdges, type RowScrollPort, type Scheduler, type ScrollPort, type ThemeContainerPort, type WordMeasure, type WordMeasurePort } from '../ports';
+import { themeAttributes, type ClipboardPort, type Clock, type DayClock, type FloatingCoverPort, type FocusPort, type InlineSizePort, type ListScrollPort, type PickerPort, type RowEdges, type RowScrollPort, type Scheduler, type ScrollPort, type ThemeContainerPort, type WordMeasure, type WordMeasurePort } from '../ports';
 
 export const browserClock: Clock = { now: () => Date.now() };
 
@@ -136,6 +136,17 @@ export const browserListScroll: ListScrollPort = {
   bringToTop: (element, animate) => {
     const reduced = element.ownerDocument.defaultView?.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     element.scrollIntoView?.({ block: 'start', behavior: animate && !reduced ? 'smooth' : 'instant' });
+  },
+};
+
+export const browserFloatingCover: FloatingCoverPort = {
+  keepClear: (target, cover) => {
+    if (!(target instanceof Element) || cover.contains(target)) return;
+    const element = target;
+    const item = element.getBoundingClientRect();
+    const over = cover.getBoundingClientRect();
+    const overlaps = item.bottom > over.top && item.top < over.bottom && item.right > over.left && item.left < over.right;
+    if (overlaps) scrollerOf(element)?.scrollBy({ top: item.bottom - over.top, behavior: 'instant' });
   },
 };
 

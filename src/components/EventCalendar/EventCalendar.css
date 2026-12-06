@@ -537,12 +537,15 @@
     background-color: var(--kit-comp-agenda-skeleton);
   }
 
-  /* "Jump to today" floats at the inline end of the view while today is out of sight. */
+  /*
+   * "Jump to today" floats at the inline start of the view while today is out of sight: over the spine, nodes and
+   * times, never over the row actions at the inline end. A focused row it would hide scrolls clear of it.
+   */
   .kit-agenda__jump {
     position: sticky;
     z-index: 2;
     inset-block-end: var(--kit-comp-agenda-day-gap);
-    align-self: flex-end;
+    align-self: flex-start;
   }
 
   /* A narrow agenda (a phone, or large text): a smaller node and two-line rows. */
@@ -596,6 +599,21 @@
 
   /* A very narrow agenda (a phone at large text): each row stacks time, title, marks and status in one column. */
   @container kit-agenda (inline-size < 20rem) {
+    /* No room for the words beside the row actions: the jump is a square of its glyph, its words stay its name. */
+    .kit-agenda__jump {
+      --kit-comp-button-padding-inline: calc((var(--kit-sys-target-min) - var(--kit-comp-button-icon-size)) / 2);
+      --kit-comp-button-gap: 0;
+    }
+
+    .kit-agenda__jump-label {
+      position: absolute;
+      inline-size: var(--kit-sys-border-thin);
+      block-size: var(--kit-sys-border-thin);
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
     .kit-agenda .kit-event {
       grid-template-areas:
         "time"

@@ -2,6 +2,11 @@
 
 All notable changes to this kit. Versions follow semantic versioning.
 
+## 9.28.0
+
+- `Agenda`: "Jump to today" now floats at the inline start, over the spine, nodes and times, instead of the inline end, where it covered row actions (axe target-size, WCAG 2.5.8). When the agenda is under 20rem wide (a phone at large text), it shows only the new `today` glyph in a 48px square. Its words stay its accessible name. A focused row it would cover scrolls clear of it (WCAG 2.4.11). A proof scrolls the story in 40px steps at four sizes and checks that it covers no row action and that axe target-size passes at every step (#164, consumer-h).
+- `ui-kit/icons`: adds `today` (Material Symbols).
+
 ## 9.27.0
 
 - `Avatar` as an `IconButton`'s icon (an account menu, say) is 32px with 14px initials, in px, via the new `--kit-comp-icon-button-avatar-size`, `-avatar-label-size` and `-avatar-label-line-height`. At 200% text it no longer grows to 80px, past its 48px button and out of a 64px `TopAppBar`. The button's label carries the name (#162, consumer-h).

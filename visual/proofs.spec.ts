@@ -1067,6 +1067,61 @@ test('agenda at 200% text in a 390px window: stacked rows, status words whole, a
   expect(await runAxe(page, '.kit-agenda')).toEqual([]);
 });
 
+for (const [width, height, scale] of [[1280, 900, 100], [1280, 900, 200], [390, 900, 100], [390, 900, 200]] as const) {
+  test(`agenda jump at ${width}px and ${scale}% text: at every scroll step it covers no row action, axe target-size passes, a square glyph when words would not fit, and a focused row it would cover scrolls clear`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto(agendaStory('default'));
+    if (scale !== 100) await page.addStyleTag({ content: `html { font-size: ${scale}% !important; }` });
+    await expect(page.locator('.kit-agenda')).toBeVisible();
+    await page.addScriptTag({ path: axePath });
+    const sweep = await page.evaluate(async () => {
+      type Axe = { run: (context: object, options: object) => Promise<{ violations: { nodes: unknown[] }[] }> };
+      const { axe } = window as unknown as { axe: Axe };
+      const frame = () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+      const hits = (a: DOMRect, b: DOMRect) => a.bottom > b.top && a.top < b.bottom && a.right > b.left && a.left < b.right;
+      const end = document.documentElement.scrollHeight - innerHeight;
+      let shown = 0;
+      let covered = 0;
+      let small = 0;
+      for (let y = 0; y <= end; y += 40) {
+        scrollTo(0, y);
+        await frame();
+        const jump = document.querySelector('.kit-agenda__jump');
+        if (!jump) continue;
+        shown += 1;
+        const over = jump.getBoundingClientRect();
+        covered += [...document.querySelectorAll('.kit-agenda__action > *')].filter((action) => hits(action.getBoundingClientRect(), over)).length;
+        const { violations } = await axe.run({ include: ['.kit-agenda'] }, { runOnly: ['target-size'] });
+        small += violations.reduce((sum, violation) => sum + violation.nodes.length, 0);
+      }
+      return { shown, covered, small };
+    });
+    expect(sweep.shown).toBeGreaterThan(3);
+    expect(sweep.covered).toBe(0);
+    expect(sweep.small).toBe(0);
+
+    const placed = await page.evaluate(() => {
+      const jump = document.querySelector('.kit-agenda__jump')!.getBoundingClientRect();
+      const row = [...document.querySelectorAll<HTMLElement>('.kit-agenda .kit-event')].find((link) => {
+        const box = link.getBoundingClientRect();
+        return box.bottom > jump.top && box.top < jump.bottom && box.right > jump.left && box.left < jump.right;
+      });
+      row?.setAttribute('data-proof', 'under');
+      return Boolean(row);
+    });
+    const words = await page.locator('.kit-agenda__jump-label').evaluate((label) => label.getBoundingClientRect().width > 1);
+    expect(placed).toBe(words);
+    if (!placed) return;
+    const under = page.locator('[data-proof="under"]');
+    await under.focus();
+    await expect.poll(() => page.evaluate(() => {
+      const jump = document.querySelector('.kit-agenda__jump')?.getBoundingClientRect();
+      const box = document.querySelector('[data-proof="under"]')!.getBoundingClientRect();
+      return !jump || box.bottom <= jump.top + 0.5;
+    })).toBe(true);
+  });
+}
+
 const componentStory = (id: string) => `/iframe.html?id=components-${id}&viewMode=story&globals=mode:light;contrast:medium`;
 
 test('callout at 200% text on a phone: the action moves under the text, flush with it, nothing sideways, the link in the callout ink, no axe violations', async ({ page }) => {

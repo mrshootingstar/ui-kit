@@ -1,7 +1,8 @@
-import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode, type Ref } from 'react';
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type FocusEvent, type KeyboardEvent, type ReactNode, type Ref } from 'react';
 import { VisuallyHidden, useLocale } from 'react-aria-components';
 import { parseDate } from '@internationalized/date';
-import { browserFocus, browserListScroll } from '../../adapters';
+import { browserFloatingCover, browserFocus, browserListScroll } from '../../adapters';
+import { iconPath, iconViewBox } from '../../icons';
 import { cx } from '../../internal';
 import { Button } from '../Button';
 import { byDay } from './days';
@@ -313,8 +314,13 @@ export function Agenda({
   };
 
   const shownToday = !todayVisible && todayTarget;
+  const jumpRef = useRef<HTMLDivElement>(null);
+  const keepFocusClear = (event: FocusEvent) => {
+    const jump = jumpRef.current;
+    if (jump) browserFloatingCover.keepClear(event.target, jump);
+  };
   return (
-    <section ref={ref} aria-label={label} className={cx('kit-agenda', className)} onKeyDown={onKeyDown}>
+    <section ref={ref} aria-label={label} className={cx('kit-agenda', className)} onKeyDown={onKeyDown} onFocus={keepFocusClear}>
       <VisuallyHidden elementType="div" aria-live="polite">
         {announcement}
       </VisuallyHidden>
@@ -334,15 +340,20 @@ export function Agenda({
       )}
       <EndOfList end="later" has={hasLater} auto={autoLoad?.later ?? true} isLoading={isLoadingLater} error={laterError} onLoad={onLoadLater} label={laterLabel} doneLabel={endLaterLabel} />
       {shownToday && (
-        <div className="kit-agenda__jump">
+        <div ref={jumpRef} className="kit-agenda__jump">
           <Button
             variant="tonal"
+            iconStart={
+              <svg viewBox={iconViewBox} fill="currentColor">
+                <path d={iconPath('today')} />
+              </svg>
+            }
             onPress={() => {
               const node = groupRefs.current.get(todayTarget);
               if (node) browserListScroll.bringToTop(node, true);
             }}
           >
-            {jumpToTodayLabel}
+            <span className="kit-agenda__jump-label">{jumpToTodayLabel}</span>
           </Button>
         </div>
       )}

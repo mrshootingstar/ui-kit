@@ -64,6 +64,12 @@ export type ListScrollPort = {
   bringToTop: (element: Element, animate: boolean) => void;
 };
 
+/** Keeps focus clear of a control floating over a list. */
+export type FloatingCoverPort = {
+  /** Scrolls a focused `target`'s scroller just enough that `cover`, a control floating over the list, hides none of it. */
+  keepClear: (target: EventTarget, cover: Element) => void;
+};
+
 /** Whether a sideways-scrolling row has more content past its start and its end edges. */
 export type RowEdges = { start: boolean; end: boolean };
 
