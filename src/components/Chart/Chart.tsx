@@ -1,6 +1,6 @@
 import { useId, type CSSProperties, type Ref } from 'react';
 import { CaptionWithAside, cx, type HeadingLevel, LoadingStatus, Placeholder } from '../../internal';
-import { layoutChart, tickRoom, type ChartKind, type ChartPoint, type ChartSeries, type Slot } from './layout';
+import { type ChartKind, type ChartPoint, type ChartSeries, layoutChart, placeEndLabel, type Slot, tickRoom } from './layout';
 
 export type { ChartPoint, ChartSeries };
 export type { HeadingLevel };
@@ -35,7 +35,7 @@ export type ChartProps = {
   chartLabel: string;
   /**
    * For a phone's first screen: the toggle sits at the end of the caption row rather than on its own row, and the
-   * readout takes one line, cut with an ellipsis when it is longer (the table has every value).
+   * readout takes one line where the chart is wide enough, and all its lines in a narrow chart; no words are cut.
    */
   compact?: boolean;
   /**
@@ -77,6 +77,7 @@ function XYChart({ kind, compact, loading, label, subtitle, headingLevel, series
   const ends = series.map((_, index) => slots.findLastIndex((slot) => slot.ys[index] !== null));
   const multiple = series.length > 1;
   const called = callout ? slots[callout.slot]! : null;
+  const endLabel = called && kind === 'line' ? placeEndLabel(called.heights[0]!, yTicks.map((tick) => tick.at), callout!.side) : null;
 
   return (
     <figure ref={ref} className={cx('kit-chart', className)} data-kind={kind} data-compact={compact || undefined} data-loading={loading !== undefined || undefined} aria-busy={loading !== undefined || undefined} aria-labelledby={labelId} aria-describedby={subtitle ? subtitleId : undefined}>
@@ -92,7 +93,7 @@ function XYChart({ kind, compact, loading, label, subtitle, headingLevel, series
         }
       />
       {loading !== undefined ? (
-        <div className="kit-chart__loading" style={{ '--_kit-chart-readout-lines': compact ? 1 : Math.max(series.length, 1) + 1 } as CSSProperties}>
+        <div className="kit-chart__loading" style={{ '--_kit-chart-readout-full': Math.max(series.length, 1) + 1 } as CSSProperties}>
           <LoadingStatus words={loading} />
           <Placeholder className="kit-chart__placeholder" />
         </div>
@@ -142,7 +143,7 @@ function XYChart({ kind, compact, loading, label, subtitle, headingLevel, series
             </ul>
           )}
           {yLabel && <p className="kit-chart__y-label">{yLabel}</p>}
-          <div className="kit-chart__frame" aria-hidden="true" data-callout={(called && kind === 'bar') || undefined} style={{ '--_kit-chart-readout-lines': compact ? 1 : series.length + 1 } as CSSProperties}>
+          <div className="kit-chart__frame" aria-hidden="true" data-callout={(called && kind === 'bar') || undefined} style={{ '--_kit-chart-readout-full': series.length + 1 } as CSSProperties}>
             {called && kind === 'bar' && (
               <div className="kit-chart__callout-row">
                 <span
@@ -218,8 +219,8 @@ function XYChart({ kind, compact, loading, label, subtitle, headingLevel, series
                 <span
                   className="kit-chart__callout"
                   data-align={called.at < 50 ? 'start' : 'end'}
-                  data-side={callout?.side}
-                  style={{ insetInlineStart: at(called.at), insetBlockEnd: at(called.heights[0]!), maxInlineSize: at(called.at < 50 ? 100 - called.at : called.at) }}
+                  data-side={endLabel!.side}
+                  style={{ insetInlineStart: at(called.at), insetBlockEnd: at(called.heights[0]! + (endLabel!.side ? -endLabel!.shift : endLabel!.shift)), maxInlineSize: at(called.at < 50 ? 100 - called.at : called.at) }}
                 >
                   {formatY(called.ys[0]!)}
                 </span>

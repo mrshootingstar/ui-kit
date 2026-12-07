@@ -1802,3 +1802,68 @@ for (const [width, scale, oneRow] of [[1280, 100, true], [390, 100, true], [360,
   });
 }
 
+for (const [width, scale] of [[400, 100], [400, 200], [1000, 100], [1000, 200]] as const) {
+  test(`line end labels at ${width}px, ${scale}% text keep clear of the whole line, the end dot and every gridline`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(chartStory('chart--line-endings'));
+    await page.addStyleTag({ content: `html { font-size: ${scale}% !important; }` });
+    await expect(page.locator('.kit-chart__callout').first()).toBeVisible();
+    const clashes = await page.locator('figure').evaluateAll((figures) =>
+      figures.flatMap((figure) => {
+        const plot = figure.querySelector('.kit-chart__plot')!;
+        const label = plot.querySelector('.kit-chart__callout')!.getBoundingClientRect();
+        const box = plot.getBoundingClientRect();
+        const clear = 1;
+        const hits = (x: number, y: number) => x > label.left - clear && x < label.right + clear && y > label.top - clear && y < label.bottom + clear;
+        const path = plot.querySelector<SVGPathElement>('path')!;
+        const svg = path.ownerSVGElement!.getBoundingClientRect();
+        const length = path.getTotalLength();
+        const onLine = Array.from({ length: 400 }, (_, step) => path.getPointAtLength((length * step) / 399)).some((point) => hits(svg.left + (point.x / 100) * svg.width, svg.top + (point.y / 100) * svg.height));
+        const dots = [...plot.querySelectorAll('.kit-chart__marker')].map((marker) => marker.getBoundingClientRect()).filter((dot) => dot.width > 0);
+        const dot = dots.at(-1)!;
+        const onDot = dot.left < label.right && label.left < dot.right && dot.top < label.bottom && label.top < dot.bottom;
+        const onGrid = [...plot.querySelectorAll('.kit-chart__grid')].map((grid) => grid.getBoundingClientRect()).some((grid) => grid.top < label.bottom + clear && label.top - clear < grid.bottom && grid.left < label.right && label.left < grid.right);
+        const outside = label.top < box.top - 0.5 || label.bottom > box.bottom + 0.5 || label.left < box.left - 0.5 || label.right > box.right + 0.5;
+        const name = figure.querySelector('.kit-chart__label')!.textContent;
+        return [onLine && `${name}: line`, onDot && `${name}: dot`, onGrid && `${name}: gridline`, outside && `${name}: outside`].filter(Boolean);
+      }),
+    );
+    expect(clashes).toEqual([]);
+  });
+}
+
+for (const id of ['chart--compact', 'chart--compact-three-series', 'chart--line', 'chart--line-three-series', 'chart--bars-30-days']) {
+  test(`${id} at 400px and 200% text cuts no words, and its readout keeps clear of the caption, legend and plot`, async ({ page }) => {
+    await page.setViewportSize({ width: 400, height: 900 });
+    await page.goto(chartStory(id));
+    await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+    const figure = page.locator('figure').first();
+    await expect(figure).toBeVisible();
+    const look = await figure.evaluate((node) => {
+      const cut = [...node.querySelectorAll('*')].filter((element) => getComputedStyle(element).clipPath === 'none').filter((element) => getComputedStyle(element).textOverflow === 'ellipsis' || (element.scrollWidth > element.clientWidth + 1 && getComputedStyle(element).overflowX === 'hidden'));
+      const readout = node.querySelector('.kit-chart__slot[data-last] .kit-chart__readout')!.getBoundingClientRect();
+      const caption = node.querySelector('figcaption')!.getBoundingClientRect();
+      const toggle = node.querySelector('.kit-chart__toggle')!.getBoundingClientRect();
+      const legend = node.querySelector('.kit-chart__legend')?.getBoundingClientRect();
+      const plot = node.querySelector('.kit-chart__plot')!.getBoundingClientRect();
+      return { cut: cut.length, belowCaption: readout.top >= Math.max(caption.bottom, toggle.bottom, legend?.bottom ?? 0) - 0.5, abovePlot: readout.bottom <= plot.top + 0.5 };
+    });
+    expect(look).toEqual({ cut: 0, belowCaption: true, abovePlot: true });
+  });
+}
+
+for (const id of ['chart--line', 'chart--compact']) {
+  test(`${id}: the table toggle is a 48 by 48 target even with a one-word label`, async ({ page }) => {
+    await page.setViewportSize({ width: 1000, height: 800 });
+    await page.goto(chartStory(id));
+    const toggle = page.locator('.kit-chart__toggle');
+    await expect(toggle).toBeVisible();
+    await page.evaluate(() => {
+      for (const words of document.querySelectorAll('.kit-chart__toggle-table, .kit-chart__toggle-room > span:first-child')) words.textContent = 'Table';
+    });
+    const box = await toggle.evaluate((node) => node.getBoundingClientRect().toJSON() as DOMRect);
+    expect(box.width).toBeGreaterThanOrEqual(48);
+    expect(box.height).toBeGreaterThanOrEqual(48);
+  });
+}
+

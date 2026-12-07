@@ -2,6 +2,17 @@
 
 All notable changes to this kit. Versions follow semantic versioning.
 
+## 10.6.0
+
+Chart fixes from consumer-h's release review (#177). It's a minor only because the chart layout gains `placeEndLabel` and its `EndLabel` type:
+
+- **No cut words:** a `compact` chart's readout no longer ends in an ellipsis. It wraps, keeping one line in a wide chart and all its lines in a very narrow one (under 20rem, as at 200% text in a ~400px pane), so it never runs into the caption or legend. A proof checks five chart stories at 400px and 200% text for cut words and readout clearance.
+- **Line end label:**
+  - It now keeps clear of every gridline, as well as of the line and its end dot. It moves away from its reading past any gridline in its band.
+  - The value axis grows, a step at a time, until the label has room on its side: above a rising or flat line, below a falling one. The label only changes side when there's no room left.
+  - A new `LineEndings` story has six line shapes (falling into the end, nearly flat, small values, gently rising, falling near flat, rising steeply). A proof checks each at 400px and 1000px, at 100% and 200% text, against the whole line, the dot, every gridline and the plot's edges.
+- **Table toggle:** it's at least 48px wide, as well as 48px tall, with its words centred, so a one-word label such as "Table" is still a full target. The compact caption keeps the same room for it.
+
 ## 10.5.1
 
 - Fix: `ConnectedButtonGroup` with `segmentWidth="equal"` no longer collapses to one column as a flex item (#176, consumer-h). Its auto-fit grid reported one column as its intrinsic width. The group, or its labelled field, now takes a flex basis of all its columns, capped at its row, so it stays on one row when there is room and wraps into equal columns only when the row is narrower. Outside a flex row nothing changes. A proof checks seven segments in one row at 1280px and 390px, and no page overflow at 360px with 200% text.

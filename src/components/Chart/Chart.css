@@ -72,7 +72,7 @@
    * x value and one per series, plus one in a very narrow chart, where the x value wraps.
    */
   .kit-chart__frame {
-    --_kit-chart-readout-lines: 2;
+    --_kit-chart-readout-lines: var(--_kit-chart-readout-full, 2);
     --_kit-chart-readout-extra: 0;
 
     display: grid;
@@ -322,16 +322,9 @@
     font-variant-numeric: tabular-nums;
   }
 
-  /* A compact chart's readout takes one line, cut with an ellipsis; the table has every value. */
-  .kit-chart[data-compact] .kit-chart__readout {
-    display: block;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  .kit-chart[data-compact] .kit-chart__readout > * {
-    margin-inline-end: var(--kit-comp-chart-legend-gap);
+  /* A compact chart keeps one readout line; a very narrow one (large text) keeps them all. Words never cut. */
+  .kit-chart[data-compact] > :is(.kit-chart__frame, .kit-chart__loading) {
+    --_kit-chart-readout-lines: 1;
   }
 
   .kit-chart__readout-value {
@@ -413,7 +406,7 @@
    * bar chart's callout), below room for the toggle, so nothing shifts when the data arrives.
    */
   .kit-chart__loading {
-    --_kit-chart-readout-lines: 2;
+    --_kit-chart-readout-lines: var(--_kit-chart-readout-full, 2);
 
     display: grid;
     grid-template-rows: [readout] calc(var(--_kit-chart-readout-lines) * var(--kit-comp-chart-readout-line-height)) [plot] var(--kit-comp-chart-plot-height) [axis] var(--kit-comp-chart-axis-line-height);
@@ -453,7 +446,9 @@
   .kit-chart__toggle {
     display: flex;
     align-items: center;
+    justify-content: center;
     inline-size: fit-content;
+    min-inline-size: max(var(--kit-sys-target-min), var(--kit-sys-target-floor));
     min-block-size: max(var(--kit-sys-target-min), var(--kit-sys-target-floor));
     cursor: pointer;
     color: var(--kit-comp-chart-toggle-label);
@@ -488,6 +483,7 @@
     grid-row: 1 / span 2;
     grid-column: 2;
     align-items: center;
+    min-inline-size: max(var(--kit-sys-target-min), var(--kit-sys-target-floor));
     min-block-size: max(var(--kit-sys-target-min), var(--kit-sys-target-floor));
     visibility: hidden;
     font-family: var(--kit-comp-chart-toggle-font);
@@ -559,6 +555,7 @@
       --_kit-chart-tick-spread: 2;
     }
 
+
     /* Every other label and the one before the last, so the labels still shown stay at least two apart. */
     .kit-chart__x-axis .kit-chart__tick:is([data-minor], [data-before-end]) {
       display: none;
@@ -568,6 +565,10 @@
   @container kit-chart (inline-size < 20rem) {
     .kit-chart__frame {
       --_kit-chart-readout-extra: 1;
+    }
+
+    .kit-chart[data-compact] > :is(.kit-chart__frame, .kit-chart__loading) {
+      --_kit-chart-readout-lines: var(--_kit-chart-readout-full, 2);
     }
 
     .kit-chart__x-axis .kit-chart__tick:not([data-edge]) {

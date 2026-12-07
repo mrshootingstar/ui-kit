@@ -2,7 +2,7 @@ import { fireEvent, render, screen, within } from '@testing-library/react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { BarChart, LineChart, type ChartProps } from './Chart';
-import { layoutChart, tickRoom } from './layout';
+import { layoutChart, placeEndLabel, tickRoom } from './layout';
 
 const day = (n: number) => new Date(Date.UTC(2026, 10, n));
 const props: ChartProps = {
@@ -167,12 +167,13 @@ describe('LineChart and BarChart', () => {
     expect(low.yTicks[0]!.value).toBeGreaterThanOrEqual(10);
   });
 
-  it('puts the toggle in the caption row when compact, keeping hidden room for its words, with a one-line readout', () => {
+  it('puts the toggle in the caption row when compact, keeping hidden room for its words', () => {
     const { container } = render(<LineChart {...props} compact />);
     const room = container.querySelector('figcaption .kit-chart__toggle-room')!;
     expect(room).toHaveAttribute('aria-hidden', 'true');
     expect(room).toHaveTextContent('Show as tableShow as chart');
-    expect(container.querySelector<HTMLElement>('.kit-chart__frame')!.style.getPropertyValue('--_kit-chart-readout-lines')).toBe('1');
+    expect(container.querySelector('figure')).toHaveAttribute('data-compact', 'true');
+    expect(container.querySelector<HTMLElement>('.kit-chart__frame')!.style.getPropertyValue('--_kit-chart-readout-full')).toBe('2');
     expect(screen.getByRole('figure', { name: 'Followers' })).toBeInTheDocument();
   });
 
@@ -183,4 +184,20 @@ describe('LineChart and BarChart', () => {
     expect(container.querySelector('.kit-chart__placeholder')).toHaveAttribute('aria-hidden', 'true');
     expect(container.querySelector('.kit-chart__frame, .kit-chart__table, .kit-chart__toggle')).toBeNull();
   });
+
+  it('moves a line\'s end label past any gridline in its band, away from the reading, and keeps its side', () => {
+    expect(placeEndLabel(40, [0, 25, 75, 100])).toEqual({ shift: 0 });
+    expect(placeEndLabel(40, [0, 50, 100])).toEqual({ shift: 50 + 1 - (40 + 2.5) });
+    expect(placeEndLabel(60, [0, 50, 100], 'below')).toEqual({ side: 'below', shift: 60 - 2.5 - (50 - 1) });
+    expect(placeEndLabel(95, [0, 50])).toEqual({ side: 'below', shift: 0 });
+  });
+
+  it('grows the value axis until a single line\'s end label has room on its side, clear of gridlines', () => {
+    const rising = layoutChart('line', [{ label: 'a', points: [200, 400, 800, 1400].map((y, x) => ({ x, y })) }]);
+    const end = rising.slots.at(-1)!.heights[0]!;
+    const label = placeEndLabel(end, rising.yTicks.map((tick) => tick.at));
+    expect(label.side).toBeUndefined();
+    expect(end + label.shift + 15.5).toBeLessThanOrEqual(100);
+  });
 });
+

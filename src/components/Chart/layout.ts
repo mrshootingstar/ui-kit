@@ -36,6 +36,12 @@ export type Slot = {
  */
 export type Callout = { series: number; slot: number; side?: 'below' };
 
+/**
+ * A line's end label: its side, and how far it moves along the value axis, in percent of the plot (up above the
+ * reading, down below it), so its words cross no gridline.
+ */
+export type EndLabel = { side?: 'below'; shift: number };
+
 export type ChartLayout = {
   slots: Slot[];
   xTicks: Tick<Date | number>[];
@@ -55,6 +61,8 @@ const xTickCount = 6;
 const headroom = 0.15;
 /** The share of the value axis kept clear under a falling line's last reading, for its label. */
 const footroom = 0.2;
+/** The share of the value axis added, a step at a time, until a line's end label has room on its side. */
+const labelRoom = 0.08;
 
 /** Up to six x labels, evenly spread over the readings' own x values, first and last included, so a label is never between two days. */
 function pickTicks(slots: readonly Slot[]): Tick<Date | number>[] {
@@ -110,6 +118,14 @@ export function layoutChart(kind: ChartKind, series: readonly ChartSeries[]): Ch
     if (last - floor < footroom * (ceiling - floor)) y.domain([(last - footroom * ceiling) / (1 - footroom), ceiling]);
   }
   y.range([0, 100]);
+  if (kind === 'line' && series.length === 1 && readings.length > 0) {
+    for (let step = 0; step < 6; step += 1) {
+      if (endLabelOn(y(readings.at(-1)!), tickValues.map((value) => y(value)), falls)) break;
+      const [floor, ceiling] = y.domain() as [number, number];
+      const grow = labelRoom * (ceiling - floor);
+      y.domain(falls ? [floor - grow, ceiling] : [floor, ceiling + grow]);
+    }
+  }
   const height = (value: number) => y(value);
   const yTicks = tickValues.map((value) => ({ value, at: height(value) }));
   const zero = Math.max(0, Math.min(100, height(0)));
@@ -149,4 +165,38 @@ export function layoutChart(kind: ChartKind, series: readonly ChartSeries[]): Ch
   );
   const lastReading = slots.findLastIndex((slot) => slot.ys[0] !== null);
   return { slots, xTicks, yTicks, paths, zero, callout: single && lastReading >= 0 ? { series: 0, slot: lastReading, ...(falls ? { side: 'below' as const } : {}) } : null };
+}
+
+/**
+ * The band an end label may take beside its reading, in percent of the plot: from `near` to `far` from the reading,
+ * the gap and half the dot first, then a line of words. The plot and the words both scale with the text size, so a
+ * share of the plot holds at every size; the band is generous, so a theme's line height has room.
+ */
+const labelNear = 2.5;
+const labelFar = 15.5;
+/** The room kept between the label's band and a gridline, in percent of the plot. */
+const gridClear = 1;
+
+/**
+ * Where a line's end label goes so its words cross no gridline: on its preferred side (`below` for a line falling
+ * into its last reading, else above), moved away from the reading past any gridline in the way, or on the other side
+ * when the plot has no room left on the preferred one.
+ */
+export function placeEndLabel(height: number, gridlines: readonly number[], side?: 'below'): EndLabel {
+  const preferBelow = side === 'below';
+  return endLabelOn(height, gridlines, preferBelow) ?? endLabelOn(height, gridlines, !preferBelow) ?? { ...(side ? { side } : {}), shift: 0 };
+}
+
+/** An end label on one side, clear of every gridline, or `null` when the plot has no room for it there. */
+function endLabelOn(height: number, gridlines: readonly number[], below: boolean): EndLabel | null {
+  let shift = 0;
+  for (let step = 0; step <= gridlines.length; step += 1) {
+    const low = below ? height - shift - labelFar : height + shift + labelNear;
+    const high = below ? height - shift - labelNear : height + shift + labelFar;
+    if (low < 0 || high > 100) return null;
+    const crossed = gridlines.filter((at) => at > low - gridClear && at < high + gridClear);
+    if (crossed.length === 0) return { ...(below ? { side: 'below' as const } : {}), shift };
+    shift = below ? height - labelNear - (Math.min(...crossed) - gridClear) : Math.max(...crossed) + gridClear - (height + labelNear);
+  }
+  return null;
 }

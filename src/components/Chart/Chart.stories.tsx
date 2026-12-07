@@ -91,5 +91,24 @@ export const Compact: Story = { args: { label: 'Followers', subtitle: 'Last 30 d
 /** While the data loads: a placeholder of the loaded plot's size, the figure busy, its words a status. */
 export const Loading: Story = { args: { loading: 'Loading followers' } };
 export const BarsLoading: Story = { render: (args) => <BarChart {...args} label="Reach, last 30 days" series={reach30} loading="Loading reach" /> };
+export const CompactThreeSeries: Story = { args: { label: 'Reach by account', subtitle: 'Last 30 days', compact: true, series: three } };
 export const CompactLoading: Story = { args: { label: 'Followers', subtitle: 'Last 30 days', compact: true, loading: 'Loading followers' } };
+const endings: [string, number[]][] = [
+  ['Falling into the end', [3900, 3870, 3820, 3790, 3700, 3650, 3600, 3560, 3540, 3402]],
+  ['Nearly flat', [2290, 2300, 2296, 2305, 2302, 2308, 2304, 2306, 2309, 2310]],
+  ['Small values', [140, 132, 120, 118, 104, 99, 95, 92, 90, 88]],
+  ['Gently rising', [1190, 1205, 1214, 1230, 1238, 1251, 1260, 1266, 1279, 1284]],
+  ['Falling, near flat', [1520, 1516, 1514, 1511, 1509, 1508, 1506, 1503, 1502, 1500]],
+  ['Rising steeply', [200, 260, 330, 410, 520, 640, 790, 960, 1150, 1400]],
+];
+/** End labels on lines of several shapes: each clear of the line, its dot and every gridline. */
+export const LineEndings: Story = {
+  render: (args) => (
+    <div style={{ display: 'grid', gap: '2rem' }}>
+      {endings.map(([label, values]) => (
+        <LineChart key={label} {...args} label={label} series={[{ label, points: days(values.length, (index) => values[index]!) }]} />
+      ))}
+    </div>
+  ),
+};
 export const Empty: Story = { args: { label: 'Followers', series: [{ label: 'Followers', points: [] }] } };
