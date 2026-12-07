@@ -1,0 +1,658 @@
+@layer kit;
+
+/*
+ * The kit's three accessibility fallbacks: the only built-in sizes in core, a documented exception to
+ * the no-literal rule. They take effect only where no token file supplies a value, so a project's
+ * tokens always decide the look.
+ * 1. Target floor: targets stay at least 24px square.
+ * 2. Focus: keyboard focus always draws a visible ring.
+ * 3. Reduced motion: kit animations and transitions stop when the person asks for less motion.
+ */
+/* stylelint-disable unit-disallowed-list, color-no-hex -- the documented fallbacks above */
+@layer kit {
+  @property --kit-sys-target-floor {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 24px;
+  }
+
+  @property --kit-sys-target-min {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 24px;
+  }
+
+  @property --kit-sys-focus-width {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 2px;
+  }
+
+  @property --kit-sys-focus-offset {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 2px;
+  }
+
+  @property --kit-sys-focus-color {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: #000;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :where([class^="kit-"], [class*=" kit-"]),
+    :where([class^="kit-"], [class*=" kit-"])::before,
+    :where([class^="kit-"], [class*=" kit-"])::after {
+      /* Important in a layer: a person's motion setting outranks any styling. */
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+    }
+  }
+}
+/* stylelint-enable unit-disallowed-list, color-no-hex */
+
+@layer kit {
+  .kit-placeholder {
+    display: block;
+    border-radius: var(--kit-comp-placeholder-shape);
+    background: var(--kit-comp-placeholder-container);
+    animation: kit-placeholder-pulse var(--kit-comp-placeholder-period) var(--kit-sys-motion-easing-standard) infinite alternate;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .kit-placeholder {
+      animation: none;
+    }
+  }
+
+  @keyframes kit-placeholder-pulse {
+    to {
+      opacity: 0.5;
+    }
+  }
+}
+
+@layer kit {
+  /* LineChart and BarChart: a caption, an optional legend and value label, the plot, and a table behind a toggle. */
+  .kit-chart {
+    display: flex;
+    flex-direction: column;
+    gap: var(--kit-comp-chart-gap);
+    min-inline-size: 0;
+    margin: 0;
+    container: kit-chart / inline-size;
+  }
+
+  .kit-chart__caption {
+    display: flex;
+    flex-direction: column;
+    gap: var(--kit-comp-chart-caption-gap);
+  }
+
+  .kit-chart__subtitle {
+    color: var(--kit-comp-chart-subtitle);
+    font-family: var(--kit-comp-chart-subtitle-font);
+    font-size: var(--kit-comp-chart-subtitle-size);
+    font-weight: var(--kit-comp-chart-subtitle-weight);
+    line-height: var(--kit-comp-chart-subtitle-line-height);
+    letter-spacing: var(--kit-comp-chart-subtitle-tracking);
+  }
+
+  .kit-chart__label {
+    margin: 0;
+    color: var(--kit-comp-chart-label);
+    font-family: var(--kit-comp-chart-label-font);
+    font-size: var(--kit-comp-chart-label-size);
+    font-stretch: var(--kit-comp-chart-label-width);
+    font-weight: var(--kit-comp-chart-label-weight);
+    line-height: var(--kit-comp-chart-label-line-height);
+    letter-spacing: var(--kit-comp-chart-label-tracking);
+  }
+
+  .kit-chart__legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--kit-comp-chart-key-gap) var(--kit-comp-chart-legend-gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--kit-comp-chart-legend-label);
+    font-family: var(--kit-comp-chart-legend-font);
+    font-size: var(--kit-comp-chart-legend-size);
+    font-weight: var(--kit-comp-chart-legend-weight);
+    line-height: var(--kit-comp-chart-legend-line-height);
+    letter-spacing: var(--kit-comp-chart-legend-tracking);
+  }
+
+  .kit-chart__legend-item {
+    display: flex;
+    gap: var(--kit-comp-chart-key-gap);
+    align-items: center;
+  }
+
+  :is(.kit-chart__y-label, .kit-chart__tick, .kit-chart__empty) {
+    margin: 0;
+    color: var(--kit-comp-chart-axis-label);
+    font-family: var(--kit-comp-chart-axis-font);
+    font-size: var(--kit-comp-chart-axis-size);
+    font-weight: var(--kit-comp-chart-axis-weight);
+    line-height: var(--kit-comp-chart-axis-line-height);
+    letter-spacing: var(--kit-comp-chart-axis-tracking);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /*
+   * The readout row is reserved above the plot, so a hovered value never covers anything. It holds a line for the
+   * x value and one per series, plus one in a very narrow chart, where the x value wraps.
+   */
+  .kit-chart__frame {
+    --_kit-chart-readout-lines: var(--_kit-chart-readout-full, 2);
+    --_kit-chart-readout-extra: 0;
+
+    display: grid;
+    grid-template-rows: [readout] calc((var(--_kit-chart-readout-lines) + var(--_kit-chart-readout-extra)) * var(--kit-comp-chart-readout-line-height)) [plot] var(--kit-comp-chart-plot-height) [axis] auto;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--kit-comp-chart-axis-gap);
+  }
+
+  /* A bar chart's callout has its own row above the readout, so it grows with its words and never covers anything. */
+  .kit-chart__frame[data-callout] {
+    grid-template-rows: [callout] auto [readout] calc((var(--_kit-chart-readout-lines) + var(--_kit-chart-readout-extra)) * var(--kit-comp-chart-readout-line-height)) [plot] var(--kit-comp-chart-plot-height) [axis] auto;
+  }
+
+  .kit-chart__callout-row {
+    grid-row: callout;
+    grid-column: 2;
+  }
+
+  /* Every tick shares one grid cell, so the axis is as wide or tall as its longest label without measuring. */
+  :is(.kit-chart__y-axis, .kit-chart__x-axis) {
+    display: grid;
+  }
+
+  .kit-chart__y-axis {
+    grid-row: plot;
+    grid-column: 1;
+  }
+
+  .kit-chart__y-axis .kit-chart__tick {
+    position: relative;
+    grid-area: 1 / 1;
+    place-self: end end;
+    translate: 0 50%;
+  }
+
+
+  /*
+   * Each x label gets the room to its neighbours (--_kit-chart-tick-room, in percent of the axis, times the share
+   * kept when labels thin out) and wraps within it, so two labels never overlap. A middle label is centred on its
+   * tick; an edge label leans inward and gets half the room, as its neighbour takes the other half.
+   */
+  .kit-chart__x-axis {
+    --_kit-chart-tick-spread: 1;
+
+    grid-row: axis;
+    grid-column: 2;
+  }
+
+  .kit-chart__x-axis .kit-chart__tick {
+    position: relative;
+    grid-area: 1 / 1;
+    justify-self: start;
+    max-inline-size: calc(var(--_kit-chart-tick-room) * var(--_kit-chart-tick-spread) * 1%);
+    translate: -50% 0;
+    text-align: center;
+  }
+
+  .kit-chart__x-axis .kit-chart__tick[data-edge] {
+    max-inline-size: calc(var(--_kit-chart-tick-room) * var(--_kit-chart-tick-spread) * 0.5%);
+  }
+
+  .kit-chart__x-axis .kit-chart__tick[data-edge="start"] {
+    translate: 0 0;
+    text-align: start;
+  }
+
+  .kit-chart__x-axis .kit-chart__tick[data-edge="end"] {
+    translate: -100% 0;
+    text-align: end;
+  }
+
+  .kit-chart__plot {
+    position: relative;
+    display: flex;
+    grid-row: plot;
+    grid-column: 2;
+  }
+
+  .kit-chart__grid {
+    position: absolute;
+    inset-inline: 0;
+    border-block-start: var(--kit-comp-chart-grid-width) solid var(--kit-comp-chart-grid);
+  }
+
+  .kit-chart__grid[data-baseline] {
+    border-block-start: var(--kit-comp-chart-baseline-width) solid var(--kit-comp-chart-baseline);
+  }
+
+  .kit-chart__lines {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    overflow: visible;
+  }
+
+  /* The series: a colour each, and a dash, pattern and marker shape after the first, so none relies on colour. */
+  .kit-chart [data-series] {
+    --_kit-chart-ink: var(--kit-comp-chart-series-1);
+  }
+
+  .kit-chart [data-series="2"] {
+    --_kit-chart-ink: var(--kit-comp-chart-series-2);
+  }
+
+  .kit-chart [data-series="3"] {
+    --_kit-chart-ink: var(--kit-comp-chart-series-3);
+  }
+
+  .kit-chart__line {
+    fill: none;
+    stroke: var(--_kit-chart-ink);
+    stroke-width: var(--kit-comp-chart-line-width);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .kit-chart__line[data-series="2"] {
+    stroke-dasharray: calc(4 * var(--kit-comp-chart-line-width)) calc(2 * var(--kit-comp-chart-line-width));
+  }
+
+  .kit-chart__line[data-series="3"] {
+    stroke-dasharray: var(--kit-comp-chart-line-width) calc(2 * var(--kit-comp-chart-line-width));
+  }
+
+  /* A column's hover target spans the plot's height; its readout, crosshair and markers show while it is hovered. */
+  .kit-chart__slot {
+    flex: none;
+    align-self: stretch;
+  }
+
+  .kit-chart__crosshair {
+    position: absolute;
+    inset-block: 0;
+    visibility: hidden;
+    border-inline-start: var(--kit-comp-chart-grid-width) solid var(--kit-comp-chart-crosshair);
+  }
+
+  .kit-chart[data-kind="bar"] .kit-chart__crosshair {
+    border: 0;
+    background-color: color-mix(in srgb, var(--kit-comp-chart-crosshair) var(--kit-sys-state-hover), transparent);
+  }
+
+  .kit-chart__key {
+    display: inline-block;
+    flex: none;
+    inline-size: var(--kit-comp-chart-marker-size);
+    block-size: var(--kit-comp-chart-marker-size);
+    border-radius: var(--kit-comp-chart-marker-shape);
+    background-color: var(--_kit-chart-ink);
+  }
+
+  .kit-chart__marker {
+    position: absolute;
+    z-index: 1;
+    box-sizing: border-box;
+    inline-size: var(--kit-comp-chart-marker-size);
+    block-size: var(--kit-comp-chart-marker-size);
+    visibility: hidden;
+    translate: -50% 50%;
+    border-radius: var(--kit-comp-chart-marker-shape);
+    outline: var(--kit-comp-chart-marker-ring-width) solid var(--kit-comp-chart-marker-ring);
+    background-color: var(--_kit-chart-ink);
+  }
+
+  :is(.kit-chart__marker, .kit-chart__key)[data-series="2"] {
+    rotate: 45deg;
+    scale: 0.85;
+    border-radius: var(--kit-comp-chart-marker-sharp-shape);
+  }
+
+  :is(.kit-chart__marker, .kit-chart__key)[data-series="3"] {
+    border-radius: var(--kit-comp-chart-marker-sharp-shape);
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  }
+
+  .kit-chart__bar {
+    --_kit-chart-width: calc(((var(--_kit-chart-to) - var(--_kit-chart-from)) * 1% - var(--kit-comp-chart-bar-gap) * var(--_kit-chart-count)) / var(--_kit-chart-count));
+
+    position: absolute;
+    inset-inline-start: calc(var(--_kit-chart-from) * 1% + var(--kit-comp-chart-bar-gap) / 2 + var(--_kit-chart-index) * (var(--_kit-chart-width) + var(--kit-comp-chart-bar-gap)));
+    inline-size: var(--_kit-chart-width);
+    border-start-start-radius: var(--kit-comp-chart-bar-shape);
+    border-start-end-radius: var(--kit-comp-chart-bar-shape);
+    border-end-start-radius: var(--kit-comp-chart-bar-base-shape);
+    border-end-end-radius: var(--kit-comp-chart-bar-base-shape);
+    background-color: var(--_kit-chart-ink);
+  }
+
+  .kit-chart__bar[data-zero] {
+    min-block-size: var(--kit-comp-chart-zero-tick);
+  }
+
+  .kit-chart__bar[data-negative] {
+    border-start-start-radius: var(--kit-comp-chart-bar-base-shape);
+    border-start-end-radius: var(--kit-comp-chart-bar-base-shape);
+    border-end-start-radius: var(--kit-comp-chart-bar-shape);
+    border-end-end-radius: var(--kit-comp-chart-bar-shape);
+  }
+
+  .kit-chart[data-kind="bar"] .kit-chart__key {
+    inline-size: var(--kit-comp-chart-key-size);
+    block-size: var(--kit-comp-chart-key-size);
+    rotate: none;
+    scale: none;
+    clip-path: none;
+    border-start-start-radius: var(--kit-comp-chart-bar-shape);
+    border-start-end-radius: var(--kit-comp-chart-bar-shape);
+    border-end-start-radius: var(--kit-comp-chart-bar-base-shape);
+    border-end-end-radius: var(--kit-comp-chart-bar-base-shape);
+  }
+
+  .kit-chart[data-kind="bar"] :is(.kit-chart__bar, .kit-chart__key)[data-series="2"] {
+    background-color: transparent;
+    background-image: repeating-linear-gradient(
+      45deg,
+      var(--_kit-chart-ink) 0 var(--kit-comp-chart-hatch-width),
+      transparent var(--kit-comp-chart-hatch-width) calc(2 * var(--kit-comp-chart-hatch-width))
+    );
+    box-shadow: inset 0 0 0 var(--kit-comp-chart-line-width) var(--_kit-chart-ink);
+  }
+
+  .kit-chart[data-kind="bar"] :is(.kit-chart__bar, .kit-chart__key)[data-series="3"] {
+    background-color: transparent;
+    background-image: radial-gradient(circle, var(--_kit-chart-ink) var(--kit-comp-chart-dot-size), transparent 0);
+    background-position: center;
+    background-size: var(--kit-comp-chart-dot-spacing) var(--kit-comp-chart-dot-spacing);
+    box-shadow: inset 0 0 0 var(--kit-comp-chart-line-width) var(--_kit-chart-ink);
+  }
+
+  .kit-chart__readout {
+    position: absolute;
+    inset-block-end: calc(100% + var(--kit-comp-chart-axis-gap));
+    inset-inline-start: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--kit-comp-chart-legend-gap);
+    align-items: center;
+    max-inline-size: 100%;
+    visibility: hidden;
+    color: var(--kit-comp-chart-readout-label);
+    font-family: var(--kit-comp-chart-readout-font);
+    font-size: var(--kit-comp-chart-readout-size);
+    font-weight: var(--kit-comp-chart-readout-weight);
+    line-height: var(--kit-comp-chart-readout-line-height);
+    letter-spacing: var(--kit-comp-chart-readout-tracking);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* A compact chart keeps one readout line; a very narrow one (large text) keeps them all. Words never cut. */
+  .kit-chart[data-compact] > :is(.kit-chart__frame, .kit-chart__loading) {
+    --_kit-chart-readout-lines: 1;
+  }
+
+  .kit-chart__readout-value {
+    display: inline-flex;
+    gap: var(--kit-comp-chart-key-gap);
+    align-items: center;
+  }
+
+  .kit-chart__callout {
+    position: absolute;
+    z-index: 1;
+    color: var(--kit-comp-chart-readout-label);
+    font-family: var(--kit-comp-chart-axis-font);
+    font-size: var(--kit-comp-chart-axis-size);
+    font-weight: var(--kit-comp-chart-axis-weight);
+    line-height: var(--kit-comp-chart-axis-line-height);
+    letter-spacing: var(--kit-comp-chart-axis-tracking);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* The callout reads away from the nearer edge of the plot and wraps within the room left, so it never leaves the plot. */
+  .kit-chart__callout-row .kit-chart__callout {
+    position: relative;
+    display: block;
+    inline-size: max-content;
+  }
+
+  .kit-chart__callout[data-align="start"] {
+    translate: 0 calc(-1 * var(--kit-comp-chart-callout-gap));
+    text-align: start;
+  }
+
+  .kit-chart__callout[data-align="end"] {
+    translate: -100% calc(-1 * var(--kit-comp-chart-callout-gap));
+    text-align: end;
+  }
+
+  /*
+   * A line's end label sits beside its end dot, on the side away from the line coming into it: above a rising line,
+   * below a falling one. It steps clear of the dot by half the dot's size as well as the gap.
+   */
+  .kit-chart__plot > .kit-chart__callout {
+    --_kit-chart-callout-x: calc(var(--kit-comp-chart-marker-size) / 2);
+    --_kit-chart-callout-y: calc(-1 * (var(--kit-comp-chart-callout-gap) + var(--kit-comp-chart-marker-size) / 2));
+  }
+
+  .kit-chart__plot > .kit-chart__callout[data-side="below"] {
+    --_kit-chart-callout-y: calc(100% + var(--kit-comp-chart-callout-gap) + var(--kit-comp-chart-marker-size) / 2);
+  }
+
+  .kit-chart__plot > .kit-chart__callout[data-align="start"] {
+    translate: var(--_kit-chart-callout-x) var(--_kit-chart-callout-y);
+  }
+
+  .kit-chart__plot > .kit-chart__callout[data-align="end"] {
+    translate: calc(-100% - var(--_kit-chart-callout-x)) var(--_kit-chart-callout-y);
+  }
+
+  .kit-chart__callout-row .kit-chart__callout[data-align="start"] {
+    translate: 0 0;
+  }
+
+  .kit-chart__callout-row .kit-chart__callout[data-align="end"] {
+    translate: -100% 0;
+  }
+
+  .kit-chart__marker:is([data-alone], [data-end]),
+  .kit-chart__slot[data-last] .kit-chart__readout,
+  .kit-chart__slot:hover :is(.kit-chart__readout, .kit-chart__crosshair, .kit-chart__marker) {
+    visibility: visible;
+  }
+
+  .kit-chart__plot:has(.kit-chart__slot:hover) .kit-chart__slot[data-last]:not(:hover) .kit-chart__readout {
+    visibility: hidden;
+  }
+
+  /*
+   * Loading: a placeholder in the plot's place, in a frame of the loaded chart's rows (readout, plot, axis, and a
+   * bar chart's callout), below room for the toggle, so nothing shifts when the data arrives.
+   */
+  .kit-chart__loading {
+    --_kit-chart-readout-lines: var(--_kit-chart-readout-full, 2);
+
+    display: grid;
+    grid-template-rows: [readout] calc(var(--_kit-chart-readout-lines) * var(--kit-comp-chart-readout-line-height)) [plot] var(--kit-comp-chart-plot-height) [axis] var(--kit-comp-chart-axis-line-height);
+    gap: var(--kit-comp-chart-axis-gap);
+  }
+
+  .kit-chart:not([data-compact]) > .kit-chart__loading {
+    margin-block-start: calc(max(var(--kit-sys-target-min), var(--kit-sys-target-floor)) + var(--kit-comp-chart-gap));
+  }
+
+  .kit-chart[data-kind="bar"] > .kit-chart__loading {
+    grid-template-rows: [callout] var(--kit-comp-chart-axis-line-height) [readout] calc(var(--_kit-chart-readout-lines) * var(--kit-comp-chart-readout-line-height)) [plot] var(--kit-comp-chart-plot-height) [axis] var(--kit-comp-chart-axis-line-height);
+  }
+
+  .kit-chart__placeholder {
+    grid-row: plot;
+  }
+
+  .kit-chart__empty {
+    display: grid;
+    place-items: center;
+    block-size: var(--kit-comp-chart-plot-height);
+    color: var(--kit-comp-chart-empty-label);
+  }
+
+  /* The toggle swaps the plot for the table and its words for the way back; it needs no script. */
+  .kit-chart:has(> .kit-chart__data[open]) > :is(.kit-chart__legend, .kit-chart__y-label, .kit-chart__frame),
+  .kit-chart__toggle-chart,
+  .kit-chart__data[open] .kit-chart__toggle-table {
+    display: none;
+  }
+
+  .kit-chart__data[open] .kit-chart__toggle-chart {
+    display: inline;
+  }
+
+  .kit-chart__toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: fit-content;
+    min-inline-size: max(var(--kit-sys-target-min), var(--kit-sys-target-floor));
+    min-block-size: max(var(--kit-sys-target-min), var(--kit-sys-target-floor));
+    cursor: pointer;
+    color: var(--kit-comp-chart-toggle-label);
+    font-family: var(--kit-comp-chart-toggle-font);
+    font-size: var(--kit-comp-chart-toggle-size);
+    font-weight: var(--kit-comp-chart-toggle-weight);
+    line-height: var(--kit-comp-chart-toggle-line-height);
+    letter-spacing: var(--kit-comp-chart-toggle-tracking);
+  }
+
+  /*
+   * Compact: the toggle sits over the end of the caption row, where an invisible copy of its words keeps room for it,
+   * so the caption never runs under it; the readout takes one line.
+   */
+  .kit-chart[data-compact] {
+    position: relative;
+  }
+
+  .kit-chart[data-compact] .kit-chart__caption {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: var(--kit-comp-chart-legend-gap);
+    align-items: center;
+  }
+
+  .kit-chart[data-compact] .kit-chart__subtitle {
+    grid-column: 1;
+  }
+
+  .kit-chart__toggle-room {
+    display: grid;
+    grid-row: 1 / span 2;
+    grid-column: 2;
+    align-items: center;
+    min-inline-size: max(var(--kit-sys-target-min), var(--kit-sys-target-floor));
+    min-block-size: max(var(--kit-sys-target-min), var(--kit-sys-target-floor));
+    visibility: hidden;
+    font-family: var(--kit-comp-chart-toggle-font);
+    font-size: var(--kit-comp-chart-toggle-size);
+    font-weight: var(--kit-comp-chart-toggle-weight);
+    line-height: var(--kit-comp-chart-toggle-line-height);
+    letter-spacing: var(--kit-comp-chart-toggle-tracking);
+  }
+
+  .kit-chart__toggle-room > span {
+    grid-area: 1 / 1;
+  }
+
+  .kit-chart[data-compact] > .kit-chart__data:not([open]) {
+    margin-block-start: calc(-1 * var(--kit-comp-chart-gap));
+  }
+
+  .kit-chart__table-scroll {
+    overflow-x: auto;
+  }
+
+  .kit-chart__toggle:focus-visible,
+  .kit-chart__table-scroll:focus-visible {
+    outline: var(--kit-sys-focus-width) solid var(--kit-sys-focus-color);
+    outline-offset: var(--kit-sys-focus-offset);
+  }
+
+  .kit-chart[data-compact] .kit-chart__toggle {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: 0;
+  }
+
+  .kit-chart__table {
+    border-collapse: collapse;
+    color: var(--kit-comp-chart-table-label);
+    font-family: var(--kit-comp-chart-table-font);
+    font-size: var(--kit-comp-chart-table-size);
+    font-weight: var(--kit-comp-chart-table-weight);
+    line-height: var(--kit-comp-chart-table-line-height);
+    letter-spacing: var(--kit-comp-chart-table-tracking);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .kit-chart__table-caption {
+    position: absolute;
+    inline-size: var(--kit-sys-border-thin);
+    block-size: var(--kit-sys-border-thin);
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .kit-chart__table :is(th, td) {
+    padding: var(--kit-comp-chart-table-cell-padding-block) var(--kit-comp-chart-table-cell-padding-inline);
+    border-block-end: var(--kit-comp-chart-grid-width) solid var(--kit-comp-chart-table-rule);
+    text-align: end;
+  }
+
+  .kit-chart__table :is(thead th, tbody th) {
+    color: var(--kit-comp-chart-table-header);
+    font-weight: inherit;
+    text-align: start;
+  }
+
+  /* A narrow chart (a phone, or large text) keeps every other x label; a very narrow one only the first and last. */
+  @container kit-chart (inline-size < 30rem) {
+    .kit-chart__x-axis {
+      --_kit-chart-tick-spread: 2;
+    }
+
+
+    /* Every other label and the one before the last, so the labels still shown stay at least two apart. */
+    .kit-chart__x-axis .kit-chart__tick:is([data-minor], [data-before-end]) {
+      display: none;
+    }
+  }
+
+  @container kit-chart (inline-size < 20rem) {
+    .kit-chart__frame {
+      --_kit-chart-readout-extra: 1;
+    }
+
+    .kit-chart[data-compact] > :is(.kit-chart__frame, .kit-chart__loading) {
+      --_kit-chart-readout-lines: var(--_kit-chart-readout-full, 2);
+    }
+
+    .kit-chart__x-axis .kit-chart__tick:not([data-edge]) {
+      display: none;
+    }
+
+    .kit-chart__x-axis .kit-chart__tick[data-edge] {
+      max-inline-size: calc(var(--_kit-chart-tick-span) * 0.5%);
+    }
+  }
+}
