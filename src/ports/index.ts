@@ -52,6 +52,11 @@ export type ScrollPort = { watchBand: (bar: Element, band: Element, onChange: (p
 /** Watches an element's inline size in rem (its CSS pixels over the root font size); calls `onChange` now and on every change. Returns a function that stops. */
 export type InlineSizePort = { watchRem: (element: Element, onChange: (rem: number) => void) => () => void };
 
+/** An element's size as a share of another's, in percent of its width and height. */
+export type Share = { width: number; height: number };
+/** Measures `element` as a share of `within`; calls `onChange` now and whenever either's size changes. Returns a function that stops. */
+export type SharePort = { watchShare: (element: Element, within: Element, onChange: (share: Share) => void) => () => void };
+
 export type ListScrollPort = {
   /** Watches whether `element` shows in its scroller's view; calls `onChange` now and on every change. Returns a function that stops. */
   watchVisible: (element: Element, onChange: (visible: boolean) => void) => () => void;

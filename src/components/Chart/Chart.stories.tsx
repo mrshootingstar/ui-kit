@@ -100,6 +100,9 @@ const endings: [string, number[]][] = [
   ['Gently rising', [1190, 1205, 1214, 1230, 1238, 1251, 1260, 1266, 1279, 1284]],
   ['Falling, near flat', [1520, 1516, 1514, 1511, 1509, 1508, 1506, 1503, 1502, 1500]],
   ['Rising steeply', [200, 260, 330, 410, 520, 640, 790, 960, 1150, 1400]],
+  ['Zig-zag, rising last', Array.from({ length: 30 }, (_, index) => [2300, 2380, 2260, 2410, 2330, 2280, 2310][Math.max(0, index - 23)] ?? 2300 + ((index * 37) % 90))],
+  ['Zig-zag, falling last', Array.from({ length: 30 }, (_, index) => [2300, 2220, 2340, 2190, 2270, 2320, 2290][Math.max(0, index - 23)] ?? 2300 - ((index * 37) % 90))],
+  ['Sawtooth', Array.from({ length: 30 }, (_, index) => (index % 2 === 0 ? 1200 : 1500) + index * 3)],
 ];
 /** End labels on lines of several shapes: each clear of the line, its dot and every gridline. */
 export const LineEndings: Story = {

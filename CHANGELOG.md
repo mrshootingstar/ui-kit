@@ -2,6 +2,15 @@
 
 All notable changes to this kit. Versions follow semantic versioning.
 
+## 10.7.0
+
+- Fix: a `LineChart` end label no longer meets its own line on a zig-zag series (#178, consumer-h).
+  - **Before:** the side came from the last segment only, and only the gridlines were avoided.
+  - **Now:** the chart measures the label as a share of the plot (a new `SharePort`, with a browser adapter). The layout checks the line's whole height range under the label's width, keeping clear of the painted stroke, its end dot and every gridline. It takes the side that moves the label least.
+  - **Room:** when the label would move more than its own height, the value axis grows a step at a time at both ends, and the step that moves it least wins.
+  - **New exports:** `layoutChartFor(kind, series, label?)` and `EndLabelBox`. `layoutChart` and `placeEndLabel` keep their signatures.
+  - **Proof:** the `LineEndings` story adds the issue's zig-zag repro, its mirror and a sawtooth. The proof now counts the stroke width, at 400px and 1000px, at 100% and 200% text. Ignoring the line under the label fails it.
+
 ## 10.6.0
 
 Chart fixes from consumer-h's release review (#177). It's a minor only because the chart layout gains `placeEndLabel` and its `EndLabel` type:

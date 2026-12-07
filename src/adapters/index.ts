@@ -3,7 +3,7 @@
  * which inject them into internals. Each touches browser globals only when called.
  */
 import { getLocalTimeZone, today } from '@internationalized/date';
-import { themeAttributes, type ClipboardPort, type Clock, type DayClock, type FloatingCoverPort, type FocusPort, type InlineSizePort, type ListScrollPort, type PickerPort, type RowEdges, type RowScrollPort, type Scheduler, type ScrollPort, type ThemeContainerPort, type WordMeasure, type WordMeasurePort } from '../ports';
+import { themeAttributes, type ClipboardPort, type Clock, type DayClock, type FloatingCoverPort, type FocusPort, type InlineSizePort, type SharePort, type ListScrollPort, type PickerPort, type RowEdges, type RowScrollPort, type Scheduler, type ScrollPort, type ThemeContainerPort, type WordMeasure, type WordMeasurePort } from '../ports';
 
 export const browserClock: Clock = { now: () => Date.now() };
 
@@ -80,6 +80,21 @@ export const browserScroll: ScrollPort = {
       resize?.disconnect();
       if (frame) view?.cancelAnimationFrame(frame);
     };
+  },
+};
+
+export const browserShare: SharePort = {
+  watchShare: (element, within, onChange) => {
+    const measure = () => {
+      const box = element.getBoundingClientRect();
+      const outer = within.getBoundingClientRect();
+      if (outer.width > 0 && outer.height > 0) onChange({ width: (box.width / outer.width) * 100, height: (box.height / outer.height) * 100 });
+    };
+    const resize = typeof ResizeObserver === 'function' ? new ResizeObserver(measure) : undefined;
+    resize?.observe(element);
+    resize?.observe(within);
+    measure();
+    return () => resize?.disconnect();
   },
 };
 

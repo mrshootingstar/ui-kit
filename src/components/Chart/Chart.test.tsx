@@ -2,7 +2,7 @@ import { fireEvent, render, screen, within } from '@testing-library/react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { BarChart, LineChart, type ChartProps } from './Chart';
-import { layoutChart, placeEndLabel, tickRoom } from './layout';
+import { layoutChart, layoutChartFor, placeEndLabel, tickRoom } from './layout';
 
 const day = (n: number) => new Date(Date.UTC(2026, 10, n));
 const props: ChartProps = {
@@ -193,11 +193,25 @@ describe('LineChart and BarChart', () => {
   });
 
   it('grows the value axis until a single line\'s end label has room on its side, clear of gridlines', () => {
-    const rising = layoutChart('line', [{ label: 'a', points: [200, 400, 800, 1400].map((y, x) => ({ x, y })) }]);
-    const end = rising.slots.at(-1)!.heights[0]!;
-    const label = placeEndLabel(end, rising.yTicks.map((tick) => tick.at));
-    expect(label.side).toBeUndefined();
-    expect(end + label.shift + 15.5).toBeLessThanOrEqual(100);
+    const rising = layoutChartFor('line', [{ label: 'a', points: [200, 400, 800, 1400].map((y, x) => ({ x, y })) }]);
+    expect(rising.endLabel!.side).toBeUndefined();
+    expect(rising.slots.at(-1)!.heights[0]! + rising.endLabel!.shift + 2.5 + 2 + 10).toBeLessThanOrEqual(100);
+  });
+
+  it('places a zig-zag line\'s end label clear of the line over its whole width, not only the last segment', () => {
+    const box = { width: 30, height: 10 };
+    const clear = (values: number[]) => {
+      const layout = layoutChartFor('line', [{ label: 'a', points: values.map((y, x) => ({ x, y })) }], box);
+      const end = layout.slots.at(-1)!;
+      const label = layout.endLabel!;
+      const height = end.heights[0]!;
+      const [low, high] = label.side ? [height - label.shift - 2.5 - 2 - box.height, height - label.shift - 2.5] : [height + label.shift + 2.5, height + label.shift + 2.5 + 2 + box.height];
+      const under = layout.slots.filter((slot) => slot.at >= end.at - box.width - 1).map((slot) => slot.heights[0]!);
+      return under.every((at) => at < low - 1.49 || at > high + 1.49) && low >= 0 && high <= 100;
+    };
+    expect(clear([2300, 2400, 2250, 2420, 2330, 2280, 2310])).toBe(true);
+    expect(clear([2300, 2200, 2350, 2180, 2290, 2340, 2310])).toBe(true);
+    expect(clear([10, 90, 10, 90, 10, 90, 50])).toBe(true);
   });
 });
 

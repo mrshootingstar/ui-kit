@@ -61,7 +61,10 @@ const xTickCount = 6;
 const headroom = 0.15;
 /** The share of the value axis kept clear under a falling line's last reading, for its label. */
 const footroom = 0.2;
-/** The share of the value axis added, a step at a time, until a line's end label has room on its side. */
+/**
+ * The share of the value axis added at each end, a step at a time, until a line's end label sits within a label's
+ * height of its reading, clear of everything; failing that, the step that moves it least.
+ */
 const labelRoom = 0.08;
 
 /** Up to six x labels, evenly spread over the readings' own x values, first and last included, so a label is never between two days. */
@@ -83,6 +86,20 @@ const key = (x: Date | number) => (typeof x === 'number' ? x : x.getTime());
  * passing a range's x values with `y: null` spans the whole range.
  */
 export function layoutChart(kind: ChartKind, series: readonly ChartSeries[]): ChartLayout {
+  return layoutChartFor(kind, series);
+}
+
+/** A line's end label as a share of the plot, in percent of its width and height; measured once the chart is drawn. */
+export type EndLabelBox = { width: number; height: number };
+
+/** The share a line's end label is taken to fill before it is measured: a short figure on a phone at large text. */
+const unmeasuredLabel: EndLabelBox = { width: 25, height: 10 };
+
+/**
+ * `layoutChart`, with the end label of a single line placed clear of the line under it, its dot and every gridline
+ * (`endLabel`), for a label of the given share of the plot; the value axis grows until the label has room.
+ */
+export function layoutChartFor(kind: ChartKind, series: readonly ChartSeries[], label: EndLabelBox = unmeasuredLabel): ChartLayout & { endLabel: EndLabel | null } {
   if (series.length > maxSeries) throw new Error(`A chart takes 1 to ${maxSeries} series; fold the rest into one, or use more charts.`);
   const byX = new Map<number, { x: Date | number; ys: (number | null)[] }>();
   series.forEach((one, index) => {
@@ -95,7 +112,7 @@ export function layoutChart(kind: ChartKind, series: readonly ChartSeries[]): Ch
   });
   const columns = [...byX.entries()].sort(([a], [b]) => a - b).map(([, entry]) => entry);
   const values = columns.flatMap((column) => column.ys.filter((y): y is number => y !== null));
-  if (values.length === 0) return { slots: [], xTicks: [], yTicks: [], paths: series.map(() => ''), zero: 0, callout: null };
+  if (values.length === 0) return { slots: [], xTicks: [], yTicks: [], paths: series.map(() => ''), zero: 0, callout: null, endLabel: null };
 
   const low = Math.min(...values);
   const high = Math.max(...values);
@@ -118,13 +135,28 @@ export function layoutChart(kind: ChartKind, series: readonly ChartSeries[]): Ch
     if (last - floor < footroom * (ceiling - floor)) y.domain([(last - footroom * ceiling) / (1 - footroom), ceiling]);
   }
   y.range([0, 100]);
-  if (kind === 'line' && series.length === 1 && readings.length > 0) {
-    for (let step = 0; step < 6; step += 1) {
-      if (endLabelOn(y(readings.at(-1)!), tickValues.map((value) => y(value)), falls)) break;
-      const [floor, ceiling] = y.domain() as [number, number];
+  const firstKey = key(columns[0]!.x);
+  const lastKey = key(columns.at(-1)!.x);
+  const span: [number, number] = firstKey === lastKey ? [firstKey - 1, lastKey + 1] : [firstKey, lastKey];
+  const place = scaleLinear().domain(span).range([0, 100]);
+  const position = (value: Date | number) => place(key(value));
+  const lineEnd = kind === 'line' && series.length === 1 ? columns.findLastIndex((column) => column.ys[0] !== null) : -1;
+  let endLabel: EndLabel | null = null;
+  if (lineEnd >= 0) {
+    const points = columns.map((column) => ({ at: position(column.x), value: column.ys[0] ?? null }));
+    let best: { placed: EndLabel; domain: [number, number] } | null = null;
+    for (let step = 0; step <= 6; step += 1) {
+      const scaled = points.map((point) => ({ at: point.at, height: point.value === null ? null : y(point.value) }));
+      const placed = clearEndLabel(scaled, lineEnd, tickValues.map((value) => y(value)), label, falls);
+      const domain = y.domain() as [number, number];
+      if (placed && (!best || placed.shift < best.placed.shift)) best = { placed, domain };
+      if (placed && placed.shift <= label.height) break;
+      const [floor, ceiling] = domain;
       const grow = labelRoom * (ceiling - floor);
-      y.domain(falls ? [floor - grow, ceiling] : [floor, ceiling + grow]);
+      y.domain([floor - grow, ceiling + grow]);
     }
+    if (best) y.domain(best.domain);
+    endLabel = best?.placed ?? null;
   }
   const height = (value: number) => y(value);
   const yTicks = tickValues.map((value) => ({ value, at: height(value) }));
@@ -147,14 +179,9 @@ export function layoutChart(kind: ChartKind, series: readonly ChartSeries[]): Ch
     const slots = columnsAt(columns.map((_, index) => (index + 0.5) * width), width);
     const xTicks = pickTicks(slots);
     const peak = high > 0 ? slots.findIndex((slot) => slot.ys[0] === high) : -1;
-    return { slots, xTicks, yTicks, paths: series.map(() => ''), zero, callout: single && peak >= 0 ? { series: 0, slot: peak } : null };
+    return { slots, xTicks, yTicks, paths: series.map(() => ''), zero, callout: single && peak >= 0 ? { series: 0, slot: peak } : null, endLabel: null };
   }
 
-  const first = key(columns[0]!.x);
-  const last = key(columns.at(-1)!.x);
-  const span: [number, number] = first === last ? [first - 1, last + 1] : [first, last];
-  const place = scaleLinear().domain(span).range([0, 100]);
-  const position = (value: Date | number) => place(key(value));
   const slots = columnsAt(columns.map((column) => position(column.x)));
   const xTicks = pickTicks(slots);
   const paths = series.map((_, index) =>
@@ -164,7 +191,16 @@ export function layoutChart(kind: ChartKind, series: readonly ChartSeries[]): Ch
       .y((slot) => 100 - slot.heights[index]!)(slots) ?? '',
   );
   const lastReading = slots.findLastIndex((slot) => slot.ys[0] !== null);
-  return { slots, xTicks, yTicks, paths, zero, callout: single && lastReading >= 0 ? { series: 0, slot: lastReading, ...(falls ? { side: 'below' as const } : {}) } : null };
+  const placed = endLabel ?? { ...(falls ? { side: 'below' as const } : {}), shift: 0 };
+  return {
+    slots,
+    xTicks,
+    yTicks,
+    paths,
+    zero,
+    callout: single && lastReading >= 0 ? { series: 0, slot: lastReading, ...(placed.side ? { side: placed.side } : {}) } : null,
+    endLabel: single && lastReading >= 0 ? placed : null,
+  };
 }
 
 /**
@@ -200,3 +236,50 @@ function endLabelOn(height: number, gridlines: readonly number[], below: boolean
   }
   return null;
 }
+
+/** The room kept between an end label and the line's painted stroke, in percent of the plot's height. */
+const strokeClear = 1.5;
+
+/** The lowest and highest height of a line, broken at missing readings, between two places along the x axis. */
+function lineRange(points: readonly { at: number; height: number | null }[], from: number, to: number): [number, number] | null {
+  const heights: number[] = [];
+  points.forEach((point, index) => {
+    if (point.height !== null && point.at >= from && point.at <= to) heights.push(point.height);
+    const next = points[index + 1];
+    if (point.height === null || !next || next.height === null || next.at === point.at) return;
+    for (const edge of [from, to]) {
+      if (edge > point.at && edge < next.at) heights.push(point.height + ((next.height - point.height) * (edge - point.at)) / (next.at - point.at));
+    }
+  });
+  return heights.length > 0 ? [Math.min(...heights), Math.max(...heights)] : null;
+}
+
+/**
+ * A single line's end label, placed clear of the line under it (over the label's whole width), its dot and every
+ * gridline: on whichever side needs it moved least from the reading, the preferred side on a tie, or `null` when the
+ * plot has no room on either side. The label reads away from the nearer edge, as the chart draws it.
+ */
+function clearEndLabel(points: readonly { at: number; height: number | null }[], end: number, gridlines: readonly number[], label: EndLabelBox, preferBelow: boolean): EndLabel | null {
+  const reading = points[end]!;
+  const height = reading.height!;
+  const reach = label.width + 1;
+  const [from, to] = reading.at < 50 ? [reading.at, reading.at + reach] : [reading.at - reach, reading.at];
+  const [lowest, highest] = lineRange(points, from, to) ?? [height, height];
+  const near = labelNear;
+  const far = labelNear + 2 + label.height;
+  const onSide = (below: boolean): EndLabel | null => {
+    let shift = Math.max(0, below ? height - near - (lowest - strokeClear) : highest + strokeClear - (height + near));
+    for (let step = 0; step <= gridlines.length; step += 1) {
+      const low = below ? height - shift - far : height + shift + near;
+      const high = below ? height - shift - near : height + shift + far;
+      if (low < 0 || high > 100) return null;
+      const crossed = gridlines.filter((at) => at > low - gridClear && at < high + gridClear);
+      if (crossed.length === 0) return { ...(below ? { side: 'below' as const } : {}), shift };
+      shift = below ? height - near - (Math.min(...crossed) - gridClear) : Math.max(...crossed) + gridClear - (height + near);
+    }
+    return null;
+  };
+  const sides = [onSide(preferBelow), onSide(!preferBelow)].filter((side): side is EndLabel => side !== null);
+  return sides.sort((a, b) => a.shift - b.shift)[0] ?? null;
+}
+

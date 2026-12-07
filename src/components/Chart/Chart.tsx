@@ -1,6 +1,8 @@
-import { useId, type CSSProperties, type Ref } from 'react';
+import { useEffect, useId, useState, type CSSProperties, type Ref } from 'react';
+import { browserShare } from '../../adapters';
+import type { Share } from '../../ports';
 import { CaptionWithAside, cx, type HeadingLevel, LoadingStatus, Placeholder } from '../../internal';
-import { type ChartKind, type ChartPoint, type ChartSeries, layoutChart, placeEndLabel, type Slot, tickRoom } from './layout';
+import { type ChartKind, type ChartPoint, type ChartSeries, layoutChartFor, type Slot, tickRoom } from './layout';
 
 export type { ChartPoint, ChartSeries };
 export type { HeadingLevel };
@@ -73,11 +75,14 @@ function Readout({ slot, series, formatX, formatY, missingLabel }: Words & { slo
 function XYChart({ kind, compact, loading, label, subtitle, headingLevel, series, formatX, formatY, missingLabel = '', xLabel, yLabel, emptyLabel, tableLabel, chartLabel, className, ref }: ChartProps & { kind: ChartKind }) {
   const labelId = useId();
   const subtitleId = useId();
-  const { slots, xTicks, yTicks, paths, zero, callout } = layoutChart(kind, series);
+  const [plot, setPlot] = useState<HTMLDivElement | null>(null);
+  const [endWords, setEndWords] = useState<HTMLSpanElement | null>(null);
+  const [labelShare, setLabelShare] = useState<Share>();
+  useEffect(() => (plot && endWords ? browserShare.watchShare(endWords, plot, (share) => setLabelShare((was) => (was && Math.abs(was.width - share.width) < 0.5 && Math.abs(was.height - share.height) < 0.5 ? was : share))) : undefined), [plot, endWords]);
+  const { slots, xTicks, yTicks, paths, zero, callout, endLabel } = layoutChartFor(kind, series, labelShare);
   const ends = series.map((_, index) => slots.findLastIndex((slot) => slot.ys[index] !== null));
   const multiple = series.length > 1;
   const called = callout ? slots[callout.slot]! : null;
-  const endLabel = called && kind === 'line' ? placeEndLabel(called.heights[0]!, yTicks.map((tick) => tick.at), callout!.side) : null;
 
   return (
     <figure ref={ref} className={cx('kit-chart', className)} data-kind={kind} data-compact={compact || undefined} data-loading={loading !== undefined || undefined} aria-busy={loading !== undefined || undefined} aria-labelledby={labelId} aria-describedby={subtitle ? subtitleId : undefined}>
@@ -162,7 +167,7 @@ function XYChart({ kind, compact, loading, label, subtitle, headingLevel, series
                 </span>
               ))}
             </div>
-            <div className="kit-chart__plot">
+            <div ref={setPlot} className="kit-chart__plot">
               {yTicks.map((tick) => (
                 <span key={tick.value} className="kit-chart__grid" data-baseline={tick.value === 0 || undefined} style={{ insetBlockEnd: at(tick.at) }} />
               ))}
@@ -217,6 +222,7 @@ function XYChart({ kind, compact, loading, label, subtitle, headingLevel, series
               ))}
               {called && kind === 'line' && (
                 <span
+                  ref={setEndWords}
                   className="kit-chart__callout"
                   data-align={called.at < 50 ? 'start' : 'end'}
                   data-side={endLabel!.side}

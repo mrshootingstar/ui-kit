@@ -1813,7 +1813,8 @@ for (const [width, scale] of [[400, 100], [400, 200], [1000, 100], [1000, 200]] 
         const plot = figure.querySelector('.kit-chart__plot')!;
         const label = plot.querySelector('.kit-chart__callout')!.getBoundingClientRect();
         const box = plot.getBoundingClientRect();
-        const clear = 1;
+        const stroke = parseFloat(getComputedStyle(plot.querySelector('path')!).strokeWidth) || 2;
+        const clear = stroke / 2 + 0.5;
         const hits = (x: number, y: number) => x > label.left - clear && x < label.right + clear && y > label.top - clear && y < label.bottom + clear;
         const path = plot.querySelector<SVGPathElement>('path')!;
         const svg = path.ownerSVGElement!.getBoundingClientRect();
