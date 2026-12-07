@@ -2,6 +2,10 @@
 
 All notable changes to this kit. Versions follow semantic versioning.
 
+## 10.5.1
+
+- Fix: `ConnectedButtonGroup` with `segmentWidth="equal"` no longer collapses to one column as a flex item (#176, consumer-h). Its auto-fit grid reported one column as its intrinsic width. The group, or its labelled field, now takes a flex basis of all its columns, capped at its row, so it stays on one row when there is room and wraps into equal columns only when the row is narrower. Outside a flex row nothing changes. A proof checks seven segments in one row at 1280px and 390px, and no page overflow at 360px with 200% text.
+
 ## 10.5.0
 
 Loading states (#172), a compact chart header, a pale callout, theme title widths, and HeatGrid column labels at an interval (#174, #175, from consumer-h).

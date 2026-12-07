@@ -1787,3 +1787,18 @@ test('large top app bar: collapses once the band scrolls away and reopens at the
   await scroll(0);
   await expect(bar).not.toHaveAttribute('data-collapsed');
 });
+
+for (const [width, scale, oneRow] of [[1280, 100, true], [390, 100, true], [360, 200, false]] as const) {
+  test(`equal segments as a flex item at ${width}px, ${scale}% text: ${oneRow ? 'one row of seven' : 'wrapped inside the page'}`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto(chartStory('connectedbuttongroup--equal-in-flex-row'));
+    await page.addStyleTag({ content: `html { font-size: ${scale}% !important; }` });
+    const items = page.locator('.kit-connected-button');
+    await expect(items).toHaveCount(7);
+    const boxes = await items.evaluateAll((nodes) => nodes.map((node) => node.getBoundingClientRect()).map((box) => ({ top: Math.round(box.top), right: box.right, width: box.width })));
+    if (oneRow) expect(new Set(boxes.map((box) => box.top)).size).toBe(1);
+    expect(boxes.every((box) => box.width >= 24)).toBe(true);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
+  });
+}
+

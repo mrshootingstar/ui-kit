@@ -7,7 +7,7 @@ import { ConnectedButtonGroup } from './ConnectedButtonGroup';
 const docs = `
 Segmented choices (React Aria \`ToggleButtonGroup\` and \`ToggleButton\`), single by default or several with \`selectionMode="multiple"\`. A chosen segment shows a check mark as well as its fill. Arrow keys move between segments.
 
-**Equal segments:** \`segmentWidth="equal"\` lays short labels, such as weekday initials, in equal columns of at least 48px with tight padding, so seven fit one 390px phone row and choosing one never changes widths; a narrower row wraps into equal columns. Give each short item its full name with \`aria-label\` ("Monday" for "M").
+**Equal segments:** \`segmentWidth="equal"\` lays short labels, such as weekday initials, in equal columns of at least 48px with tight padding, so seven fit one 390px phone row and choosing one never changes widths; a narrower row wraps into equal columns. As a flex item the group (or its labelled field) asks for all its columns, never more than its row. Give each short item its full name with \`aria-label\` ("Monday" for "M").
 
 **Props:** \`label\` (required, the group's accessible name), \`showLabel\` (draws \`label\` above the group in label-large and names the group by \`aria-labelledby\` instead of \`aria-label\`), \`description\` (a hint under the group, tied by \`aria-describedby\`), \`isRequired\` (an asterisk after the drawn label, named by \`requiredLabel\`, default "required"; and \`aria-required\` on a single-choice group), \`isInvalid\` and \`error\` (the error state: label, error line and unchosen outlines in the error colour; \`error\` replaces the description under the group and is its description; a single-choice group is \`aria-invalid\`), \`selectionMode\` (\`single\` | \`multiple\`), \`orientation\`, \`selectedKeys\`, \`defaultSelectedKeys\`, \`onSelectionChange\`, \`disallowEmptySelection\`, \`isDisabled\`, \`className\`. Segments are \`ConnectedButtonGroup.Item\` (\`id\`, \`isDisabled\`, \`className\`).
 
@@ -127,6 +127,18 @@ export const WeekdaysEqual: Story = {
         </ConnectedButtonGroup.Item>
       ))}
     </ConnectedButtonGroup>
+  ),
+};
+
+/** Equal segments as a flex item beside other content: the group asks for all its columns, wrapping only when the row is narrower. */
+export const EqualInFlexRow: Story = {
+  args: { label: 'Days', showLabel: true, selectionMode: 'multiple', segmentWidth: 'equal', defaultSelectedKeys: ['mon'] },
+  render: (args) => (
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', alignItems: 'end' }}>
+      <span>Repeat on</span>
+      {WeekdaysEqual.render!(args, {} as never)}
+      <span>every week</span>
+    </div>
   ),
 };
 

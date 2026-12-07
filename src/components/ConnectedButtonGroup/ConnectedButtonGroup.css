@@ -49,6 +49,15 @@
     grid-template-columns: repeat(auto-fit, minmax(max(var(--kit-sys-target-min), var(--kit-sys-target-floor)), 1fr));
   }
 
+  /*
+   * As a flex item, an equal group (or its field) asks for all its columns, which its auto-fit grid cannot report,
+   * and never more than its row; a narrower row still wraps it into equal columns. Outside a flex row this is inert.
+   */
+  :is(.kit-connected-button-group[data-segment-width="equal"]:not([data-orientation="vertical"]), .kit-connected-button-group-field:has(> .kit-connected-button-group[data-segment-width="equal"]:not([data-orientation="vertical"]))) {
+    flex: 1 0 calc(var(--_kit-connected-button-group-columns, 1) * max(var(--kit-sys-target-min), var(--kit-sys-target-floor)) + (var(--_kit-connected-button-group-columns, 1) - 1) * var(--kit-comp-connected-button-group-gap));
+    max-inline-size: 100%;
+  }
+
   .kit-connected-button {
     --_kit-connected-button-container: var(--kit-comp-connected-button-group-container);
     --_kit-connected-button-label: var(--kit-comp-connected-button-group-label);

@@ -1,4 +1,4 @@
-import { useCallback, useId, useLayoutEffect, useState, type ReactNode, type Ref } from 'react';
+import { Children, useCallback, useId, useLayoutEffect, useState, type CSSProperties, type ReactNode, type Ref } from 'react';
 import { ToggleButton, ToggleButtonGroup, type Key } from 'react-aria-components';
 import { assignRef, cx, Mark } from '../../internal';
 
@@ -70,6 +70,8 @@ function ConnectedButtonGroupRoot({
   const support = invalid && error ? error : description;
   const hasDescription = Boolean(support);
   const single = selectionMode === 'single';
+  const equal = segmentWidth === 'equal' && rest.orientation !== 'vertical';
+  const columns = equal ? ({ '--_kit-connected-button-group-columns': Children.toArray(children).length } as CSSProperties) : undefined;
   // React Aria's group drops aria-required and aria-invalid, which a radiogroup supports and a toolbar does not.
   const [node, setNode] = useState<HTMLDivElement | null>(null);
   const setRef = useCallback(
@@ -97,13 +99,14 @@ function ConnectedButtonGroupRoot({
       ref={setRef}
       className={cx('kit-connected-button-group', className)}
       data-segment-width={segmentWidth === 'equal' ? 'equal' : undefined}
+      style={columns}
     >
       {children}
     </ToggleButtonGroup>
   );
   if (!showLabel && !hasDescription && !invalid) return group;
   return (
-    <div className="kit-connected-button-group-field" data-disabled={rest.isDisabled || undefined} data-invalid={invalid || undefined}>
+    <div className="kit-connected-button-group-field" style={columns} data-disabled={rest.isDisabled || undefined} data-invalid={invalid || undefined}>
       {showLabel && (
         <span id={labelId} className="kit-connected-button-group-field__label">
           {label}
