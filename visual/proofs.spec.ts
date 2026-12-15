@@ -1868,3 +1868,48 @@ for (const id of ['chart--line', 'chart--compact']) {
   });
 }
 
+const optIn = `:root, [class] {
+  --kit-comp-card-empty-container: var(--kit-sys-color-surface-container-high);
+  --kit-comp-search-field-indicator-width: 1px;
+  --kit-comp-search-field-indicator-width-focus: 2px;
+  --kit-comp-file-drop-container: var(--kit-sys-color-surface-container-high);
+  --kit-comp-file-drop-padding: 16px;
+}`;
+for (const mode of ['light', 'dark']) {
+  for (const themed of [false, true]) {
+    test(`empty card, search field and drop region, ${mode}, ${themed ? 'a theme that opts in: fills off the page and a 3:1 indicator, thicker on focus' : 'defaults: unchanged'}`, async ({ page }) => {
+      const read = async (id: string, selector: string, focus = false) => {
+        await page.goto(chartStory(id, mode));
+        if (themed) await page.addStyleTag({ content: optIn });
+        const target = page.locator(selector).first();
+        await expect(target).toBeVisible();
+        if (focus) await page.locator('.kit-search-field input').first().focus();
+        return target.evaluate((node) => {
+          const rgb = (text: string) => (text.match(/rgba?\(([^)]+)\)/)?.[1] ?? '0,0,0,0').split(',').map((part) => parseFloat(part));
+          const lum = ([r, g, b]: number[]) => [r!, g!, b!].map((c) => ((c /= 255) <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)).reduce((sum, c, i) => sum + c * [0.2126, 0.7152, 0.0722][i]!, 0);
+          let ground = node.parentElement!;
+          while (ground && rgb(getComputedStyle(ground).backgroundColor)[3] === 0) ground = ground.parentElement!;
+          const page = rgb(getComputedStyle(ground ?? document.body).backgroundColor);
+          const style = getComputedStyle(node);
+          const fill = rgb(style.backgroundColor);
+          const shadow = style.boxShadow;
+          const line = rgb(shadow);
+          const [a, b] = [lum(line), lum(page)].sort((x, y) => y - x);
+          return { filled: (fill[3] ?? 1) > 0 && fill.slice(0, 3).join() !== page.slice(0, 3).join(), lineWidth: Math.abs(parseFloat(shadow.match(/(-?[\d.]+)px 0px 0px/)?.[1] ?? '0')), lineContrast: (a! + 0.05) / (b! + 0.05), padding: parseFloat(style.paddingTop) };
+        });
+      };
+      const card = await read('card--include', '.kit-card[data-include="empty"]');
+      const search = await read('searchfield--empty', '.kit-search-field__container');
+      const focused = await read('searchfield--empty', '.kit-search-field__container', true);
+      const drop = await read('filedrop--default', '.kit-file-drop');
+      if (!themed) {
+        expect({ card: card.filled, line: search.lineWidth, focusLine: focused.lineWidth, drop: drop.filled, padding: drop.padding }).toEqual({ card: false, line: 0, focusLine: 0, drop: false, padding: 0 });
+      } else {
+        expect({ card: card.filled, line: search.lineWidth, focusLine: focused.lineWidth, drop: drop.filled, padding: drop.padding }).toEqual({ card: true, line: 1, focusLine: 2, drop: true, padding: 16 });
+        expect(search.lineContrast).toBeGreaterThanOrEqual(3);
+        expect(focused.lineContrast).toBeGreaterThanOrEqual(3);
+      }
+    });
+  }
+}
+

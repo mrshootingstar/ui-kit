@@ -2,6 +2,20 @@
 
 All notable changes to this kit. Versions follow semantic versioning.
 
+## 10.8.0
+
+Tokens so a theme can make three surfaces stand off the page (WCAG 2.2 SC 1.4.11) (#180, consumer-h). The defaults are invisible, so no existing theme changes; a theme opts in by aliasing them.
+
+- `Card`: `--kit-comp-card-empty-container`, the empty (not chosen) card's fill, transparent by default. Alias it to a surface-container tier to lift the slot off the page; its dashed edge stays.
+- `SearchField`: an active-indicator line along the bottom edge, as on a filled text field:
+  - `--kit-comp-search-field-indicator` (on-surface-variant) and `-indicator-width` (0px by default; set it, such as to 1px, for a 3:1 boundary that doesn't depend on the fill);
+  - `-indicator-focus` (primary) and `-indicator-width-focus` (0px by default; set it thicker, such as to 2px) while focused.
+- `FileDrop`: `--kit-comp-file-drop-container` (transparent by default) and `--kit-comp-file-drop-padding` (0 by default), so a filled region keeps its content off the edge.
+
+Unlike the issue's proposal, the drop region's default fill is transparent, not surface-container-high, so other themes don't change.
+
+A proof checks, in light and dark, that the defaults leave all three unchanged. With a theme that opts in, it checks that the card and drop region fill above the page and that the search field's line meets 3:1, at 1px and at 2px on focus.
+
 ## 10.7.0
 
 - Fix: a `LineChart` end label no longer meets its own line on a zig-zag series (#178, consumer-h).

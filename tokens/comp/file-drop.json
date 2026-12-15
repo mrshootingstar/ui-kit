@@ -11,6 +11,8 @@
       "outline-style": { "$type": "string", "$value": "dashed" },
       "outline-inset": { "$type": "dimension", "$value": "{sys.space.100}" },
       "shape": { "$type": "dimension", "$value": "{sys.shape.corner}" },
+      "container": { "$type": "color", "$value": "transparent", "$description": "The drop region's own fill; none by default. Alias it to a surface-container tier so the region stands off the page." },
+      "padding": { "$type": "dimension", "$value": "0px", "$description": "Space inside the drop region; 0 by default. Set it, such as to 16px, when -container fills the region." },
       "label-container": { "$type": "color", "$value": "{sys.color.primary-container}" },
       "label": { "$type": "color", "$value": "{sys.color.on-primary-container}" },
       "label-padding-block": { "$type": "dimension", "$value": "{sys.space.150}" },

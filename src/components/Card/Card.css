@@ -117,7 +117,7 @@
    * the badge all change, never colour alone.
    */
   .kit-card[data-include="empty"] {
-    --_kit-card-container: transparent;
+    --_kit-card-container: var(--kit-comp-card-empty-container);
     --_kit-card-label: var(--kit-comp-card-empty-label);
 
     padding: 0;

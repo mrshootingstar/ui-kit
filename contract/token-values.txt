@@ -252,6 +252,7 @@
 --kit-comp-card-badge-size @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-space-400)
 --kit-comp-card-disabled-container @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-on-surface)
 --kit-comp-card-disabled-outline @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-on-surface)
+--kit-comp-card-empty-container @ :root	transparent
 --kit-comp-card-empty-label @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-on-surface)
 --kit-comp-card-empty-mark @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-primary)
 --kit-comp-card-empty-outline @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-outline)
@@ -768,6 +769,7 @@
 --kit-comp-fab-label-width @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-typescale-title-medium-width)
 --kit-comp-fab-padding-inline @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-space-200)
 --kit-comp-fab-shape @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-shape-corner)
+--kit-comp-file-drop-container @ :root	transparent
 --kit-comp-file-drop-gap @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-space-200)
 --kit-comp-file-drop-inline-content-min @ :root	12rem
 --kit-comp-file-drop-inline-gap @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-space-200)
@@ -787,6 +789,7 @@
 --kit-comp-file-drop-outline-inset @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-space-100)
 --kit-comp-file-drop-outline-style @ :root	dashed
 --kit-comp-file-drop-outline-width @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-border-thick)
+--kit-comp-file-drop-padding @ :root	0px
 --kit-comp-file-drop-scrim @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-scrim)
 --kit-comp-file-drop-scrim-opacity @ :root	32%
 --kit-comp-file-drop-shape @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-shape-corner)
@@ -1161,6 +1164,10 @@
 --kit-comp-search-field-height @ :root	3.5rem
 --kit-comp-search-field-icon @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-on-surface-variant)
 --kit-comp-search-field-icon-size @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-icon-size)
+--kit-comp-search-field-indicator @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-on-surface-variant)
+--kit-comp-search-field-indicator-focus @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-primary)
+--kit-comp-search-field-indicator-width @ :root	0px
+--kit-comp-search-field-indicator-width-focus @ :root	0px
 --kit-comp-search-field-input @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-on-surface)
 --kit-comp-search-field-input-font @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-typescale-body-large-font)
 --kit-comp-search-field-input-line-height @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-typescale-body-large-line-height)

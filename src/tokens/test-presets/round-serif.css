@@ -169,6 +169,7 @@
     --kit-comp-month-grid-preview-max-width: 16rem;
     --kit-comp-callout-content-min-size: 16rem; /** The least width of the text beside the action; narrower, the action moves under the text. */
     --kit-comp-card-empty-outline-style: dashed;
+    --kit-comp-card-empty-container: transparent; /** The empty (not chosen) card's fill; none by default. Alias it to a surface-container tier to lift the slot off the page. */
     --kit-comp-chart-plot-height: 12rem; /** Grows with the text size, so the plot keeps its proportion beside larger labels. */
     --kit-comp-chart-line-width: 2px;
     --kit-comp-chart-marker-size: 8px;
@@ -212,6 +213,8 @@
     --kit-comp-file-drop-inline-content-min: 12rem; /** Below this the inline content wraps under the button instead of shrinking. */
     --kit-comp-file-drop-scrim-opacity: 32%;
     --kit-comp-file-drop-outline-style: dashed;
+    --kit-comp-file-drop-container: transparent; /** The drop region's own fill; none by default. Alias it to a surface-container tier so the region stands off the page. */
+    --kit-comp-file-drop-padding: 0px; /** Space inside the drop region; 0 by default. Set it, such as to 16px, when -container fills the region. */
     --kit-comp-file-drop-layer: 10;
     --kit-comp-heat-grid-cell-min-size: 2rem; /** A cell's least width and height; its value stays readable inside it. */
     --kit-comp-heat-grid-cell-gap: 2px; /** The surface gap between cells. */
@@ -243,6 +246,8 @@
     --kit-comp-one-time-code-field-tracking: 0.25em;
     --kit-comp-radio-ring-size: 1.25rem;
     --kit-comp-radio-dot-inset: 0.1875rem;
+    --kit-comp-search-field-indicator-width: 0px; /** The indicator line's width; 0 (none) by default. Set it, such as to 1px, for a 3:1 boundary that does not depend on the fill. */
+    --kit-comp-search-field-indicator-width-focus: 0px; /** The indicator line's width while the field has focus; 0 (none) by default. Set it thicker than -indicator-width, such as to 2px. */
     --kit-comp-search-field-height: 3.5rem;
     --kit-comp-select-menu-max-height: 20rem;
     --kit-comp-sheet-scrim-opacity: 32%;
@@ -988,6 +993,8 @@
     --kit-comp-rating-value-line-height: var(--kit-sys-typescale-body-medium-line-height);
     --kit-comp-rating-value-tracking: var(--kit-sys-typescale-body-medium-tracking);
     --kit-comp-search-field-container: var(--kit-sys-color-surface-container-high);
+    --kit-comp-search-field-indicator: var(--kit-sys-color-on-surface-variant); /** The active-indicator line along the field's bottom edge, as on a filled text field. Shown only when -indicator-width is set. */
+    --kit-comp-search-field-indicator-focus: var(--kit-sys-color-primary); /** The indicator line while the field has focus. */
     --kit-comp-search-field-input: var(--kit-sys-color-on-surface);
     --kit-comp-search-field-placeholder: var(--kit-sys-color-on-surface-variant);
     --kit-comp-search-field-icon: var(--kit-sys-color-on-surface-variant);

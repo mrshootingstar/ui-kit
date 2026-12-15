@@ -5,7 +5,10 @@
     flex-direction: column;
     gap: var(--kit-comp-file-drop-gap);
     min-inline-size: 0;
+    padding: var(--kit-comp-file-drop-padding);
+    border-radius: var(--kit-comp-file-drop-shape);
     outline: none;
+    background-color: var(--kit-comp-file-drop-container);
   }
 
   .kit-file-drop__action {

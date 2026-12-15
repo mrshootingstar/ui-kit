@@ -15,12 +15,17 @@
     padding-inline: var(--kit-comp-search-field-padding-inline);
     border-radius: var(--kit-comp-search-field-shape);
     background-color: var(--kit-comp-search-field-container);
+    box-shadow: inset 0 calc(-1 * var(--kit-comp-search-field-indicator-width)) 0 0 var(--kit-comp-search-field-indicator);
     color: var(--kit-comp-search-field-icon);
     cursor: text;
   }
 
   .kit-search-field__container:has(.kit-search-field__clear) {
     padding-inline-end: 0;
+  }
+
+  .kit-search-field__container:has(:focus) {
+    box-shadow: inset 0 calc(-1 * max(var(--kit-comp-search-field-indicator-width-focus), var(--kit-comp-search-field-indicator-width))) 0 0 var(--kit-comp-search-field-indicator-focus);
   }
 
   .kit-search-field__container:has([data-focus-visible]) {

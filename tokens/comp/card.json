@@ -22,6 +22,7 @@
       "empty-outline": { "$type": "color", "$value": "{sys.color.outline}" },
       "empty-outline-width": { "$type": "dimension", "$value": "{sys.border.thick}" },
       "empty-outline-style": { "$type": "string", "$value": "dashed" },
+      "empty-container": { "$type": "color", "$value": "transparent", "$description": "The empty (not chosen) card's fill; none by default. Alias it to a surface-container tier to lift the slot off the page." },
       "empty-label": { "$type": "color", "$value": "{sys.color.on-surface}" },
       "empty-mark": { "$type": "color", "$value": "{sys.color.primary}" },
       "included-outline": { "$type": "color", "$value": "{sys.color.secondary}" },
