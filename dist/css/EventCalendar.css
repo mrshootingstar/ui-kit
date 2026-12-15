@@ -1,0 +1,1130 @@
+@layer kit;
+
+/*
+ * The kit's three accessibility fallbacks: the only built-in sizes in core, a documented exception to
+ * the no-literal rule. They take effect only where no token file supplies a value, so a project's
+ * tokens always decide the look.
+ * 1. Target floor: targets stay at least 24px square.
+ * 2. Focus: keyboard focus always draws a visible ring.
+ * 3. Reduced motion: kit animations and transitions stop when the person asks for less motion.
+ */
+/* stylelint-disable unit-disallowed-list, color-no-hex -- the documented fallbacks above */
+@layer kit {
+  @property --kit-sys-target-floor {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 24px;
+  }
+
+  @property --kit-sys-target-min {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 24px;
+  }
+
+  @property --kit-sys-focus-width {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 2px;
+  }
+
+  @property --kit-sys-focus-offset {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 2px;
+  }
+
+  @property --kit-sys-focus-color {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: #000;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :where([class^="kit-"], [class*=" kit-"]),
+    :where([class^="kit-"], [class*=" kit-"])::before,
+    :where([class^="kit-"], [class*=" kit-"])::after {
+      /* Important in a layer: a person's motion setting outranks any styling. */
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+    }
+  }
+}
+/* stylelint-enable unit-disallowed-list, color-no-hex */
+
+@layer kit {
+  .kit-spinner {
+    flex: none;
+    box-sizing: border-box;
+    inline-size: var(--kit-comp-spinner-size);
+    block-size: var(--kit-comp-spinner-size);
+    border: var(--kit-comp-spinner-width) solid currentcolor;
+    border-inline-end-color: transparent;
+    border-radius: var(--kit-comp-spinner-progress-dot-shape);
+    animation: kit-spin var(--kit-comp-spinner-period) linear infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .kit-spinner {
+      animation: none;
+    }
+  }
+
+  @keyframes kit-spin {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+}
+
+@layer kit {
+  .kit-mark {
+    position: relative;
+    display: inline-block;
+    flex: none;
+    box-sizing: border-box;
+    inline-size: var(--kit-comp-mark-size);
+    block-size: var(--kit-comp-mark-size);
+  }
+
+  .kit-mark::before {
+    position: absolute;
+    box-sizing: border-box;
+    content: "";
+  }
+
+  /* Drawn with physical sides so the marks never mirror in right-to-left text. */
+  .kit-mark[data-mark="check"]::before {
+    top: 12%;
+    left: 36%;
+    width: 30%;
+    height: 58%;
+    border-right: var(--kit-comp-mark-stroke) solid currentcolor;
+    border-bottom: var(--kit-comp-mark-stroke) solid currentcolor;
+    transform: rotate(45deg);
+  }
+
+  .kit-mark[data-mark="dash"]::before {
+    top: calc(50% - var(--kit-comp-mark-stroke) / 2);
+    right: 20%;
+    left: 20%;
+    height: var(--kit-comp-mark-stroke);
+    background-color: currentcolor;
+  }
+
+  .kit-mark[data-mark="chevron"]::before {
+    top: 22%;
+    left: 32%;
+    width: 36%;
+    height: 36%;
+    border-right: var(--kit-comp-mark-stroke) solid currentcolor;
+    border-bottom: var(--kit-comp-mark-stroke) solid currentcolor;
+    transform: rotate(45deg);
+  }
+
+  .kit-mark__glyph {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+}
+
+@layer kit {
+  .kit-button {
+    --_kit-button-container: transparent;
+    --_kit-button-label: var(--kit-comp-button-text-label);
+    --_kit-button-state: transparent;
+    --_kit-button-outline: transparent;
+    --_kit-button-padding: var(--kit-comp-button-padding-inline);
+
+    display: inline-flex;
+    gap: var(--kit-comp-button-gap);
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-inline-size: max(var(--kit-sys-target-min), var(--kit-sys-target-floor));
+    min-block-size: max(var(--kit-sys-target-min), var(--kit-sys-target-floor));
+    padding-block: 0;
+    padding-inline: calc(var(--_kit-button-padding) + var(--kit-sys-density-scale) * var(--kit-sys-density-step));
+    border: var(--kit-comp-button-outlined-outline-width) solid var(--_kit-button-outline);
+    border-radius: var(--kit-comp-button-shape);
+    outline: none;
+    background-color: var(--_kit-button-container);
+    background-image: linear-gradient(var(--_kit-button-state), var(--_kit-button-state));
+    color: var(--_kit-button-label);
+    font-family: var(--kit-comp-button-label-font);
+    font-size: var(--kit-comp-button-label-size);
+    font-weight: var(--kit-comp-button-label-weight);
+    line-height: var(--kit-comp-button-label-line-height);
+    letter-spacing: var(--kit-comp-button-label-tracking);
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color var(--kit-sys-motion-duration-short) var(--kit-sys-motion-easing-standard);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .kit-button[data-variant="filled"] {
+    --_kit-button-container: var(--kit-comp-button-filled-container);
+    --_kit-button-label: var(--kit-comp-button-filled-label);
+  }
+
+  .kit-button[data-variant="tonal"] {
+    --_kit-button-container: var(--kit-comp-button-tonal-container);
+    --_kit-button-label: var(--kit-comp-button-tonal-label);
+    --_kit-button-outline: var(--kit-comp-button-tonal-edge-color);
+  }
+
+  .kit-button[data-variant="secondary"] {
+    --_kit-button-container: var(--kit-comp-button-secondary-container);
+    --_kit-button-label: var(--kit-comp-button-secondary-label);
+  }
+
+  .kit-button[data-variant="danger"] {
+    --_kit-button-container: var(--kit-comp-button-danger-container);
+    --_kit-button-label: var(--kit-comp-button-danger-label);
+  }
+
+  .kit-button[data-variant="outlined"] {
+    --_kit-button-label: var(--kit-comp-button-outlined-label);
+    --_kit-button-outline: var(--kit-comp-button-outlined-outline);
+  }
+
+  .kit-button[data-variant="text"] {
+    --_kit-button-label: var(--kit-comp-button-text-label);
+    --_kit-button-padding: var(--kit-comp-button-padding-inline-text);
+  }
+
+  .kit-button[data-size="large"] {
+    --_kit-button-padding: var(--kit-comp-button-large-padding-inline);
+
+    gap: var(--kit-comp-button-large-gap);
+    min-block-size: max(var(--kit-comp-button-large-height, var(--kit-sys-target-floor)), var(--kit-sys-target-min), var(--kit-sys-target-floor));
+    font-family: var(--kit-comp-button-large-label-font);
+    font-stretch: var(--kit-comp-button-large-label-width);
+    font-size: var(--kit-comp-button-large-label-size);
+    font-weight: var(--kit-comp-button-large-label-weight);
+    line-height: var(--kit-comp-button-large-label-line-height);
+    letter-spacing: var(--kit-comp-button-large-label-tracking);
+  }
+
+  .kit-button[data-size="large"][data-variant="text"] {
+    --_kit-button-padding: var(--kit-comp-button-large-padding-inline-text);
+  }
+
+  .kit-button[data-hovered] {
+    --_kit-button-state: color-mix(in srgb, var(--_kit-button-label) var(--kit-sys-state-hover), transparent);
+  }
+
+  .kit-button[data-focus-visible] {
+    --_kit-button-state: color-mix(in srgb, var(--_kit-button-label) var(--kit-sys-state-focus), transparent);
+
+    outline: var(--kit-sys-focus-width) solid var(--kit-sys-focus-color);
+    outline-offset: var(--kit-sys-focus-offset);
+  }
+
+  .kit-button[data-pressed] {
+    --_kit-button-state: color-mix(in srgb, var(--_kit-button-label) var(--kit-sys-state-pressed), transparent);
+  }
+
+  .kit-button[data-disabled] {
+    --_kit-button-label: color-mix(in srgb, var(--kit-comp-button-disabled-label) var(--kit-sys-state-disabled-content), transparent);
+    --_kit-button-state: transparent;
+    --_kit-button-outline: var(--_kit-button-label);
+
+    border-style: var(--kit-sys-state-disabled-outline-style);
+    cursor: default;
+  }
+
+  .kit-button[data-disabled]:is([data-variant="filled"], [data-variant="tonal"], [data-variant="secondary"], [data-variant="danger"]) {
+    --_kit-button-container: color-mix(in srgb, var(--kit-comp-button-disabled-container) var(--kit-sys-state-disabled-container), transparent);
+  }
+
+  .kit-button[data-pending] {
+    cursor: progress;
+  }
+
+  .kit-button__icon {
+    display: inline-flex;
+    flex: none;
+    inline-size: var(--kit-comp-button-icon-size);
+    block-size: var(--kit-comp-button-icon-size);
+  }
+
+  .kit-button__icon > :is(svg, .kit-icon) {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .kit-button[data-size="large"] .kit-button__icon {
+    inline-size: var(--kit-comp-button-large-icon-size);
+    block-size: var(--kit-comp-button-large-icon-size);
+  }
+}
+
+@layer kit {
+  .kit-icon-button {
+    --_kit-icon-button-container: transparent;
+    --_kit-icon-button-icon: var(--kit-comp-icon-button-standard-icon);
+    --_kit-icon-button-state: transparent;
+    --kit-comp-avatar-size: var(--kit-comp-icon-button-avatar-size);
+    --kit-comp-avatar-label-size: var(--kit-comp-icon-button-avatar-label-size);
+    --kit-comp-avatar-label-line-height: var(--kit-comp-icon-button-avatar-label-line-height);
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    inline-size: max(var(--kit-sys-target-min), var(--kit-sys-target-floor));
+    block-size: max(var(--kit-sys-target-min), var(--kit-sys-target-floor));
+    padding: 0;
+    border: none;
+    border-radius: var(--kit-comp-icon-button-shape);
+    outline: none;
+    background-color: var(--_kit-icon-button-container);
+    background-image: linear-gradient(var(--_kit-icon-button-state), var(--_kit-icon-button-state));
+    color: var(--_kit-icon-button-icon);
+    cursor: pointer;
+    transition: background-color var(--kit-sys-motion-duration-short) var(--kit-sys-motion-easing-standard);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .kit-icon-button[data-variant="tonal"] {
+    --_kit-icon-button-container: var(--kit-comp-icon-button-tonal-container);
+    --_kit-icon-button-icon: var(--kit-comp-icon-button-tonal-icon);
+  }
+
+  .kit-icon-button[data-variant="filled"] {
+    --_kit-icon-button-container: var(--kit-comp-icon-button-filled-container);
+    --_kit-icon-button-icon: var(--kit-comp-icon-button-filled-icon);
+  }
+
+  .kit-icon-button[data-variant="outlined"] {
+    --_kit-icon-button-icon: var(--kit-comp-icon-button-outlined-icon);
+
+    border: var(--kit-comp-icon-button-outlined-outline-width) solid var(--kit-comp-icon-button-outlined-outline);
+  }
+
+  .kit-icon-button[data-hovered] {
+    --_kit-icon-button-state: color-mix(in srgb, var(--_kit-icon-button-icon) var(--kit-sys-state-hover), transparent);
+  }
+
+  .kit-icon-button[data-focus-visible] {
+    --_kit-icon-button-state: color-mix(in srgb, var(--_kit-icon-button-icon) var(--kit-sys-state-focus), transparent);
+
+    outline: var(--kit-sys-focus-width) solid var(--kit-sys-focus-color);
+    outline-offset: var(--kit-sys-focus-offset);
+  }
+
+  .kit-icon-button[data-pressed] {
+    --_kit-icon-button-state: color-mix(in srgb, var(--_kit-icon-button-icon) var(--kit-sys-state-pressed), transparent);
+  }
+
+  .kit-icon-button[data-disabled] {
+    --_kit-icon-button-icon: color-mix(in srgb, var(--kit-comp-icon-button-disabled-icon) var(--kit-sys-state-disabled-content), transparent);
+    --_kit-icon-button-state: transparent;
+
+    outline: var(--kit-sys-border-thin) var(--kit-sys-state-disabled-outline-style) var(--_kit-icon-button-icon);
+    outline-offset: calc(-1 * var(--kit-sys-border-thin));
+    cursor: default;
+  }
+
+  .kit-icon-button[data-disabled]:is([data-variant="tonal"], [data-variant="filled"]) {
+    --_kit-icon-button-container: color-mix(in srgb, var(--kit-comp-icon-button-disabled-container) var(--kit-sys-state-disabled-container), transparent);
+  }
+
+  .kit-icon-button[data-pending] {
+    cursor: progress;
+  }
+
+  /* Content larger than the icon slot, such as an Avatar, keeps its size and centres on the button (#95). */
+  .kit-icon-button__icon {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--kit-comp-icon-button-icon-size);
+    block-size: var(--kit-comp-icon-button-icon-size);
+  }
+
+  .kit-icon-button__icon > * {
+    flex: none;
+  }
+
+  .kit-icon-button__icon > :is(svg, .kit-icon) {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .kit-icon-button__tooltip {
+    box-sizing: border-box;
+    max-inline-size: max-content;
+    padding-block: var(--kit-comp-icon-button-tooltip-padding-block);
+    padding-inline: var(--kit-comp-icon-button-tooltip-padding-inline);
+    border-radius: var(--kit-comp-icon-button-tooltip-shape);
+    background-color: var(--kit-comp-icon-button-tooltip-container);
+    color: var(--kit-comp-icon-button-tooltip-label);
+    font-family: var(--kit-comp-icon-button-tooltip-label-font);
+    font-size: var(--kit-comp-icon-button-tooltip-label-size);
+    font-weight: var(--kit-comp-icon-button-tooltip-label-weight);
+    line-height: var(--kit-comp-icon-button-tooltip-label-line-height);
+    letter-spacing: var(--kit-comp-icon-button-tooltip-label-tracking);
+    transition: opacity var(--kit-sys-motion-duration-short) var(--kit-sys-motion-easing-standard);
+  }
+
+  .kit-icon-button__tooltip:is([data-entering], [data-exiting]) {
+    opacity: 0;
+  }
+
+  /* The gap to the trigger is a token: React Aria places the overlay flush, the margin opens the gap. */
+  .kit-icon-button__tooltip[data-placement="bottom"] {
+    margin-block-start: var(--kit-comp-icon-button-tooltip-offset);
+  }
+
+  .kit-icon-button__tooltip[data-placement="top"] {
+    margin-block-end: var(--kit-comp-icon-button-tooltip-offset);
+  }
+
+  .kit-icon-button__tooltip[data-placement="left"] {
+    margin-inline-end: var(--kit-comp-icon-button-tooltip-offset);
+  }
+
+  .kit-icon-button__tooltip[data-placement="right"] {
+    margin-inline-start: var(--kit-comp-icon-button-tooltip-offset);
+  }
+}
+
+@layer kit {
+  .kit-event-calendar {
+    container: kit-event-calendar / inline-size;
+    display: grid;
+    gap: var(--kit-comp-event-calendar-gap);
+    padding: var(--kit-comp-event-calendar-gap);
+    background-color: var(--kit-comp-event-calendar-container);
+    color: var(--kit-comp-event-calendar-label);
+  }
+
+  .kit-event-calendar__row,
+  .kit-event-calendar__weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: var(--kit-comp-event-calendar-gap);
+  }
+
+  .kit-event-calendar__weekday-head {
+    padding-block: var(--kit-comp-event-calendar-padding);
+    color: var(--kit-comp-event-calendar-label-variant);
+    font-family: var(--kit-comp-event-calendar-weekday-font);
+    font-size: var(--kit-comp-event-calendar-weekday-size);
+    font-weight: var(--kit-comp-event-calendar-weekday-weight);
+    line-height: var(--kit-comp-event-calendar-weekday-line-height);
+    letter-spacing: var(--kit-comp-event-calendar-weekday-tracking);
+    text-align: center;
+  }
+
+  /* A day: today is its word and an outline, selection its fill, outline and check; never colour alone. */
+  .kit-event-calendar__day {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--kit-comp-event-calendar-entry-gap);
+    min-inline-size: 0;
+    padding-block-end: var(--kit-comp-event-calendar-padding);
+    border-radius: var(--kit-comp-event-calendar-corner-shape);
+    background-color: var(--kit-comp-event-calendar-day);
+  }
+
+  .kit-event-calendar__day[data-outside] {
+    background-color: var(--kit-comp-event-calendar-day-outside);
+    color: var(--kit-comp-event-calendar-label-variant);
+  }
+
+  .kit-event-calendar__day[data-today] {
+    outline: var(--kit-comp-event-calendar-outline-width) solid var(--kit-comp-event-calendar-today-outline);
+    outline-offset: calc(-1 * var(--kit-comp-event-calendar-outline-width));
+  }
+
+  .kit-event-calendar__day[data-selected] {
+    background-color: var(--kit-comp-event-calendar-selected);
+    color: var(--kit-comp-event-calendar-selected-label);
+    outline: var(--kit-comp-event-calendar-outline-width) solid var(--kit-comp-event-calendar-selected-outline);
+    outline-offset: calc(-1 * var(--kit-comp-event-calendar-outline-width));
+  }
+
+  .kit-event-calendar__head {
+    --_kit-event-calendar-state: transparent;
+
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: var(--kit-comp-event-calendar-padding);
+    align-content: start;
+    align-items: baseline;
+    box-sizing: border-box;
+    min-block-size: max(var(--kit-sys-target-min), var(--kit-sys-target-floor));
+    margin: 0;
+    padding: var(--kit-comp-event-calendar-padding);
+    border: 0;
+    border-radius: var(--kit-comp-event-calendar-corner-shape);
+    outline: none;
+    background-color: transparent;
+    background-image: linear-gradient(var(--_kit-event-calendar-state), var(--_kit-event-calendar-state));
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+  }
+
+  .kit-event-calendar__head[data-hovered] {
+    --_kit-event-calendar-state: color-mix(in srgb, currentcolor var(--kit-sys-state-hover), transparent);
+  }
+
+  .kit-event-calendar__head[data-pressed] {
+    --_kit-event-calendar-state: color-mix(in srgb, currentcolor var(--kit-sys-state-pressed), transparent);
+  }
+
+  .kit-event-calendar__head[data-focus-visible] {
+    outline: var(--kit-sys-focus-width) solid var(--kit-sys-focus-color);
+    outline-offset: calc(-1 * var(--kit-sys-focus-width));
+  }
+
+  .kit-event-calendar__weekday {
+    grid-column: 1 / -1;
+    font-family: var(--kit-comp-event-calendar-weekday-font);
+    font-size: var(--kit-comp-event-calendar-weekday-size);
+    font-weight: var(--kit-comp-event-calendar-weekday-weight);
+    line-height: var(--kit-comp-event-calendar-weekday-line-height);
+    letter-spacing: var(--kit-comp-event-calendar-weekday-tracking);
+    text-transform: uppercase;
+  }
+
+  .kit-event-calendar__numeral {
+    font-family: var(--kit-comp-event-calendar-numeral-font);
+    font-size: var(--kit-comp-event-calendar-numeral-size);
+    font-weight: var(--kit-comp-event-calendar-numeral-weight);
+    font-stretch: var(--kit-comp-event-calendar-numeral-width);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--kit-comp-event-calendar-numeral-line-height);
+    letter-spacing: var(--kit-comp-event-calendar-numeral-tracking);
+  }
+
+  .kit-event-calendar__today {
+    font-family: var(--kit-comp-event-calendar-today-font);
+    font-size: var(--kit-comp-event-calendar-today-size);
+    font-weight: var(--kit-comp-event-calendar-today-weight);
+    line-height: var(--kit-comp-event-calendar-today-line-height);
+    letter-spacing: var(--kit-comp-event-calendar-today-tracking);
+    text-transform: uppercase;
+  }
+
+  .kit-event-calendar__summary {
+    grid-column: 1 / -1;
+    font-family: var(--kit-comp-event-calendar-summary-font);
+    font-size: var(--kit-comp-event-calendar-summary-size);
+    font-weight: var(--kit-comp-event-calendar-summary-weight);
+    line-height: var(--kit-comp-event-calendar-summary-line-height);
+    letter-spacing: var(--kit-comp-event-calendar-summary-tracking);
+    overflow-wrap: anywhere;
+  }
+
+  .kit-event-calendar__count {
+    display: none;
+    grid-column: 1 / -1;
+    font-family: var(--kit-comp-event-calendar-weekday-font);
+    font-size: var(--kit-comp-event-calendar-weekday-size);
+    font-weight: var(--kit-comp-event-calendar-weekday-weight);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--kit-comp-event-calendar-weekday-line-height);
+  }
+
+  .kit-event-calendar__check {
+    position: absolute;
+    inset-block-start: var(--kit-comp-event-calendar-padding);
+    inset-inline-end: var(--kit-comp-event-calendar-padding);
+    inline-size: var(--kit-comp-event-calendar-glyph-size);
+    block-size: var(--kit-comp-event-calendar-glyph-size);
+  }
+
+  .kit-event-calendar__meter {
+    display: flex;
+    grid-column: 1 / -1;
+    flex-wrap: wrap;
+    gap: var(--kit-comp-event-calendar-meter-gap);
+    margin-block-start: var(--kit-comp-event-calendar-padding);
+  }
+
+  .kit-event-calendar__meter-step {
+    box-sizing: border-box;
+    inline-size: var(--kit-comp-event-calendar-meter-step);
+    block-size: var(--kit-comp-event-calendar-meter-step);
+    border: var(--kit-sys-border-thin) solid var(--kit-comp-event-calendar-meter-empty);
+  }
+
+  .kit-event-calendar__meter-step[data-filled] {
+    border-color: var(--kit-comp-event-calendar-meter);
+    background-color: var(--kit-comp-event-calendar-meter);
+  }
+
+  .kit-event-calendar__glyphs {
+    display: none;
+    grid-column: 1 / -1;
+    gap: var(--kit-sys-space-050);
+  }
+
+  .kit-event-calendar__glyph {
+    inline-size: var(--kit-comp-event-calendar-glyph-size);
+    block-size: var(--kit-comp-event-calendar-glyph-size);
+  }
+
+  .kit-event-calendar__glyph[data-status="attention"] {
+    color: var(--kit-comp-event-calendar-attention);
+  }
+
+  .kit-event-calendar__entries {
+    display: flex;
+    flex-direction: column;
+    gap: var(--kit-comp-event-calendar-entry-gap);
+    margin: 0;
+    padding: 0 var(--kit-comp-event-calendar-padding);
+    list-style: none;
+  }
+
+  .kit-event-calendar__entry {
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+  }
+
+  .kit-event-calendar__skeleton {
+    block-size: calc(3 * var(--kit-comp-event-calendar-padding) + var(--kit-comp-event-calendar-time-line-height));
+    border-radius: var(--kit-comp-event-calendar-corner-shape);
+    background-color: var(--kit-comp-event-calendar-skeleton);
+  }
+
+  .kit-event-calendar__overflow {
+    --_kit-event-calendar-state: transparent;
+
+    box-sizing: border-box;
+    min-block-size: max(var(--kit-sys-target-min), var(--kit-sys-target-floor));
+    margin: 0;
+    padding: 0 var(--kit-comp-event-calendar-padding);
+    border: 0;
+    border-radius: var(--kit-comp-event-calendar-corner-shape);
+    outline: none;
+    background-color: transparent;
+    background-image: linear-gradient(var(--_kit-event-calendar-state), var(--_kit-event-calendar-state));
+    color: var(--kit-sys-color-primary);
+    font-family: var(--kit-comp-event-calendar-time-font);
+    font-size: var(--kit-comp-event-calendar-time-size);
+    font-weight: var(--kit-comp-event-calendar-time-weight);
+    line-height: var(--kit-comp-event-calendar-time-line-height);
+    text-align: start;
+    cursor: pointer;
+  }
+
+  .kit-event-calendar__overflow[data-hovered] {
+    --_kit-event-calendar-state: color-mix(in srgb, currentcolor var(--kit-sys-state-hover), transparent);
+  }
+
+  .kit-event-calendar__overflow[data-focus-visible] {
+    outline: var(--kit-sys-focus-width) solid var(--kit-sys-focus-color);
+    outline-offset: calc(-1 * var(--kit-sys-focus-width));
+  }
+
+  /* An entry: one link or button, at least 48px; draft and projected wear a dashed outline as well as their glyph. */
+  .kit-event {
+    --_kit-event-state: transparent;
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--kit-sys-space-050);
+    box-sizing: border-box;
+    min-block-size: max(var(--kit-sys-target-min), var(--kit-sys-target-floor));
+    margin: 0;
+    padding: var(--kit-comp-event-calendar-padding);
+    border: var(--kit-sys-border-thin) solid transparent;
+    border-radius: var(--kit-comp-event-calendar-corner-shape);
+    outline: none;
+    background-color: var(--kit-comp-event-calendar-entry);
+    background-image: linear-gradient(var(--_kit-event-state), var(--_kit-event-state));
+    color: var(--kit-comp-event-calendar-label);
+    font: inherit;
+    text-align: start;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .kit-event:is(:hover, [data-hovered]) {
+    --_kit-event-state: color-mix(in srgb, currentcolor var(--kit-sys-state-hover), transparent);
+  }
+
+  .kit-event:is(:focus-visible, [data-focus-visible]) {
+    outline: var(--kit-sys-focus-width) solid var(--kit-sys-focus-color);
+    outline-offset: calc(-1 * var(--kit-sys-focus-width));
+  }
+
+  .kit-event:is([data-status="draft"], [data-status="projected"]) {
+    border: var(--kit-comp-event-calendar-outline-width) dashed var(--kit-comp-event-calendar-entry-outline);
+  }
+
+  .kit-event__time {
+    font-family: var(--kit-comp-event-calendar-time-font);
+    font-size: var(--kit-comp-event-calendar-time-size);
+    font-weight: var(--kit-comp-event-calendar-time-weight-strong);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--kit-comp-event-calendar-time-line-height);
+    letter-spacing: var(--kit-comp-event-calendar-time-tracking);
+  }
+
+  .kit-event__title {
+    display: -webkit-box;
+    overflow: hidden;
+    font-family: var(--kit-comp-event-calendar-title-font);
+    font-size: var(--kit-comp-event-calendar-title-size);
+    font-weight: var(--kit-comp-event-calendar-title-weight);
+    line-height: var(--kit-comp-event-calendar-title-line-height);
+    letter-spacing: var(--kit-comp-event-calendar-title-tracking);
+    overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+  }
+
+  .kit-event__marks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--kit-sys-space-050);
+    align-items: center;
+  }
+
+  .kit-event__mark,
+  .kit-event__mark > svg {
+    display: inline-flex;
+    inline-size: var(--kit-comp-event-calendar-mark-size);
+    block-size: var(--kit-comp-event-calendar-mark-size);
+  }
+
+  .kit-event__more,
+  .kit-event__status {
+    font-family: var(--kit-comp-event-calendar-status-font);
+    font-size: var(--kit-comp-event-calendar-status-size);
+    font-weight: var(--kit-comp-event-calendar-status-weight);
+    line-height: var(--kit-comp-event-calendar-status-line-height);
+    letter-spacing: var(--kit-comp-event-calendar-status-tracking);
+  }
+
+  .kit-event__status {
+    display: flex;
+    gap: var(--kit-sys-space-050);
+    align-items: center;
+  }
+
+  .kit-event[data-status="attention"] .kit-event__status {
+    color: var(--kit-comp-event-calendar-attention);
+  }
+
+  .kit-event__glyph {
+    flex: none;
+    inline-size: var(--kit-comp-event-calendar-glyph-size);
+    block-size: var(--kit-comp-event-calendar-glyph-size);
+  }
+
+  /* Agenda: the same entries as one list through time. */
+
+  .kit-agenda {
+    --_kit-agenda-node: var(--kit-comp-agenda-node-size);
+
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    container: kit-agenda / inline-size;
+    overflow-anchor: none;
+  }
+
+  /* A day: its node on the spine, the header band beside it, then its rows; the spine runs through every day. */
+  .kit-agenda__day,
+  .kit-agenda__run {
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--_kit-agenda-node) minmax(0, 1fr);
+    column-gap: var(--kit-comp-agenda-spine-gap);
+    padding-block-end: var(--kit-comp-agenda-day-gap);
+  }
+
+  .kit-agenda__day::before,
+  .kit-agenda__run::before {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: calc((var(--_kit-agenda-node) - var(--kit-comp-agenda-spine-width)) / 2);
+    inline-size: var(--kit-comp-agenda-spine-width);
+    background-color: var(--kit-comp-agenda-spine);
+    content: "";
+  }
+
+  .kit-agenda__band {
+    position: sticky;
+    z-index: 1;
+    inset-block-start: var(--kit-comp-agenda-sticky-top);
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    align-items: center;
+  }
+
+  .kit-agenda__node {
+    position: relative;
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    inline-size: var(--_kit-agenda-node);
+    block-size: var(--_kit-agenda-node);
+    border-radius: var(--kit-comp-agenda-node-step-marker-shape);
+    background-color: var(--kit-comp-agenda-node);
+    color: var(--kit-comp-agenda-node-label);
+    font-family: var(--kit-comp-agenda-header-font);
+    font-size: var(--kit-comp-agenda-header-size);
+    font-weight: var(--kit-comp-agenda-header-weight);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+  }
+
+  .kit-agenda__day[data-today] .kit-agenda__node {
+    outline: var(--kit-comp-agenda-today-ring-width) solid var(--kit-comp-agenda-today-ring);
+    outline-offset: var(--kit-comp-agenda-today-ring-width);
+  }
+
+  .kit-agenda__header {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--kit-comp-agenda-column-gap);
+    margin: 0;
+    padding: var(--kit-comp-agenda-row-gap) var(--kit-comp-agenda-column-gap);
+    border-radius: var(--kit-comp-agenda-band-corner-shape);
+    background-color: var(--kit-comp-agenda-band);
+    color: var(--kit-comp-agenda-band-label);
+    font-family: var(--kit-comp-agenda-header-font);
+    font-size: var(--kit-comp-agenda-header-size);
+    font-weight: var(--kit-comp-agenda-header-weight);
+    font-stretch: var(--kit-comp-agenda-header-width);
+    line-height: var(--kit-comp-agenda-header-line-height);
+    letter-spacing: var(--kit-comp-agenda-header-tracking);
+  }
+
+  .kit-agenda__today {
+    text-transform: uppercase;
+  }
+
+  .kit-agenda__rows {
+    display: flex;
+    grid-column: 2;
+    flex-direction: column;
+    gap: var(--kit-comp-agenda-row-gap);
+    margin: var(--kit-comp-agenda-row-gap) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .kit-agenda__row {
+    display: flex;
+    gap: var(--kit-comp-agenda-column-gap);
+    align-items: center;
+    padding-inline-end: var(--kit-comp-agenda-column-gap);
+    border-radius: var(--kit-comp-agenda-band-corner-shape);
+    background-color: var(--kit-comp-agenda-row);
+  }
+
+  .kit-agenda__action {
+    flex: none;
+  }
+
+  /* A wide agenda's row is one line: time, title, marks, then the status glyph and word, which never truncate. */
+  .kit-agenda .kit-event {
+    display: grid;
+    flex: 1;
+    grid-template-columns: var(--kit-comp-agenda-time-column) minmax(0, 1fr) auto minmax(min-content, var(--kit-comp-agenda-status-column));
+    column-gap: var(--kit-comp-agenda-column-gap);
+    align-items: center;
+    min-inline-size: 0;
+    background-color: transparent;
+    color: var(--kit-comp-agenda-row-label);
+  }
+
+  .kit-agenda .kit-event__title {
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+  }
+
+  .kit-agenda .kit-event__time {
+    white-space: nowrap;
+  }
+
+  .kit-agenda__row[data-past] .kit-event {
+    color: var(--kit-comp-agenda-past-label);
+  }
+
+  /* The now line crosses the spine with its words at the start. */
+  .kit-agenda__now {
+    display: flex;
+    gap: var(--kit-comp-agenda-column-gap);
+    align-items: center;
+    margin-inline-start: calc(-1 * (var(--_kit-agenda-node) + var(--kit-comp-agenda-spine-gap)));
+    color: var(--kit-comp-agenda-now);
+    font-family: var(--kit-comp-agenda-now-text-font);
+    font-size: var(--kit-comp-agenda-now-text-size);
+    font-weight: var(--kit-comp-agenda-now-text-weight);
+    line-height: var(--kit-comp-agenda-now-text-line-height);
+    letter-spacing: var(--kit-comp-agenda-now-text-tracking);
+  }
+
+  .kit-agenda__now::before,
+  .kit-agenda__now::after {
+    block-size: var(--kit-comp-agenda-now-width);
+    background-color: currentcolor;
+    content: "";
+  }
+
+  .kit-agenda__now::before {
+    flex: none;
+    inline-size: var(--_kit-agenda-node);
+  }
+
+  .kit-agenda__now::after {
+    flex: 1;
+  }
+
+  .kit-agenda__run {
+    margin: 0;
+    color: var(--kit-comp-agenda-run-label);
+    font-family: var(--kit-comp-agenda-run-font);
+    font-size: var(--kit-comp-agenda-run-size);
+    font-weight: var(--kit-comp-agenda-run-weight);
+    font-style: italic;
+    line-height: var(--kit-comp-agenda-run-line-height);
+    letter-spacing: var(--kit-comp-agenda-run-tracking);
+  }
+
+  .kit-agenda__run-label {
+    grid-column: 2;
+  }
+
+  .kit-agenda__end {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding-block-end: var(--kit-comp-agenda-day-gap);
+    padding-inline-start: calc(var(--_kit-agenda-node) + var(--kit-comp-agenda-spine-gap));
+  }
+
+  .kit-agenda__end-label {
+    margin: 0;
+    color: var(--kit-comp-agenda-run-label);
+  }
+
+  .kit-agenda__skeletons {
+    display: flex;
+    flex-direction: column;
+    gap: var(--kit-comp-agenda-row-gap);
+    align-self: stretch;
+  }
+
+  .kit-agenda__skeleton {
+    block-size: var(--kit-comp-agenda-skeleton-height);
+    border-radius: var(--kit-comp-agenda-band-corner-shape);
+    background-color: var(--kit-comp-agenda-skeleton);
+  }
+
+  /*
+   * "Jump to today" is a 48px glyph square, its words its name and tooltip, floating in the spine's gutter while today
+   * is out of sight: over the spine and nodes only, never over a day's band, a row's text or its action. A focused row
+   * it would cover scrolls clear of it.
+   */
+  .kit-agenda__jump {
+    position: sticky;
+    z-index: 2;
+    inset-block-end: var(--kit-comp-agenda-day-gap);
+    align-self: flex-start;
+  }
+
+  /* A narrow agenda (a phone, or large text): a smaller node and two-line rows. */
+  @container kit-agenda (inline-size < 37.5rem) {
+    .kit-agenda__day,
+    .kit-agenda__run,
+    .kit-agenda__end {
+      --_kit-agenda-node: var(--kit-comp-agenda-node-size-compact);
+    }
+
+    .kit-agenda .kit-event {
+      grid-template-areas:
+        "time title title"
+        "time marks status";
+      grid-template-columns: auto auto minmax(0, 1fr);
+      row-gap: var(--kit-sys-space-050);
+    }
+
+    .kit-agenda .kit-event__time {
+      grid-area: time;
+      align-self: start;
+    }
+
+    .kit-agenda .kit-event__title {
+      grid-area: title;
+    }
+
+    .kit-agenda .kit-event__marks {
+      grid-area: marks;
+    }
+
+    .kit-agenda .kit-event__status {
+      grid-area: status;
+      flex-wrap: wrap;
+    }
+
+    .kit-agenda__row {
+      flex-wrap: wrap;
+      row-gap: 0;
+    }
+
+    .kit-agenda__row > .kit-event {
+      flex-basis: 100%;
+    }
+
+    .kit-agenda__action {
+      margin-inline-start: auto;
+      padding-block-end: var(--kit-comp-agenda-row-gap);
+    }
+  }
+
+  /* A very narrow agenda (a phone at large text): each row stacks time, title, marks and status in one column. */
+  @container kit-agenda (inline-size < 20rem) {
+    .kit-agenda .kit-event {
+      grid-template-areas:
+        "time"
+        "title"
+        "marks"
+        "status";
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  /* The strip: each day one cell of at least 48 by 64, its letter, numeral, count and the meter as a thin bar. */
+  .kit-event-calendar[data-layout="strip"] {
+    padding: 0;
+  }
+
+  .kit-event-calendar[data-layout="strip"] .kit-event-calendar__row {
+    gap: var(--kit-comp-event-calendar-strip-gap);
+  }
+
+  .kit-event-calendar[data-layout="strip"] .kit-event-calendar__head {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    min-block-size: max(var(--kit-sys-target-min), var(--kit-sys-target-floor), var(--kit-comp-event-calendar-strip-min-height, var(--kit-sys-target-min)));
+    padding-inline: var(--kit-sys-space-050);
+    text-align: center;
+  }
+
+  .kit-event-calendar[data-layout="strip"] .kit-event-calendar__day {
+    padding-block-end: 0;
+  }
+
+  .kit-event-calendar[data-layout="strip"] :is(.kit-event-calendar__summary, .kit-event-calendar__check) {
+    display: none;
+  }
+
+  .kit-event-calendar[data-layout="strip"] .kit-event-calendar__count {
+    display: block;
+  }
+
+  .kit-event-calendar[data-layout="strip"] .kit-event-calendar__meter {
+    flex-wrap: nowrap;
+    gap: 0;
+    inline-size: 100%;
+  }
+
+  .kit-event-calendar[data-layout="strip"] .kit-event-calendar__meter-step {
+    flex: 1;
+    inline-size: auto;
+    block-size: var(--kit-comp-event-calendar-strip-meter-height);
+    border: 0;
+    background-color: var(--kit-comp-event-calendar-meter-empty);
+  }
+
+  .kit-event-calendar[data-layout="strip"] .kit-event-calendar__meter-step[data-filled] {
+    background-color: var(--kit-comp-event-calendar-meter);
+  }
+
+  /* The month: a numeral and the count line; wide cells list one-line entries, with the glyph standing for the word. */
+  .kit-event-calendar[data-layout="month"] :is(.kit-event-calendar__weekday, .kit-event-calendar__today) {
+    display: none;
+  }
+
+  .kit-event-calendar[data-layout="month"] .kit-event-calendar__day[data-today] .kit-event-calendar__today {
+    display: inline;
+  }
+
+  .kit-event-calendar[data-layout="month"] .kit-event-calendar__day {
+    min-block-size: var(--kit-comp-event-calendar-month-day-min-height);
+  }
+
+  .kit-event-calendar[data-layout="month"] .kit-event {
+    flex-direction: row;
+    gap: var(--kit-sys-space-050);
+    align-items: center;
+    padding-block: 0;
+  }
+
+  .kit-event-calendar[data-layout="month"] .kit-event__title {
+    flex: 1;
+    min-inline-size: 0;
+    -webkit-line-clamp: 1;
+    line-clamp: 1;
+  }
+
+  .kit-event-calendar[data-layout="month"] .kit-event__marks {
+    display: none;
+  }
+
+  .kit-event-calendar[data-layout="month"] .kit-event__status-word {
+    position: absolute;
+    inline-size: var(--kit-sys-border-thin);
+    block-size: var(--kit-sys-border-thin);
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* Narrow month cells (under 7.5rem): the count figure and the most urgent glyph, no entries. */
+  @container kit-event-calendar (inline-size < 52.5rem) {
+    .kit-event-calendar[data-layout="month"] :is(.kit-event-calendar__row, .kit-event-calendar__weekdays) {
+      gap: var(--kit-comp-event-calendar-strip-gap);
+    }
+
+    .kit-event-calendar[data-layout="month"] .kit-event-calendar__day {
+      min-block-size: max(var(--kit-sys-target-min), var(--kit-sys-target-floor));
+    }
+
+    .kit-event-calendar[data-layout="month"] :is(.kit-event-calendar__entries, .kit-event-calendar__summary, .kit-event-calendar__check, .kit-event-calendar__day[data-today] .kit-event-calendar__today) {
+      display: none;
+    }
+
+    .kit-event-calendar[data-layout="month"] :is(.kit-event-calendar__count, .kit-event-calendar__glyphs) {
+      display: flex;
+    }
+
+    .kit-event-calendar[data-layout="month"] .kit-event-calendar__head {
+      grid-template-columns: minmax(0, 1fr);
+      padding-inline: var(--kit-sys-space-050);
+    }
+
+    .kit-event-calendar[data-layout="month"] .kit-event-calendar__numeral {
+      font-size: var(--kit-comp-event-calendar-time-size);
+      line-height: var(--kit-comp-event-calendar-time-line-height);
+    }
+  }
+
+  /* Week columns and wide month cells: today's head takes the tertiary strip as well as the word and outline. */
+  .kit-event-calendar:is([data-layout="columns"], [data-layout="month"]) .kit-event-calendar__day[data-today]:not([data-selected]) > .kit-event-calendar__head {
+    background-color: var(--kit-comp-event-calendar-today-head);
+    color: var(--kit-comp-event-calendar-today-head-label);
+  }
+}

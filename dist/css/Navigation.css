@@ -1,0 +1,478 @@
+@layer kit;
+
+/*
+ * The kit's three accessibility fallbacks: the only built-in sizes in core, a documented exception to
+ * the no-literal rule. They take effect only where no token file supplies a value, so a project's
+ * tokens always decide the look.
+ * 1. Target floor: targets stay at least 24px square.
+ * 2. Focus: keyboard focus always draws a visible ring.
+ * 3. Reduced motion: kit animations and transitions stop when the person asks for less motion.
+ */
+/* stylelint-disable unit-disallowed-list, color-no-hex -- the documented fallbacks above */
+@layer kit {
+  @property --kit-sys-target-floor {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 24px;
+  }
+
+  @property --kit-sys-target-min {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 24px;
+  }
+
+  @property --kit-sys-focus-width {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 2px;
+  }
+
+  @property --kit-sys-focus-offset {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 2px;
+  }
+
+  @property --kit-sys-focus-color {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: #000;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :where([class^="kit-"], [class*=" kit-"]),
+    :where([class^="kit-"], [class*=" kit-"])::before,
+    :where([class^="kit-"], [class*=" kit-"])::after {
+      /* Important in a layer: a person's motion setting outranks any styling. */
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+    }
+  }
+}
+/* stylelint-enable unit-disallowed-list, color-no-hex */
+
+@layer kit {
+  .kit-mark {
+    position: relative;
+    display: inline-block;
+    flex: none;
+    box-sizing: border-box;
+    inline-size: var(--kit-comp-mark-size);
+    block-size: var(--kit-comp-mark-size);
+  }
+
+  .kit-mark::before {
+    position: absolute;
+    box-sizing: border-box;
+    content: "";
+  }
+
+  /* Drawn with physical sides so the marks never mirror in right-to-left text. */
+  .kit-mark[data-mark="check"]::before {
+    top: 12%;
+    left: 36%;
+    width: 30%;
+    height: 58%;
+    border-right: var(--kit-comp-mark-stroke) solid currentcolor;
+    border-bottom: var(--kit-comp-mark-stroke) solid currentcolor;
+    transform: rotate(45deg);
+  }
+
+  .kit-mark[data-mark="dash"]::before {
+    top: calc(50% - var(--kit-comp-mark-stroke) / 2);
+    right: 20%;
+    left: 20%;
+    height: var(--kit-comp-mark-stroke);
+    background-color: currentcolor;
+  }
+
+  .kit-mark[data-mark="chevron"]::before {
+    top: 22%;
+    left: 32%;
+    width: 36%;
+    height: 36%;
+    border-right: var(--kit-comp-mark-stroke) solid currentcolor;
+    border-bottom: var(--kit-comp-mark-stroke) solid currentcolor;
+    transform: rotate(45deg);
+  }
+
+  .kit-mark__glyph {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+}
+
+@layer kit {
+  .kit-menu__popover {
+    box-sizing: border-box;
+    min-inline-size: var(--kit-comp-menu-min-width);
+    max-block-size: var(--kit-comp-menu-max-height);
+    overflow: auto;
+    border-radius: var(--kit-comp-menu-shape);
+    background-color: var(--kit-comp-menu-container);
+    box-shadow: var(--kit-comp-menu-elevation);
+    color: var(--kit-comp-menu-label);
+  }
+
+  .kit-menu {
+    padding-block: var(--kit-comp-menu-padding-block);
+    outline: none;
+  }
+
+  .kit-menu__section + .kit-menu__section {
+    margin-block-start: var(--kit-comp-menu-padding-block);
+    padding-block-start: var(--kit-comp-menu-padding-block);
+    border-block-start: var(--kit-comp-menu-divider-width) solid var(--kit-comp-menu-divider);
+  }
+
+  .kit-menu__header {
+    padding-block: var(--kit-comp-menu-header-padding-block);
+    padding-inline: var(--kit-comp-menu-item-padding-inline);
+    color: var(--kit-comp-menu-supporting);
+    font-family: var(--kit-comp-menu-header-font);
+    font-stretch: var(--kit-comp-menu-header-width);
+    font-size: var(--kit-comp-menu-header-size);
+    font-weight: var(--kit-comp-menu-header-weight);
+    line-height: var(--kit-comp-menu-header-line-height);
+    letter-spacing: var(--kit-comp-menu-header-tracking);
+  }
+
+  .kit-menu__item {
+    --_kit-menu-item-state: transparent;
+
+    display: flex;
+    gap: var(--kit-comp-menu-item-gap);
+    align-items: center;
+    box-sizing: border-box;
+    min-block-size: max(var(--kit-sys-target-min), var(--kit-sys-target-floor));
+    padding-inline: var(--kit-comp-menu-item-padding-inline);
+    outline: none;
+    background-color: var(--_kit-menu-item-state);
+    color: inherit;
+    font-family: var(--kit-comp-menu-item-label-font);
+    font-size: var(--kit-comp-menu-item-label-size);
+    line-height: var(--kit-comp-menu-item-label-line-height);
+    letter-spacing: var(--kit-comp-menu-item-label-tracking);
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .kit-menu__item[data-hovered] {
+    --_kit-menu-item-state: color-mix(in srgb, currentcolor var(--kit-sys-state-hover), transparent);
+  }
+
+  .kit-menu__item[data-pressed] {
+    --_kit-menu-item-state: color-mix(in srgb, currentcolor var(--kit-sys-state-pressed), transparent);
+  }
+
+  .kit-menu__item[data-focus-visible] {
+    --_kit-menu-item-state: color-mix(in srgb, currentcolor var(--kit-sys-state-focus), transparent);
+
+    outline: var(--kit-sys-focus-width) solid var(--kit-sys-focus-color);
+    outline-offset: calc(-1 * var(--kit-sys-focus-width));
+  }
+
+  .kit-menu__item[data-selected] {
+    background-color: var(--kit-comp-menu-selected-container);
+    color: var(--kit-comp-menu-selected-label);
+  }
+
+  .kit-menu__item[data-disabled] {
+    color: color-mix(in srgb, var(--kit-comp-menu-label) var(--kit-sys-state-disabled-content), transparent);
+    outline: var(--kit-sys-border-thin) var(--kit-sys-state-disabled-outline-style) currentcolor;
+    outline-offset: calc(-1 * var(--kit-sys-border-thin));
+    cursor: default;
+  }
+
+  .kit-menu__check,
+  .kit-menu__icon {
+    display: inline-flex;
+    flex: none;
+    inline-size: var(--kit-comp-menu-icon-size);
+    block-size: var(--kit-comp-menu-icon-size);
+  }
+
+  .kit-menu__icon {
+    color: var(--kit-comp-menu-supporting);
+  }
+
+  .kit-menu__item[data-selected] .kit-menu__icon {
+    color: inherit;
+  }
+
+  .kit-menu__check > .kit-mark,
+  .kit-menu__icon > :is(svg, .kit-icon) {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .kit-menu__label {
+    flex: 1;
+  }
+
+  .kit-menu__shortcut {
+    color: var(--kit-comp-menu-supporting);
+    font-family: var(--kit-comp-menu-shortcut-font);
+    font-size: var(--kit-comp-menu-shortcut-size);
+  }
+
+  .kit-menu__item[data-selected] .kit-menu__shortcut {
+    color: inherit;
+  }
+
+  /* The gap to the trigger is a token: React Aria places the overlay flush, the margin opens the gap. */
+  .kit-menu__popover[data-placement="bottom"] {
+    margin-block-start: var(--kit-comp-menu-offset);
+  }
+
+  .kit-menu__popover[data-placement="top"] {
+    margin-block-end: var(--kit-comp-menu-offset);
+  }
+
+  .kit-menu__popover[data-placement="left"] {
+    margin-inline-end: var(--kit-comp-menu-offset);
+  }
+
+  .kit-menu__popover[data-placement="right"] {
+    margin-inline-start: var(--kit-comp-menu-offset);
+  }
+}
+
+@layer kit {
+  .kit-navigation {
+    box-sizing: border-box;
+    background-color: var(--kit-comp-navigation-container);
+    color: var(--kit-comp-navigation-label);
+  }
+
+  .kit-navigation__list {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .kit-navigation[data-layout="bar"] {
+    display: flex;
+  }
+
+  /* With a footer, the list takes one share per item and the footer one more, so every target is equal. */
+  .kit-navigation[data-layout="bar"] .kit-navigation__list {
+    flex: var(--_kit-navigation-count, 1) 1 0;
+    min-inline-size: 0;
+    justify-content: space-around;
+    padding-block: var(--kit-comp-navigation-bar-padding-block);
+  }
+
+  .kit-navigation[data-layout="rail"] {
+    display: flex;
+    flex-direction: column;
+    inline-size: var(--kit-comp-navigation-rail-width);
+  }
+
+  .kit-navigation__footer {
+    position: relative;
+    display: flex;
+    justify-content: center;
+  }
+
+  .kit-navigation__footer::before {
+    position: absolute;
+    content: "";
+  }
+
+  .kit-navigation[data-layout="bar"] .kit-navigation__footer {
+    flex: 1 1 0;
+    flex-direction: column;
+    min-inline-size: 0;
+    padding-block: var(--kit-comp-navigation-bar-padding-block);
+  }
+
+  .kit-navigation[data-layout="bar"] .kit-navigation__footer::before {
+    inset-block: var(--kit-comp-navigation-footer-divider-inset);
+    inset-inline-start: 0;
+    border-inline-start: var(--kit-comp-navigation-footer-divider-width) solid var(--kit-comp-navigation-footer-divider);
+  }
+
+  /* Pinned to the foot when the rail is taller than its content, such as a full-height side column. */
+  .kit-navigation[data-layout="rail"] .kit-navigation__footer {
+    margin-block-start: auto;
+    padding-block: var(--kit-comp-navigation-rail-padding-block);
+  }
+
+  .kit-navigation[data-layout="rail"] .kit-navigation__footer::before {
+    inset-block-start: 0;
+    inset-inline: var(--kit-comp-navigation-footer-divider-inset);
+    border-block-start: var(--kit-comp-navigation-footer-divider-width) solid var(--kit-comp-navigation-footer-divider);
+  }
+
+  .kit-navigation__header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-block-start: var(--kit-comp-navigation-rail-padding-block);
+  }
+
+  .kit-navigation[data-layout="rail"] .kit-navigation__list {
+    flex-direction: column;
+    gap: var(--kit-comp-navigation-rail-gap);
+    align-items: center;
+    padding-block: var(--kit-comp-navigation-rail-padding-block);
+  }
+
+  /* Equal shares that may shrink below a label's one-line width, so the bar never outgrows the window (200% text). */
+  .kit-navigation[data-layout="bar"] .kit-navigation__entry {
+    flex: 1 1 0;
+    min-inline-size: 0;
+  }
+
+  .kit-navigation__item {
+    --_kit-navigation-indicator: transparent;
+    --_kit-navigation-state: transparent;
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--kit-comp-navigation-gap);
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-inline-size: max(var(--kit-sys-target-min), var(--kit-sys-target-floor));
+    min-block-size: max(var(--kit-sys-target-min), var(--kit-sys-target-floor));
+    padding-block: var(--kit-comp-navigation-item-padding-block);
+    border-radius: var(--kit-comp-navigation-shape);
+    outline: none;
+    color: var(--kit-comp-navigation-label);
+    font-family: var(--kit-comp-navigation-label-font);
+    font-size: var(--kit-comp-navigation-label-size);
+    font-weight: var(--kit-comp-navigation-label-weight);
+    line-height: var(--kit-comp-navigation-label-line-height);
+    letter-spacing: var(--kit-comp-navigation-label-tracking);
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* A footer that opens a menu is a button drawn like the links. */
+  button.kit-navigation__item {
+    margin: 0;
+    border: 0;
+    background: none;
+  }
+
+  .kit-navigation__indicator {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    inline-size: var(--kit-comp-navigation-indicator-width);
+    block-size: var(--kit-comp-navigation-indicator-height);
+    border-radius: var(--kit-comp-navigation-shape);
+    background-color: var(--_kit-navigation-indicator);
+    background-image: linear-gradient(var(--_kit-navigation-state), var(--_kit-navigation-state));
+    color: var(--kit-comp-navigation-icon);
+  }
+
+  /* On the icon's top end corner; aria-hidden with the icon; its words are in the link's name. */
+  .kit-navigation__badge {
+    position: absolute;
+    inset-block-start: calc(50% - var(--kit-comp-navigation-icon-size) / 2 - var(--kit-comp-navigation-badge-height) / 4);
+    inset-inline-start: calc(50% + var(--kit-comp-navigation-icon-size) / 2 - var(--kit-comp-navigation-badge-height) / 2);
+    box-sizing: border-box;
+    min-inline-size: var(--kit-comp-navigation-badge-height);
+    block-size: var(--kit-comp-navigation-badge-height);
+    padding-inline: var(--kit-comp-navigation-badge-padding-inline);
+    border-radius: var(--kit-comp-navigation-shape);
+    background-color: var(--kit-comp-navigation-badge-container);
+    color: var(--kit-comp-navigation-badge-label);
+    font-family: var(--kit-comp-navigation-badge-font);
+    font-size: var(--kit-comp-navigation-badge-size);
+    font-weight: var(--kit-comp-navigation-badge-weight);
+    line-height: var(--kit-comp-navigation-badge-line-height);
+    letter-spacing: var(--kit-comp-navigation-badge-tracking);
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .kit-navigation__badge[data-dot] {
+    inset-block-start: calc(50% - var(--kit-comp-navigation-icon-size) / 2);
+    inset-inline-start: calc(50% + var(--kit-comp-navigation-icon-size) / 2 - var(--kit-comp-navigation-badge-dot-size));
+    min-inline-size: var(--kit-comp-navigation-badge-dot-size);
+    block-size: var(--kit-comp-navigation-badge-dot-size);
+    padding: 0;
+  }
+
+  .kit-navigation__indicator > :is(svg, .kit-icon, .kit-avatar) {
+    inline-size: var(--kit-comp-navigation-icon-size);
+    block-size: var(--kit-comp-navigation-icon-size);
+  }
+
+  .kit-navigation__item[data-current] {
+    --_kit-navigation-indicator: var(--kit-comp-navigation-current-indicator);
+
+    color: var(--kit-comp-navigation-current-label);
+    font-weight: var(--kit-comp-navigation-current-weight);
+  }
+
+  .kit-navigation__item[data-current] .kit-navigation__indicator {
+    color: var(--kit-comp-navigation-current-icon);
+  }
+
+  .kit-navigation__item[data-hovered] {
+    --_kit-navigation-state: color-mix(in srgb, var(--kit-comp-navigation-label) var(--kit-sys-state-hover), transparent);
+  }
+
+  .kit-navigation__item:is([data-pressed], [aria-expanded="true"]) {
+    --_kit-navigation-state: color-mix(in srgb, var(--kit-comp-navigation-label) var(--kit-sys-state-pressed), transparent);
+  }
+
+  .kit-navigation__item[data-focus-visible] {
+    outline: var(--kit-sys-focus-width) solid var(--kit-sys-focus-color);
+    outline-offset: calc(-1 * var(--kit-sys-focus-width));
+  }
+
+  /*
+   * A share narrower than the house target (a phone at 200% zoom) still keeps the target floor. The
+   * inline padding keeps a gap between neighbouring labels and icons when they fill their shares; a
+   * share's fraction caps it, so large text does not take the room its labels need.
+   */
+  .kit-navigation[data-layout="bar"] .kit-navigation__item {
+    min-inline-size: max(var(--kit-sys-target-floor), min(100%, var(--kit-sys-target-min)));
+    padding-inline: min(var(--kit-sys-space-050), 5%);
+  }
+
+  .kit-navigation[data-layout="bar"] :is(.kit-navigation__indicator, .kit-navigation__indicator > :is(svg, .kit-icon, .kit-avatar)) {
+    max-inline-size: 100%;
+  }
+
+  /*
+   * Labels break only between words. The bar sets --_kit-navigation-label-fit (below 1, never below
+   * the 100% text size) so its widest word fits one line. When even that size cannot fit it, the bar
+   * hides every label (below); the break-word fallback only covers the frame before the first measure.
+   */
+  .kit-navigation[data-layout="bar"] .kit-navigation__label {
+    --_kit-navigation-label-size: calc(var(--kit-comp-navigation-label-size) * var(--_kit-navigation-label-fit, 1));
+
+    max-inline-size: 100%;
+    font-size: var(--_kit-navigation-label-size);
+    line-height: calc(var(--kit-comp-navigation-label-line-height) * var(--_kit-navigation-label-fit, 1));
+    letter-spacing: calc(var(--kit-comp-navigation-label-tracking) * var(--_kit-navigation-label-fit, 1));
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+
+  /* Icons only: the widest word does not fit even at the 100% text size. Every label stays its link's name; clipped, never display: none. */
+  .kit-navigation[data-layout="bar"][data-labels="hidden"] .kit-navigation__label {
+    position: absolute;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    inline-size: var(--kit-sys-border-thin);
+    block-size: var(--kit-sys-border-thin);
+  }
+}
