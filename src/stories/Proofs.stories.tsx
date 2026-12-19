@@ -2,6 +2,14 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { CSSProperties } from 'react';
 import tokens from '../tokens/tokens.css?raw';
 import '../tokens/test-presets/round-serif.css';
+import { Button } from '../components/Button';
+import { DateField } from '../components/Calendar';
+import { Chip } from '../components/Chip';
+import { ComboBox } from '../components/ComboBox';
+import { SearchField } from '../components/SearchField';
+import { Select } from '../components/Select';
+import { TextArea, TextField } from '../components/TextField';
+import { Icon } from './icons';
 import { Overview } from './Overview';
 
 /** Every token the default file defines, reset to `initial`: the subtree renders as if no token file were loaded. */
@@ -27,6 +35,43 @@ function RoundSerif() {
   );
 }
 
+/**
+ * Proof (c): square fields from one system token (#191). The wrapper repeats the scheme attributes, so the field
+ * aliases resolve again under it with `--kit-sys-shape-field` set to the bar; buttons and chips keep the house corner.
+ */
+function SquareFields({ globals }: { globals: Record<string, string> }) {
+  return (
+    <div
+      data-proof="square-fields"
+      data-theme={globals.preset}
+      data-mode={globals.mode}
+      data-contrast={globals.contrast}
+      style={{ '--kit-sys-shape-field': 'var(--kit-sys-shape-bar)' } as CSSProperties}
+      className="kit-showcase__stack"
+    >
+      <h1>Square fields</h1>
+      <TextField label="Name" defaultValue="Placeholder item" />
+      <TextField label="Reference" error="Enter a reference" isInvalid />
+      <TextArea label="Notes" />
+      <SearchField label="Search" placeholder="Search items" icon={<Icon name="search" />} clearIcon={<Icon name="close" />} />
+      <Select label="Size" defaultSelectedKey="m">
+        <Select.Item id="s">Small</Select.Item>
+        <Select.Item id="m">Medium</Select.Item>
+      </Select>
+      <ComboBox label="Fruit" placeholder="Type a fruit">
+        <ComboBox.Item id="apple">Apple</ComboBox.Item>
+        <ComboBox.Item id="pear">Pear</ComboBox.Item>
+      </ComboBox>
+      <DateField label="Date" />
+      <div className="kit-showcase__row">
+        <Button>Save</Button>
+        <Button variant="tonal">Cancel</Button>
+        <Chip kind="filter">Filter</Chip>
+      </div>
+    </div>
+  );
+}
+
 const meta = {
   title: 'Proofs',
   parameters: { layout: 'padded' },
@@ -36,3 +81,4 @@ export default meta;
 
 export const WithoutTokens: StoryObj = { name: 'Without tokens', render: () => <Naked /> };
 export const RoundSerifPreset: StoryObj = { name: 'Round serif preset', render: () => <RoundSerif /> };
+export const SquareFieldsProof: StoryObj = { name: 'Square fields', render: (_args, { globals }) => <SquareFields globals={globals as Record<string, string>} /> };

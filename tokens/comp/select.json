@@ -5,7 +5,7 @@
       "menu": {
         "container": { "$type": "color", "$value": "{sys.color.surface-container}" },
         "label": { "$type": "color", "$value": "{sys.color.on-surface}" },
-        "shape": { "$type": "dimension", "$value": "{sys.shape.corner}" },
+        "shape": { "$type": "dimension", "$value": "{sys.shape.field}" },
         "elevation": { "$type": "shadow", "$value": "{sys.elevation.level2}" },
         "padding-block": { "$type": "dimension", "$value": "{sys.space.100}" },
         "max-height": { "$type": "dimension", "$value": "20rem" },

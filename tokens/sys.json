@@ -391,6 +391,11 @@
         "$type": "dimension",
         "$value": "{ref.shape.none}"
       },
+      "field": {
+        "$type": "dimension",
+        "$description": "The corner of every filled field (text, search, select and date fields, and the select menu); the house corner by default, or the bar (0) for square fields.",
+        "$value": "{sys.shape.corner}"
+      },
       "tile": {
         "$type": "dimension",
         "$description": "The larger corner a card may opt into as a large content tile; only the card shape token may use it.",

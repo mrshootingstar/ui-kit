@@ -3,17 +3,25 @@ import { Dialog as AriaDialog, DialogTrigger, Heading, Modal, ModalOverlay } fro
 import { cx, useMeasuredThemeBoundary } from '../../internal';
 import { browserThemeContainer } from '../../adapters';
 
-/** `default`: a bottom sheet that leaves the screen visible above it on a narrow window. `full`: the whole narrow window. */
-export type SheetSize = 'default' | 'full';
+/**
+ * `default`: a bottom sheet that leaves the screen visible above it on a narrow window. `full`: the whole narrow window.
+ * `viewport`: a reading modal over the whole window less its margins at every width (the whole window when narrow).
+ */
+export type SheetSize = 'default' | 'full' | 'viewport';
 
 export type SheetProps = {
   title: ReactNode;
-  /** `full` fills a narrow window from top to bottom; a wider window always gets the full-height side sheet. */
+  /**
+   * `full` fills a narrow window from top to bottom; a wider window gets the full-height side sheet. `viewport` covers
+   * the window less `--kit-comp-sheet-viewport-margin` on every side at any width, for reading a page or a document.
+   */
   size?: SheetSize;
   /** A block pinned under the title that stays while the body scrolls, such as a search field or a row of actions. */
   pinned?: ReactNode;
   /** One action at the header's end, such as a close `IconButton` with `slot="close"`. */
   closeAction?: ReactNode;
+  /** Actions in the header row between the title and `closeAction`, such as zoom out, zoom in and fit width. */
+  headerActions?: ReactNode;
   /** The action row pinned below the scrolling body. Its last action sits at the far end, for the primary one. */
   actions?: ReactNode;
   /** Controlled open state; inside `Sheet.Trigger` the trigger controls it. */
@@ -35,7 +43,7 @@ export type SheetProps = {
  * `isKeyboardDismissDisabled`. Open it with `isOpen` and `onOpenChange`, or place it in a
  * `Sheet.Trigger` after the button that opens it.
  */
-function SheetRoot({ title, size = 'default', pinned, closeAction, actions, children, className, isDismissable = true, ref, ...rest }: SheetProps) {
+function SheetRoot({ title, size = 'default', pinned, closeAction, headerActions, actions, children, className, isDismissable = true, ref, ...rest }: SheetProps) {
   // A hidden anchor where the sheet is placed finds its theme boundary; the overlay portals there.
   const [anchorRef, boundary, isMeasured] = useMeasuredThemeBoundary<HTMLSpanElement>(browserThemeContainer);
   return (
@@ -43,16 +51,20 @@ function SheetRoot({ title, size = 'default', pinned, closeAction, actions, chil
       <span ref={anchorRef} className="kit-sheet__anchor" hidden />
       {isMeasured && (
         <ModalOverlay {...rest} ref={ref} isDismissable={isDismissable} className="kit-sheet__scrim" UNSTABLE_portalContainer={boundary}>
-          <Modal className={cx('kit-sheet', className)} data-size={size === 'full' ? 'full' : undefined}>
+          <Modal className={cx('kit-sheet', className)} data-size={size === 'default' ? undefined : size}>
             <AriaDialog className="kit-sheet__surface">
               <div className="kit-sheet__header">
                 <Heading slot="title" className="kit-sheet__title">
                   {title}
                 </Heading>
+                {headerActions !== undefined && <div className="kit-sheet__header-actions">{headerActions}</div>}
                 {closeAction !== undefined && <div className="kit-sheet__close">{closeAction}</div>}
               </div>
               {pinned !== undefined && <div className="kit-sheet__pinned">{pinned}</div>}
-              <div className="kit-sheet__content">{children}</div>
+              {/* A viewport sheet's body is often one tall picture with nothing focusable, so the body itself is a tab stop for scrolling by keyboard. */}
+              <div className="kit-sheet__content" tabIndex={size === 'viewport' ? 0 : undefined}>
+                {children}
+              </div>
               {actions !== undefined && <div className="kit-sheet__actions">{actions}</div>}
             </AriaDialog>
           </Modal>

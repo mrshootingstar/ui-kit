@@ -25,7 +25,8 @@
       "secondary-container": {"$type": "color", "$value": "{sys.color.secondary-container}"},
       "secondary-label": {"$type": "color", "$value": "{sys.color.on-secondary-container}"},
       "tertiary-container": {"$type": "color", "$value": "{sys.color.tertiary-container}"},
-      "tertiary-label": {"$type": "color", "$value": "{sys.color.on-tertiary-container}"}
+      "tertiary-label": {"$type": "color", "$value": "{sys.color.on-tertiary-container}"},
+      "subgrid-row-gap": {"$type": "dimension", "$value": "{sys.space.200}", "$description": "The gap between rows of items in a subgrid section's body; the grid's row gap by default."}
     }
   }
 }

@@ -2280,3 +2280,242 @@ test('formatting toolbar above a text area: Bold wraps the selection, keeps it s
   });
   expect(violations).toEqual([]);
 });
+
+// #181: a grid with columns="12" keeps 12 equal columns at every window class.
+const gridStory = (id: string, extra = '') => `/iframe.html?id=${id}&viewMode=story&globals=mode:light;contrast:medium${extra}`;
+const boxesOf = (page: Page, selector: string) =>
+  page.locator(selector).evaluateAll((nodes) => nodes.map((node) => node.getBoundingClientRect().toJSON() as DOMRect));
+
+for (const [width, margin, gutter] of [[320, 16, 8], [600, 24, 16], [1280, 24, 24]] as const) {
+  test(`grid with columns="12" at ${width}px: 12 equal columns, ${margin}px margins and ${gutter}px gutters, a 4/12 label and an 8/12 body on the column lines`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto(gridStory('layout-grid--twelve-columns'));
+    await expect(page.locator('.kit-grid__item')).toHaveCount(15);
+    const boxes = await boxesOf(page, '.kit-grid__item');
+    const cells = boxes.slice(0, 12);
+    const [label, body, full] = boxes.slice(12) as [DOMRect, DOMRect, DOMRect];
+    for (const cell of cells) {
+      expect(cell.top).toBeCloseTo(cells[0]!.top, 0);
+      expect(cell.width).toBeCloseTo(cells[0]!.width, 0);
+    }
+    expect(cells[0]!.width).toBeGreaterThan(15);
+    expect(cells[0]!.left).toBeCloseTo(margin, 0);
+    expect(width - cells[11]!.right).toBeCloseTo(margin, 0);
+    expect(cells[1]!.left - cells[0]!.right).toBeCloseTo(gutter, 0);
+    expect(label.top).toBeGreaterThan(cells[0]!.bottom);
+    expect(body.top).toBeCloseTo(label.top, 0);
+    expect(label.left).toBeCloseTo(cells[0]!.left, 0);
+    expect(label.right).toBeCloseTo(cells[3]!.right, 0);
+    expect(body.left).toBeCloseTo(cells[4]!.left, 0);
+    expect(body.right).toBeCloseTo(cells[11]!.right, 0);
+    expect(full.left).toBeCloseTo(cells[0]!.left, 0);
+    expect(full.right).toBeCloseTo(cells[11]!.right, 0);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  });
+}
+
+test('grid with columns 16 at 1280px: 16 columns, so a 4-column item is a quarter and a 12-column one fills the row beside it', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto(gridStory('layout-grid--sixteen-columns'));
+  await expect(page.locator('.kit-grid__item')).toHaveCount(3);
+  const [four, twelve, full] = (await boxesOf(page, '.kit-grid__item')) as [DOMRect, DOMRect, DOMRect];
+  const column = (1280 - 2 * 24 - 15 * 24) / 16;
+  expect(four.width).toBeCloseTo(4 * column + 3 * 24, 0);
+  expect(twelve.top).toBeCloseTo(four.top, 0);
+  expect(twelve.right).toBeCloseTo(full.right, 0);
+});
+
+test('grid with columns="12" at 200% text in a 1280px window: still 12 columns, never fewer', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto(gridStory('layout-grid--twelve-columns'));
+  await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+  await expect(page.locator('.kit-grid__item')).toHaveCount(15);
+  const cells = (await boxesOf(page, '.kit-grid__item')).slice(0, 12);
+  for (const cell of cells) {
+    expect(cell.top).toBeCloseTo(cells[0]!.top, 0);
+    expect(cell.width).toBeCloseTo(cells[0]!.width, 0);
+  }
+  expect(cells[1]!.left).toBeGreaterThan(cells[0]!.right);
+});
+
+const stacked = (boxes: DOMRect[]) => {
+  for (const [i, box] of boxes.entries()) {
+    expect(box.left).toBeCloseTo(boxes[0]!.left, 0);
+    expect(box.width).toBeCloseTo(boxes[0]!.width, 0);
+    if (i > 0) expect(box.top).toBeGreaterThanOrEqual(boxes[i - 1]!.bottom);
+  }
+};
+
+test('grid with columns="12" at 200% text on a phone: too narrow for 12 columns, so every item stacks in DOM order', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 900 });
+  await page.goto(gridStory('layout-grid--twelve-columns'));
+  await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+  await expect(page.locator('.kit-grid__item')).toHaveCount(15);
+  stacked(await boxesOf(page, '.kit-grid__item'));
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+});
+
+test('grid with columns="12" under comfort in a 1280px window: every item stacks in DOM order', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto(gridStory('layout-grid--twelve-columns-comfort'));
+  await expect(page.locator('.kit-grid__item')).toHaveCount(3);
+  stacked(await boxesOf(page, '.kit-grid__item'));
+});
+
+// #182: subgrid items and sections sit on the parent grid's column lines.
+for (const width of [320, 600, 1280]) {
+  test(`grid subgrid at ${width}px: the items inside an 8-column subgrid item sit on the page grid's column lines`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto(gridStory('layout-grid--subgrid'));
+    await expect(page.locator('.kit-grid__item')).toHaveCount(17);
+    const boxes = await boxesOf(page, '.kit-grid__item');
+    const cells = boxes.slice(0, 12);
+    const [outer, title, body, actions, aside] = boxes.slice(12) as [DOMRect, DOMRect, DOMRect, DOMRect, DOMRect];
+    expect(outer.right).toBeCloseTo(cells[7]!.right, 0);
+    expect(title.left).toBeCloseTo(cells[0]!.left, 0);
+    expect(title.right).toBeCloseTo(cells[2]!.right, 0);
+    expect(body.left).toBeCloseTo(cells[3]!.left, 0);
+    expect(body.right).toBeCloseTo(cells[7]!.right, 0);
+    expect(body.top).toBeCloseTo(title.top, 0);
+    expect(actions.left).toBeCloseTo(cells[0]!.left, 0);
+    expect(actions.right).toBeCloseTo(cells[7]!.right, 0);
+    expect(actions.top).toBeGreaterThan(title.bottom);
+    expect(aside.left).toBeCloseTo(cells[8]!.left, 0);
+  });
+}
+
+test('grid subgrid under comfort: the subgrid item and the items inside it stack in DOM order', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto(gridStory('layout-grid--subgrid', ';comfort:on'));
+  await expect(page.locator('.kit-grid__item')).toHaveCount(17);
+  const boxes = await boxesOf(page, '.kit-grid__item');
+  stacked(boxes.slice(13, 16));
+  expect(boxes[16]!.top).toBeGreaterThanOrEqual(boxes[15]!.bottom);
+});
+
+for (const width of [320, 1280]) {
+  test(`page section subgrid at ${width}px: the title and the body's items sit on the page grid's column lines`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto(gridStory('layout-pagesection--subgrid'));
+    await expect(page.locator('.kit-grid__item')).toHaveCount(14);
+    const boxes = await boxesOf(page, '.kit-grid__item');
+    const cells = boxes.slice(0, 12);
+    const [label, body] = boxes.slice(12) as [DOMRect, DOMRect];
+    const title = (await page.locator('.kit-page-section__title').boundingBox())!;
+    expect(title.x).toBeCloseTo(cells[0]!.left, 0);
+    expect(label.left).toBeCloseTo(cells[0]!.left, 0);
+    expect(label.right).toBeCloseTo(cells[3]!.right, 0);
+    expect(body.left).toBeCloseTo(cells[4]!.left, 0);
+    expect(body.right).toBeCloseTo(cells[11]!.right, 0);
+    expect(body.top).toBeCloseTo(label.top, 0);
+  });
+}
+
+// #190: a viewport sheet is a reading modal over the window less its margins.
+test('viewport sheet at 1280px: the window less 24px on every side, rounded corners, header actions in the title row, the body scrolls, no axe violations', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto(gridStory('components-sheet--viewport'));
+  const dialog = page.getByRole('dialog', { name: 'Page 27' });
+  await expect(dialog).toBeVisible();
+  const sheet = await page.locator('.kit-sheet').evaluate((node) => ({ box: node.getBoundingClientRect().toJSON() as DOMRect, corners: ['borderTopLeftRadius', 'borderTopRightRadius', 'borderBottomLeftRadius', 'borderBottomRightRadius'].map((corner) => getComputedStyle(node)[corner as 'borderTopLeftRadius']) }));
+  expect(sheet.box.left).toBeCloseTo(24, 0);
+  expect(sheet.box.top).toBeCloseTo(24, 0);
+  expect(sheet.box.right).toBeCloseTo(1256, 0);
+  expect(sheet.box.bottom).toBeCloseTo(776, 0);
+  expect(sheet.corners).toEqual(['4px', '4px', '4px', '4px']);
+  const title = (await dialog.getByRole('heading', { name: 'Page 27' }).boundingBox())!;
+  for (const name of ['Zoom out', 'Zoom in', 'Fit width', 'Close']) {
+    const button = (await dialog.getByRole('button', { name, exact: true }).boundingBox())!;
+    expect(button.y).toBeLessThan(title.y + title.height);
+    expect(button.y + button.height).toBeGreaterThan(title.y);
+    expect(button.x).toBeGreaterThan(title.x + title.width);
+  }
+  const content = page.locator('.kit-sheet__content');
+  expect((await content.boundingBox())!.width).toBeGreaterThan(1100);
+  const header = await page.locator('.kit-sheet__header').boundingBox();
+  await content.evaluate((node) => node.scrollBy(0, 600));
+  expect(await content.evaluate((node) => node.scrollTop)).toBeGreaterThan(0);
+  expect((await page.locator('.kit-sheet__header').boundingBox())!.y).toBeCloseTo(header!.y, 0);
+  await content.focus();
+  await page.keyboard.press('End');
+  await expect.poll(() => content.evaluate((node) => node.scrollTop + node.clientHeight >= node.scrollHeight - 1)).toBe(true);
+  await page.addScriptTag({ path: axePath });
+  expect(await runAxe(page, '.kit-sheet')).toEqual([]);
+});
+
+test('viewport sheet from its trigger: Escape and a scrim press close it, focus returns to the trigger, the field keeps its text', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto(gridStory('components-sheet--viewport-with-trigger'));
+  await page.getByRole('textbox', { name: 'Verdict note' }).fill('Keep this note');
+  const trigger = page.getByRole('button', { name: 'Open page 27' });
+  for (const close of ['Escape', 'scrim'] as const) {
+    await trigger.click();
+    await expect(page.getByRole('dialog', { name: 'Page 27' })).toBeVisible();
+    if (close === 'Escape') await page.keyboard.press('Escape');
+    else await page.mouse.click(8, 400);
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    await expect(trigger).toBeFocused();
+  }
+  await expect(page.getByRole('textbox', { name: 'Verdict note' })).toHaveValue('Keep this note');
+});
+
+test('viewport sheet on a phone at 200% text: the whole window with no corners, every header action inside it, nothing sideways', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(gridStory('components-sheet--viewport'));
+  await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+  await expect(page.getByRole('dialog')).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  const sheet = await page.locator('.kit-sheet').evaluate((node) => ({ box: node.getBoundingClientRect().toJSON() as DOMRect, corner: getComputedStyle(node).borderTopLeftRadius }));
+  expect(sheet.box.top).toBeLessThanOrEqual(0.5);
+  expect(sheet.box.height).toBeGreaterThanOrEqual(843);
+  expect(sheet.corner).toBe('0px');
+  for (const box of await boxesOf(page, '.kit-sheet__header .kit-button, .kit-sheet__header .kit-icon-button')) {
+    expect(box.left).toBeGreaterThanOrEqual(-0.5);
+    expect(box.right).toBeLessThanOrEqual(390.5);
+  }
+  await noSideways(page, 390);
+});
+
+// #191: square fields from --kit-sys-shape-field; buttons and chips keep the house corner.
+for (const mode of ['light', 'dark']) {
+  test(`square fields in ${mode}: every filled field and select menu at 0 radius, focus ring and indicators at 3:1, buttons and chips keep their corners`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto(`/iframe.html?id=proofs--square-fields-proof&viewMode=story&globals=mode:${mode};contrast:medium`);
+    await expect(page.getByRole('heading', { level: 1, name: 'Square fields' })).toBeVisible();
+    const radii = (selector: string) =>
+      page.locator(selector).evaluateAll((nodes) => nodes.map((node) => ['borderTopLeftRadius', 'borderTopRightRadius', 'borderBottomLeftRadius', 'borderBottomRightRadius'].map((corner) => getComputedStyle(node)[corner as 'borderTopLeftRadius']).join(' ')));
+    const fields = await radii('[data-proof="square-fields"] :is(.kit-field__container, .kit-search-field__container)');
+    expect(fields.length).toBeGreaterThanOrEqual(7);
+    expect(new Set(fields)).toEqual(new Set(['0px 0px 0px 0px']));
+    expect(new Set(await radii('[data-proof="square-fields"] :is(.kit-button, .kit-chip__container)'))).toEqual(new Set(['4px 4px 4px 4px']));
+
+    await page.getByRole('button', { name: /Size/ }).click();
+    await expect(page.locator('.kit-select__popover')).toBeVisible();
+    expect(await radii('.kit-select__popover')).toEqual(['0px 0px 0px 0px']);
+    await page.keyboard.press('Escape');
+
+    await page.locator('body').click({ position: { x: 1, y: 1 } });
+    await page.keyboard.press('Tab');
+    const name = page.getByRole('textbox', { name: 'Name' });
+    await expect(name).toBeFocused();
+    const ring = await page.locator('[data-proof="square-fields"] .kit-field__container').first().evaluate((node) => {
+      const style = getComputedStyle(node);
+      return { outline: style.outlineStyle, width: parseFloat(style.outlineWidth), indicator: style.boxShadow };
+    });
+    expect(ring.outline).toBe('solid');
+    expect(ring.width).toBeGreaterThanOrEqual(2);
+    expect(ring.indicator).toMatch(/inset/);
+    const ratios = await contrastOf(page, [
+      { selector: '[data-proof="square-fields"] .kit-field__container', ink: '--kit-sys-focus-color', against: 'page' },
+      { selector: '[data-proof="square-fields"] .kit-field__container', ink: '--kit-comp-text-field-indicator', against: 'background-color' },
+      { selector: '[data-proof="square-fields"] .kit-field__container', ink: '--kit-comp-text-field-indicator-focus', against: 'background-color' },
+      { selector: '[data-proof="square-fields"] .kit-field__container', ink: '--kit-comp-text-field-error', against: 'background-color' },
+    ]);
+    expect(ratios.filter((each) => each.ratio < 3)).toEqual([]);
+    await page.addScriptTag({ path: axePath });
+    expect(await runAxe(page, '[data-proof="square-fields"]')).toEqual([]);
+  });
+}

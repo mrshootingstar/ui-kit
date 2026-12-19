@@ -130,7 +130,7 @@ import { Button } from 'ui-kit/core'; // the components, no CSS
   check, chevron_right, circle, close, cloud_off, error, event_available, event_busy, expand_less,
   expand_more, globe, help, lock, mail, menu_book, pause, person, place, play_arrow, refresh,
   search, sms, star, sync, sync_problem, today, undo, verified, warning, plus info, trending_up, trending_down,
-  download, table_chart, more_vert, notifications, format_bold, format_underlined, format_h1, format_list_bulleted and link; Apache-2.0, see LICENSES.md), with a typed lookup:
+  download, table_chart, more_vert, notifications, format_bold, format_underlined, format_h1, format_list_bulleted, link, drag_indicator, remove, zoom_in and zoom_out; Apache-2.0, see LICENSES.md), with a typed lookup:
 
   ```tsx
   import { Icon } from 'ui-kit';
@@ -296,6 +296,24 @@ rule enforces all three. One exception: a card laid out as a large content tile 
 tile corner, `--kit-comp-card-shape: var(--kit-sys-shape-tile)` (12px); controls inside it keep
 the house corner, and no other shape token may use it. The corner values live in the token
 files, not in core.
+
+**Square fields.** Every filled field (`TextField`, `TextArea`, `SearchField`, the `Select` and
+`ComboBox` trigger and their menus, and the date and time fields) takes its corner from
+`--kit-sys-shape-field`, which defaults to `var(--kit-sys-shape-corner)`. Set it to the bar for
+square fields; buttons, chips and cards keep the house corner. The field shape tokens
+(`--kit-comp-text-field-shape`, `--kit-comp-search-field-shape`, `--kit-comp-select-menu-shape`)
+alias it, and `kit/house-shape` allows only the corner or the bar on it, and it only on those
+tokens. The focus ring, active indicator and error indicator follow the corner, so they stay
+whole at 0. It is an alias, so set it wherever the kit resolves aliases (see Theme scope):
+
+```css
+:root, [data-theme], [data-mode], [data-contrast], [data-density] {
+  --kit-sys-shape-field: var(--kit-sys-shape-bar);
+}
+```
+
+or in a preset file for `ui-kit-theme` (see Seeds): `"tokens": { "sys": { "shape": { "field":
+{ "$type": "dimension", "$value": "{sys.shape.bar}" } } } }`.
 
 The rule is optional tooling for projects that want the same discipline (it needs `stylelint`
 in the project and is never loaded at runtime). See "Tooling" below for installing it:

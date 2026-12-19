@@ -14,6 +14,7 @@
       "layer": { "$type": "number", "$value": "100" },
       "side-width": { "$type": "dimension", "$value": "25rem" },
       "bottom-offset": { "$type": "dimension", "$value": "{sys.space.800}" },
+      "viewport-margin": { "$type": "dimension", "$value": "{sys.space.300}", "$description": "The space between a viewport sheet and every window edge, on a window at least 600px wide." },
       "padding": { "$type": "dimension", "$value": "{sys.space.300}" },
       "close-padding": { "$type": "dimension", "$value": "{sys.space.100}" },
       "gap": { "$type": "dimension", "$value": "{sys.space.200}" },

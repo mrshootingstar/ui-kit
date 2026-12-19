@@ -2,7 +2,13 @@
   "comp": {
     "grid": {
       "column-gap": {"$type": "dimension", "$value": "{sys.space.300}"},
-      "row-gap": {"$type": "dimension", "$value": "{sys.space.200}"}
+      "row-gap": {"$type": "dimension", "$value": "{sys.space.200}"},
+      "gutter-compact": {"$type": "dimension", "$value": "{sys.space.100}", "$description": "The column gap of a grid with `columns` on a compact window, so 12 columns fit 320px."},
+      "gutter-medium": {"$type": "dimension", "$value": "{sys.space.200}", "$description": "The column gap of a grid with `columns` on a medium window."},
+      "gutter-expanded": {"$type": "dimension", "$value": "{sys.space.300}", "$description": "The column gap of a grid with `columns` on an expanded window."},
+      "margin-compact": {"$type": "dimension", "$value": "{sys.space.200}", "$description": "The inline margin inside a grid with `columns` on a compact window."},
+      "margin-medium": {"$type": "dimension", "$value": "{sys.space.300}", "$description": "The inline margin inside a grid with `columns` on a medium window."},
+      "margin-expanded": {"$type": "dimension", "$value": "{sys.space.300}", "$description": "The inline margin inside a grid with `columns` on an expanded window."}
     }
   }
 }

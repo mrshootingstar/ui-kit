@@ -22,17 +22,23 @@ export type PageSectionProps = {
    * The title takes `tabIndex={-1}` with it, so script can focus it while Tab still skips it.
    */
   titleRef?: Ref<HTMLHeadingElement>;
+  /**
+   * Opt-in: inside a `Grid` (or a subgrid `Grid.Item`), the section spans the grid and its header and body take the
+   * grid's own column lines (`grid-template-columns: subgrid`), gaps inherited; place the content in `Grid.Item`s.
+   * Under comfort it stacks like the grid.
+   */
+  subgrid?: boolean;
 };
 
 /**
  * A page section: its label and title sit above its content on the same column edge at every
  * width, in DOM order. Consecutive sections are parted by a rule.
  */
-export function PageSection({ title, label, id, headingLevel = 2, tone, children, className, ref, titleRef }: PageSectionProps) {
+export function PageSection({ title, label, id, headingLevel = 2, tone, children, className, ref, titleRef, subgrid }: PageSectionProps) {
   const generated = useId();
   const headingId = id ?? generated;
   return (
-    <section ref={ref} aria-labelledby={headingId} className={cx('kit-page-section', className)} data-tone={tone}>
+    <section ref={ref} aria-labelledby={headingId} className={cx('kit-page-section', className)} data-tone={tone} data-subgrid={subgrid ? '' : undefined}>
       <div className="kit-page-section__header">
         {label !== undefined && <p className="kit-page-section__label">{label}</p>}
         <Heading ref={titleRef} id={headingId} level={headingLevel} tabIndex={titleRef ? -1 : undefined} className="kit-page-section__title">

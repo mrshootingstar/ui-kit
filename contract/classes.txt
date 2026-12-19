@@ -463,6 +463,7 @@ kit-sheet__anchor
 kit-sheet__close
 kit-sheet__content
 kit-sheet__header
+kit-sheet__header-actions
 kit-sheet__pinned
 kit-sheet__scrim
 kit-sheet__surface

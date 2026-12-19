@@ -71,5 +71,21 @@ describe('PageSection', () => {
       expect(block).toContain('margin-block-start: var(--kit-comp-page-section-spacing)');
     }
   });
-});
 
+  it('subgrid: marks the section, and its header and body take the grid column lines with the gap inherited (#182)', () => {
+    const { container } = render(
+      <>
+        <PageSection title="Plain">Body</PageSection>
+        <PageSection title="On the grid" subgrid>
+          Body
+        </PageSection>
+      </>,
+    );
+    const [plain, onGrid] = Array.from(container.querySelectorAll('.kit-page-section'));
+    expect(plain).not.toHaveAttribute('data-subgrid');
+    expect(onGrid).toHaveAttribute('data-subgrid', '');
+    const css = readFileSync(join(import.meta.dirname, 'PageSection.css'), 'utf8');
+    expect(css).toMatch(/\.kit-page-section\[data-subgrid\] \{[^}]*grid-column: 1 \/ -1;[^}]*grid-template-columns: subgrid;[^}]*column-gap: normal;/);
+    expect(css).toMatch(/\.kit-page-section\[data-subgrid\] > \.kit-page-section__body \{[^}]*grid-template-columns: subgrid;/);
+  });
+});

@@ -1677,3 +1677,40 @@ export function Additions101100() {
     />
   );
 }
+
+// 10.12.0
+import {
+  Grid as Grid101200,
+  PageSection as PageSection101200,
+  Sheet as Sheet101200,
+  type GridClassColumns as GridClassColumns101200,
+  type GridColumnCount as GridColumnCount101200,
+  type GridColumns as GridColumns101200,
+  type GridItemSpans as GridItemSpans101200,
+  type SheetSize as SheetSize101200,
+} from '../src/index.ts';
+
+const counts101200: GridColumnCount101200[] = [12, 16];
+const classColumns101200: GridClassColumns101200 = { compact: 12, medium: 16, expanded: counts101200[1] };
+const twelve101200: GridColumns101200 = '12';
+const spans101200: GridItemSpans101200 = { compact: 12, medium: 6, expanded: 4 };
+const viewport101200: SheetSize101200 = 'viewport';
+const zoom101200: IconName[] = ['remove', 'zoom_in', 'zoom_out'];
+
+export function Additions101200() {
+  return (
+    <>
+      <Grid101200 columns={twelve101200}>
+        <Grid101200.Item span={4} spans={spans101200} subgrid>
+          <Grid101200.Item span={2} />
+        </Grid101200.Item>
+      </Grid101200>
+      <Grid101200 columns={classColumns101200}>
+        <PageSection101200 title="Section" subgrid>
+          {zoom101200.map(iconPath).join()}
+        </PageSection101200>
+      </Grid101200>
+      <Sheet101200 title="Page" size={viewport101200} headerActions={<button type="button">Zoom in</button>} />
+    </>
+  );
+}

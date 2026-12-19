@@ -15,7 +15,7 @@ A filled field that opens a list of options (React Aria \`Select\`, \`Popover\` 
 
 **State hooks:** root \`[data-native]\` (native mode), \`[data-open]\` (listbox form), \`[data-invalid]\`, \`[data-disabled]\`, \`[data-required]\`; value \`[data-placeholder]\`; item \`[data-selected]\`, \`[data-hovered]\`, \`[data-pressed]\`, \`[data-focus-visible]\`, \`[data-disabled]\`.
 
-**Custom properties:** \`--kit-comp-select-gap\`, \`--kit-comp-select-menu-container\`, \`--kit-comp-select-menu-label\`, \`--kit-comp-select-menu-shape\`, \`--kit-comp-select-menu-elevation\`, \`--kit-comp-select-menu-padding-block\`, \`--kit-comp-select-menu-max-height\`, \`--kit-comp-select-item-padding-inline\`, \`--kit-comp-select-item-selected-container\`, \`--kit-comp-select-item-selected-label\`, \`--kit-comp-select-item-label-*\`; the field look from \`--kit-comp-text-field-*\`. Shared: \`--kit-sys-state-disabled-outline-style\`.
+**Custom properties:** \`--kit-comp-select-gap\`, \`--kit-comp-select-menu-container\`, \`--kit-comp-select-menu-label\`, \`--kit-comp-select-menu-shape\` (aliases \`--kit-sys-shape-field\`, the field corner; set that to \`var(--kit-sys-shape-bar)\` for square fields), \`--kit-comp-select-menu-elevation\`, \`--kit-comp-select-menu-padding-block\`, \`--kit-comp-select-menu-max-height\`, \`--kit-comp-select-item-padding-inline\`, \`--kit-comp-select-item-selected-container\`, \`--kit-comp-select-item-selected-label\`, \`--kit-comp-select-item-label-*\`; the field look from \`--kit-comp-text-field-*\`. Shared: \`--kit-sys-state-disabled-outline-style\`.
 `;
 
 const plainHtml = `

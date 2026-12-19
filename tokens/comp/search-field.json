@@ -51,7 +51,7 @@
       },
       "shape": {
         "$type": "dimension",
-        "$value": "{sys.shape.corner}"
+        "$value": "{sys.shape.field}"
       },
       "icon-size": {
         "$type": "dimension",

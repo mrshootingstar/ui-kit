@@ -516,6 +516,11 @@
           "$type": "dimension",
           "$value": "{ref.shape.none}"
         },
+        "field": {
+          "$type": "dimension",
+          "$description": "The corner of every filled field (text, search, select and date fields, and the select menu); the house corner by default, or the bar (0) for square fields.",
+          "$value": "{sys.shape.corner}"
+        },
         "tile": {
           "$type": "dimension",
           "$description": "The larger corner a card may opt into as a large content tile; only the card shape token may use it.",
@@ -4145,6 +4150,36 @@
         "row-gap": {
           "$type": "dimension",
           "$value": "{sys.space.200}"
+        },
+        "gutter-compact": {
+          "$type": "dimension",
+          "$value": "{sys.space.100}",
+          "$description": "The column gap of a grid with `columns` on a compact window, so 12 columns fit 320px."
+        },
+        "gutter-medium": {
+          "$type": "dimension",
+          "$value": "{sys.space.200}",
+          "$description": "The column gap of a grid with `columns` on a medium window."
+        },
+        "gutter-expanded": {
+          "$type": "dimension",
+          "$value": "{sys.space.300}",
+          "$description": "The column gap of a grid with `columns` on an expanded window."
+        },
+        "margin-compact": {
+          "$type": "dimension",
+          "$value": "{sys.space.200}",
+          "$description": "The inline margin inside a grid with `columns` on a compact window."
+        },
+        "margin-medium": {
+          "$type": "dimension",
+          "$value": "{sys.space.300}",
+          "$description": "The inline margin inside a grid with `columns` on a medium window."
+        },
+        "margin-expanded": {
+          "$type": "dimension",
+          "$value": "{sys.space.300}",
+          "$description": "The inline margin inside a grid with `columns` on an expanded window."
         }
       },
       "heat-grid": {
@@ -5334,6 +5369,11 @@
         "tertiary-label": {
           "$type": "color",
           "$value": "{sys.color.on-tertiary-container}"
+        },
+        "subgrid-row-gap": {
+          "$type": "dimension",
+          "$value": "{sys.space.200}",
+          "$description": "The gap between rows of items in a subgrid section's body; the grid's row gap by default."
         }
       },
       "placeholder": {
@@ -5587,7 +5627,7 @@
         },
         "shape": {
           "$type": "dimension",
-          "$value": "{sys.shape.corner}"
+          "$value": "{sys.shape.field}"
         },
         "icon-size": {
           "$type": "dimension",
@@ -5630,7 +5670,7 @@
           },
           "shape": {
             "$type": "dimension",
-            "$value": "{sys.shape.corner}"
+            "$value": "{sys.shape.field}"
           },
           "elevation": {
             "$type": "shadow",
@@ -5733,6 +5773,11 @@
         "bottom-offset": {
           "$type": "dimension",
           "$value": "{sys.space.800}"
+        },
+        "viewport-margin": {
+          "$type": "dimension",
+          "$value": "{sys.space.300}",
+          "$description": "The space between a viewport sheet and every window edge, on a window at least 600px wide."
         },
         "padding": {
           "$type": "dimension",
@@ -6443,7 +6488,7 @@
         },
         "shape": {
           "$type": "dimension",
-          "$value": "{sys.shape.corner}"
+          "$value": "{sys.shape.field}"
         },
         "container-height": {
           "$type": "dimension",

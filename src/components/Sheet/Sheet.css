@@ -54,8 +54,8 @@
       border-start-end-radius: var(--kit-comp-sheet-shape);
     }
 
-    /* Full: the whole narrow window, meeting every edge, so no corners. */
-    .kit-sheet[data-size="full"] {
+    /* Full and viewport: the whole narrow window, meeting every edge, so no corners. */
+    .kit-sheet:is([data-size="full"], [data-size="viewport"]) {
       block-size: 100%;
       max-block-size: 100%;
       border-start-start-radius: var(--kit-comp-sheet-full-shape);
@@ -78,6 +78,18 @@
 
     .kit-sheet:dir(rtl) {
       --_kit-sheet-from: -100% 0;
+    }
+
+    /* Viewport: a reading modal over the whole window less its margin on every side, every corner rounded; it fades in with the scrim. */
+    .kit-sheet[data-size="viewport"],
+    .kit-sheet[data-size="viewport"]:dir(rtl) {
+      --_kit-sheet-from: 0 0;
+
+      place-self: stretch;
+      inline-size: auto;
+      max-block-size: none;
+      margin: var(--kit-comp-sheet-viewport-margin);
+      border-radius: var(--kit-comp-sheet-shape);
     }
   }
 
@@ -131,6 +143,29 @@
     flex: none;
   }
 
+  /* Header actions sit between the title and the close action; on a narrow row they wrap under the title, at the end. */
+  .kit-sheet__header:has(.kit-sheet__header-actions) {
+    flex-wrap: wrap;
+  }
+
+  .kit-sheet__header:has(.kit-sheet__header-actions) > .kit-sheet__title {
+    flex-basis: auto;
+  }
+
+  .kit-sheet__header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--kit-comp-sheet-actions-gap);
+    align-items: center;
+    justify-content: flex-end;
+    min-inline-size: 0;
+    margin-inline-start: auto;
+  }
+
+  .kit-sheet__header-actions > * {
+    max-inline-size: 100%;
+  }
+
   /* Pinned under the title: it never scrolls with the body. */
   .kit-sheet__pinned {
     display: flex;
@@ -154,6 +189,11 @@
     font-size: var(--kit-comp-sheet-supporting-size);
     line-height: var(--kit-comp-sheet-supporting-line-height);
     letter-spacing: var(--kit-comp-sheet-supporting-tracking);
+  }
+
+  .kit-sheet__content:focus-visible {
+    outline: var(--kit-sys-focus-width) solid var(--kit-sys-focus-color);
+    outline-offset: calc(-1 * var(--kit-sys-focus-width));
   }
 
   .kit-sheet__pinned + .kit-sheet__content {

@@ -76,4 +76,81 @@ describe('Grid', () => {
     expect(css).toMatch(/\.kit-grid__track:not\(\[data-comfort\] \*\) \{\s*grid-template-columns: repeat\(12/);
     expect(css).toMatch(/\.kit-grid__track \{[^}]*grid-template-columns: minmax\(0, 1fr\)/);
   });
+
+  it('with columns: marks the grid and its items, sets the counts, and makes a left-out span the full width (#181)', () => {
+    const { container } = render(
+      <Grid columns={{ medium: 16, expanded: 16 }}>
+        <Grid.Item span={4} spanMedium={6} spans={{ compact: 8 }}>
+          Label
+        </Grid.Item>
+        <Grid.Item>Body</Grid.Item>
+      </Grid>,
+    );
+    const root = container.firstElementChild as HTMLElement;
+    expect(root).toHaveAttribute('data-columns', '');
+    expect(root.style.getPropertyValue('--_kit-grid-columns-compact')).toBe('12');
+    expect(root.style.getPropertyValue('--_kit-grid-columns-medium')).toBe('16');
+    expect(root.style.getPropertyValue('--_kit-grid-columns-expanded')).toBe('16');
+    const [label, body] = Array.from(container.querySelectorAll<HTMLElement>('.kit-grid__item'));
+    expect(label).toHaveAttribute('data-columns', '');
+    expect(label!.style.getPropertyValue('--_kit-grid-span')).toBe('4');
+    expect(label!.style.getPropertyValue('--_kit-grid-span-medium')).toBe('6');
+    expect(label!.style.getPropertyValue('--_kit-grid-span-compact')).toBe('8');
+    expect(body!.style.getPropertyValue('--_kit-grid-span')).toBe('16');
+    expect(body!.style.getPropertyValue('--_kit-grid-span-medium')).toBe('16');
+    expect(body!.style.getPropertyValue('--_kit-grid-span-compact')).toBe('12');
+  });
+
+  it('with columns="12": 12 at every class; without columns nothing changes and wide spans clamp to the class', () => {
+    const { container } = render(
+      <>
+        <Grid columns="12">
+          <Grid.Item>Twelve</Grid.Item>
+        </Grid>
+        <Grid>
+          <Grid.Item spanMedium={6} spans={{ medium: 10, compact: 6 }}>
+            Default
+          </Grid.Item>
+        </Grid>
+      </>,
+    );
+    const [twelve, plain] = Array.from(container.querySelectorAll<HTMLElement>('.kit-grid'));
+    expect(['compact', 'medium', 'expanded'].map((name) => twelve!.style.getPropertyValue(`--_kit-grid-columns-${name}`))).toEqual(['12', '12', '12']);
+    expect(plain).not.toHaveAttribute('data-columns');
+    expect(plain!.getAttribute('style')).toBeNull();
+    const item = plain!.querySelector<HTMLElement>('.kit-grid__item')!;
+    expect(item).not.toHaveAttribute('data-columns');
+    expect(item).toHaveAttribute('data-span-medium', '6');
+    expect(item.style.getPropertyValue('--_kit-grid-span-medium')).toBe('8');
+    expect(item.style.getPropertyValue('--_kit-grid-span-compact')).toBe('4');
+  });
+
+  it('columns grids use 12 or more columns from 20rem, per-class gutters and margins, and stack below 20rem and under comfort', () => {
+    const css = readFileSync(join(import.meta.dirname, 'Grid.css'), 'utf8');
+    expect(css).toMatch(/@container kit-grid \(width >= 20rem\) \{\s*\.kit-grid\[data-columns\] > \.kit-grid__track:not\(\[data-comfort\] \*\) \{\s*grid-template-columns: repeat\(var\(--_kit-grid-columns-compact, 12\)/);
+    expect(css).toMatch(/@container kit-grid \(width >= 37\.5rem\)[^@]*repeat\(var\(--_kit-grid-columns-medium, 12\)/);
+    expect(css).toMatch(/@container kit-grid \(width >= 52\.5rem\)[^@]*repeat\(var\(--_kit-grid-columns-expanded, 12\)/);
+    for (const size of ['compact', 'medium', 'expanded']) {
+      expect(css).toContain(`column-gap: var(--kit-comp-grid-gutter-${size})`);
+      expect(css).toContain(`padding-inline: var(--kit-comp-grid-margin-${size})`);
+    }
+    expect(css).toMatch(/\.kit-grid__item\[data-columns\] \{\s*grid-column: 1 \/ -1;/);
+  });
+
+  it('a subgrid item takes the parent column lines, in a list grid through its content box (#182)', () => {
+    const { container } = render(
+      <Grid as="ul" columns="12">
+        <Grid.Item span={8} subgrid>
+          <Grid.Item span={3}>Inner</Grid.Item>
+        </Grid.Item>
+        <Grid.Item span={4}>Aside</Grid.Item>
+      </Grid>,
+    );
+    const [outer, , aside] = Array.from(container.querySelectorAll('.kit-grid__item'));
+    expect(outer).toHaveAttribute('data-subgrid', '');
+    expect(aside).not.toHaveAttribute('data-subgrid');
+    const css = readFileSync(join(import.meta.dirname, 'Grid.css'), 'utf8');
+    expect(css).toMatch(/\.kit-grid__item\[data-subgrid\],\s*\.kit-grid__item\[data-subgrid\] > \.kit-grid__content \{\s*display: grid;\s*grid-template-columns: subgrid;/);
+    expect(css).not.toMatch(/\[data-subgrid\][^{]*\{[^}]*column-gap/);
+  });
 });

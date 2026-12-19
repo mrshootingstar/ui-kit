@@ -32,7 +32,22 @@ describe('kit/house-shape', () => {
     expect(await problems(code)).toEqual([]);
   });
 
+  it('accepts the field corner as the house corner or the bar, on the filled-field shapes only', async () => {
+    const code = `
+      :root { --kit-sys-shape-field: var(--kit-sys-shape-corner); }
+      .square { --kit-sys-shape-field: var(--kit-sys-shape-bar); }
+      :root { --kit-comp-text-field-shape: var(--kit-sys-shape-field); --kit-comp-search-field-shape: var(--kit-sys-shape-field); }
+      :root { --kit-comp-select-menu-shape: var(--kit-sys-shape-field); --kit-comp-text-field-shape: var(--kit-sys-shape-bar); }`;
+    expect(await problems(code)).toEqual([]);
+  });
+
   it.each([
+    [':root { --kit-sys-shape-field: var(--kit-ref-shape-full); }'],
+    [':root { --kit-sys-shape-field: 0; }'],
+    [':root { --kit-sys-shape-field: var(--kit-sys-shape-tile); }'],
+    [':root { --kit-comp-button-shape: var(--kit-sys-shape-field); }'],
+    [':root { --kit-comp-chip-shape: var(--kit-sys-shape-field); }'],
+    [':root { --kit-comp-card-shape: var(--kit-sys-shape-field); }'],
     [':root { --kit-ref-shape-house: 8px; }'],
     [':root { --kit-sys-shape-corner: var(--kit-ref-shape-full); }'],
     [':root { --kit-sys-shape-round-button: var(--kit-ref-shape-full); }'],

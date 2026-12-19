@@ -79,4 +79,27 @@
     outline: var(--kit-sys-focus-width) solid var(--kit-sys-focus-color);
     outline-offset: var(--kit-sys-focus-offset);
   }
+
+  /*
+   * A subgrid section (#182) spans its grid; its header and body sit on the grid's column lines (the column gap is the
+   * grid's), so the `Grid.Item`s in the body share the page's edges. A toned band's padding insets its edge columns.
+   */
+  .kit-page-section[data-subgrid] {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    column-gap: normal;
+    align-content: start;
+  }
+
+  .kit-page-section[data-subgrid] > .kit-page-section__header {
+    grid-column: 1 / -1;
+  }
+
+  .kit-page-section[data-subgrid] > .kit-page-section__body {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    row-gap: var(--kit-comp-page-section-subgrid-row-gap);
+  }
 }

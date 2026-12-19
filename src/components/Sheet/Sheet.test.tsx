@@ -134,4 +134,61 @@ describe('Sheet', () => {
     expect(app).toContainElement(sheet);
     expect(app.closest('[aria-hidden="true"]')).toBeNull();
   });
+
+  it('viewport: marks the sheet and puts header actions between the title and the close action (#190)', async () => {
+    render(
+      <Sheet
+        title="Page 27"
+        size="viewport"
+        defaultOpen
+        headerActions={
+          <>
+            <IconButton icon={<span />} label="Zoom out" />
+            <IconButton icon={<span />} label="Zoom in" />
+            <Button variant="tonal">Fit width</Button>
+          </>
+        }
+        closeAction={<IconButton slot="close" icon={<span />} label="Close" />}
+      >
+        <p>Page</p>
+      </Sheet>,
+    );
+    const sheet = await screen.findByRole('dialog', { name: 'Page 27' });
+    expect(sheet.closest('.kit-sheet')).toHaveAttribute('data-size', 'viewport');
+    const header = sheet.querySelector('.kit-sheet__header')!;
+    expect([...header.children].map((part) => part.className)).toEqual(['kit-sheet__title', 'kit-sheet__header-actions', 'kit-sheet__close']);
+    const buttons = [...header.querySelectorAll('button')].map((button) => button.getAttribute('aria-label') ?? button.textContent);
+    expect(buttons).toEqual(['Zoom out', 'Zoom in', 'Fit width', 'Close']);
+    expect(sheet.querySelector('.kit-sheet__content')).toHaveAttribute('tabindex', '0');
+  });
+
+  it('viewport: Escape closes it and focus returns to its trigger', async () => {
+    render(
+      <Sheet.Trigger>
+        <Button>Open page</Button>
+        <Sheet title="Page 27" size="viewport" headerActions={<Button variant="tonal">Fit width</Button>}>
+          <p>Page</p>
+        </Sheet>
+      </Sheet.Trigger>,
+    );
+    const user = userEvent.setup();
+    const trigger = screen.getByRole('button', { name: 'Open page' });
+    await user.click(trigger);
+    await screen.findByRole('dialog', { name: 'Page 27' });
+    await user.keyboard('{Escape}');
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    await waitFor(() => expect(trigger).toHaveFocus());
+  });
+
+  it('a default sheet writes no size hook and no header actions box', async () => {
+    render(
+      <Sheet title="Plain" defaultOpen>
+        <p>Body</p>
+      </Sheet>,
+    );
+    const sheet = await screen.findByRole('dialog', { name: 'Plain' });
+    expect(sheet.closest('.kit-sheet')).not.toHaveAttribute('data-size');
+    expect(sheet.querySelector('.kit-sheet__header-actions')).toBeNull();
+    expect(sheet.querySelector('.kit-sheet__content')).not.toHaveAttribute('tabindex');
+  });
 });

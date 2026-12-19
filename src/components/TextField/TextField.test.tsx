@@ -188,3 +188,29 @@ describe('TextField', () => {
     expect(unnamed).toBeTypeOf('function');
   });
 });
+
+describe('field shape (#191)', () => {
+  const tokens = readFileSync(join(import.meta.dirname, '../../tokens/tokens.css'), 'utf8');
+  const value = (name: string) => tokens.match(new RegExp(`${name}: ([^;]+);`))?.[1];
+
+  it('defaults the field corner to the house corner, and every filled-field shape aliases it', () => {
+    expect(value('--kit-sys-shape-field')).toBe('var(--kit-sys-shape-corner)');
+    for (const name of ['--kit-comp-text-field-shape', '--kit-comp-search-field-shape', '--kit-comp-select-menu-shape']) {
+      expect(value(name)).toBe('var(--kit-sys-shape-field)');
+    }
+  });
+
+  it('leaves buttons, chips and cards on the house corner', () => {
+    for (const name of ['--kit-comp-button-shape', '--kit-comp-icon-button-shape', '--kit-comp-chip-shape', '--kit-comp-card-shape']) {
+      expect(value(name)).toBe('var(--kit-sys-shape-corner)');
+    }
+  });
+
+  it('draws every filled field container from a field shape token', () => {
+    const css = (file: string) => readFileSync(join(import.meta.dirname, '..', file), 'utf8');
+    expect(css('TextField/TextField.css')).toMatch(/\.kit-field__container \{[^}]*border-radius: var\(--kit-comp-text-field-shape\)/);
+    expect(css('SearchField/SearchField.css')).toMatch(/\.kit-search-field__container \{[^}]*border-radius: var\(--kit-comp-search-field-shape\)/);
+    expect(css('Select/Select.css')).toMatch(/border-radius: var\(--kit-comp-select-menu-shape\)/);
+    expect(css('ComboBox/ComboBox.css')).toMatch(/border-radius: var\(--kit-comp-select-menu-shape\)/);
+  });
+});

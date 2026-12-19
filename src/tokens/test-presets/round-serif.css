@@ -1203,6 +1203,7 @@
     --kit-sys-typescale-label-large-font: var(--kit-sys-typeface-plain);
     --kit-sys-typescale-label-medium-font: var(--kit-sys-typeface-plain);
     --kit-sys-typescale-label-small-font: var(--kit-sys-typeface-plain);
+    --kit-sys-shape-field: var(--kit-sys-shape-corner); /** The corner of every filled field (text, search, select and date fields, and the select menu); the house corner by default, or the bar (0) for square fields. */
     --kit-comp-agenda-node-step-marker-shape: var(--kit-sys-shape-round-step-marker);
     --kit-comp-agenda-band-corner-shape: var(--kit-sys-shape-corner);
     --kit-comp-agenda-column-gap: var(--kit-sys-space-150);
@@ -1420,6 +1421,12 @@
     --kit-comp-file-drop-label-weight: var(--kit-sys-typescale-title-medium-weight);
     --kit-comp-grid-column-gap: var(--kit-sys-space-300);
     --kit-comp-grid-row-gap: var(--kit-sys-space-200);
+    --kit-comp-grid-gutter-compact: var(--kit-sys-space-100); /** The column gap of a grid with `columns` on a compact window, so 12 columns fit 320px. */
+    --kit-comp-grid-gutter-medium: var(--kit-sys-space-200); /** The column gap of a grid with `columns` on a medium window. */
+    --kit-comp-grid-gutter-expanded: var(--kit-sys-space-300); /** The column gap of a grid with `columns` on an expanded window. */
+    --kit-comp-grid-margin-compact: var(--kit-sys-space-200); /** The inline margin inside a grid with `columns` on a compact window. */
+    --kit-comp-grid-margin-medium: var(--kit-sys-space-300); /** The inline margin inside a grid with `columns` on a medium window. */
+    --kit-comp-grid-margin-expanded: var(--kit-sys-space-300); /** The inline margin inside a grid with `columns` on an expanded window. */
     --kit-comp-heat-grid-gap: var(--kit-sys-space-100);
     --kit-comp-heat-grid-label-weight: var(--kit-sys-typescale-title-small-weight);
     --kit-comp-heat-grid-label-width: var(--kit-sys-typescale-title-small-width);
@@ -1492,6 +1499,7 @@
     --kit-comp-page-section-band-padding-block: var(--kit-sys-space-300);
     --kit-comp-page-section-band-padding-inline: var(--kit-sys-space-200);
     --kit-comp-page-section-band-shape: var(--kit-sys-shape-bar);
+    --kit-comp-page-section-subgrid-row-gap: var(--kit-sys-space-200); /** The gap between rows of items in a subgrid section's body; the grid's row gap by default. */
     --kit-comp-placeholder-shape: var(--kit-sys-shape-corner);
     --kit-comp-placeholder-period: var(--kit-sys-motion-period-pulse); /** One pulse of a loading placeholder; it holds still under reduced motion. */
     --kit-comp-radio-shape: var(--kit-sys-shape-round-radio);
@@ -1506,10 +1514,8 @@
     --kit-comp-rating-label-weight: var(--kit-sys-typescale-title-small-weight);
     --kit-comp-search-field-padding-inline: var(--kit-sys-space-200);
     --kit-comp-search-field-gap: var(--kit-sys-space-100);
-    --kit-comp-search-field-shape: var(--kit-sys-shape-corner);
     --kit-comp-search-field-input-weight: var(--kit-sys-typescale-body-large-weight);
     --kit-comp-select-gap: var(--kit-sys-space-100);
-    --kit-comp-select-menu-shape: var(--kit-sys-shape-corner);
     --kit-comp-select-menu-elevation: var(--kit-sys-elevation-level2);
     --kit-comp-select-menu-padding-block: var(--kit-sys-space-100);
     --kit-comp-select-menu-offset: var(--kit-sys-space-050);
@@ -1518,6 +1524,7 @@
     --kit-comp-sheet-shape: var(--kit-sys-shape-corner);
     --kit-comp-sheet-full-shape: var(--kit-sys-shape-bar); /** The corners of a full sheet on a narrow window, which meets every screen edge. */
     --kit-comp-sheet-bottom-offset: var(--kit-sys-space-800);
+    --kit-comp-sheet-viewport-margin: var(--kit-sys-space-300); /** The space between a viewport sheet and every window edge, on a window at least 600px wide. */
     --kit-comp-sheet-padding: var(--kit-sys-space-300);
     --kit-comp-sheet-close-padding: var(--kit-sys-space-100);
     --kit-comp-sheet-gap: var(--kit-sys-space-200);
@@ -1559,7 +1566,6 @@
     --kit-comp-tabs-label-weight: var(--kit-sys-typescale-title-small-weight);
     --kit-comp-tabs-padding-block: var(--kit-sys-space-050); /** Above and below the label, so a tab at large text sizes is its line plus 8px, never under the 48px target. */
     --kit-comp-tabs-fade-size: var(--kit-sys-space-500); /** How far an edge with more tabs past it fades out. */
-    --kit-comp-text-field-shape: var(--kit-sys-shape-corner);
     --kit-comp-text-field-padding-inline: var(--kit-sys-space-200);
     --kit-comp-text-field-padding-block: var(--kit-sys-space-100);
     --kit-comp-text-field-gap: var(--kit-sys-space-050);
@@ -1675,7 +1681,9 @@
     --kit-comp-radio-group-label-font: var(--kit-sys-typescale-title-small-font);
     --kit-comp-rating-label-font: var(--kit-sys-typescale-title-small-font);
     --kit-comp-rating-value-font: var(--kit-sys-typescale-body-medium-font);
+    --kit-comp-search-field-shape: var(--kit-sys-shape-field);
     --kit-comp-search-field-input-font: var(--kit-sys-typescale-body-large-font);
+    --kit-comp-select-menu-shape: var(--kit-sys-shape-field);
     --kit-comp-select-item-label-font: var(--kit-sys-typescale-body-large-font);
     --kit-comp-sheet-title-font: var(--kit-sys-typescale-title-large-font);
     --kit-comp-sheet-supporting-font: var(--kit-sys-typescale-body-medium-font);
@@ -1687,6 +1695,7 @@
     --kit-comp-switch-label-font: var(--kit-sys-typescale-body-large-font);
     --kit-comp-tabs-count-font: var(--kit-sys-typescale-label-small-font);
     --kit-comp-tabs-label-font: var(--kit-sys-typescale-title-small-font);
+    --kit-comp-text-field-shape: var(--kit-sys-shape-field);
     --kit-comp-text-field-input-font: var(--kit-sys-typescale-body-large-font);
     --kit-comp-text-field-label-font: var(--kit-sys-typescale-body-small-font);
     --kit-comp-text-field-supporting-font: var(--kit-sys-typescale-body-small-font);
