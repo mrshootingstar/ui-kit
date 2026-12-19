@@ -1,0 +1,18 @@
+import { type AnnouncementPort, type ClipboardPort, type Clock, type DayClock, type FloatingCoverPort, type FocusPort, type InlineSizePort, type SharePort, type ListScrollPort, type PickerPort, type RowScrollPort, type Scheduler, type ScrollPort, type ScrollStartPort, type TextSelectionPort, type ThemeContainerPort, type WordMeasurePort } from '../ports';
+export declare const browserClock: Clock;
+export declare const browserDayClock: DayClock;
+export declare const browserScheduler: Scheduler;
+export declare const browserFocus: FocusPort;
+export declare const browserClipboard: ClipboardPort;
+export declare const browserPicker: PickerPort;
+export declare const browserThemeContainer: ThemeContainerPort;
+export declare const browserScroll: ScrollPort;
+export declare const browserShare: SharePort;
+export declare const browserInlineSize: InlineSizePort;
+export declare const browserListScroll: ListScrollPort;
+export declare const browserScrollStart: ScrollStartPort;
+export declare const browserFloatingCover: FloatingCoverPort;
+export declare const browserRowScroll: RowScrollPort;
+export declare const browserWordMeasure: WordMeasurePort;
+export declare const browserAnnouncements: AnnouncementPort;
+export declare const browserTextSelection: TextSelectionPort;
