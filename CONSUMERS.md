@@ -14,7 +14,8 @@ note.
 | consumer-d | `v8.2.0` | Capacitor app; #95 and #96 verified in a real browser (2026-11-30) |
 | consumer-e | `v9.4.0` | new React + Capacitor client |
 | consumer-g | `v3.0.1` | new React 19 + Vite client; npm |
-| consumer-h | `v9.20.0` | React 19 + Vite SPA on a Worker (Hono), plus server-rendered pages; footer menu (#112) |
+| consumer-h | `v10.8.0` | React 19 + Vite SPA on a Worker (Hono), plus server-rendered pages; footer menu (#112) |
+| consumer-i | `v10.8.0` | React 19 + Vite SPA on a Worker; joined 2026-12-18 |
 
 ## Requests and bugs
 
