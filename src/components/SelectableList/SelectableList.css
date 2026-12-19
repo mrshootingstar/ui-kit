@@ -1,0 +1,119 @@
+@layer kit {
+  /*
+   * Columns shared by the row and the panel: the checkbox, the summary, the chevron. The open
+   * control spans the summary and chevron columns under the summary, so the summary's own buttons
+   * sit above it as separate targets, never inside it.
+   */
+  .kit-selectable-list-item__disclosure {
+    display: grid;
+    grid-template-columns: [check] auto [summary] minmax(0, 1fr) [chevron] auto [end];
+    align-items: center;
+
+    /* The checkbox's box (not its larger target) starts on the list's content inset. */
+    padding-inline-start: calc(
+      var(--kit-comp-list-item-content-inset)
+      - (max(var(--kit-sys-target-min), var(--kit-sys-target-floor)) - var(--kit-comp-checkbox-box-size)) / 2
+    );
+    border-radius: var(--kit-comp-list-shape);
+  }
+
+  .kit-selectable-list-item__disclosure[data-expanded] {
+    background-color: var(--kit-comp-selectable-list-expanded-container);
+  }
+
+  /* Chosen: the chosen fill and ink, and the checkbox's mark, so it differs by more than colour. */
+  .kit-selectable-list-item[data-selected] .kit-selectable-list-item__disclosure {
+    background-color: var(--kit-comp-selectable-list-selected-container);
+    color: var(--kit-comp-selectable-list-selected-label);
+  }
+
+  .kit-checkbox.kit-selectable-list-item__check {
+    grid-row: 1;
+    grid-column: check;
+    justify-content: center;
+
+    /* A label-less checkbox is as wide as its target, even where no token sizes its box. */
+    min-inline-size: max(var(--kit-sys-target-min), var(--kit-sys-target-floor));
+    padding-inline-end: 0;
+  }
+
+  .kit-selectable-list-item__summary {
+    position: relative; /* Painted above the open control it covers. */
+    grid-row: 1;
+    grid-column: summary;
+    min-inline-size: 0;
+    padding-block: calc(var(--kit-comp-list-padding-block) + var(--kit-sys-density-scale) * var(--kit-sys-density-step) / 2);
+    overflow-wrap: anywhere;
+    pointer-events: none;
+  }
+
+  /* A press on the summary's text opens the row; its own controls take their own presses. */
+  .kit-selectable-list-item__summary :is(a, button, input, select, textarea, label, [tabindex]) {
+    pointer-events: auto;
+  }
+
+  .kit-selectable-list-item__trigger {
+    --_kit-selectable-list-state: transparent;
+
+    display: grid;
+    grid-row: 1;
+    grid-column: summary / end;
+    grid-template-columns: subgrid;
+    align-items: center;
+    align-self: stretch;
+    box-sizing: border-box;
+    min-block-size: max(var(--kit-comp-list-min-height, var(--kit-sys-target-floor)), var(--kit-sys-target-min), var(--kit-sys-target-floor));
+    margin: 0;
+    padding: 0;
+    padding-inline-end: var(--kit-comp-list-padding-inline);
+    border: none;
+    border-radius: var(--kit-comp-list-shape);
+    outline: none;
+    background-color: var(--_kit-selectable-list-state);
+    color: inherit; /* The state layer mixes the row's ink, not the browser's button colour. */
+    font: inherit;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .kit-selectable-list-item__trigger[data-hovered] {
+    --_kit-selectable-list-state: color-mix(in srgb, currentcolor var(--kit-sys-state-hover), transparent);
+  }
+
+  .kit-selectable-list-item__trigger[data-pressed] {
+    --_kit-selectable-list-state: color-mix(in srgb, currentcolor var(--kit-sys-state-pressed), transparent);
+  }
+
+  .kit-selectable-list-item__trigger[data-focus-visible] {
+    --_kit-selectable-list-state: color-mix(in srgb, currentcolor var(--kit-sys-state-focus), transparent);
+
+    outline: var(--kit-sys-focus-width) solid var(--kit-sys-focus-color);
+    outline-offset: calc(-1 * var(--kit-sys-focus-width));
+  }
+
+  .kit-selectable-list-item__chevron {
+    grid-column: chevron;
+    margin-inline-start: var(--kit-comp-list-gap);
+    color: var(--kit-comp-selectable-list-chevron);
+    transition: transform var(--kit-sys-motion-duration-short) var(--kit-sys-motion-easing-standard);
+  }
+
+  .kit-selectable-list-item[data-selected] .kit-selectable-list-item__chevron {
+    color: inherit;
+  }
+
+  .kit-selectable-list-item__disclosure[data-expanded] .kit-selectable-list-item__chevron {
+    transform: rotate(0.5turn);
+  }
+
+  .kit-selectable-list-item__panel {
+    grid-column: summary / end;
+    min-inline-size: 0;
+    padding-inline-end: var(--kit-comp-list-padding-inline);
+    overflow-wrap: anywhere;
+  }
+
+  .kit-selectable-list-item__panel[data-expanded] {
+    padding-block-end: var(--kit-comp-selectable-list-panel-padding-block);
+  }
+}

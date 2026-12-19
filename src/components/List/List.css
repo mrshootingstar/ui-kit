@@ -11,6 +11,9 @@
   .kit-list-item {
     --_kit-list-item-container: transparent;
 
+    /* The content's offset from the row's start edge, from the padding token as this row sees it; the start padding reads it. */
+    --kit-comp-list-item-content-inset: var(--kit-comp-list-padding-inline);
+
     position: relative;
     display: block;
     border-block-end: var(--kit-comp-list-divider-width) solid var(--kit-comp-list-divider);
@@ -47,7 +50,7 @@
     inline-size: 100%;
     min-block-size: max(var(--kit-comp-list-min-height, var(--kit-sys-target-floor)), var(--kit-sys-target-min), var(--kit-sys-target-floor));
     padding-block: calc(var(--kit-comp-list-padding-block) + var(--kit-sys-density-scale) * var(--kit-sys-density-step) / 2);
-    padding-inline: var(--kit-comp-list-padding-inline);
+    padding-inline: var(--kit-comp-list-item-content-inset) var(--kit-comp-list-padding-inline);
     border-radius: var(--kit-comp-list-shape);
     color: inherit;
     text-align: start;

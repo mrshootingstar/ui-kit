@@ -14,7 +14,11 @@ const pattern = (regex: RegExp, message: string) => z.union([alias, z.string().r
 /** The value each `$type` accepts: an alias or a CSS value of that kind. */
 const valueOf: Record<TokenType, z.ZodType> = {
   color: pattern(/^(#([0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})|(rgb|rgba|hsl|hsla|oklch|oklab|color-mix|color)\(.+\)|transparent|currentcolor)$/i, 'a colour'),
-  dimension: pattern(/^(0|-?\d*\.?\d+(px|rem|em|ch|%))$/, 'a length in px, rem, em, ch or %'),
+  dimension: z.union([
+    pattern(/^(0|-?\d*\.?\d+(px|rem|em|ch|%))$/, 'a length in px, rem, em, ch or %'),
+    // A sum of other tokens, such as an inset made of an edge and a padding.
+    z.string().regex(/^calc\((\s*(\{[a-z0-9-]+(\.[a-z0-9-]+)+\}|-?\d*\.?\d+(px|rem|em|ch|%)?|[-+*/()]))+\s*\)$/, 'a calc() of aliases and lengths'),
+  ]),
   duration: pattern(/^\d*\.?\d+ms$/, 'a duration in ms'),
   fontFamily: z.union([alias, z.string().regex(/[a-z]/i, 'font family names'), z.array(z.string().min(1)).min(1)]),
   fontWeight: z.union([pattern(/^\d{3}$/, 'a weight from 100 to 900'), z.number().int().min(1).max(1000)]),

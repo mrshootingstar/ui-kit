@@ -1029,6 +1029,10 @@
     --kit-comp-select-item-label-size: var(--kit-sys-typescale-body-large-size);
     --kit-comp-select-item-label-line-height: var(--kit-sys-typescale-body-large-line-height);
     --kit-comp-select-item-label-tracking: var(--kit-sys-typescale-body-large-tracking);
+    --kit-comp-selectable-list-selected-container: var(--kit-sys-color-secondary-container); /** A chosen row's fill; its checkbox's mark also shows the choice, so chosen differs by more than colour. */
+    --kit-comp-selectable-list-selected-label: var(--kit-sys-color-on-secondary-container);
+    --kit-comp-selectable-list-expanded-container: var(--kit-sys-color-surface-container-low);
+    --kit-comp-selectable-list-chevron: var(--kit-sys-color-on-surface-variant);
     --kit-comp-sheet-container: var(--kit-sys-color-surface-container-low);
     --kit-comp-sheet-title: var(--kit-sys-color-on-surface);
     --kit-comp-sheet-supporting: var(--kit-sys-color-on-surface-variant);
@@ -1276,6 +1280,7 @@
     --kit-comp-card-badge-size: var(--kit-sys-space-400);
     --kit-comp-card-badge-shape: var(--kit-sys-shape-corner);
     --kit-comp-card-padding: var(--kit-sys-space-200);
+    --kit-comp-card-content-inset: calc(var(--kit-comp-card-outline-width) + var(--kit-comp-card-padding) + var(--kit-sys-density-scale) * var(--kit-sys-density-step)); /** The inline-start offset of the content from the card's outer start edge (edge, padding and density together). Each card computes it again from the padding tokens it sees and its start padding reads it, so read it on the card; change it by setting --kit-comp-card-padding. */
     --kit-comp-card-gap: var(--kit-sys-space-100);
     --kit-comp-chart-gap: var(--kit-sys-space-100); /** Between the caption, legend, plot and table toggle. */
     --kit-comp-chart-label-weight: var(--kit-sys-typescale-title-small-weight);
@@ -1520,6 +1525,7 @@
     --kit-comp-select-menu-padding-block: var(--kit-sys-space-100);
     --kit-comp-select-menu-offset: var(--kit-sys-space-050);
     --kit-comp-select-item-padding-inline: var(--kit-sys-space-150);
+    --kit-comp-selectable-list-panel-padding-block: var(--kit-sys-space-200);
     --kit-comp-sheet-elevation: var(--kit-sys-elevation-level1);
     --kit-comp-sheet-shape: var(--kit-sys-shape-corner);
     --kit-comp-sheet-full-shape: var(--kit-sys-shape-bar); /** The corners of a full sheet on a narrow window, which meets every screen edge. */
@@ -1665,6 +1671,7 @@
     --kit-comp-icon-button-tooltip-label-font: var(--kit-sys-typescale-body-small-font);
     --kit-comp-icon-button-badge-label-font: var(--kit-sys-typescale-label-small-font);
     --kit-comp-list-figure-font: var(--kit-sys-typescale-title-large-font);
+    --kit-comp-list-item-content-inset: var(--kit-comp-list-padding-inline); /** The inline-start offset of a row's content (its leading part, or its text when it has none) from the row's start edge. Each row computes it again from the padding token it sees and its start padding reads it, so read it on the row; change it by setting --kit-comp-list-padding-inline. */
     --kit-comp-list-label-font: var(--kit-sys-typescale-body-large-font);
     --kit-comp-list-supporting-font: var(--kit-sys-typescale-body-medium-font);
     --kit-comp-list-small-font: var(--kit-sys-typescale-label-small-font);

@@ -45,6 +45,7 @@ import { PressTarget } from '../components/PressTarget';
 import { RadioGroup } from '../components/RadioGroup';
 import { Rating } from '../components/Rating';
 import { Select } from '../components/Select';
+import { SelectableList } from '../components/SelectableList';
 import { Slider } from '../components/Slider';
 import { SnackbarHost, useSnackbar } from '../components/Snackbar';
 import { Switch } from '../components/Switch';
@@ -707,6 +708,32 @@ export function Overview({ title = 'UI kit overview' }: { title?: string }) {
                 <Button>Join review</Button>
               </ExpandableListItem>
             </ExpandableList>
+          </div>
+        </Group>
+        <Group label="Selectable list">
+          <div className="kit-showcase__stack">
+            <SelectableList label="Boards" defaultSelectedKeys={['north']} defaultExpandedKeys={['north', 'south']} allowsMultipleExpanded>
+              <SelectableList.Item id="north" textValue="North board">
+                <SelectableList.Summary>
+                  <span className="kit-showcase__row">
+                    North board <Badge label="Ready" status="success" icon={<Icon name="checkCircle" />} />
+                  </span>
+                </SelectableList.Summary>
+                <SelectableList.Panel>
+                  <Button variant="tonal">Preview</Button>
+                </SelectableList.Panel>
+              </SelectableList.Item>
+              <SelectableList.Item id="south" textValue="South board">
+                <SelectableList.Summary>
+                  <span className="kit-showcase__row">
+                    South board <Button variant="text">Fix</Button>
+                  </span>
+                </SelectableList.Summary>
+                <SelectableList.Panel>
+                  <Button variant="tonal">Preview</Button>
+                </SelectableList.Panel>
+              </SelectableList.Item>
+            </SelectableList>
           </div>
         </Group>
         <Group label="Choice list">

@@ -1970,6 +1970,11 @@
           "$type": "dimension",
           "$value": "{sys.space.200}"
         },
+        "content-inset": {
+          "$type": "dimension",
+          "$value": "calc({comp.card.outline-width} + {comp.card.padding} + {sys.density.scale} * {sys.density.step})",
+          "$description": "The inline-start offset of the content from the card's outer start edge (edge, padding and density together). Each card computes it again from the padding tokens it sees and its start padding reads it, so read it on the card; change it by setting --kit-comp-card-padding."
+        },
         "gap": {
           "$type": "dimension",
           "$value": "{sys.space.100}"
@@ -4724,6 +4729,11 @@
           "$type": "dimension",
           "$value": "{sys.space.200}"
         },
+        "item-content-inset": {
+          "$type": "dimension",
+          "$value": "{comp.list.padding-inline}",
+          "$description": "The inline-start offset of a row's content (its leading part, or its text when it has none) from the row's start edge. Each row computes it again from the padding token it sees and its start padding reads it, so read it on the row; change it by setting --kit-comp-list-padding-inline."
+        },
         "gap": {
           "$type": "dimension",
           "$value": "{sys.space.200}"
@@ -5718,6 +5728,29 @@
             "$type": "dimension",
             "$value": "{sys.typescale.body-large.tracking}"
           }
+        }
+      },
+      "selectable-list": {
+        "selected-container": {
+          "$type": "color",
+          "$value": "{sys.color.secondary-container}",
+          "$description": "A chosen row's fill; its checkbox's mark also shows the choice, so chosen differs by more than colour."
+        },
+        "selected-label": {
+          "$type": "color",
+          "$value": "{sys.color.on-secondary-container}"
+        },
+        "expanded-container": {
+          "$type": "color",
+          "$value": "{sys.color.surface-container-low}"
+        },
+        "chevron": {
+          "$type": "color",
+          "$value": "{sys.color.on-surface-variant}"
+        },
+        "panel-padding-block": {
+          "$type": "dimension",
+          "$value": "{sys.space.200}"
         }
       },
       "sheet": {

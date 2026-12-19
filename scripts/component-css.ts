@@ -65,6 +65,7 @@ export const componentCss: Record<string, string[]> = {
   Rating: [fallbacks, field, own('Rating')],
   SearchField: [fallbacks, own('SearchField')],
   Select: [fallbacks, field, mark, own('Select')],
+  SelectableList: [fallbacks, mark, own('Checkbox'), own('List'), own('SelectableList')],
   Sheet: [fallbacks, own('Sheet')],
   Slider: [fallbacks, own('Slider')],
   Snackbar: [fallbacks, spinner, own('Button'), own('Snackbar')],

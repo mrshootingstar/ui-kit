@@ -31,6 +31,7 @@ describe('token schema', () => {
     ['a duration in seconds', { sys: { fast: { $type: 'duration', $value: '0.1s' } } }],
     ['a font weight in words', { sys: { bold: { $type: 'fontWeight', $value: 'bold' } } }],
     ['a malformed alias', { sys: { primary: { $type: 'color', $value: '{primary}' } } }],
+    ['a calc() with a word in it', { sys: { gap: { $type: 'dimension', $value: 'calc({sys.space.100} + auto)' } } }],
   ])('rejects %s', (_name, file) => {
     expect(() => parseFile(tokenGroup, file, 'example.json')).toThrow(/example\.json/);
   });
@@ -40,6 +41,7 @@ describe('token schema', () => {
     ['color', 'color-mix(in srgb, {sys.color.shadow} 30%, transparent)'],
     ['color', '{sys.color.primary}'],
     ['dimension', '-0.0156rem'],
+    ['dimension', 'calc({sys.border.thin} + {sys.space.200} + {sys.density.scale} * {sys.density.step})'],
     ['duration', '250ms'],
     ['fontWeight', 500],
     ['number', '38%'],

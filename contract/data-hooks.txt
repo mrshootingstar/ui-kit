@@ -597,6 +597,12 @@ Select styles data-placement="right"
 Select styles data-placement="top"
 Select styles data-pressed
 Select styles data-selected
+SelectableList emits data-selected={isSelected || undefined}
+SelectableList styles data-expanded
+SelectableList styles data-focus-visible
+SelectableList styles data-hovered
+SelectableList styles data-pressed
+SelectableList styles data-selected
 Sheet emits data-size
 Sheet emits data-size="full"
 Sheet emits data-size="viewport"

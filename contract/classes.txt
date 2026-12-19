@@ -457,6 +457,14 @@ kit-select__native
 kit-select__popover
 kit-select__trigger
 kit-select__value
+kit-selectable-list
+kit-selectable-list-item
+kit-selectable-list-item__check
+kit-selectable-list-item__chevron
+kit-selectable-list-item__disclosure
+kit-selectable-list-item__panel
+kit-selectable-list-item__summary
+kit-selectable-list-item__trigger
 kit-sheet
 kit-sheet__actions
 kit-sheet__anchor

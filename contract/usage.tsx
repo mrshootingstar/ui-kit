@@ -1714,3 +1714,43 @@ export function Additions101200() {
     </>
   );
 }
+
+// 10.13.0
+import {
+  SelectableList as SelectableList101300,
+  type SelectableListItemProps as SelectableListItemProps101300,
+  type SelectableListPanelProps as SelectableListPanelProps101300,
+  type SelectableListProps as SelectableListProps101300,
+  type SelectableListSelectionMode as SelectableListSelectionMode101300,
+  type SelectableListSummaryProps as SelectableListSummaryProps101300,
+} from '../src/index.ts';
+
+const selectionMode101300: SelectableListSelectionMode101300 = 'multiple';
+export const selectableListProps101300: SelectableListProps101300 = {
+  label: 'Boards',
+  selectionMode: selectionMode101300,
+  selectedKeys: ['a'],
+  defaultSelectedKeys: ['a'],
+  onSelectionChange: (keys: string[]) => void keys,
+  expandedKeys: ['a'],
+  defaultExpandedKeys: ['a'],
+  onExpandedChange: (keys: string[]) => void keys,
+  allowsMultipleExpanded: true,
+  children: null,
+  className: 'consumer',
+  ref: createRef<HTMLDivElement>(),
+};
+export const selectableListItemProps101300: SelectableListItemProps101300 = { id: 'a', textValue: 'Board', children: null, className: 'consumer', ref: createRef<HTMLLIElement>() };
+export const selectableListSummaryProps101300: SelectableListSummaryProps101300 = { children: 'Board', className: 'consumer' };
+export const selectableListPanelProps101300: SelectableListPanelProps101300 = { children: 'Settings', className: 'consumer' };
+
+export function Additions101300() {
+  return (
+    <SelectableList101300 {...selectableListProps101300} selectedKeys={undefined} expandedKeys={undefined}>
+      <SelectableList101300.Item id="a" textValue="Board">
+        <SelectableList101300.Summary>Board</SelectableList101300.Summary>
+        <SelectableList101300.Panel>Settings</SelectableList101300.Panel>
+      </SelectableList101300.Item>
+    </SelectableList101300>
+  );
+}

@@ -32,6 +32,7 @@
       "badge-size": { "$type": "dimension", "$value": "{sys.space.400}" },
       "badge-shape": { "$type": "dimension", "$value": "{sys.shape.corner}" },
       "padding": { "$type": "dimension", "$value": "{sys.space.200}" },
+      "content-inset": { "$type": "dimension", "$value": "calc({comp.card.outline-width} + {comp.card.padding} + {sys.density.scale} * {sys.density.step})", "$description": "The inline-start offset of the content from the card's outer start edge (edge, padding and density together). Each card computes it again from the padding tokens it sees and its start padding reads it, so read it on the card; change it by setting --kit-comp-card-padding." },
       "gap": { "$type": "dimension", "$value": "{sys.space.100}" }
     }
   }

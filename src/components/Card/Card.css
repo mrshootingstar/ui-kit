@@ -4,9 +4,16 @@
     --_kit-card-outline: transparent;
     --_kit-card-label: var(--kit-comp-card-label);
 
+    /*
+     * The content's offset from the outer start edge, computed here from the padding tokens as this
+     * card sees them, so a padding set on any ancestor moves it; the start padding reads it.
+     */
+    --kit-comp-card-content-inset: calc(var(--kit-comp-card-outline-width) + var(--kit-comp-card-padding) + var(--kit-sys-density-scale) * var(--kit-sys-density-step));
+
     position: relative;
     box-sizing: border-box;
     padding: calc(var(--kit-comp-card-padding) + var(--kit-sys-density-scale) * var(--kit-sys-density-step));
+    padding-inline-start: calc(var(--kit-comp-card-content-inset) - var(--kit-comp-card-outline-width));
     border: var(--kit-comp-card-outline-width) solid var(--_kit-card-outline);
     border-radius: var(--kit-comp-card-shape);
     background-color: var(--_kit-card-container);

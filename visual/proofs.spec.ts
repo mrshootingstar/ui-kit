@@ -2519,3 +2519,176 @@ for (const mode of ['light', 'dark']) {
     expect(await runAxe(page, '[data-proof="square-fields"]')).toEqual([]);
   });
 }
+
+const selectableStory = (id: string, mode = 'light', contrast = 'medium') =>
+  `/iframe.html?id=components-selectablelist--${id}&viewMode=story&globals=mode:${mode};contrast:${contrast}`;
+
+async function openSelectable(page: Page, id: string, mode?: string, contrast?: string) {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(selectableStory(id, mode, contrast));
+  await expect(page.locator('.kit-selectable-list-item').first()).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+}
+
+test('selectable list: the checkbox and the open control are separate targets of at least 48px; a button in the summary or panel is inside neither and takes its own press (#187)', async ({ page }) => {
+  await openSelectable(page, 'destinations');
+  const rows = await page.locator('.kit-selectable-list-item').evaluateAll((items) => {
+    const interactive = 'a[href], button, input, select, textarea, [role="button"], [role="checkbox"], [tabindex]:not([tabindex="-1"])';
+    return items.map((item) => {
+      const check = item.querySelector('.kit-selectable-list-item__check')!.getBoundingClientRect();
+      const open = item.querySelector('.kit-selectable-list-item__trigger')!.getBoundingClientRect();
+      const nested = [...item.querySelectorAll(interactive)].filter((control) => control.parentElement?.closest(interactive)).length;
+      const own = [...item.querySelectorAll('.kit-selectable-list-item__summary button, .kit-selectable-list-item__panel:not([hidden]) button')].map((button) => {
+        button.scrollIntoView({ block: 'center' });
+        const box = button.getBoundingClientRect();
+        const hit = document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2);
+        return { inTrigger: !!button.closest('.kit-selectable-list-item__trigger, .kit-selectable-list-item__check'), hitsItself: !!hit && button.contains(hit) };
+      });
+      return {
+        check: [Math.round(check.width) >= 48, Math.round(check.height) >= 48],
+        open: [Math.round(open.width) >= 48, Math.round(open.height) >= 48],
+        apart: check.right <= open.left + 0.5,
+        nested,
+        own,
+      };
+    });
+  });
+  expect(rows).toHaveLength(3);
+  for (const row of rows) {
+    expect(row).toMatchObject({ check: [true, true], open: [true, true], apart: true, nested: 0 });
+    for (const each of row.own) expect(each).toEqual({ inTrigger: false, hitsItself: true });
+  }
+  expect(rows.flatMap((row) => row.own).length).toBeGreaterThanOrEqual(5);
+
+  const second = page.getByRole('button', { name: 'Second board' });
+  await page.getByRole('button', { name: 'Fix' }).click();
+  await expect(second).toHaveAttribute('aria-expanded', 'true');
+  // A press on the summary's text lands on the open control under it.
+  const name = (await page.locator('.kit-selectable-list-item').nth(2).locator('.kit-selectable-list-item__summary strong').boundingBox())!;
+  await page.mouse.click(name.x + name.width / 2, name.y + name.height / 2);
+  await expect(page.getByRole('button', { name: 'Third board' })).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.getByRole('checkbox', { name: 'Third board' })).not.toBeChecked();
+});
+
+test('selectable list with rows open passes axe (WCAG 2.2 AA) (#187)', async ({ page }) => {
+  await openSelectable(page, 'destinations');
+  await expect(page.getByRole('button', { name: 'First board' })).toHaveAttribute('aria-expanded', 'true');
+  await page.addScriptTag({ path: axePath });
+  expect(await runAxeWcag(page, '.kit-selectable-list')).toEqual([]);
+});
+
+test('selectable list at 200% text on a phone: nothing sideways, every part inside its row, the panel inside the row (#187)', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await openSelectable(page, 'destinations');
+  await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+  await page.evaluate(() => document.fonts.ready);
+  await noSideways(page, 390);
+  const rows = await page.locator('.kit-selectable-list-item').evaluateAll((items) =>
+    items.map((item) => {
+      const edge = item.getBoundingClientRect();
+      const parts = [...item.querySelectorAll('.kit-selectable-list-item__check, .kit-selectable-list-item__summary, .kit-selectable-list-item__chevron, .kit-selectable-list-item__panel:not([hidden]) *')];
+      return parts.every((part) => {
+        const box = part.getBoundingClientRect();
+        return box.left >= edge.left - 0.5 && box.right <= edge.right + 0.5;
+      });
+    }),
+  );
+  expect(rows).toEqual([true, true, true]);
+});
+
+for (const mode of ['light', 'dark']) {
+  test(`selectable list in ${mode} at standard contrast: the chosen box, its mark and the unchosen box edge reach 3:1 (#187)`, async ({ page }) => {
+    await openSelectable(page, 'destinations', mode, 'standard');
+    const ratios = await contrastOf(page, [
+      { selector: '.kit-selectable-list-item[data-selected] .kit-checkbox__box', ink: 'background-color', against: 'background-color', from: '.kit-selectable-list-item__disclosure' },
+      { selector: '.kit-selectable-list-item[data-selected] .kit-checkbox__box', ink: 'color', against: 'background-color' },
+      { selector: '.kit-selectable-list-item:not([data-selected]) .kit-checkbox__box', ink: 'border-inline-start-color', against: 'page' },
+    ]);
+    expect(ratios).toHaveLength(5);
+    expect(ratios.filter((each) => each.ratio < 3)).toEqual([]);
+  });
+}
+
+test('card and list item text starts exactly at the item start edge plus its content-inset token, at every density (#185)', async ({ page }) => {
+  // Today's offsets: a 1px edge, 16px of padding, and 4px less per density step.
+  for (const [density, offset] of [['default', 17], ['compact', 13], ['dense', 9]] as const) {
+    await page.goto(`/iframe.html?id=components-card--filled&viewMode=story&globals=mode:light;contrast:medium;density:${density}`);
+    const card = page.locator('.kit-card').first();
+    await expect(card).toBeVisible();
+    // The token's px value, read through a probe's inline size.
+    const cardOffset = await card.evaluate((node, property) => {
+      const probe = document.createElement('div');
+      probe.style.cssText = `position: absolute; inline-size: var(${property}); block-size: 0;`;
+      node.append(probe);
+      const inset = probe.getBoundingClientRect().width;
+      probe.remove();
+      const range = document.createRange();
+      range.selectNodeContents(node.querySelector('h3')!.firstChild!);
+      return { inset, start: range.getBoundingClientRect().left - node.getBoundingClientRect().left };
+    }, '--kit-comp-card-content-inset');
+    expect(cardOffset.start).toBeCloseTo(cardOffset.inset, 1);
+    expect(cardOffset.inset).toBe(offset);
+  }
+
+  await page.goto('/iframe.html?id=components-list--read-only&viewMode=story&globals=mode:light;contrast:medium');
+  const items = page.locator('.kit-list-item');
+  await expect(items.first()).toBeVisible();
+  const listOffsets = await items.evaluateAll((nodes, property) =>
+    nodes.map((node) => {
+      const probe = document.createElement('div');
+      probe.style.cssText = `position: absolute; inline-size: var(${property}); block-size: 0;`;
+      node.append(probe);
+      const inset = probe.getBoundingClientRect().width;
+      probe.remove();
+      const first = node.querySelector('.kit-list-item__leading, .kit-list-item__text')!;
+      return { inset, start: first.getBoundingClientRect().left - node.getBoundingClientRect().left };
+    }),
+  '--kit-comp-list-item-content-inset');
+  expect(listOffsets).toHaveLength(3);
+  for (const each of listOffsets) {
+    expect(each.inset).toBe(16);
+    expect(each.start).toBeCloseTo(each.inset, 1);
+  }
+});
+
+test('a card and a list row under a page wrapper that sets the padding tokens take that start padding and report it as their inset (#185)', async ({ page }) => {
+  // A plain wrapper (no theme attribute), as a page sets padding on its own subtree.
+  const wrapped = async (story: string, item: string, style: string) => {
+    await page.goto(`/iframe.html?id=${story}&viewMode=story&globals=mode:light;contrast:medium`);
+    await expect(page.locator(item).first()).toBeVisible();
+    return page.locator(item).first().evaluate((node, css) => {
+      const wrapper = document.createElement('div');
+      wrapper.style.cssText = css;
+      node.before(wrapper);
+      wrapper.append(node);
+      const probe = document.createElement('div');
+      const property = node.matches('.kit-card') ? '--kit-comp-card-content-inset' : '--kit-comp-list-item-content-inset';
+      probe.style.cssText = `position: absolute; inline-size: var(${property}); block-size: 0;`;
+      node.append(probe);
+      const inset = probe.getBoundingClientRect().width;
+      probe.remove();
+      const padded = node.matches('.kit-card') ? node : node.querySelector('.kit-list-item__row')!;
+      const first = node.querySelector('h3, .kit-list-item__leading, .kit-list-item__text')!;
+      const range = document.createRange();
+      range.selectNodeContents(first);
+      return {
+        inset,
+        declared: getComputedStyle(node).getPropertyValue(property).trim() !== '',
+        padding: parseFloat(getComputedStyle(padded).paddingInlineStart),
+        start: range.getBoundingClientRect().left - node.getBoundingClientRect().left,
+      };
+    }, style);
+  };
+
+  const card = await wrapped('components-card--filled', '.kit-card', '--kit-comp-card-padding: 24px;');
+  expect(card.declared).toBe(true);
+  expect(card.padding).toBe(24);
+  expect(card.inset).toBe(25);
+  expect(card.start).toBeCloseTo(card.inset, 1);
+
+  const row = await wrapped('components-list--read-only', '.kit-list-item', '--kit-comp-list-padding-inline: 24px;');
+  expect(row.declared).toBe(true);
+  expect(row.padding).toBe(24);
+  expect(row.inset).toBe(24);
+  expect(row.start).toBeCloseTo(row.inset, 1);
+});

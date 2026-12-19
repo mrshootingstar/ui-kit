@@ -1,0 +1,180 @@
+import { render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { createRef, useState } from 'react';
+import { describe, expect, it, vi } from 'vitest';
+import { SelectableList, type SelectableListProps } from './SelectableList';
+
+function Rows() {
+  return (
+    <>
+      <SelectableList.Item id="north" textValue="North site">
+        <SelectableList.Summary>
+          North site, 3 items <button type="button">Fix north</button>
+        </SelectableList.Summary>
+        <SelectableList.Panel>
+          <label>
+            Note <input />
+          </label>
+          <button type="button">Save north</button>
+        </SelectableList.Panel>
+      </SelectableList.Item>
+      <SelectableList.Item id="south" textValue="South site">
+        <SelectableList.Summary>South site</SelectableList.Summary>
+        <SelectableList.Panel>
+          <button type="button">Save south</button>
+        </SelectableList.Panel>
+      </SelectableList.Item>
+    </>
+  );
+}
+
+const renderList = (props: Partial<SelectableListProps> = {}) =>
+  render(
+    <SelectableList label="Sites" {...props}>
+      <Rows />
+    </SelectableList>,
+  );
+
+const checkbox = (name: string) => screen.getByRole('checkbox', { name });
+const opener = (name: string) => screen.getByRole('button', { name });
+
+const interactive = 'a[href], button, input, select, textarea, [role="button"], [role="checkbox"], [tabindex]:not([tabindex="-1"])';
+
+describe('SelectableList', () => {
+  it('is a named list whose rows each hold a named checkbox and a named open control', () => {
+    const ref = createRef<HTMLDivElement>();
+    renderList({ className: 'extra', ref });
+    const list = screen.getByRole('list', { name: 'Sites' });
+    expect(list.tagName).toBe('UL');
+    expect(ref.current).toHaveClass('kit-selectable-list', 'extra');
+    const rows = screen.getAllByRole('listitem');
+    expect(rows).toHaveLength(2);
+    expect(within(rows[0]!).getByRole('checkbox')).toHaveAccessibleName('North site');
+    const open = within(rows[0]!).getByRole('button', { name: 'North site' });
+    expect(open).toHaveAttribute('aria-expanded', 'false');
+    expect(open).toHaveAttribute('aria-controls');
+  });
+
+  it('nests no interactive control inside another', async () => {
+    const user = userEvent.setup();
+    renderList({ allowsMultipleExpanded: true, defaultExpandedKeys: ['north', 'south'] });
+    await user.click(checkbox('North site'));
+    const controls = [...document.querySelectorAll(interactive)];
+    expect(controls).toHaveLength(8);
+    const nested = controls.filter((control) => control.parentElement?.closest(interactive));
+    expect(nested).toEqual([]);
+    const save = screen.getByRole('button', { name: 'Save north' });
+    expect(opener('North site')).not.toContainElement(save);
+    expect(opener('North site')).not.toContainElement(screen.getByRole('button', { name: 'Fix north' }));
+  });
+
+  it('chooses and opens independently by pointer', async () => {
+    const onSelectionChange = vi.fn();
+    const onExpandedChange = vi.fn();
+    const user = userEvent.setup();
+    renderList({ onSelectionChange, onExpandedChange });
+    await user.click(checkbox('North site'));
+    expect(checkbox('North site')).toBeChecked();
+    expect(opener('North site')).toHaveAttribute('aria-expanded', 'false');
+    expect(onSelectionChange).toHaveBeenLastCalledWith(['north']);
+    expect(onExpandedChange).not.toHaveBeenCalled();
+    expect(screen.getAllByRole('listitem')[0]).toHaveAttribute('data-selected', 'true');
+
+    await user.click(opener('South site'));
+    expect(opener('South site')).toHaveAttribute('aria-expanded', 'true');
+    expect(checkbox('South site')).not.toBeChecked();
+    expect(onExpandedChange).toHaveBeenLastCalledWith(['south']);
+    expect(onSelectionChange).toHaveBeenCalledTimes(1);
+
+    await user.click(screen.getByRole('button', { name: 'Fix north' }));
+    expect(opener('North site')).toHaveAttribute('aria-expanded', 'false');
+    expect(checkbox('North site')).toBeChecked();
+  });
+
+  it('chooses and opens independently by keyboard', async () => {
+    const user = userEvent.setup();
+    renderList();
+    await user.tab();
+    expect(checkbox('North site')).toHaveFocus();
+    await user.keyboard(' ');
+    expect(checkbox('North site')).toBeChecked();
+    await user.tab();
+    expect(screen.getByRole('button', { name: 'Fix north' })).toHaveFocus();
+    await user.tab();
+    expect(opener('North site')).toHaveFocus();
+    await user.keyboard('{Enter}');
+    expect(opener('North site')).toHaveAttribute('aria-expanded', 'true');
+    expect(checkbox('North site')).toBeChecked();
+    await user.tab();
+    expect(screen.getByRole('textbox', { name: 'Note' })).toHaveFocus();
+    await user.keyboard(' ');
+    expect(opener('North site')).toHaveAttribute('aria-expanded', 'true');
+    expect(checkbox('North site')).toBeChecked();
+  });
+
+  it('keeps one row open unless several are allowed', async () => {
+    const user = userEvent.setup();
+    const { unmount } = renderList();
+    await user.click(opener('North site'));
+    await user.click(opener('South site'));
+    expect(opener('North site')).toHaveAttribute('aria-expanded', 'false');
+    unmount();
+
+    const onExpandedChange = vi.fn();
+    renderList({ allowsMultipleExpanded: true, onExpandedChange });
+    await user.click(opener('North site'));
+    await user.click(opener('South site'));
+    expect(opener('North site')).toHaveAttribute('aria-expanded', 'true');
+    expect(opener('South site')).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getByRole('button', { name: 'Save north' })).toBeVisible();
+    expect(screen.getByRole('button', { name: 'Save south' })).toBeVisible();
+    expect(onExpandedChange).toHaveBeenLastCalledWith(['north', 'south']);
+  });
+
+  it('starts from the default chosen and open rows (uncontrolled)', () => {
+    renderList({ defaultSelectedKeys: ['south'], defaultExpandedKeys: ['south'] });
+    expect(checkbox('South site')).toBeChecked();
+    expect(checkbox('North site')).not.toBeChecked();
+    expect(opener('South site')).toHaveAttribute('aria-expanded', 'true');
+  });
+
+  it('follows controlled chosen and open rows', async () => {
+    const user = userEvent.setup();
+    function Controlled() {
+      const [chosen, setChosen] = useState<string[]>(['north']);
+      const [open, setOpen] = useState<string[]>([]);
+      return (
+        <>
+          <SelectableList label="Sites" selectionMode="multiple" selectedKeys={chosen} onSelectionChange={setChosen} expandedKeys={open} onExpandedChange={setOpen} allowsMultipleExpanded>
+            <Rows />
+          </SelectableList>
+          <output>{`${chosen.join(',')}|${open.join(',')}`}</output>
+        </>
+      );
+    }
+    render(<Controlled />);
+    expect(checkbox('North site')).toBeChecked();
+    await user.click(checkbox('South site'));
+    await user.click(checkbox('North site'));
+    await user.click(opener('South site'));
+    expect(screen.getByRole('status')).toHaveTextContent('south|south');
+  });
+
+  it('ignores presses while controlled and the owner keeps its state', async () => {
+    const user = userEvent.setup();
+    const onSelectionChange = vi.fn();
+    renderList({ selectedKeys: [], onSelectionChange, expandedKeys: [] });
+    await user.click(checkbox('North site'));
+    await user.click(opener('North site'));
+    expect(onSelectionChange).toHaveBeenLastCalledWith(['north']);
+    expect(checkbox('North site')).not.toBeChecked();
+    expect(opener('North site')).toHaveAttribute('aria-expanded', 'false');
+  });
+
+  it('names the open panel by its row', async () => {
+    const user = userEvent.setup();
+    renderList();
+    await user.click(opener('North site'));
+    expect(screen.getByRole('group', { name: 'North site' })).toContainElement(screen.getByRole('button', { name: 'Save north' }));
+  });
+});

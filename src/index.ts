@@ -44,6 +44,7 @@ export * from './components/Rating';
 export * from './components/SearchField';
 export * from './components/Sheet';
 export * from './components/Select';
+export * from './components/SelectableList';
 export * from './components/Slider';
 export * from './components/Snackbar';
 export * from './components/StackedMeter';

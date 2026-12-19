@@ -1,0 +1,11 @@
+{
+  "comp": {
+    "selectable-list": {
+      "selected-container": { "$type": "color", "$value": "{sys.color.secondary-container}", "$description": "A chosen row's fill; its checkbox's mark also shows the choice, so chosen differs by more than colour." },
+      "selected-label": { "$type": "color", "$value": "{sys.color.on-secondary-container}" },
+      "expanded-container": { "$type": "color", "$value": "{sys.color.surface-container-low}" },
+      "chevron": { "$type": "color", "$value": "{sys.color.on-surface-variant}" },
+      "panel-padding-block": { "$type": "dimension", "$value": "{sys.space.200}" }
+    }
+  }
+}

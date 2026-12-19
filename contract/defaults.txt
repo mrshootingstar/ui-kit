@@ -119,6 +119,7 @@ Rating.requiredLabel	'required'
 Rating.valueText	defaultValueText
 SearchField.clearLabel	'Clear search'
 Select.requiredLabel	'required'
+SelectableList.allowsMultipleExpanded	false
 Sheet.isDismissable	true
 Sheet.size	'default'
 SnackbarHost.closeLabel	'Close'

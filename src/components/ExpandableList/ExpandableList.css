@@ -25,7 +25,7 @@
     min-block-size: max(var(--kit-comp-list-min-height, var(--kit-sys-target-floor)), var(--kit-sys-target-min), var(--kit-sys-target-floor));
     margin: 0;
     padding-block: calc(var(--kit-comp-list-padding-block) + var(--kit-sys-density-scale) * var(--kit-sys-density-step) / 2);
-    padding-inline: var(--kit-comp-list-padding-inline);
+    padding-inline: var(--kit-comp-list-item-content-inset) var(--kit-comp-list-padding-inline);
     border: none;
     border-radius: var(--kit-comp-list-shape);
     outline: none;
@@ -116,7 +116,7 @@
     }
 
     .kit-expandable-list-item__panel {
-      padding-inline-start: var(--kit-comp-list-padding-inline);
+      padding-inline-start: var(--kit-comp-list-item-content-inset);
     }
   }
 }

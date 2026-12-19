@@ -4,6 +4,7 @@
       "min-height": { "$type": "dimension", "$value": "3.5rem" },
       "padding-block": { "$type": "dimension", "$value": "{sys.space.100}" },
       "padding-inline": { "$type": "dimension", "$value": "{sys.space.200}" },
+      "item-content-inset": { "$type": "dimension", "$value": "{comp.list.padding-inline}", "$description": "The inline-start offset of a row's content (its leading part, or its text when it has none) from the row's start edge. Each row computes it again from the padding token it sees and its start padding reads it, so read it on the row; change it by setting --kit-comp-list-padding-inline." },
       "gap": { "$type": "dimension", "$value": "{sys.space.200}" },
       "label": { "$type": "color", "$value": "{sys.color.on-surface}" },
       "supporting": { "$type": "color", "$value": "{sys.color.on-surface-variant}" },

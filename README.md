@@ -13,13 +13,13 @@ cascade layers. See [AGENTS.md](AGENTS.md) for goals, rules and the roadmap.
 | Dates and times | `Calendar`, `RangeCalendar`, `MonthGrid`, `DateField`, `TimeField`, `DatePicker`, `DateRangePicker`, `DateTimePicker` (a day and a time to the minute; a `display` variant shows the moment as a large figure, with a compact bar option), `DayMarks` (a day's items inside a `MonthGrid` cell) |
 | Text and status | `Link` (`isExternal` for a new-tab link), `Badge` (neutral, success, warning, error), `Icon` (sizes your own glyph; `ui-kit/icons` adds a few Material Symbols paths), `LinearProgress` (determinate, indeterminate), `Steps` (a compact track of done, current and later checkpoints), `Timeline` (a vertical sequence rail whose nodes hold fields), `ChipGroup` (a wrapping row of chips that folds a long set behind "+N more"), `EventCalendar` (week columns, a week strip or a month grid of dated entries the app feeds), `Agenda` (a day-grouped list of the same entries on a spine, loading at both ends) |
 | Charts | `LineChart` and `BarChart` (1 to 3 series over days or numbers: HTML axes that grow with the text, a readout row for the latest or hovered reading, a dash or pattern and a marker shape per series, and the values as a table behind a native disclosure), `HeatGrid` (a weekday by hour style table with a visible value in every cell and five steps of one hue). All three render complete markup without script. |
-| Containers | `Card` (filled, outlined; optional primary action, or an empty "add" slot that becomes an included card with a remove badge), `List` and `ListItem`, `Disclosure` |
+| Containers | `Card` (filled, outlined; optional primary action, or an empty "add" slot that becomes an included card with a remove badge), `List` and `ListItem`, `Disclosure`, `SelectableList` (rows chosen by their own checkbox and opened in place, several at once; the checkbox, the open control and the row's own buttons are separate targets, never nested) |
 | Overlays and feedback | `Dialog` (dialog, alert dialog), `Sheet` (bottom sheet on phones, side sheet on wider windows), `SnackbarHost` and `useSnackbar`, `Menu` |
 | Navigation | `NavigationBar`, `NavigationRail` (an optional footer destination, or a footer menu such as the account), `TopAppBar`, `LargeTopAppBar` (large title, collapses on scroll), `Tabs` (panels), `TabLinks` (a tab row of page links), `TileGrid` (a grid of small tiles for an overview of many items, in sections), `MediaGrid` (picture and video thumbnails, with optional multi-select in choosing order) |
 | Layout | `Grid` (4, 8 or 12 columns by the grid's width in rem, as Material's window classes, so large text collapses columns; spans per class, row spans on medium and wide grids; `as="ul"`/`"ol"` for a list), `PageSection` |
 
 Collection parts hang off their parent: `Select.Item`, `Select.Option` (native mode), `RadioGroup.Item`, `ChoiceTileGroup.Tile`,
-`ConnectedButtonGroup.Item`, `Menu.Item`, `Menu.Section`, `ComboBox.Item`, `ComboBox.Section`, `Tabs.List`, `Tabs.Tab`, `Tabs.Panel`, `TileGrid.Tile`, `TileGrid.Section`, `Grid.Item`, `Dialog.Trigger`, `Sheet.Trigger`, `Toolbar.Separator`. Each
+`ConnectedButtonGroup.Item`, `Menu.Item`, `Menu.Section`, `ComboBox.Item`, `ComboBox.Section`, `Tabs.List`, `Tabs.Tab`, `Tabs.Panel`, `TileGrid.Tile`, `TileGrid.Section`, `Grid.Item`, `Dialog.Trigger`, `Sheet.Trigger`, `Toolbar.Separator`, `SelectableList.Item`, `SelectableList.Summary`, `SelectableList.Panel`. Each
 component's story lists its props, classes, state hooks and custom properties. The unstyled
 React Aria Components are re-exported from `ui-kit/headless`; that entry deliberately exposes
 React Aria's own types, so keep them out of your domain contracts.
@@ -338,6 +338,82 @@ reference typefaces at them:
   --kit-ref-typeface-mono: 'Your Mono Face', ui-monospace, monospace;
 }
 ```
+
+### Type roles
+
+The fifteen Material 3 Expressive type roles, at the default 16px root size (all sizes are in
+rem, so they follow the reader's text size). Each role has five tokens,
+`--kit-sys-typescale-<role>-font`, `-size`, `-line-height` (the leading), `-weight` and
+`-tracking`; the brand-face roles (display, headline, title) add `-width`. Weights read
+`--kit-ref-weight-regular` and `--kit-ref-weight-medium`; a preset may change them (the plain
+preset's medium is 600). A unit test keeps this table equal to `tokens/sys.json`.
+
+| Role | Size | Leading | Weight | Face | Tokens |
+| --- | --- | --- | --- | --- | --- |
+| `display-large` | 57px | 64px | regular (400) | brand | `--kit-sys-typescale-display-large-*` |
+| `display-medium` | 45px | 52px | regular (400) | brand | `--kit-sys-typescale-display-medium-*` |
+| `display-small` | 36px | 44px | regular (400) | brand | `--kit-sys-typescale-display-small-*` |
+| `headline-large` | 32px | 40px | regular (400) | brand | `--kit-sys-typescale-headline-large-*` |
+| `headline-medium` | 28px | 36px | regular (400) | brand | `--kit-sys-typescale-headline-medium-*` |
+| `headline-small` | 24px | 32px | regular (400) | brand | `--kit-sys-typescale-headline-small-*` |
+| `title-large` | 22px | 28px | regular (400) | brand | `--kit-sys-typescale-title-large-*` |
+| `title-medium` | 16px | 24px | medium (500) | brand | `--kit-sys-typescale-title-medium-*` |
+| `title-small` | 14px | 20px | medium (500) | brand | `--kit-sys-typescale-title-small-*` |
+| `body-large` | 16px | 24px | regular (400) | plain | `--kit-sys-typescale-body-large-*` |
+| `body-medium` | 14px | 20px | regular (400) | plain | `--kit-sys-typescale-body-medium-*` |
+| `body-small` | 12px | 16px | regular (400) | plain | `--kit-sys-typescale-body-small-*` |
+| `label-large` | 14px | 20px | medium (500) | plain | `--kit-sys-typescale-label-large-*` |
+| `label-medium` | 12px | 16px | medium (500) | plain | `--kit-sys-typescale-label-medium-*` |
+| `label-small` | 11px | 16px | medium (500) | plain | `--kit-sys-typescale-label-small-*` |
+
+**Emphasized variants.** The kit has no separate emphasized tokens. An emphasized role keeps its
+role's size, leading, tracking and face and takes the next weight up: a regular role
+`--kit-ref-weight-medium`, a medium role `--kit-ref-weight-bold`.
+
+```css
+.figure {
+  font: var(--kit-sys-typescale-headline-small-size) / var(--kit-sys-typescale-headline-small-line-height) var(--kit-sys-typescale-headline-small-font);
+  font-weight: var(--kit-ref-weight-medium); /* headline-small, emphasized */
+}
+```
+
+### Spacing
+
+The space tokens are steps of an 8px grid with 4px half steps, in rem, so at the default 16px
+root size `--kit-sys-space-050`, `-100`, `-200` and `-300` are exactly 4, 8, 16 and 24px (and
+grow with the reader's text size). Use the `--kit-sys-space-*` tokens; the `--kit-ref-space-*`
+values behind them are for presets. A unit test keeps this table equal to the tokens.
+
+| Token | rem | px at 16px | Use it for |
+| --- | --- | --- | --- |
+| `--kit-sys-space-0` | 0 | 0 | no gap |
+| `--kit-sys-space-050` | 0.25rem | 4px | label to its object (a label above its field, a caption under a figure) |
+| `--kit-sys-space-100` | 0.5rem | 8px | between tap targets and inside buttons |
+| `--kit-sys-space-150` | 0.75rem | 12px | between items inside one group, when 8px is too tight and 16px too loose |
+| `--kit-sys-space-200` | 1rem | 16px | between rows (the least gap between two rows), and the inset of list rows and cards |
+| `--kit-sys-space-300` | 1.5rem | 24px | between sections (the page-section gap) |
+| `--kit-sys-space-400` | 2rem | 32px | larger layout gaps |
+| `--kit-sys-space-500` | 2.5rem | 40px | larger layout gaps |
+| `--kit-sys-space-600` | 3rem | 48px | larger layout gaps |
+| `--kit-sys-space-800` | 4rem | 64px | larger layout gaps |
+
+### Content inset
+
+Text in a `Card` or a `ListItem` starts one documented inset from the item's start edge, so a
+layout test can allow exactly that offset and nothing else:
+
+| Token | Offset from | Default |
+| --- | --- | --- |
+| `--kit-comp-card-content-inset` | the card's outer start edge (its edge, padding and density together) | `calc(var(--kit-comp-card-outline-width) + var(--kit-comp-card-padding) + var(--kit-sys-density-scale) * var(--kit-sys-density-step))`, 17px at the default density |
+| `--kit-comp-list-item-content-inset` | the row's start edge, to its leading part or, without one, its text | `var(--kit-comp-list-padding-inline)`, 16px |
+
+Each card and each row computes its inset on its own element from the padding tokens it sees, and
+its start padding reads it, so the token is the offset, not a copy of it. Read it on the element
+(`getComputedStyle(card).getPropertyValue('--kit-comp-card-content-inset')`, a `calc()` that a
+probe's `inline-size: var(…)` turns into px). Change it by setting the padding tokens
+(`--kit-comp-card-padding`, `--kit-comp-list-padding-inline`) anywhere, on a theme boundary or any
+page subtree; a value set on the inset token itself is replaced on each card and row. An included
+card (`include`) draws a 1px thicker edge, which puts its content 1px further in.
 
 ### Target size and density
 
