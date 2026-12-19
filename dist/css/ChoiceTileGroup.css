@@ -1,0 +1,271 @@
+@layer kit;
+
+/*
+ * The kit's three accessibility fallbacks: the only built-in sizes in core, a documented exception to
+ * the no-literal rule. They take effect only where no token file supplies a value, so a project's
+ * tokens always decide the look.
+ * 1. Target floor: targets stay at least 24px square.
+ * 2. Focus: keyboard focus always draws a visible ring.
+ * 3. Reduced motion: kit animations and transitions stop when the person asks for less motion.
+ */
+/* stylelint-disable unit-disallowed-list, color-no-hex -- the documented fallbacks above */
+@layer kit {
+  @property --kit-sys-target-floor {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 24px;
+  }
+
+  @property --kit-sys-target-min {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 24px;
+  }
+
+  @property --kit-sys-focus-width {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 2px;
+  }
+
+  @property --kit-sys-focus-offset {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 2px;
+  }
+
+  @property --kit-sys-focus-color {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: #000;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :where([class^="kit-"], [class*=" kit-"]),
+    :where([class^="kit-"], [class*=" kit-"])::before,
+    :where([class^="kit-"], [class*=" kit-"])::after {
+      /* Important in a layer: a person's motion setting outranks any styling. */
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+    }
+  }
+}
+/* stylelint-enable unit-disallowed-list, color-no-hex */
+
+@layer kit {
+  .kit-mark {
+    position: relative;
+    display: inline-block;
+    flex: none;
+    box-sizing: border-box;
+    inline-size: var(--kit-comp-mark-size);
+    block-size: var(--kit-comp-mark-size);
+  }
+
+  .kit-mark::before {
+    position: absolute;
+    box-sizing: border-box;
+    content: "";
+  }
+
+  /* Drawn with physical sides so the marks never mirror in right-to-left text. */
+  .kit-mark[data-mark="check"]::before {
+    top: 12%;
+    left: 36%;
+    width: 30%;
+    height: 58%;
+    border-right: var(--kit-comp-mark-stroke) solid currentcolor;
+    border-bottom: var(--kit-comp-mark-stroke) solid currentcolor;
+    transform: rotate(45deg);
+  }
+
+  .kit-mark[data-mark="dash"]::before {
+    top: calc(50% - var(--kit-comp-mark-stroke) / 2);
+    right: 20%;
+    left: 20%;
+    height: var(--kit-comp-mark-stroke);
+    background-color: currentcolor;
+  }
+
+  .kit-mark[data-mark="chevron"]::before {
+    top: 22%;
+    left: 32%;
+    width: 36%;
+    height: 36%;
+    border-right: var(--kit-comp-mark-stroke) solid currentcolor;
+    border-bottom: var(--kit-comp-mark-stroke) solid currentcolor;
+    transform: rotate(45deg);
+  }
+
+  .kit-mark__glyph {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+}
+
+@layer kit {
+  .kit-spinner {
+    flex: none;
+    box-sizing: border-box;
+    inline-size: var(--kit-comp-spinner-size);
+    block-size: var(--kit-comp-spinner-size);
+    border: var(--kit-comp-spinner-width) solid currentcolor;
+    border-inline-end-color: transparent;
+    border-radius: var(--kit-comp-spinner-progress-dot-shape);
+    animation: kit-spin var(--kit-comp-spinner-period) linear infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .kit-spinner {
+      animation: none;
+    }
+  }
+
+  @keyframes kit-spin {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+}
+
+@layer kit {
+  .kit-choice-tile-group {
+    container: kit-choice-tile-group / inline-size;
+  }
+
+  /* Two columns, three on wider containers, one when large text leaves no room for two. Rows share the tallest tile's height. */
+  .kit-choice-tile-group__tiles {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+    gap: var(--kit-comp-choice-tile-group-gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @container kit-choice-tile-group (width < 18rem) {
+    .kit-choice-tile-group__tiles {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @container kit-choice-tile-group (width >= 30rem) {
+    .kit-choice-tile-group__tiles {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .kit-choice-tile {
+    --_kit-choice-tile-container: var(--kit-comp-choice-tile-group-container);
+    --_kit-choice-tile-label: var(--kit-comp-choice-tile-group-label);
+    --_kit-choice-tile-icon: var(--kit-comp-choice-tile-group-icon);
+
+    display: flex;
+  }
+
+  .kit-choice-tile[data-selected] {
+    --_kit-choice-tile-container: var(--kit-comp-choice-tile-group-selected-container);
+    --_kit-choice-tile-label: var(--kit-comp-choice-tile-group-selected-label);
+    --_kit-choice-tile-icon: var(--kit-comp-choice-tile-group-selected-label);
+  }
+
+  .kit-choice-tile[data-disabled] {
+    --_kit-choice-tile-label: var(--kit-comp-choice-tile-group-disabled-label);
+    --_kit-choice-tile-icon: color-mix(in srgb, var(--kit-comp-choice-tile-group-disabled-label) var(--kit-sys-state-disabled-content), transparent);
+  }
+
+  /* The icon above the label, both centred; the tile grows with its text and never shrinks it. */
+  .kit-choice-tile__button {
+    --_kit-choice-tile-state: transparent;
+
+    position: relative;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--kit-comp-choice-tile-group-content-gap);
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-block-size: max(var(--kit-comp-choice-tile-group-min-height, var(--kit-sys-target-floor)), var(--kit-sys-target-min), var(--kit-sys-target-floor));
+    margin: 0;
+    padding-block: calc(var(--kit-comp-choice-tile-group-padding-block) + var(--kit-sys-density-scale) * var(--kit-sys-density-step) / 2);
+    padding-inline: var(--kit-comp-choice-tile-group-padding-inline);
+    border: var(--kit-comp-choice-tile-group-outline-width) solid transparent;
+    border-radius: var(--kit-comp-choice-tile-group-shape);
+    outline: none;
+    background-color: var(--_kit-choice-tile-container);
+    background-image: linear-gradient(var(--_kit-choice-tile-state), var(--_kit-choice-tile-state));
+    color: var(--_kit-choice-tile-label);
+    font-family: var(--kit-comp-choice-tile-group-label-font);
+    font-size: var(--kit-comp-choice-tile-group-label-size);
+    font-weight: var(--kit-comp-choice-tile-group-label-weight);
+    line-height: var(--kit-comp-choice-tile-group-label-line-height);
+    letter-spacing: var(--kit-comp-choice-tile-group-label-tracking);
+    text-align: center;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Chosen: the secondary container, a solid outline, a bolder label and a check mark. */
+  .kit-choice-tile[data-selected] .kit-choice-tile__button {
+    border-color: var(--kit-comp-choice-tile-group-selected-outline);
+    font-weight: var(--kit-comp-choice-tile-group-selected-weight);
+  }
+
+  .kit-choice-tile:not([data-disabled], [data-busy]) .kit-choice-tile__button[data-hovered] {
+    --_kit-choice-tile-state: color-mix(in srgb, currentcolor var(--kit-sys-state-hover), transparent);
+  }
+
+  .kit-choice-tile:not([data-disabled], [data-busy]) .kit-choice-tile__button[data-pressed] {
+    --_kit-choice-tile-state: color-mix(in srgb, currentcolor var(--kit-sys-state-pressed), transparent);
+  }
+
+  /* Locked: a dashed edge as well as the quieter label, which stays readable. */
+  .kit-choice-tile[data-disabled] .kit-choice-tile__button {
+    border-style: var(--kit-sys-state-disabled-outline-style);
+    border-color: currentcolor;
+    cursor: default;
+  }
+
+  .kit-choice-tile[data-busy] .kit-choice-tile__button {
+    cursor: progress;
+  }
+
+  .kit-choice-tile .kit-choice-tile__button[data-focus-visible] {
+    --_kit-choice-tile-state: color-mix(in srgb, currentcolor var(--kit-sys-state-focus), transparent);
+
+    outline: var(--kit-sys-focus-width) solid var(--kit-sys-focus-color);
+    outline-offset: var(--kit-sys-focus-offset);
+  }
+
+  .kit-choice-tile__icon {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--kit-comp-choice-tile-group-icon-size);
+    block-size: var(--kit-comp-choice-tile-group-icon-size);
+    color: var(--_kit-choice-tile-icon);
+  }
+
+  .kit-choice-tile__icon > :is(svg, .kit-icon) {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  /* Breaks between words; only a single word wider than the tile breaks inside. */
+  .kit-choice-tile__label {
+    max-inline-size: 100%;
+    overflow-wrap: break-word;
+  }
+
+  .kit-choice-tile__check {
+    position: absolute;
+    inset-block-start: var(--kit-comp-choice-tile-group-check-inset);
+    inset-inline-end: var(--kit-comp-choice-tile-group-check-inset);
+  }
+}

@@ -1,0 +1,213 @@
+@layer kit;
+
+/*
+ * The kit's three accessibility fallbacks: the only built-in sizes in core, a documented exception to
+ * the no-literal rule. They take effect only where no token file supplies a value, so a project's
+ * tokens always decide the look.
+ * 1. Target floor: targets stay at least 24px square.
+ * 2. Focus: keyboard focus always draws a visible ring.
+ * 3. Reduced motion: kit animations and transitions stop when the person asks for less motion.
+ */
+/* stylelint-disable unit-disallowed-list, color-no-hex -- the documented fallbacks above */
+@layer kit {
+  @property --kit-sys-target-floor {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 24px;
+  }
+
+  @property --kit-sys-target-min {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 24px;
+  }
+
+  @property --kit-sys-focus-width {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 2px;
+  }
+
+  @property --kit-sys-focus-offset {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 2px;
+  }
+
+  @property --kit-sys-focus-color {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: #000;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :where([class^="kit-"], [class*=" kit-"]),
+    :where([class^="kit-"], [class*=" kit-"])::before,
+    :where([class^="kit-"], [class*=" kit-"])::after {
+      /* Important in a layer: a person's motion setting outranks any styling. */
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+    }
+  }
+}
+/* stylelint-enable unit-disallowed-list, color-no-hex */
+
+@layer kit {
+  .kit-mark {
+    position: relative;
+    display: inline-block;
+    flex: none;
+    box-sizing: border-box;
+    inline-size: var(--kit-comp-mark-size);
+    block-size: var(--kit-comp-mark-size);
+  }
+
+  .kit-mark::before {
+    position: absolute;
+    box-sizing: border-box;
+    content: "";
+  }
+
+  /* Drawn with physical sides so the marks never mirror in right-to-left text. */
+  .kit-mark[data-mark="check"]::before {
+    top: 12%;
+    left: 36%;
+    width: 30%;
+    height: 58%;
+    border-right: var(--kit-comp-mark-stroke) solid currentcolor;
+    border-bottom: var(--kit-comp-mark-stroke) solid currentcolor;
+    transform: rotate(45deg);
+  }
+
+  .kit-mark[data-mark="dash"]::before {
+    top: calc(50% - var(--kit-comp-mark-stroke) / 2);
+    right: 20%;
+    left: 20%;
+    height: var(--kit-comp-mark-stroke);
+    background-color: currentcolor;
+  }
+
+  .kit-mark[data-mark="chevron"]::before {
+    top: 22%;
+    left: 32%;
+    width: 36%;
+    height: 36%;
+    border-right: var(--kit-comp-mark-stroke) solid currentcolor;
+    border-bottom: var(--kit-comp-mark-stroke) solid currentcolor;
+    transform: rotate(45deg);
+  }
+
+  .kit-mark__glyph {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+}
+
+@layer kit {
+  .kit-color-swatches {
+    display: flex;
+    flex-direction: column;
+    gap: var(--kit-comp-color-swatches-label-gap);
+    min-inline-size: 0;
+  }
+
+  .kit-color-swatches__label {
+    color: var(--kit-comp-color-swatches-label);
+    font-family: var(--kit-comp-color-swatches-label-font);
+    font-size: var(--kit-comp-color-swatches-label-size);
+    font-weight: var(--kit-comp-color-swatches-label-weight);
+    font-stretch: var(--kit-comp-color-swatches-label-width);
+    line-height: var(--kit-comp-color-swatches-label-line-height);
+    letter-spacing: var(--kit-comp-color-swatches-label-tracking);
+  }
+
+  .kit-color-swatches__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--kit-comp-color-swatches-gap);
+    outline: none;
+  }
+
+  /* The swatch is the target: never smaller than the target tokens, whatever its size token says. */
+  .kit-color-swatches__swatch {
+    --_kit-color-swatches-ring: inset 0 0 0 var(--kit-comp-color-swatches-edge-width) var(--kit-comp-color-swatches-edge);
+
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    inline-size: max(var(--kit-comp-color-swatches-size, var(--kit-sys-target-floor)), var(--kit-sys-target-min), var(--kit-sys-target-floor));
+    block-size: max(var(--kit-comp-color-swatches-size, var(--kit-sys-target-floor)), var(--kit-sys-target-min), var(--kit-sys-target-floor));
+    border-radius: var(--kit-comp-color-swatches-shape);
+    outline: none;
+    background-color: var(--_kit-color-swatches-fill);
+    box-shadow: var(--_kit-color-swatches-ring);
+    color: var(--_kit-color-swatches-on-fill, var(--kit-comp-color-swatches-check));
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Chosen: a check mark and a thicker outline, with a gap ring so the outline reads on any fill. */
+  .kit-color-swatches__swatch[data-selected] {
+    --_kit-color-swatches-ring:
+      inset 0 0 0 var(--kit-comp-color-swatches-selected-outline-width) var(--kit-comp-color-swatches-selected-outline),
+      inset 0 0 0 calc(var(--kit-comp-color-swatches-selected-outline-width) + var(--kit-comp-color-swatches-selected-gap-width)) var(--kit-comp-color-swatches-selected-gap);
+  }
+
+  .kit-color-swatches__swatch[data-hovered] {
+    filter: brightness(calc(100% - var(--kit-sys-state-hover)));
+  }
+
+  .kit-color-swatches__swatch[data-pressed] {
+    filter: brightness(calc(100% - var(--kit-sys-state-pressed)));
+  }
+
+  .kit-color-swatches__swatch[data-focus-visible] {
+    outline: var(--kit-sys-focus-width) solid var(--kit-sys-focus-color);
+    outline-offset: var(--kit-sys-focus-offset);
+  }
+
+  .kit-color-swatches__swatch[data-disabled] {
+    opacity: var(--kit-sys-state-disabled-content);
+    outline: var(--kit-sys-border-thin) var(--kit-sys-state-disabled-outline-style) var(--kit-comp-color-swatches-disabled);
+    outline-offset: var(--kit-sys-border-thin);
+    cursor: default;
+  }
+
+  /* The name, shown above the swatch on hover and keyboard focus; the option's own name already carries it. */
+  .kit-color-swatches__tooltip {
+    position: absolute;
+    inset-block-end: calc(100% + var(--kit-comp-tooltip-offset));
+
+    /* Centred with physical sides, so it never shifts in right-to-left text. */
+    left: 50%;
+    z-index: 1;
+    box-sizing: border-box;
+    max-inline-size: var(--kit-comp-tooltip-max-width);
+    padding-block: var(--kit-comp-tooltip-padding-block);
+    padding-inline: var(--kit-comp-tooltip-padding-inline);
+    border-radius: var(--kit-comp-tooltip-shape);
+    background-color: var(--kit-comp-tooltip-container);
+    color: var(--kit-comp-tooltip-label);
+    font-family: var(--kit-comp-tooltip-label-font);
+    font-size: var(--kit-comp-tooltip-label-size);
+    font-weight: var(--kit-comp-tooltip-label-weight);
+    line-height: var(--kit-comp-tooltip-label-line-height);
+    letter-spacing: var(--kit-comp-tooltip-label-tracking);
+    white-space: nowrap;
+    pointer-events: none;
+    transform: translateX(-50%);
+    visibility: hidden;
+  }
+
+  .kit-color-swatches__swatch:is([data-hovered], [data-focus-visible]) .kit-color-swatches__tooltip {
+    visibility: visible;
+  }
+
+  .kit-color-swatches[data-disabled] .kit-color-swatches__label {
+    color: color-mix(in srgb, var(--kit-comp-color-swatches-disabled) var(--kit-sys-state-disabled-content), transparent);
+  }
+}
