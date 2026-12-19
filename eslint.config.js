@@ -52,16 +52,16 @@ export default tseslint.config(
           'EventTarget',
         ].map((name) => ({ name, message: 'Reach the platform through a port (src/ports) and inject the browser adapter.' })),
       ],
-      // DOM queries and focus moves on elements: containment, matching, lookup, measuring and focus.
+      // DOM queries and focus moves on elements: containment, matching, lookup, measuring, focus and text selection.
       'no-restricted-syntax': [
         'error',
         {
           selector:
-            'CallExpression[callee.property.name=/^(contains|matches|closest|focus|blur|querySelector|querySelectorAll|getElementById|getBoundingClientRect|getClientRects|scrollIntoView)$/]',
+            'CallExpression[callee.property.name=/^(contains|matches|closest|focus|blur|querySelector|querySelectorAll|getElementById|getBoundingClientRect|getClientRects|scrollIntoView|setSelectionRange)$/]',
           message: 'DOM queries and focus belong in a browser adapter (src/adapters) behind a port.',
         },
         {
-          selector: 'MemberExpression[property.name=/^(activeElement|ownerDocument|isConnected|defaultView)$/]',
+          selector: 'MemberExpression[property.name=/^(activeElement|ownerDocument|isConnected|defaultView|selectionStart|selectionEnd)$/]',
           message: 'DOM queries and focus belong in a browser adapter (src/adapters) behind a port.',
         },
       ],

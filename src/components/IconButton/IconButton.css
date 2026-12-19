@@ -42,6 +42,14 @@
     border: var(--kit-comp-icon-button-outlined-outline-width) solid var(--kit-comp-icon-button-outlined-outline);
   }
 
+  /* A pressed toggle (isSelected): a filled container and an inner edge, never colour alone. */
+  .kit-icon-button[data-selected] {
+    --_kit-icon-button-container: var(--kit-comp-icon-button-selected-container);
+    --_kit-icon-button-icon: var(--kit-comp-icon-button-selected-icon);
+
+    box-shadow: inset 0 0 0 var(--kit-comp-icon-button-selected-edge-width) var(--kit-comp-icon-button-selected-edge);
+  }
+
   .kit-icon-button[data-hovered] {
     --_kit-icon-button-state: color-mix(in srgb, var(--_kit-icon-button-icon) var(--kit-sys-state-hover), transparent);
   }
@@ -66,8 +74,12 @@
     cursor: default;
   }
 
-  .kit-icon-button[data-disabled]:is([data-variant="tonal"], [data-variant="filled"]) {
+  .kit-icon-button[data-disabled]:is([data-variant="tonal"], [data-variant="filled"], [data-selected]) {
     --_kit-icon-button-container: color-mix(in srgb, var(--kit-comp-icon-button-disabled-container) var(--kit-sys-state-disabled-container), transparent);
+  }
+
+  .kit-icon-button[data-disabled][data-selected] {
+    box-shadow: inset 0 0 0 var(--kit-comp-icon-button-selected-edge-width) var(--_kit-icon-button-icon);
   }
 
   .kit-icon-button[data-pending] {

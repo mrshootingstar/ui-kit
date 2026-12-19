@@ -2,6 +2,17 @@
 
 All notable changes to this kit. Versions follow semantic versioning.
 
+## 10.10.0
+
+Controlled selection for a formatting row above a plain-text field, from consumer-h (#193).
+
+- **TextArea controlled selection** (#193, consumer-h): `selection?: TextAreaSelection` (new type, `{ start: number; end: number }`, UTF-16 offsets; a caret when equal) is selected in the text area on mount and whenever it changes, and the field keeps it while focus is elsewhere. `onSelectionChange?` reports the reader's selection while the field has focus: selecting, caret moves by keyboard or pointer, and typing. Only a changed `selection` is applied, so a value update whose report arrives a render later never pulls the caret back; set `value` and `selection` together when an edit moves it. `focusOnSelect?` moves focus back to the field on each later change, so a toolbar press returns the reader to the text with the new selection. `ref` still points at the root element. New `FormattingToolbar` story: a kit `Toolbar` of `IconButton`s wraps the selection in light markup (`**b**`, `++u++`, `# `, `- `, a link), keeps the same text selected, and derives each pressed state from the selection. Unit tests cover both directions, typing with a controlled caret, and focus return; a proof presses Bold by pointer and by keyboard and runs axe.
+- **IconButton toggle** (#193, consumer-h): `isSelected?: boolean` on `IconButton` (actions only; with `href` it is a type error) makes it a toggle, written as `aria-pressed` and `[data-selected]`. A pressed toggle sits on the selected container with an edge drawn inside it, so pressed differs from unpressed by more than colour; a pressed disabled toggle keeps the edge in the disabled ink. Left out, nothing changes and a plain `aria-pressed` still passes through. (`TooltiplessIconButton`'s props type can't grow in a minor, so it does not take it.) New tokens `--kit-comp-icon-button-selected-{container,icon,edge,edge-width}`; new `Toggle` story.
+- **Icons** (#193, consumer-h): `format_bold`, `format_underlined`, `format_h1`, `format_list_bulleted` and `link` in `ui-kit/icons`, from the same Material Symbols package.
+- The platform lint now keeps reading and setting a text selection (`selectionStart`, `selectionEnd`, `setSelectionRange`) inside the browser adapters, behind a new text-selection port.
+
+Every new proof fails with its fix taken out.
+
 ## 10.9.0
 
 Fixes and additions from consumer-h, consumer-a, consumer-c and consumer-i (#179, #183, #186, #188, #189, #194, #195, #196, #197, #198).

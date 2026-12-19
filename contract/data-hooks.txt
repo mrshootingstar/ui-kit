@@ -456,6 +456,7 @@ IconButton styles data-placement="left"
 IconButton styles data-placement="right"
 IconButton styles data-placement="top"
 IconButton styles data-pressed
+IconButton styles data-selected
 IconButton styles data-variant
 IconButton styles data-variant="filled"
 IconButton styles data-variant="outlined"

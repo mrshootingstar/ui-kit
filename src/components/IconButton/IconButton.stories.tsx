@@ -15,13 +15,15 @@ An icon-only action with a required \`label\`. The label is the accessible name 
 
 **Props:** \`icon\`, \`label\` (required), \`variant\` (\`standard\` | \`tonal\` | \`filled\` for a screen's one primary action | \`outlined\` beside text), \`isPending\` (actions only), \`badge\` (a count on the icon's top-end corner, Material 3's large badge; none when 0 or left out; hidden from assistive technology, so put the count in \`label\` too, such as "Notifications, 3 unread"), \`badgeMax\` (the largest count shown; more reads as "99+" by default), \`href\` (link form), \`className\`, and every React Aria Button or Link prop. With \`href\` it renders a React Aria \`Link\` with the same look and tooltip, for navigations that look like icon buttons. \`preventFocusOnPress\` keeps focus where it is when pressed, for toolbars beside a text editor.
 
-**Without a tooltip:** \`TooltiplessIconButton\` takes the same props (except \`badge\` and \`badgeMax\`) and has the same look, name and link form, without the hover and focus tooltip. It lives in its own module and imports no tooltip or overlay code, so a page whose icon buttons are all tooltip-free does not ship React Aria's tooltip (about 6 KB gzip). Its \`label\` is still required and is still the accessible name. A visible tooltip helps pointer users discover what an unlabeled icon does, so keep \`IconButton\` for most icons; use \`TooltiplessIconButton\` for touch-first toggles whose meaning is clear from the icon, such as a menu toggle. Importing \`IconButton\` anywhere on the page brings the tooltip back.
+**Toggle:** \`isSelected\` (actions only; with \`href\` it is a type error) makes the button a toggle, written as \`aria-pressed\` and \`[data-selected]\`, such as a format at the caret in a formatting toolbar (see TextArea's FormattingToolbar). A pressed toggle sits on the selected container with an edge drawn inside it, so pressed differs from unpressed by more than colour. Leave it out for a plain action; \`isSelected={false}\` is an unpressed toggle (\`aria-pressed="false"\`).
+
+**Without a tooltip:** \`TooltiplessIconButton\` takes the same props (except \`badge\`, \`badgeMax\` and \`isSelected\`) and has the same look, name and link form, without the hover and focus tooltip. It lives in its own module and imports no tooltip or overlay code, so a page whose icon buttons are all tooltip-free does not ship React Aria's tooltip (about 6 KB gzip). Its \`label\` is still required and is still the accessible name. A visible tooltip helps pointer users discover what an unlabeled icon does, so keep \`IconButton\` for most icons; use \`TooltiplessIconButton\` for touch-first toggles whose meaning is clear from the icon, such as a menu toggle. Importing \`IconButton\` anywhere on the page brings the tooltip back.
 
 **Classes:** \`kit-icon-button\`, \`kit-icon-button__icon\`, \`kit-icon-button__badge\`, \`kit-icon-button__tooltip\`, \`kit-spinner\`.
 
-**State hooks:** \`[data-variant]\`, \`[data-hovered]\`, \`[data-focus-visible]\`, \`[data-pressed]\`, \`[data-disabled]\`, \`[data-pending]\`; tooltip \`[data-entering]\`, \`[data-exiting]\`, \`[data-placement]\`.
+**State hooks:** \`[data-variant]\`, \`[data-selected]\` (a pressed toggle), \`[data-hovered]\`, \`[data-focus-visible]\`, \`[data-pressed]\`, \`[data-disabled]\`, \`[data-pending]\`; tooltip \`[data-entering]\`, \`[data-exiting]\`, \`[data-placement]\`.
 
-**Custom properties:** \`--kit-comp-icon-button-standard-icon\`, \`--kit-comp-icon-button-tonal-container\`, \`--kit-comp-icon-button-tonal-icon\`, \`--kit-comp-icon-button-filled-container\`, \`--kit-comp-icon-button-filled-icon\`, \`--kit-comp-icon-button-outlined-icon\`, \`--kit-comp-icon-button-outlined-outline\`, \`--kit-comp-icon-button-outlined-outline-width\`, \`--kit-comp-icon-button-disabled-container\`, \`--kit-comp-icon-button-disabled-icon\`, \`--kit-comp-icon-button-shape\`, \`--kit-comp-icon-button-icon-size\`, \`--kit-comp-icon-button-tooltip-container\`, \`--kit-comp-icon-button-tooltip-label\`, \`--kit-comp-icon-button-tooltip-shape\`, \`--kit-comp-icon-button-tooltip-padding-block\`, \`--kit-comp-icon-button-tooltip-padding-inline\`, \`--kit-comp-icon-button-tooltip-label-*\`, \`--kit-comp-icon-button-badge-container\`, \`--kit-comp-icon-button-badge-label\`, \`--kit-comp-icon-button-badge-height\`, \`--kit-comp-icon-button-badge-padding-inline\`, \`--kit-comp-icon-button-badge-shape\`, \`--kit-comp-icon-button-badge-overlap-inline\` and \`-overlap-block\` (how far the badge's bottom-start corner reaches over the icon from its top-end corner; in px, so larger text grows the badge away from the glyph), \`--kit-comp-icon-button-badge-label-*\`. Shared: \`--kit-sys-target-min\` (the button's size), \`--kit-sys-focus-*\`, \`--kit-sys-state-*\`.
+**Custom properties:** \`--kit-comp-icon-button-standard-icon\`, \`--kit-comp-icon-button-tonal-container\`, \`--kit-comp-icon-button-tonal-icon\`, \`--kit-comp-icon-button-filled-container\`, \`--kit-comp-icon-button-filled-icon\`, \`--kit-comp-icon-button-outlined-icon\`, \`--kit-comp-icon-button-outlined-outline\`, \`--kit-comp-icon-button-outlined-outline-width\`, \`--kit-comp-icon-button-disabled-container\`, \`--kit-comp-icon-button-disabled-icon\`, \`--kit-comp-icon-button-selected-container\`, \`--kit-comp-icon-button-selected-icon\`, \`--kit-comp-icon-button-selected-edge\`, \`--kit-comp-icon-button-selected-edge-width\`, \`--kit-comp-icon-button-shape\`, \`--kit-comp-icon-button-icon-size\`, \`--kit-comp-icon-button-tooltip-container\`, \`--kit-comp-icon-button-tooltip-label\`, \`--kit-comp-icon-button-tooltip-shape\`, \`--kit-comp-icon-button-tooltip-padding-block\`, \`--kit-comp-icon-button-tooltip-padding-inline\`, \`--kit-comp-icon-button-tooltip-label-*\`, \`--kit-comp-icon-button-badge-container\`, \`--kit-comp-icon-button-badge-label\`, \`--kit-comp-icon-button-badge-height\`, \`--kit-comp-icon-button-badge-padding-inline\`, \`--kit-comp-icon-button-badge-shape\`, \`--kit-comp-icon-button-badge-overlap-inline\` and \`-overlap-block\` (how far the badge's bottom-start corner reaches over the icon from its top-end corner; in px, so larger text grows the badge away from the glyph), \`--kit-comp-icon-button-badge-label-*\`. Shared: \`--kit-sys-target-min\` (the button's size), \`--kit-sys-focus-*\`, \`--kit-sys-state-*\`.
 `;
 
 const meta = {
@@ -183,5 +185,31 @@ export const WithBadge: Story = {
     const canvas = within(canvasElement);
     await expect(canvas.getByRole('button', { name: 'Notifications, 120 unread' })).toHaveTextContent('99+');
     await expect(canvas.getByRole('button', { name: 'Notifications, 64 unread' })).toHaveTextContent('50+');
+  },
+};
+
+const boldGlyph = (
+  <KitIcon
+    glyph={
+      <svg viewBox={iconViewBox} fill="currentColor" focusable="false" aria-hidden="true">
+        <path d={iconPath('format_bold')} />
+      </svg>
+    }
+  />
+);
+
+/** A toggle (#193): \`isSelected\` writes \`aria-pressed\`; pressed sits on a filled container with an inner edge. */
+export const Toggle: Story = {
+  render: () => (
+    <div className="kit-showcase__row">
+      <IconButton icon={boldGlyph} label="Bold" isSelected />
+      <IconButton icon={boldGlyph} label="Bold, off" isSelected={false} />
+      <IconButton icon={boldGlyph} label="Bold, pressed and disabled" isSelected isDisabled />
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getByRole('button', { name: 'Bold' })).toHaveAttribute('aria-pressed', 'true');
+    await expect(canvas.getByRole('button', { name: 'Bold, off' })).toHaveAttribute('aria-pressed', 'false');
   },
 };

@@ -109,5 +109,31 @@ describe('IconButton', () => {
     expect(badgeOf('Notifications')).toBeNull();
     expect(badgeOf('Inbox, 2 unread')).toHaveTextContent(/^2$/);
   });
+
+  it('is a toggle with isSelected: aria-pressed and a selected data hook, neither when left out (#193)', () => {
+    render(
+      <>
+        <IconButton icon={<span />} label="Bold" isSelected />
+        <IconButton icon={<span />} label="Italic" isSelected={false} />
+        <IconButton icon={<span />} label="Undo" />
+      </>,
+    );
+    expect(screen.getByRole('button', { name: 'Bold' })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('button', { name: 'Bold' })).toHaveAttribute('data-selected', 'true');
+    expect(screen.getByRole('button', { name: 'Italic' })).toHaveAttribute('aria-pressed', 'false');
+    expect(screen.getByRole('button', { name: 'Italic' })).not.toHaveAttribute('data-selected');
+    expect(screen.getByRole('button', { name: 'Undo' })).not.toHaveAttribute('aria-pressed');
+  });
+
+  it('keeps a plain aria-pressed working when isSelected is left out', () => {
+    render(<IconButton icon={<span />} label="Show password" aria-pressed />);
+    expect(screen.getByRole('button', { name: 'Show password' })).toHaveAttribute('aria-pressed', 'true');
+  });
+
+  it('rejects isSelected on the link form in its types', () => {
+    // @ts-expect-error a link is never a toggle
+    const link = () => <IconButton icon={<span />} label="Help" href="/help" isSelected />;
+    expect(link).toBeTypeOf('function');
+  });
 });
 

@@ -2084,3 +2084,58 @@ for (const scale of [100, 200]) {
     }
   });
 }
+
+// 10.10.0 (#193)
+
+test('formatting toolbar above a text area: Bold wraps the selection, keeps it selected and focused, and shows pressed by more than colour; axe passes (#193)', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/iframe.html?id=components-textarea--formatting-toolbar&viewMode=story&globals=mode:light;contrast:medium');
+  const area = page.getByRole('textbox', { name: 'Message' });
+  const bold = page.getByRole('toolbar', { name: 'Formatting' }).getByRole('button', { name: 'Bold' });
+  await expect(area).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  await expect(bold).toHaveAttribute('aria-pressed', 'false');
+  const look = () =>
+    bold.evaluate((node) => {
+      const style = getComputedStyle(node);
+      return { fill: style.backgroundColor, edge: style.boxShadow };
+    });
+  const off = await look();
+
+  // The reader selects "with" from the keyboard; the app hears it through onSelectionChange.
+  await area.evaluate((node: HTMLTextAreaElement) => node.focus());
+  await area.press('Home');
+  for (let step = 0; step < 11; step += 1) await area.press('ArrowRight');
+  for (let step = 0; step < 4; step += 1) await area.press('Shift+ArrowRight');
+  await bold.click();
+  await expect(area).toHaveValue('Plain text **with** a few words to format.');
+  await expect(area).toBeFocused();
+  expect(await area.evaluate((node: HTMLTextAreaElement) => [node.selectionStart, node.selectionEnd])).toEqual([13, 17]);
+  await expect(bold).toHaveAttribute('aria-pressed', 'true');
+
+  // Pressed differs from unpressed by more than colour: a drawn edge appears, and the fill changes.
+  await page.mouse.move(0, 0);
+  const on = await look();
+  expect(off.edge).toBe('none');
+  expect(on.edge).toMatch(/inset/);
+  expect(on.edge).not.toMatch(/ 0px inset|^none$/);
+  // The fill eases in over the short motion duration, so wait for it.
+  await expect.poll(async () => (await look()).fill).not.toBe(off.fill);
+
+  // Keyboard: back to the toolbar, Enter on Bold unwraps and returns to the field with the same text selected.
+  await page.keyboard.press('Shift+Tab');
+  await expect(bold).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(area).toHaveValue('Plain text with a few words to format.');
+  await expect(area).toBeFocused();
+  expect(await area.evaluate((node: HTMLTextAreaElement) => [node.selectionStart, node.selectionEnd])).toEqual([11, 15]);
+  await expect(bold).toHaveAttribute('aria-pressed', 'false');
+
+  await page.addScriptTag({ path: axePath });
+  const violations = await page.evaluate(async () => {
+    type Axe = { run: (context: object, options?: object) => Promise<{ violations: { id: string }[] }> };
+    const { axe } = window as unknown as { axe: Axe };
+    return (await axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag22aa'] })).violations.map((violation) => violation.id);
+  });
+  expect(violations).toEqual([]);
+});

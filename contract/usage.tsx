@@ -1626,3 +1626,17 @@ export function Additions10900() {
     </LocaleProvider10900>
   );
 }
+
+// 10.10.0
+import { IconButton as IconButton101000, TextArea as TextArea101000, type TextAreaSelection as TextAreaSelection101000 } from '../src/index.ts';
+
+const selection101000: TextAreaSelection101000 = { start: 0, end: 4 };
+
+export function Additions101000() {
+  return (
+    <>
+      <TextArea101000 label="Message" value="Text" selection={selection101000} onSelectionChange={(next: TextAreaSelection101000) => void next} focusOnSelect />
+      <IconButton101000 icon={<span />} label="Bold" isSelected />
+    </>
+  );
+}

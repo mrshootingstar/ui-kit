@@ -12,4 +12,5 @@ export { Spinner } from './Spinner';
 export { useCollapsingBand } from './useCollapsingBand';
 export { useForgetAnnouncements } from './useForgetAnnouncements';
 export { useMeasuredThemeBoundary } from './useMeasuredThemeBoundary';
+export { useControlledSelection } from './useControlledSelection';
 export { useThemeBoundary } from './useThemeBoundary';

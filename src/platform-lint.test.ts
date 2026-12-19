@@ -26,6 +26,13 @@ describe('platform access outside the adapters', () => {
     ]);
   });
 
+  it('rejects reading and setting a text selection in shipped code', async () => {
+    const code = `export function bad(area: HTMLTextAreaElement) {
+      area.setSelectionRange(area.selectionStart ?? 0, area.selectionEnd ?? 0);
+    }\n`;
+    expect(await errors('src/internal/example.ts', code)).toEqual(['no-restricted-syntax', 'no-restricted-syntax', 'no-restricted-syntax']);
+  });
+
   it('allows the same code in a browser adapter, and DOM types in type positions anywhere', async () => {
     expect(await errors('src/adapters/example.ts', 'export const isIn = (a: Element, b: Node) => a.contains(b) && b instanceof HTMLElement;\n')).toEqual([]);
     expect(await errors('src/internal/example.ts', 'export type Target = HTMLElement | null;\n')).toEqual([]);

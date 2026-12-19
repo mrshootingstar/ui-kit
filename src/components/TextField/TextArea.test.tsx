@@ -1,7 +1,8 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
-import { TextArea } from './TextArea';
+import { TextArea, type TextAreaSelection } from './TextArea';
 
 describe('TextArea', () => {
   it('labels a multi-line text area and merges the caller class', () => {
@@ -101,6 +102,84 @@ describe('TextArea', () => {
     const { container } = render(<TextArea aria-label="Search terms" />);
     expect(screen.getByRole('textbox', { name: 'Search terms' })).toBeInstanceOf(HTMLTextAreaElement);
     expect(container.querySelector('label')).toBeNull();
+  });
+
+  it('selects a controlled selection in the text area, on mount and on each change (#193)', () => {
+    const { rerender } = render(<TextArea label="Note" value="Hello world" onChange={() => {}} selection={{ start: 6, end: 11 }} />);
+    const area = screen.getByRole<HTMLTextAreaElement>('textbox');
+    expect([area.selectionStart, area.selectionEnd]).toEqual([6, 11]);
+    expect(area).not.toHaveFocus();
+    rerender(<TextArea label="Note" value="Hello world" onChange={() => {}} selection={{ start: 0, end: 5 }} />);
+    expect([area.selectionStart, area.selectionEnd]).toEqual([0, 5]);
+    expect(area).not.toHaveFocus();
+  });
+
+  it('reports the reader selecting, moving the caret and typing through onSelectionChange (#193)', async () => {
+    const onSelectionChange = vi.fn();
+    render(<TextArea label="Note" defaultValue="Hello" onSelectionChange={onSelectionChange} />);
+    const area = screen.getByRole<HTMLTextAreaElement>('textbox');
+    await userEvent.click(area);
+    await userEvent.type(area, '!', { initialSelectionStart: 5, initialSelectionEnd: 5 });
+    expect(onSelectionChange).toHaveBeenLastCalledWith({ start: 6, end: 6 });
+    await userEvent.keyboard('{ArrowLeft}{ArrowLeft}');
+    expect(onSelectionChange).toHaveBeenLastCalledWith({ start: 4, end: 4 });
+    await userEvent.pointer([{ target: area, offset: 0, keys: '[MouseLeft>]' }, { offset: 3 }, { keys: '[/MouseLeft]' }]);
+    expect(onSelectionChange).toHaveBeenLastCalledWith({ start: 0, end: 3 });
+  });
+
+  it('keeps the caret where the reader types when value and selection are controlled (#193)', async () => {
+    function Controlled() {
+      const [value, setValue] = useState('ab');
+      const [selection, setSelection] = useState<TextAreaSelection>({ start: 1, end: 1 });
+      return <TextArea label="Note" value={value} onChange={setValue} selection={selection} onSelectionChange={setSelection} />;
+    }
+    render(<Controlled />);
+    const area = screen.getByRole<HTMLTextAreaElement>('textbox');
+    await userEvent.type(area, 'xy', { initialSelectionStart: 1, initialSelectionEnd: 1 });
+    expect(area.value).toBe('axyb');
+    expect([area.selectionStart, area.selectionEnd]).toEqual([3, 3]);
+  });
+
+  it('with focusOnSelect, returns focus to the field with the new selection after a toolbar press (#193)', async () => {
+    function Bold() {
+      const [value, setValue] = useState('Hello world');
+      const [selection, setSelection] = useState<TextAreaSelection>({ start: 6, end: 11 });
+      const wrap = () => {
+        setValue(`${value.slice(0, selection.start)}**${value.slice(selection.start, selection.end)}**${value.slice(selection.end)}`);
+        setSelection({ start: selection.start + 2, end: selection.end + 2 });
+      };
+      return (
+        <>
+          <TextArea label="Note" value={value} onChange={setValue} selection={selection} onSelectionChange={setSelection} focusOnSelect />
+          <button onClick={wrap}>Bold</button>
+        </>
+      );
+    }
+    render(<Bold />);
+    const area = screen.getByRole<HTMLTextAreaElement>('textbox');
+    expect(area).not.toHaveFocus();
+    await userEvent.click(screen.getByRole('button', { name: 'Bold' }));
+    expect(area.value).toBe('Hello **world**');
+    expect(area).toHaveFocus();
+    expect([area.selectionStart, area.selectionEnd]).toEqual([8, 13]);
+  });
+
+  it('without focusOnSelect, a changed selection leaves focus where it is (#193)', async () => {
+    function Move() {
+      const [selection, setSelection] = useState<TextAreaSelection>({ start: 0, end: 0 });
+      return (
+        <>
+          <TextArea label="Note" defaultValue="Hello" selection={selection} />
+          <button onClick={() => setSelection({ start: 1, end: 4 })}>Select</button>
+        </>
+      );
+    }
+    render(<Move />);
+    const button = screen.getByRole('button', { name: 'Select' });
+    await userEvent.click(button);
+    const area = screen.getByRole<HTMLTextAreaElement>('textbox');
+    expect([area.selectionStart, area.selectionEnd]).toEqual([1, 4]);
+    expect(button).toHaveFocus();
   });
 
   it('requires a name in its types', () => {

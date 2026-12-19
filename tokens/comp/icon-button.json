@@ -51,6 +51,26 @@
           "$value": "{sys.color.on-surface}"
         }
       },
+      "selected": {
+        "container": {
+          "$type": "color",
+          "$value": "{sys.color.secondary-container}",
+          "$description": "A toggle icon button's fill while pressed (isSelected)."
+        },
+        "icon": {
+          "$type": "color",
+          "$value": "{sys.color.on-secondary-container}"
+        },
+        "edge": {
+          "$type": "color",
+          "$value": "{sys.color.on-secondary-container}",
+          "$description": "The edge drawn inside a pressed toggle, so pressed differs from unpressed by more than colour."
+        },
+        "edge-width": {
+          "$type": "dimension",
+          "$value": "{sys.border.thick}"
+        }
+      },
       "shape": {
         "$type": "dimension",
         "$value": "{sys.shape.corner}"

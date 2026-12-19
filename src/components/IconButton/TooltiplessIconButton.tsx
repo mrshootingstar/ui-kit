@@ -46,6 +46,9 @@ type Variant = NonNullable<Shared['variant']>;
 /** IconButton's count badge (#195), handed to the shared control without changing its props. */
 export const IconButtonBadgeContext = createContext<{ count?: number; max?: number }>({});
 
+/** IconButton's toggle state (#193), `isSelected`, handed to the shared control without changing its props. */
+export const IconButtonToggleContext = createContext<boolean | undefined>(undefined);
+
 /** The count badge on the icon's corner; hidden from assistive technology, so the label carries the count. */
 function CountBadge() {
   const { count, max = 99 } = useContext(IconButtonBadgeContext);
@@ -71,6 +74,7 @@ export function IconButtonControl({
 }: WithoutRef<Omit<ActionProps, 'variant'> | Omit<LinkProps, 'variant'>> & { 'data-variant': Variant; controlRef: Ref<HTMLElement> | undefined }) {
   // The pending announcement names the button by reference; leaving drops it, so it never outlives the name (#189).
   const buttonRef = useForgetAnnouncements(browserAnnouncements, controlRef);
+  const isSelected = useContext(IconButtonToggleContext);
   if (isLink(props)) {
     const { icon, label, className, ...rest } = props;
     return (
@@ -81,8 +85,9 @@ export function IconButtonControl({
     );
   }
   const { icon, label, className, ...rest } = props;
+  const toggle = isSelected === undefined ? {} : { 'aria-pressed': isSelected, 'data-selected': isSelected || undefined };
   return (
-    <AriaButton {...rest} ref={buttonRef} aria-label={label} className={cx('kit-icon-button', className)}>
+    <AriaButton {...rest} {...toggle} ref={buttonRef} aria-label={label} className={cx('kit-icon-button', className)}>
       {rest.isPending ? <Spinner /> : <Glyph icon={icon} />}
       <CountBadge />
     </AriaButton>

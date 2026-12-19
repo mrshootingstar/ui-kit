@@ -1,7 +1,7 @@
 import { useRef, useState, type CSSProperties, type ReactNode, type Ref } from 'react';
 import { TextArea as AriaTextArea, TextField as AriaTextField } from 'react-aria-components';
-import { cx, FieldLabel, FieldSupport, type FieldClasses, type FieldNaming, focusFromContainer, type TextInputHints } from '../../internal';
-import { browserFocus } from '../../adapters';
+import { cx, FieldLabel, FieldSupport, type FieldClasses, type FieldNaming, focusFromContainer, type TextInputHints, useControlledSelection } from '../../internal';
+import { browserFocus, browserTextSelection } from '../../adapters';
 
 const fieldClasses: FieldClasses = {
   label: 'kit-text-area__label',
@@ -9,6 +9,9 @@ const fieldClasses: FieldClasses = {
   description: 'kit-text-area__description',
   error: 'kit-text-area__error',
 };
+
+/** A selection in the text, as UTF-16 offsets into the value: a caret when `start` equals `end`. */
+export type TextAreaSelection = { start: number; end: number };
 
 /** Name the field with `label`, or with `aria-labelledby` or `aria-label` when its label sits outside the field. */
 export type TextAreaProps = FieldNaming &
@@ -38,6 +41,15 @@ export type TextAreaProps = FieldNaming &
   maxRows?: number;
   /** Text alternative for the required asterisk; translate it with the rest of the UI. */
   requiredLabel?: string;
+  /**
+   * The selection in the text area. Each change is selected in the field; set it in the same update as `value`
+   * when an edit moves it, such as wrapping the selection in markup.
+   */
+  selection?: TextAreaSelection;
+  /** Reports the reader's selection while the field has focus: on selecting, on caret moves by keyboard or pointer, and on typing. */
+  onSelectionChange?: (selection: TextAreaSelection) => void;
+  /** Each change to `selection` after the first render also moves focus back to the field, such as after a toolbar press. */
+  focusOnSelect?: boolean;
   className?: string;
   ref?: Ref<HTMLDivElement>;
 };
@@ -57,9 +69,13 @@ export function TextArea({
   autoCapitalize,
   autoCorrect,
   spellCheck,
+  selection,
+  onSelectionChange,
+  focusOnSelect,
   ...rest
 }: TextAreaProps) {
   const areaRef = useRef<HTMLTextAreaElement>(null);
+  const onSelect = useControlledSelection(areaRef, { selection, onSelectionChange, focusOnSelect }, { selection: browserTextSelection, focus: browserFocus });
   const [typed, setTyped] = useState(rest.defaultValue ?? '');
   const text = rest.value ?? typed;
   const onChange = (next: string) => {
@@ -75,6 +91,7 @@ export function TextArea({
       autoCapitalize={autoCapitalize}
       autoCorrect={autoCorrect}
       spellCheck={spellCheck}
+      onSelect={onSelect}
     />
   );
 

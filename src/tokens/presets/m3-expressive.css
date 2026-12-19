@@ -811,6 +811,10 @@
     --kit-comp-icon-button-outlined-outline-width: var(--kit-sys-border-thin);
     --kit-comp-icon-button-disabled-container: var(--kit-sys-color-on-surface);
     --kit-comp-icon-button-disabled-icon: var(--kit-sys-color-on-surface);
+    --kit-comp-icon-button-selected-container: var(--kit-sys-color-secondary-container); /** A toggle icon button's fill while pressed (isSelected). */
+    --kit-comp-icon-button-selected-icon: var(--kit-sys-color-on-secondary-container);
+    --kit-comp-icon-button-selected-edge: var(--kit-sys-color-on-secondary-container); /** The edge drawn inside a pressed toggle, so pressed differs from unpressed by more than colour. */
+    --kit-comp-icon-button-selected-edge-width: var(--kit-sys-border-thick);
     --kit-comp-icon-button-icon-size: var(--kit-sys-icon-size);
     --kit-comp-icon-button-tooltip-container: var(--kit-sys-color-inverse-surface);
     --kit-comp-icon-button-tooltip-label: var(--kit-sys-color-inverse-on-surface);

@@ -112,3 +112,14 @@ export type AnnouncementPort = {
    */
   forget: (control: Element) => void;
 };
+
+/** A selection inside a text control's value, as UTF-16 offsets: a caret when `start` equals `end`. */
+export type TextRange = { start: number; end: number };
+
+/** Reads and sets the selection inside a native text control (a text area or a text input). */
+export type TextSelectionPort = {
+  /** The control's current selection. */
+  read: (control: HTMLTextAreaElement | HTMLInputElement) => TextRange;
+  /** Selects `range` in the control, clamped to its value; the platform keeps it while focus is elsewhere. */
+  select: (control: HTMLTextAreaElement | HTMLInputElement, range: TextRange) => void;
+};

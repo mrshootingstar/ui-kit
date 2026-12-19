@@ -2,7 +2,7 @@ import { type ReactNode, type Ref } from 'react';
 import { Tooltip, TooltipTrigger, type ButtonProps as AriaButtonProps, type LinkProps as AriaLinkProps } from 'react-aria-components';
 import { useThemeBoundary } from '../../internal';
 import { browserThemeContainer } from '../../adapters';
-import { IconButtonBadgeContext, IconButtonControl } from './TooltiplessIconButton';
+import { IconButtonBadgeContext, IconButtonControl, IconButtonToggleContext } from './TooltiplessIconButton';
 
 export type IconButtonVariant = 'standard' | 'tonal' | 'filled' | 'outlined';
 
@@ -23,21 +23,31 @@ type Shared = {
 type Restyled = 'className' | 'children' | 'style' | 'aria-label';
 
 export type IconButtonActionProps = Shared &
-  Omit<AriaButtonProps, Restyled> & { href?: never; ref?: Ref<HTMLButtonElement> };
+  Omit<AriaButtonProps, Restyled> & {
+    href?: never;
+    ref?: Ref<HTMLButtonElement>;
+  /**
+   * Makes the button a toggle: written as `aria-pressed`, and drawn on a filled container with an edge, so the
+   * pressed state differs by more than colour. Leave it out for a plain action.
+   */
+  isSelected?: boolean;
+  };
 
 export type IconButtonLinkProps = Shared &
-  Omit<AriaLinkProps, Restyled> & { href: string; ref?: Ref<HTMLAnchorElement> };
+  Omit<AriaLinkProps, Restyled> & { href: string; ref?: Ref<HTMLAnchorElement>; /** A link is never a toggle. */ isSelected?: never };
 
 export type IconButtonProps = IconButtonActionProps | IconButtonLinkProps;
 
 export function IconButton({ ref, ...others }: IconButtonProps) {
-  const { variant = 'standard', badge, badgeMax, ...props } = others;
+  const { variant = 'standard', badge, badgeMax, isSelected, ...props } = others;
   const [triggerRef, boundary] = useThemeBoundary<HTMLElement>(browserThemeContainer, ref as Ref<HTMLElement> | undefined);
 
   return (
     <TooltipTrigger>
       <IconButtonBadgeContext.Provider value={{ count: badge, max: badgeMax }}>
-        <IconButtonControl {...props} data-variant={variant} controlRef={triggerRef} />
+        <IconButtonToggleContext.Provider value={isSelected}>
+          <IconButtonControl {...props} data-variant={variant} controlRef={triggerRef} />
+        </IconButtonToggleContext.Provider>
       </IconButtonBadgeContext.Provider>
       <Tooltip className="kit-icon-button__tooltip" offset={0} UNSTABLE_portalContainer={boundary}>
         {props.label}
