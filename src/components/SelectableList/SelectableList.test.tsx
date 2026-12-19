@@ -177,4 +177,226 @@ describe('SelectableList', () => {
     await user.click(opener('North site'));
     expect(screen.getByRole('group', { name: 'North site' })).toContainElement(screen.getByRole('button', { name: 'Save north' }));
   });
+
+  it('keeps a disabled row from being chosen by pointer or keyboard, and says so, while its open control and buttons work', async () => {
+    const onSelectionChange = vi.fn();
+    const onExpandedChange = vi.fn();
+    const user = userEvent.setup();
+    render(
+      <SelectableList label="Sites" onSelectionChange={onSelectionChange} onExpandedChange={onExpandedChange} defaultSelectedKeys={['south']}>
+        <SelectableList.Item id="north" textValue="North site" isDisabled>
+          <SelectableList.Summary>
+            North site <button type="button">Fix north</button>
+          </SelectableList.Summary>
+          <SelectableList.Panel>
+            <button type="button">Save north</button>
+          </SelectableList.Panel>
+        </SelectableList.Item>
+        <SelectableList.Item id="south" textValue="South site">
+          <SelectableList.Summary>South site</SelectableList.Summary>
+          <SelectableList.Panel>
+            <button type="button">Save south</button>
+          </SelectableList.Panel>
+        </SelectableList.Item>
+      </SelectableList>,
+    );
+    expect(checkbox('North site')).toBeDisabled();
+    expect(checkbox('South site')).toBeEnabled();
+    expect(screen.getAllByRole('listitem')[0]).toHaveAttribute('data-disabled', 'true');
+    expect(screen.getAllByRole('listitem')[1]).not.toHaveAttribute('data-disabled');
+
+    await user.click(checkbox('North site'));
+    expect(checkbox('North site')).not.toBeChecked();
+    await user.tab();
+    expect(checkbox('North site')).not.toHaveFocus();
+    checkbox('North site').focus();
+    await user.keyboard(' ');
+    expect(checkbox('North site')).not.toBeChecked();
+    expect(onSelectionChange).not.toHaveBeenCalled();
+
+    await user.click(screen.getByRole('button', { name: 'Fix north' }));
+    await user.click(opener('North site'));
+    expect(opener('North site')).toHaveAttribute('aria-expanded', 'true');
+    expect(onExpandedChange).toHaveBeenLastCalledWith(['north']);
+    expect(screen.getByRole('button', { name: 'Save north' })).toBeEnabled();
+  });
+
+  it('turns off every checkbox when the list is disabled, whatever the rows say, and rows still open', async () => {
+    const onSelectionChange = vi.fn();
+    const user = userEvent.setup();
+    render(
+      <SelectableList label="Sites" isDisabled onSelectionChange={onSelectionChange} defaultSelectedKeys={['north']}>
+        <SelectableList.Item id="north" textValue="North site" isDisabled={false}>
+          <SelectableList.Summary>North site</SelectableList.Summary>
+          <SelectableList.Panel>
+            <button type="button">Save north</button>
+          </SelectableList.Panel>
+        </SelectableList.Item>
+        <SelectableList.Item id="south" textValue="South site">
+          <SelectableList.Summary>South site</SelectableList.Summary>
+          <SelectableList.Panel>
+            <button type="button">Save south</button>
+          </SelectableList.Panel>
+        </SelectableList.Item>
+      </SelectableList>,
+    );
+    expect(checkbox('North site')).toBeDisabled();
+    expect(checkbox('North site')).toBeChecked();
+    expect(checkbox('South site')).toBeDisabled();
+    await user.click(checkbox('North site'));
+    await user.click(checkbox('South site'));
+    expect(onSelectionChange).not.toHaveBeenCalled();
+    await user.tab();
+    expect(opener('North site')).toHaveFocus();
+    await user.keyboard('{Enter}');
+    expect(opener('North site')).toHaveAttribute('aria-expanded', 'true');
+  });
+
+  it('gives a row without a panel no open control, and its summary takes the rest of the row', async () => {
+    const user = userEvent.setup();
+    render(
+      <SelectableList label="Sites">
+        <SelectableList.Item id="north" textValue="North site">
+          <SelectableList.Summary>
+            North site <button type="button">Fix north</button>
+          </SelectableList.Summary>
+        </SelectableList.Item>
+        <SelectableList.Item id="south" textValue="South site">
+          <SelectableList.Summary>South site</SelectableList.Summary>
+          <SelectableList.Panel>
+            <button type="button">Save south</button>
+          </SelectableList.Panel>
+        </SelectableList.Item>
+      </SelectableList>,
+    );
+    const [north, south] = screen.getAllByRole('listitem');
+    expect(within(north!).queryByRole('button', { name: 'North site' })).toBeNull();
+    expect(within(north!).getAllByRole('button')).toHaveLength(1);
+    expect(north!.querySelector('.kit-selectable-list-item__trigger, .kit-selectable-list-item__chevron, [aria-expanded]')).toBeNull();
+    expect(north).not.toHaveAttribute('data-expandable');
+    expect(south).toHaveAttribute('data-expandable', 'true');
+    expect(within(south!).getByRole('button', { name: 'South site' })).toHaveAttribute('aria-expanded', 'false');
+
+    await user.tab();
+    expect(checkbox('North site')).toHaveFocus();
+    await user.tab();
+    expect(screen.getByRole('button', { name: 'Fix north' })).toHaveFocus();
+    await user.tab();
+    expect(checkbox('South site')).toHaveFocus();
+    await user.click(checkbox('North site'));
+    expect(checkbox('North site')).toBeChecked();
+  });
+
+  it('follows isExpandable over the children, for a panel inside a fragment', () => {
+    render(
+      <SelectableList label="Sites">
+        <SelectableList.Item id="north" textValue="North site" isExpandable>
+          <>
+            <SelectableList.Summary>North site</SelectableList.Summary>
+            <SelectableList.Panel>
+              <button type="button">Save north</button>
+            </SelectableList.Panel>
+          </>
+        </SelectableList.Item>
+        <SelectableList.Item id="south" textValue="South site" isExpandable={false}>
+          <SelectableList.Summary>South site</SelectableList.Summary>
+          <SelectableList.Panel>
+            <button type="button">Save south</button>
+          </SelectableList.Panel>
+        </SelectableList.Item>
+      </SelectableList>,
+    );
+    expect(opener('North site')).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.queryByRole('button', { name: 'South site' })).toBeNull();
+  });
+
+  it('never shows a row open that has nothing to open, even with its id left in expandedKeys', async () => {
+    const user = userEvent.setup();
+    // A row whose panel shows only while it is chosen, as in a post composer.
+    function Composer() {
+      const [chosen, setChosen] = useState<string[]>(['north']);
+      const [open, setOpen] = useState<string[]>(['north']);
+      return (
+        <SelectableList label="Sites" selectedKeys={chosen} onSelectionChange={setChosen} expandedKeys={open} onExpandedChange={setOpen}>
+          <SelectableList.Item id="north" textValue="North site">
+            <SelectableList.Summary>North site</SelectableList.Summary>
+            {chosen.includes('north') && (
+              <SelectableList.Panel>
+                <button type="button">Save north</button>
+              </SelectableList.Panel>
+            )}
+          </SelectableList.Item>
+        </SelectableList>
+      );
+    }
+    render(<Composer />);
+    const row = screen.getByRole('listitem');
+    const frame = () => row.querySelector('.kit-selectable-list-item__disclosure')!;
+    expect(frame()).toHaveAttribute('data-expanded', 'true');
+    expect(screen.getByRole('button', { name: 'Save north' })).toBeVisible();
+
+    await user.click(checkbox('North site'));
+    expect(row).not.toHaveAttribute('data-expandable');
+    expect(frame()).not.toHaveAttribute('data-expanded');
+    expect(row.querySelector('[data-expanded]')).toBeNull();
+    expect(screen.queryByRole('button', { name: 'North site' })).toBeNull();
+
+    await user.click(checkbox('North site'));
+    expect(opener('North site')).toHaveAttribute('aria-expanded', 'true');
+    expect(frame()).toHaveAttribute('data-expanded', 'true');
+  });
+
+  it('renders no panel in a row set not to open, whatever expandedKeys says', () => {
+    render(
+      <SelectableList label="Sites" defaultExpandedKeys={['north']}>
+        <SelectableList.Item id="north" textValue="North site" isExpandable={false}>
+          <SelectableList.Summary>North site</SelectableList.Summary>
+          <SelectableList.Panel>
+            <button type="button">Save north</button>
+          </SelectableList.Panel>
+        </SelectableList.Item>
+      </SelectableList>,
+    );
+    expect(screen.getByRole('listitem').querySelector('[data-expanded]')).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Save north', hidden: true })).toBeNull();
+  });
+
+  it('keeps the same focused checkbox as a row gains and loses its panel by keyboard', async () => {
+    const user = userEvent.setup();
+    function Composer() {
+      const [chosen, setChosen] = useState<string[]>([]);
+      return (
+        <SelectableList label="Sites" selectedKeys={chosen} onSelectionChange={setChosen} expandedKeys={['north']}>
+          <SelectableList.Item id="north" textValue="North site">
+            <SelectableList.Summary>North site</SelectableList.Summary>
+            {chosen.includes('north') && (
+              <SelectableList.Panel>
+                <button type="button">Save north</button>
+              </SelectableList.Panel>
+            )}
+          </SelectableList.Item>
+        </SelectableList>
+      );
+    }
+    render(<Composer />);
+    const row = screen.getByRole('listitem');
+    const box = checkbox('North site');
+    await user.tab();
+    expect(box).toHaveFocus();
+    expect(row.querySelector('[data-expanded]')).toBeNull();
+
+    await user.keyboard(' ');
+    expect(checkbox('North site')).toBe(box);
+    expect(box).toHaveFocus();
+    expect(box).toBeChecked();
+    expect(opener('North site')).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getByRole('button', { name: 'Save north' })).toBeVisible();
+
+    await user.keyboard(' ');
+    expect(checkbox('North site')).toBe(box);
+    expect(box).toHaveFocus();
+    expect(box).not.toBeChecked();
+    expect(screen.queryByRole('button', { name: 'North site' })).toBeNull();
+    expect(row.querySelector('[data-expanded]')).toBeNull();
+  });
 });

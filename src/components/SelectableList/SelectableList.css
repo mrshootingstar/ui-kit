@@ -37,6 +37,24 @@
     padding-inline-end: 0;
   }
 
+  /*
+   * A checkbox that can't be chosen: the kit's dashed disabled edge, unfilled, drawn in an opaque
+   * colour so it keeps 3:1 against the row. Chosen, its edge and mark take the chosen row's ink.
+   */
+  .kit-checkbox.kit-selectable-list-item__check[data-disabled] {
+    --_kit-checkbox-outline: var(--kit-comp-selectable-list-disabled-box);
+  }
+
+  .kit-checkbox.kit-selectable-list-item__check[data-disabled][data-selected] {
+    --_kit-checkbox-box: transparent;
+    --_kit-checkbox-outline: var(--kit-comp-selectable-list-selected-label);
+    --_kit-checkbox-mark: var(--kit-comp-selectable-list-selected-label);
+  }
+
+  .kit-selectable-list-item__check[data-disabled] .kit-checkbox__box {
+    border-style: var(--kit-sys-state-disabled-outline-style);
+  }
+
   .kit-selectable-list-item__summary {
     position: relative; /* Painted above the open control it covers. */
     grid-row: 1;
@@ -45,6 +63,16 @@
     padding-block: calc(var(--kit-comp-list-padding-block) + var(--kit-sys-density-scale) * var(--kit-sys-density-step) / 2);
     overflow-wrap: anywhere;
     pointer-events: none;
+  }
+
+  /* A row with nothing to open has no open control; its summary takes the rest of the row, the empty chevron column included. */
+  .kit-selectable-list-item:not([data-expandable]) .kit-selectable-list-item__disclosure {
+    min-block-size: max(var(--kit-comp-list-min-height, var(--kit-sys-target-floor)), var(--kit-sys-target-min), var(--kit-sys-target-floor));
+  }
+
+  .kit-selectable-list-item:not([data-expandable]) .kit-selectable-list-item__summary {
+    padding-inline-end: var(--kit-comp-list-padding-inline);
+    pointer-events: auto;
   }
 
   /* A press on the summary's text opens the row; its own controls take their own presses. */

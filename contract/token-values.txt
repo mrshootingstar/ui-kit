@@ -1228,6 +1228,7 @@
 --kit-comp-select-menu-padding-block @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-space-100)
 --kit-comp-select-menu-shape @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-shape-field)
 --kit-comp-selectable-list-chevron @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-on-surface-variant)
+--kit-comp-selectable-list-disabled-box @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-on-surface-variant)
 --kit-comp-selectable-list-expanded-container @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-surface-container-low)
 --kit-comp-selectable-list-panel-padding-block @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-space-200)
 --kit-comp-selectable-list-selected-container @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-secondary-container)

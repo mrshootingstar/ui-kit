@@ -597,7 +597,11 @@ Select styles data-placement="right"
 Select styles data-placement="top"
 Select styles data-pressed
 Select styles data-selected
+SelectableList emits data-disabled={isOff || undefined}
+SelectableList emits data-expandable={opens || undefined}
 SelectableList emits data-selected={isSelected || undefined}
+SelectableList styles data-disabled
+SelectableList styles data-expandable
 SelectableList styles data-expanded
 SelectableList styles data-focus-visible
 SelectableList styles data-hovered

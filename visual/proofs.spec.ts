@@ -2609,6 +2609,109 @@ for (const mode of ['light', 'dark']) {
   });
 }
 
+for (const mode of ['light', 'dark']) {
+  for (const contrast of ['standard', 'medium']) {
+    test(`selectable list disabled rows in ${mode} at ${contrast} contrast: the dashed box edge and a chosen box's mark reach 3:1 against the row (#199)`, async ({ page }) => {
+      await openSelectable(page, 'disabled', mode, contrast);
+      const edges = await page.locator('.kit-selectable-list-item[data-disabled] .kit-checkbox__box').evaluateAll((boxes) =>
+        boxes.map((box) => getComputedStyle(box).borderInlineStartStyle),
+      );
+      expect(edges).toEqual(['dashed', 'dashed', 'dashed']);
+      const row = '.kit-selectable-list-item__disclosure';
+      const ratios = await contrastOf(page, [
+        { selector: '.kit-selectable-list-item[data-disabled][data-selected] .kit-checkbox__box', ink: 'border-inline-start-color', against: 'background-color', from: row },
+        { selector: '.kit-selectable-list-item[data-disabled][data-selected] .kit-checkbox__box', ink: 'color', against: 'background-color', from: row },
+        { selector: '.kit-selectable-list-item[data-disabled]:not([data-selected]) .kit-checkbox__box', ink: 'border-inline-start-color', against: 'page' },
+      ]);
+      expect(ratios).toHaveLength(5);
+      expect(ratios.filter((each) => each.ratio < 3)).toEqual([]);
+    });
+  }
+}
+
+test('selectable list: a press or a key on a disabled checkbox chooses nothing, it is announced disabled, and its row still opens (#199)', async ({ page }) => {
+  await openSelectable(page, 'disabled');
+  const third = page.getByRole('checkbox', { name: 'Third board' });
+  await expect(third).toBeDisabled();
+  await expect(page.getByRole('checkbox', { name: 'First board' })).toBeDisabled();
+  await expect(page.getByRole('checkbox', { name: 'Fourth board' })).toBeEnabled();
+  const box = (await page.locator('.kit-selectable-list-item').nth(2).locator('.kit-checkbox__box').boundingBox())!;
+  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+  await expect(third).not.toBeChecked();
+  await page.locator('.kit-selectable-list-item').nth(2).locator('input[type="checkbox"]').evaluate((input: HTMLInputElement) => input.focus());
+  await page.keyboard.press('Space');
+  await expect(third).not.toBeChecked();
+  await expect(page.getByRole('checkbox', { name: 'First board' })).toBeChecked();
+  const open = page.getByRole('button', { name: 'Third board' });
+  await open.click();
+  await expect(open).toHaveAttribute('aria-expanded', 'true');
+  await expect(third).not.toBeChecked();
+  await page.addScriptTag({ path: axePath });
+  expect(await runAxeWcag(page, '.kit-selectable-list')).toEqual([]);
+});
+
+test('selectable list: a row without a panel has no open control in the accessibility tree, its summary spans the row, and it paints closed with its id in expandedKeys (#199)', async ({ page }) => {
+  await openSelectable(page, 'without-panel');
+  const list = page.getByRole('list', { name: 'Destinations' });
+  await expect(list.getByRole('button', { name: 'First board' })).toHaveCount(1);
+  for (const name of ['Second board', 'Third board']) {
+    await expect(list.getByRole('button', { name })).toHaveCount(0);
+    await expect(list.getByRole('checkbox', { name })).toHaveCount(1);
+  }
+  const tree = await list.ariaSnapshot();
+  expect(tree.match(/button "(Second|Third) board"/g)).toBeNull();
+  expect(tree.match(/button "First board"/g)).toHaveLength(1);
+  const rows = await page.locator('.kit-selectable-list-item:not([data-expandable])').evaluateAll((items) =>
+    items.map((item) => {
+      const row = item.querySelector('.kit-selectable-list-item__disclosure')!.getBoundingClientRect();
+      const check = item.querySelector('.kit-selectable-list-item__check')!.getBoundingClientRect();
+      const summary = item.querySelector('.kit-selectable-list-item__summary')!;
+      const box = summary.getBoundingClientRect();
+      const end = parseFloat(getComputedStyle(summary).paddingInlineEnd);
+      return { starts: Math.abs(box.left - check.right) < 0.5, spans: Math.abs(row.right - box.right) < 0.5, padded: end > 0, chevrons: item.querySelectorAll('.kit-selectable-list-item__chevron').length };
+    }),
+  );
+  expect(rows).toEqual([
+    { starts: true, spans: true, padded: true, chevrons: 0 },
+    { starts: true, spans: true, padded: true, chevrons: 0 },
+  ]);
+  // The second row's id is in expandedKeys, yet it paints as closed, the same as the third.
+  const looks = await page.locator('.kit-selectable-list-item:not([data-expandable]) .kit-selectable-list-item__disclosure').evaluateAll((frames) =>
+    frames.map((frame) => ({ expanded: frame.hasAttribute('data-expanded'), fill: getComputedStyle(frame).backgroundColor })),
+  );
+  expect(looks).toEqual([
+    { expanded: false, fill: 'rgba(0, 0, 0, 0)' },
+    { expanded: false, fill: 'rgba(0, 0, 0, 0)' },
+  ]);
+  await page.addScriptTag({ path: axePath });
+  expect(await runAxeWcag(page, '.kit-selectable-list')).toEqual([]);
+});
+
+test('selectable list: Space on a row whose settings show only while chosen keeps focus on the same checkbox as the row opens and closes (#199)', async ({ page }) => {
+  await openSelectable(page, 'settings-while-chosen');
+  const row = page.locator('.kit-selectable-list-item').first();
+  const box = page.getByRole('checkbox', { name: 'First board' });
+  await page.locator('body').click({ position: { x: 1, y: 1 } });
+  await page.keyboard.press('Tab');
+  await expect(box).toBeFocused();
+  await box.evaluate((input) => ((window as unknown as { kitBox: Element }).kitBox = input));
+  const sameAndFocused = () => box.evaluate((input) => input === (window as unknown as { kitBox: Element }).kitBox && document.activeElement === input);
+  const fill = () => row.locator('.kit-selectable-list-item__disclosure').evaluate((frame) => frame.hasAttribute('data-expanded'));
+
+  await page.keyboard.press('Space');
+  await expect(box).toBeChecked();
+  expect(await sameAndFocused()).toBe(true);
+  await expect(page.getByRole('button', { name: 'First board' })).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.getByRole('textbox', { name: 'First board title' })).toBeVisible();
+  expect(await fill()).toBe(true);
+
+  await page.keyboard.press('Space');
+  await expect(box).not.toBeChecked();
+  expect(await sameAndFocused()).toBe(true);
+  await expect(page.getByRole('button', { name: 'First board' })).toHaveCount(0);
+  expect(await fill()).toBe(false);
+});
+
 test('card and list item text starts exactly at the item start edge plus its content-inset token, at every density (#185)', async ({ page }) => {
   // Today's offsets: a 1px edge, 16px of padding, and 4px less per density step.
   for (const [density, offset] of [['default', 17], ['compact', 13], ['dense', 9]] as const) {

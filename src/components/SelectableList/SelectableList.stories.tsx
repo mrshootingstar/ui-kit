@@ -13,17 +13,21 @@ Each row has three kinds of target, side by side and never nested: the checkbox 
 
 A chosen row takes the chosen fill and ink and its checkbox's mark, so chosen differs from not chosen by more than colour; an open row that is not chosen takes the low container tier.
 
-**SelectableList props:** \`label\` (required), \`selectionMode\` (\`'multiple'\`, the default and only mode), \`selectedKeys\` (\`readonly string[]\`, controlled), \`defaultSelectedKeys\`, \`onSelectionChange\` (\`(keys: string[]) => void\`, in the order chosen), \`expandedKeys\` (\`readonly string[]\`, controlled), \`defaultExpandedKeys\`, \`onExpandedChange\` (\`(keys: string[]) => void\`), \`allowsMultipleExpanded\` (default \`false\`), \`children\`, \`className\`, \`ref\`.
+**Rows that can't be chosen:** \`isDisabled\` on an Item turns off its checkbox (a closed account); on the list it turns off every checkbox (while the choice is being sent). The checkbox is disabled for pointer, keyboard and assistive technology, and takes the kit's dashed disabled edge, unfilled, in an opaque colour that keeps 3:1 against the row (a chosen one keeps its mark, both drawn in the chosen row's ink); the open control and the summary's and panel's own buttons keep working. The list's \`isDisabled\` wins over an Item's \`false\`.
 
-**SelectableList.Item props:** \`id\` (required), \`textValue\` (required: names the checkbox and the open control), \`children\` (a \`SelectableList.Summary\`, then a \`SelectableList.Panel\`), \`className\`, \`ref\`.
+**Rows with nothing to open:** an Item without a direct \`SelectableList.Panel\` child has no open control (no button, no chevron) and its summary takes the rest of the row. If the panel sits inside a fragment or your own component, set \`isExpandable\` on the Item; it overrides what the children suggest. A row that doesn't open never shows open or carries \`[data-expanded]\`, even while its \`id\` is in \`expandedKeys\` (as when a row's panel goes away while it is open), and a Panel in it renders nothing; the open look returns if the row gains a panel while its \`id\` is still there. The row stays the same element as its panel comes and goes, so its checkbox keeps focus.
+
+**SelectableList props:** \`label\` (required), \`selectionMode\` (\`'multiple'\`, the default and only mode), \`selectedKeys\` (\`readonly string[]\`, controlled), \`defaultSelectedKeys\`, \`onSelectionChange\` (\`(keys: string[]) => void\`, in the order chosen), \`expandedKeys\` (\`readonly string[]\`, controlled), \`defaultExpandedKeys\`, \`onExpandedChange\` (\`(keys: string[]) => void\`), \`allowsMultipleExpanded\` (default \`false\`), \`isDisabled\` (default \`false\`: every checkbox off), \`children\`, \`className\`, \`ref\`.
+
+**SelectableList.Item props:** \`id\` (required), \`textValue\` (required: names the checkbox and the open control), \`isDisabled\` (default \`false\`: this row's checkbox off), \`isExpandable\` (default: whether a direct \`SelectableList.Panel\` child is present), \`children\` (a \`SelectableList.Summary\`, then a \`SelectableList.Panel\` if the row opens), \`className\`, \`ref\`.
 
 **SelectableList.Summary props:** \`children\` (required), \`className\`. **SelectableList.Panel props:** \`children\` (required), \`className\`.
 
 **Classes:** \`kit-selectable-list\`, \`kit-selectable-list__list\` (also \`kit-list\`), \`kit-selectable-list-item\` (also \`kit-list-item\`), \`kit-selectable-list-item__disclosure\`, \`kit-selectable-list-item__check\` (also \`kit-checkbox\`, with \`kit-checkbox__box\` and \`kit-checkbox__mark\`), \`kit-selectable-list-item__summary\`, \`kit-selectable-list-item__trigger\`, \`kit-selectable-list-item__chevron\`, \`kit-selectable-list-item__panel\`.
 
-**State hooks:** item \`[data-selected]\`; disclosure and panel \`[data-expanded]\`, disclosure \`[data-focus-visible-within]\`; checkbox \`[data-selected]\`, \`[data-hovered]\`, \`[data-pressed]\`, \`[data-focus-visible]\`; open control \`[data-hovered]\`, \`[data-pressed]\`, \`[data-focus-visible]\`.
+**State hooks:** item \`[data-selected]\`, \`[data-disabled]\` (its checkbox is off), \`[data-expandable]\` (it has an open control); disclosure and panel \`[data-expanded]\` (rows that open only), disclosure \`[data-focus-visible-within]\`; checkbox \`[data-selected]\`, \`[data-disabled]\`, \`[data-hovered]\`, \`[data-pressed]\`, \`[data-focus-visible]\`; open control \`[data-hovered]\`, \`[data-pressed]\`, \`[data-focus-visible]\`.
 
-**Custom properties:** \`--kit-comp-selectable-list-selected-container\`, \`--kit-comp-selectable-list-selected-label\`, \`--kit-comp-selectable-list-expanded-container\`, \`--kit-comp-selectable-list-chevron\`, \`--kit-comp-selectable-list-panel-padding-block\`; rows share the List tokens (\`--kit-comp-list-*\`, the start inset \`--kit-comp-list-item-content-inset\` included) and the checkbox the Checkbox tokens (\`--kit-comp-checkbox-*\`).
+**Custom properties:** \`--kit-comp-selectable-list-selected-container\`, \`--kit-comp-selectable-list-selected-label\`, \`--kit-comp-selectable-list-expanded-container\`, \`--kit-comp-selectable-list-chevron\`, \`--kit-comp-selectable-list-disabled-box\`, \`--kit-comp-selectable-list-panel-padding-block\`; rows share the List tokens (\`--kit-comp-list-*\`, the start inset \`--kit-comp-list-item-content-inset\` included) and the checkbox the Checkbox tokens (\`--kit-comp-checkbox-*\`).
 `;
 
 const meta = {
@@ -38,9 +42,11 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-function Row({ id, name, count, problem }: { id: string; name: string; count: string; problem?: string }) {
+type RowProps = { id: string; name: string; count: string; problem?: string; isDisabled?: boolean };
+
+function Row({ id, name, count, problem, isDisabled }: RowProps) {
   return (
-    <SelectableList.Item id={id} textValue={name}>
+    <SelectableList.Item id={id} textValue={name} isDisabled={isDisabled}>
       <SelectableList.Summary>
         <span className="kit-showcase__stack">
           <strong>{name}</strong>
@@ -113,4 +119,75 @@ function Controlled({ label }: { label: string }) {
 
 export const ControlledRows: Story = {
   render: (args) => <Controlled label={args.label} />,
+};
+
+export const Disabled: Story = {
+  render: (args) => (
+    <SelectableList {...args} defaultSelectedKeys={['first', 'second']} defaultExpandedKeys={['second']}>
+      <Row id="first" name="First board" count="Account closed" isDisabled />
+      <Row id="second" name="Second board" count="Account closed" problem="Needs a title" isDisabled />
+      <Row id="third" name="Third board" count="Account closed" isDisabled />
+      <Row id="fourth" name="Fourth board" count="2 items" />
+    </SelectableList>
+  ),
+};
+
+export const WholeListDisabled: Story = {
+  render: (args) => (
+    <SelectableList {...args} isDisabled defaultSelectedKeys={['first']}>
+      {rows}
+    </SelectableList>
+  ),
+};
+
+function Plain({ id, name, count }: { id: string; name: string; count: string }) {
+  return (
+    <SelectableList.Item id={id} textValue={name}>
+      <SelectableList.Summary>
+        <span className="kit-showcase__stack">
+          <strong>{name}</strong>
+          <span>{count}</span>
+        </span>
+      </SelectableList.Summary>
+    </SelectableList.Item>
+  );
+}
+
+export const WithoutPanel: Story = {
+  render: (args) => (
+    <SelectableList {...args} defaultSelectedKeys={['first']} defaultExpandedKeys={['second']}>
+      <Row id="first" name="First board" count="3 items" />
+      <Plain id="second" name="Second board" count="Nothing to set" />
+      <Plain id="third" name="Third board" count="Nothing to set" />
+    </SelectableList>
+  ),
+};
+
+function PanelWhileChosen({ label }: { label: string }) {
+  const [chosen, setChosen] = useState<string[]>([]);
+  const [open, setOpen] = useState<string[]>(['first', 'second']);
+  return (
+    <SelectableList label={label} selectedKeys={chosen} onSelectionChange={setChosen} expandedKeys={open} onExpandedChange={setOpen} allowsMultipleExpanded>
+      {[
+        ['first', 'First board'],
+        ['second', 'Second board'],
+      ].map(([id, name]) => (
+        <SelectableList.Item key={id} id={id!} textValue={name!}>
+          <SelectableList.Summary>
+            <strong>{name}</strong>
+          </SelectableList.Summary>
+          {chosen.includes(id!) && (
+            <SelectableList.Panel>
+              <TextField label={`${name} title`} defaultValue="Placeholder title" />
+            </SelectableList.Panel>
+          )}
+        </SelectableList.Item>
+      ))}
+    </SelectableList>
+  );
+}
+
+/** A row has settings only while chosen; its id stays in `expandedKeys`, so choosing it shows them open. */
+export const SettingsWhileChosen: Story = {
+  render: (args) => <PanelWhileChosen label={args.label} />,
 };

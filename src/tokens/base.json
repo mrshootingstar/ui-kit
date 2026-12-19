@@ -5748,6 +5748,11 @@
           "$type": "color",
           "$value": "{sys.color.on-surface-variant}"
         },
+        "disabled-box": {
+          "$type": "color",
+          "$value": "{sys.color.on-surface-variant}",
+          "$description": "The dashed edge of an unchosen row's checkbox that can't be chosen; opaque, so it keeps 3:1 against the row. A chosen one takes the chosen row's ink for its edge and mark."
+        },
         "panel-padding-block": {
           "$type": "dimension",
           "$value": "{sys.space.200}"

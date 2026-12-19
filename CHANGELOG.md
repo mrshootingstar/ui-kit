@@ -2,6 +2,17 @@
 
 All notable changes to this kit. Versions follow semantic versioning.
 
+## 10.14.0
+
+Rows that can't be chosen and rows with nothing to open in SelectableList, from consumer-h (#199).
+
+- **SelectableList disabled rows** (#199, consumer-h): `isDisabled?: boolean` on `SelectableList` turns off every row's checkbox (such as while the choice is being sent), and on `SelectableList.Item` its own checkbox (such as a closed account); the list's `true` wins over an Item's `false`. The checkbox is a disabled native input, so it takes no press or key and is announced disabled; it takes the kit's dashed disabled edge, unfilled, drawn in an opaque colour so it keeps 3:1 against the row (a chosen one keeps its mark, edge and mark in the chosen row's ink). The open control and the summary's and panel's own buttons keep working. Hook `[data-disabled]` on the item; new token `--kit-comp-selectable-list-disabled-box` (`on-surface-variant`).
+- **SelectableList rows without a panel** (#199, consumer-h): an Item with no direct `SelectableList.Panel` child renders no open control (no button, no chevron, nothing in the accessibility tree), and its summary takes the rest of the row. `isExpandable?: boolean` on the Item overrides that, for a panel inside a fragment or your own component. A row that doesn't open never paints or reports open (no `[data-expanded]`) even while its `id` stays in `expandedKeys`, as when a row's panel goes away while it is open, and a Panel in it renders nothing; the row stays the same element as its panel comes and goes, so its checkbox keeps focus. Hook `[data-expandable]` on an item that opens.
+
+New stories `Disabled`, `WholeListDisabled`, `WithoutPanel` and `SettingsWhileChosen`. Unit tests cover a disabled row that pointer and keyboard can't choose while its open control and buttons work, a disabled list over an Item's `false`, a row without a panel (no open control, Tab order), `isExpandable` both ways, a row whose panel goes away while open showing closed until it gains a panel again, and Space keeping the same checkbox focused as its row gains and loses its panel; proofs check the dashed edge and a chosen box's mark at 3:1 against the row in light and dark at standard and medium contrast, a press and Space that choose nothing on a disabled checkbox while its row opens, and a row without a panel that has no open control in the accessibility tree, whose summary spans to the row's end, and that paints closed with its `id` in `expandedKeys`, each with axe, and Space on a row whose settings show only while chosen keeping focus on the same checkbox as the row opens and closes. The Overview snapshots are unchanged.
+
+Every new proof fails with its fix taken out.
+
 ## 10.13.0
 
 Rows that are both chosen and opened in place, a content-inset token for cards and list rows, and the type and spacing tables, from consumer-h and consumer-a (#187, #185, #184).

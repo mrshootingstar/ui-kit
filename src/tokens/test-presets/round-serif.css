@@ -1033,6 +1033,7 @@
     --kit-comp-selectable-list-selected-label: var(--kit-sys-color-on-secondary-container);
     --kit-comp-selectable-list-expanded-container: var(--kit-sys-color-surface-container-low);
     --kit-comp-selectable-list-chevron: var(--kit-sys-color-on-surface-variant);
+    --kit-comp-selectable-list-disabled-box: var(--kit-sys-color-on-surface-variant); /** The dashed edge of an unchosen row's checkbox that can't be chosen; opaque, so it keeps 3:1 against the row. A chosen one takes the chosen row's ink for its edge and mark. */
     --kit-comp-sheet-container: var(--kit-sys-color-surface-container-low);
     --kit-comp-sheet-title: var(--kit-sys-color-on-surface);
     --kit-comp-sheet-supporting: var(--kit-sys-color-on-surface-variant);

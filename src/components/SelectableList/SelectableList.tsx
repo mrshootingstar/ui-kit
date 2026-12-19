@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, type ReactNode, type Ref } from 'react';
+import { Children, createContext, isValidElement, useContext, useState, type ReactNode, type Ref } from 'react';
 import {
   Button as AriaButton,
   Checkbox as AriaCheckbox,
@@ -31,16 +31,18 @@ export type SelectableListProps = {
   onExpandedChange?: (keys: string[]) => void;
   /** Lets several rows stay open at once; otherwise opening one closes the others. */
   allowsMultipleExpanded?: boolean;
+  /** Turns off choosing on every row; the rows still open and their own buttons still work. */
+  isDisabled?: boolean;
   /** The rows, as `SelectableList.Item` elements. */
   children: ReactNode;
   className?: string;
   ref?: Ref<HTMLDivElement>;
 };
 
-type Choice = { chosen: readonly string[]; choose: (id: string, isSelected: boolean) => void };
+type Choice = { chosen: readonly string[]; choose: (id: string, isSelected: boolean) => void; isDisabled: boolean };
 
-const ChoiceContext = createContext<Choice>({ chosen: [], choose: () => {} });
-const ItemContext = createContext<{ name: string }>({ name: '' });
+const ChoiceContext = createContext<Choice>({ chosen: [], choose: () => {}, isDisabled: false });
+const ItemContext = createContext<{ name: string; isExpandable: boolean }>({ name: '', isExpandable: true });
 
 /**
  * A list whose rows are chosen by their own checkbox and open in place to show more, such as the
@@ -56,6 +58,7 @@ function SelectableListRoot({
   defaultExpandedKeys,
   onExpandedChange,
   allowsMultipleExpanded = false,
+  isDisabled = false,
   children,
   className,
   ref,
@@ -77,7 +80,7 @@ function SelectableListRoot({
       allowsMultipleExpanded={allowsMultipleExpanded}
       onExpandedChange={(keys: Set<Key>) => onExpandedChange?.([...keys].map(String))}
     >
-      <ChoiceContext.Provider value={{ chosen, choose }}>
+      <ChoiceContext.Provider value={{ chosen, choose, isDisabled }}>
         <ul aria-label={label} className="kit-list kit-selectable-list__list">
           {children}
         </ul>
@@ -91,28 +94,54 @@ export type SelectableListItemProps = {
   id: string;
   /** The row's name, as plain text: it names both the checkbox and the open button, so include the name the summary shows. */
   textValue: string;
-  /** A `SelectableList.Summary`, then a `SelectableList.Panel`. */
+  /** Turns off choosing this row; it still opens and its own buttons still work. The list's `isDisabled` wins over `false`. */
+  isDisabled?: boolean;
+  /**
+   * Whether the row has an open control. Left out, it follows the children: a row with a direct
+   * `SelectableList.Panel` child opens; one without has no open control, and its summary takes the
+   * row's full width. Set it when the panel sits inside a fragment or your own component.
+   */
+  isExpandable?: boolean;
+  /** A `SelectableList.Summary`, then a `SelectableList.Panel` if the row opens. */
   children: ReactNode;
   className?: string;
   ref?: Ref<HTMLLIElement>;
 };
 
+const hasPanel = (children: ReactNode) => Children.toArray(children).some((child) => isValidElement(child) && child.type === Panel);
+
+/**
+ * A key no `expandedKeys` holds, for a row with nothing to open: such a row never shows open, even
+ * with its own `id` left in `expandedKeys` (as when its panel goes away while it is open). The row
+ * stays the same disclosure element either way, so its checkbox keeps focus as the panel comes and goes.
+ */
+const closedKey = (id: string) => `${id}\u0000kit-selectable-list-closed`;
+
 /** One row: its checkbox at the start, then its summary and the open control, and the panel under them. */
-function Item({ id, textValue, children, className, ref }: SelectableListItemProps) {
-  const { chosen, choose } = useContext(ChoiceContext);
+function Item({ id, textValue, isDisabled = false, isExpandable, children, className, ref }: SelectableListItemProps) {
+  const { chosen, choose, isDisabled: isListDisabled } = useContext(ChoiceContext);
   const isSelected = chosen.includes(id);
+  const isOff = isListDisabled || isDisabled;
+  const opens = isExpandable ?? hasPanel(children);
   return (
-    <li ref={ref} className={cx('kit-list-item', 'kit-selectable-list-item', className)} data-selected={isSelected || undefined}>
-      <AriaDisclosure id={id} className="kit-selectable-list-item__disclosure">
+    <li
+      ref={ref}
+      className={cx('kit-list-item', 'kit-selectable-list-item', className)}
+      data-selected={isSelected || undefined}
+      data-disabled={isOff || undefined}
+      data-expandable={opens || undefined}
+    >
+      <AriaDisclosure id={opens ? id : closedKey(id)} className="kit-selectable-list-item__disclosure">
         <AriaCheckbox
           className="kit-checkbox kit-selectable-list-item__check"
           aria-label={textValue}
           isSelected={isSelected}
+          isDisabled={isOff}
           onChange={(next) => choose(id, next)}
         >
           <span className="kit-checkbox__box">{isSelected && <Mark kind="check" className="kit-checkbox__mark" />}</span>
         </AriaCheckbox>
-        <ItemContext.Provider value={{ name: textValue }}>{children}</ItemContext.Provider>
+        <ItemContext.Provider value={{ name: textValue, isExpandable: opens }}>{children}</ItemContext.Provider>
       </AriaDisclosure>
     </li>
   );
@@ -124,15 +153,17 @@ export type SelectableListSummaryProps = {
   className?: string;
 };
 
-/** The row's always-visible part, followed by the open control that covers the rest of the row. */
+/** The row's always-visible part, followed by the open control that covers the rest of the row if the row opens. */
 function Summary({ children, className }: SelectableListSummaryProps) {
-  const { name } = useContext(ItemContext);
+  const { name, isExpandable } = useContext(ItemContext);
   return (
     <>
       <div className={cx('kit-selectable-list-item__summary', className)}>{children}</div>
-      <AriaButton slot="trigger" className="kit-selectable-list-item__trigger" aria-label={name}>
-        <Mark kind="chevron" className="kit-selectable-list-item__chevron" />
-      </AriaButton>
+      {isExpandable && (
+        <AriaButton slot="trigger" className="kit-selectable-list-item__trigger" aria-label={name}>
+          <Mark kind="chevron" className="kit-selectable-list-item__chevron" />
+        </AriaButton>
+      )}
     </>
   );
 }
@@ -145,6 +176,9 @@ export type SelectableListPanelProps = {
 
 /** The part an open row shows under its summary. */
 function Panel({ children, className }: SelectableListPanelProps) {
+  const { isExpandable } = useContext(ItemContext);
+  // An empty fragment, not null, keeps Panel's public return type unchanged.
+  if (!isExpandable) return <></>;
   return <DisclosurePanel className={cx('kit-selectable-list-item__panel', className)}>{children}</DisclosurePanel>;
 }
 
