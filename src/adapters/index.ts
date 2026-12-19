@@ -3,7 +3,7 @@
  * which inject them into internals. Each touches browser globals only when called.
  */
 import { getLocalTimeZone, today } from '@internationalized/date';
-import { themeAttributes, type AnnouncementPort, type ClipboardPort, type Clock, type DayClock, type FloatingCoverPort, type FocusPort, type InlineSizePort, type SharePort, type ListScrollPort, type PickerPort, type RowEdges, type RowScrollPort, type Scheduler, type ScrollPort, type ScrollStartPort, type TextSelectionPort, type ThemeContainerPort, type WordMeasure, type WordMeasurePort } from '../ports';
+import { themeAttributes, type AnnouncementPort, type ClipboardPort, type Clock, type DayClock, type FloatingCoverPort, type FocusPort, type InlineSizePort, type SharePort, type ListScrollPort, type PickerPort, type RowEdges, type RowScrollPort, type Scheduler, type ScrollPort, type ScrollStartPort, type ScrollWithinPort, type TextSelectionPort, type ThemeContainerPort, type WordMeasure, type WordMeasurePort } from '../ports';
 
 export const browserClock: Clock = { now: () => Date.now() };
 
@@ -298,5 +298,12 @@ export const browserTextSelection: TextSelectionPort = {
     const length = control.value.length;
     const from = Math.min(Math.max(start, 0), length);
     control.setSelectionRange(from, Math.min(Math.max(end, from), length));
+  },
+};
+
+export const browserScrollWithin: ScrollWithinPort = {
+  alignBelow: (scroller, target, cover) => {
+    const by = target.getBoundingClientRect().top - cover.getBoundingClientRect().bottom;
+    scroller.scrollTop += by;
   },
 };

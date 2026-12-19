@@ -1,11 +1,12 @@
-import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode, type Ref } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode, type Ref } from 'react';
 import { Button as AriaButton, VisuallyHidden, useLocale } from 'react-aria-components';
 import { parseDate } from '@internationalized/date';
-import { browserFocus, browserInlineSize } from '../../adapters';
+import { browserFocus, browserInlineSize, browserScrollWithin } from '../../adapters';
 import { iconPath, iconViewBox } from '../../icons';
 import { assignRef, cx } from '../../internal';
 import { byDay, inMonth, isDayKey, mostUrgent, movedDay, shownDays, type CalendarView, type WeekStart } from './days';
 import { DefaultEntry, StatusGlyph, type EventEntry } from './Entry';
+import { HourGrid } from './HourGrid';
 
 export type EventCalendarProps = {
   view: CalendarView;
@@ -56,6 +57,47 @@ export type EventCalendarProps = {
   label: string;
   className?: string;
   ref?: Ref<HTMLDivElement>;
+  /**
+   * `hours` draws the week (`view="week"`) as an hour grid: a head per day, an all-day row for entries without a
+   * `start`, then a row per slot, each entry in the slot that holds its `start`. Where the week falls back to the
+   * strip (`weekLayout`), the strip shows instead; `hourSpan="day"` never falls back. `days` by default.
+   */
+  grid?: 'days' | 'hours';
+  /** The hour grid's span: the whole week, or the one day `anchor` names. `week` by default. */
+  hourSpan?: 'week' | 'day';
+  /** The hour grid's first hour, 0 by default. Entries before it sit in its first slot. */
+  startHour?: number;
+  /** The hour grid's end, the hour after its last slot, 24 by default. Entries after it sit in its last slot. */
+  endHour?: number;
+  /** The hour grid's slot length in minutes, 30 by default. */
+  slotMinutes?: number;
+  /** The hour the hour grid scrolls to the top of its own scroller on mount; the page never scrolls. */
+  scrollToHour?: number;
+  /** Minutes after midnight now; the hour grid draws a line at that time on today. */
+  nowMinutes?: number;
+  /** The now line's words for a screen reader, such as "Now 2:40 PM". */
+  nowLabel?: (minutes: number) => string;
+  /** The hour grid's all-day row head, such as "All day"; the row shows only while an entry has no `start`. */
+  allDayLabel?: string;
+  /**
+   * An empty hour grid slot pressed (a click, Enter or Space), with its local ISO date-time, such as
+   * `2026-12-08T09:30:00`. Each slot is then a target named by its weekday and time, such as "Tuesday 9:30 AM".
+   */
+  onSlot?: (dateTime: string) => void;
+  /** Said after an empty slot's name, such as "empty" in "Tuesday 9:30 AM, empty". */
+  emptySlotLabel?: string;
+  /**
+   * An hour grid entry dragged, or moved by the keyboard, to another slot: its `id` and the slot's local ISO
+   * date-time. Each entry with a `start` that `canMove` allows gets a Move button: press it, choose a slot with the
+   * arrow keys, Enter or Space to drop it there, Escape to cancel.
+   */
+  onMoveEntry?: (id: string, toDateTime: string) => void;
+  /** Whether an entry may move, such as not once it is published; every timed entry by default. */
+  canMove?: (entry: EventEntry) => boolean;
+  /** The Move button's name, such as "Move Rye is back"; the entry's title by default. */
+  moveLabel?: (entry: EventEntry) => string;
+  /** Read with each slot while moving, such as "Arrow keys choose a time, Enter moves it here, Escape cancels". */
+  moveHint?: string;
 };
 
 const stripBelowRem = 7.5 * 7;
@@ -114,6 +156,21 @@ export function EventCalendar({
   label,
   className,
   ref,
+  grid = 'days',
+  hourSpan = 'week',
+  startHour = 0,
+  endHour = 24,
+  slotMinutes = 30,
+  scrollToHour,
+  nowMinutes,
+  nowLabel,
+  allDayLabel,
+  onSlot,
+  emptySlotLabel,
+  onMoveEntry,
+  canMove,
+  moveLabel,
+  moveHint,
 }: EventCalendarProps) {
   const { locale, direction } = useLocale();
   const days = useMemo(() => shownDays(view, anchor, locale, firstDayOfWeek), [view, anchor, locale, firstDayOfWeek]);
@@ -122,6 +179,10 @@ export function EventCalendar({
   const [rem, setRem] = useState<number | null>(null);
   useEffect(() => (rootRef.current ? browserInlineSize.watchRem(rootRef.current, setRem) : undefined), []);
   const layout = view === 'month' ? 'month' : weekLayout !== 'auto' ? weekLayout : rem !== null && rem < stripBelowRem ? 'strip' : 'columns';
+
+  const hours = view === 'week' && grid === 'hours' && (hourSpan === 'day' || layout === 'columns');
+  const shownLayout = hours ? 'hours' : layout;
+  const hourDays = useMemo(() => (hourSpan === 'day' ? [anchor] : days), [hourSpan, anchor, days]);
 
   const firstShown = view === 'month' ? days.find((day) => inMonth(day, anchor))! : days[0]!;
   const [focusDay, setFocusDay] = useState<string | null>(null);
@@ -262,9 +323,46 @@ export function EventCalendar({
       aria-label={label}
       aria-busy={isLoading || undefined}
       className={cx('kit-event-calendar', className)}
-      data-layout={layout}
-      onKeyDown={onKeyDown}
+      data-layout={shownLayout}
+      style={hours ? ({ '--_kit-event-calendar-columns': hourDays.length } as CSSProperties) : undefined}
+      onKeyDown={hours ? undefined : onKeyDown}
     >
+      {hours && (
+        <HourGrid
+          days={hourDays}
+          entries={entries}
+          today={today}
+          selected={selected}
+          startHour={startHour}
+          endHour={endHour}
+          slotMinutes={slotMinutes}
+          scrollToHour={scrollToHour}
+          nowMinutes={nowMinutes}
+          nowLabel={nowLabel}
+          allDayLabel={allDayLabel}
+          onSlot={onSlot}
+          emptySlotLabel={emptySlotLabel}
+          onMoveEntry={onMoveEntry}
+          canMove={canMove}
+          moveLabel={moveLabel}
+          moveHint={moveHint}
+          onAnchorChange={onAnchorChange}
+          onSelect={onSelect}
+          onOpenDay={onOpenDay}
+          onOpenEntry={onOpenEntry}
+          renderEntry={renderEntry}
+          maxMarks={maxMarks}
+          summarize={summarize}
+          emptyDayLabel={emptyDayLabel}
+          emptyDayLabelFor={emptyDayLabelFor}
+          todayLabel={todayLabel}
+          firstDayOfWeek={firstDayOfWeek}
+          isLoading={isLoading}
+          root={rootRef}
+          focus={browserFocus}
+          scroll={browserScrollWithin}
+        />
+      )}
       {layout === 'month' && (
         <div role="row" className="kit-event-calendar__weekdays">
           {weekdayHeads.map((day) => (
@@ -274,7 +372,7 @@ export function EventCalendar({
           ))}
         </div>
       )}
-      {rows.map((row) => (
+      {!hours && rows.map((row) => (
         <div key={row[0]} role="row" className="kit-event-calendar__row">
           {row.map(cell)}
         </div>

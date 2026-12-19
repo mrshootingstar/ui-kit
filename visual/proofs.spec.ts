@@ -981,6 +981,147 @@ test('event calendar month at 200% text in a 390px window: seven columns of at l
   expect(await runAxe(page, '.kit-event-calendar')).toEqual([]);
 });
 
+const runAxeWcag = (page: Page, include: string) =>
+  page.evaluate(async (selector) => {
+    type Axe = { run: (context: object, options?: object) => Promise<{ violations: { id: string; nodes: { target: string[] }[] }[] }> };
+    const { axe } = window as unknown as { axe: Axe };
+    const options = { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] } };
+    let result;
+    // Storybook's accessibility panel may be running axe in the same page; wait for it to finish.
+    for (let attempt = 0; !result; attempt += 1) {
+      try {
+        result = await axe.run({ include: [selector] }, options);
+      } catch (error) {
+        if (attempt > 20 || !String(error).includes('already running')) throw error;
+        await new Promise((done) => setTimeout(done, 250));
+      }
+    }
+    const { violations } = result;
+    return violations.map((violation) => `${violation.id}: ${violation.nodes.map((node) => node.target.join(' ')).join(', ')}`);
+  }, include);
+
+test('event calendar hour grid: every slot a named target of at least 24 by 24, scrolled to 8 AM inside itself, no axe violations', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto(calendarStory('week-hours'));
+  const grid = page.getByRole('grid', { name: 'Week of 7 December' });
+  await expect(grid).toHaveAttribute('data-layout', 'hours');
+  await expect(grid.getByRole('columnheader')).toHaveCount(7);
+  const slots = grid.locator('.kit-event-calendar__slot-target');
+  await expect(slots).toHaveCount(7 * 26);
+  const targets = await slots.evaluateAll((nodes) => nodes.map((node) => ({ name: node.getAttribute('aria-label') ?? '', ...(node.getBoundingClientRect().toJSON() as DOMRect) })));
+  expect(targets.filter((target) => target.width < 24 || target.height < 24)).toEqual([]);
+  expect(targets.filter((target) => !/^(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday) \d{1,2}:\d{2}\s?[AP]M(, empty)?$/.test(target.name))).toEqual([]);
+  await expect(grid.getByRole('button', { name: 'Tuesday 9:30 AM, empty' })).toBeVisible();
+  // Scrolled to 8 AM inside the grid's own scroller, under the sticky heads; the page itself never scrolled.
+  const eight = await grid.getByRole('rowheader', { name: '8:00 AM' }).boundingBox();
+  const head = await grid.getByRole('columnheader').first().boundingBox();
+  expect(Math.abs(eight!.y - (head!.y + head!.height))).toBeLessThanOrEqual(4);
+  expect(await grid.evaluate((node) => node.scrollTop)).toBeGreaterThan(0);
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
+  await page.addScriptTag({ path: axePath });
+  expect(await runAxeWcag(page, '.kit-event-calendar')).toEqual([]);
+});
+
+test('event calendar hour grid: entries at one time sit side by side without overlap; the untimed one sits in the all-day row', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto(calendarStory('overlapping-entries'));
+  const grid = page.getByRole('grid', { name: 'Week of 7 December' });
+  const slot = grid.getByRole('button', { name: 'Tuesday 9:00 AM', exact: true }).locator('xpath=..');
+  await expect(slot.locator('.kit-event')).toHaveCount(2);
+  const boxes = await slot.locator('.kit-event').evaluateAll((nodes) => nodes.map((node) => node.getBoundingClientRect().toJSON() as DOMRect));
+  expect(boxes).toHaveLength(2);
+  const [first, second] = boxes as [DOMRect, DOMRect];
+  expect(Math.abs(first.top - second.top)).toBeLessThanOrEqual(1);
+  expect(first.right).toBeLessThanOrEqual(second.left);
+  const cell = (await slot.boundingBox())!;
+  for (const box of boxes) {
+    expect(box.left).toBeGreaterThanOrEqual(cell.x - 0.5);
+    expect(box.right).toBeLessThanOrEqual(cell.x + cell.width + 0.5);
+    expect(box.bottom).toBeLessThanOrEqual(cell.y + cell.height + 0.5);
+  }
+  await expect(grid.locator('.kit-event-calendar__all-day').filter({ hasText: 'Market stall all weekend' })).toHaveCount(1);
+});
+
+test('event calendar hour grid: the now line crosses today at 2:40 PM, a third through its slot, and nowhere else', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto(calendarStory('week-hours'));
+  const grid = page.getByRole('grid', { name: 'Week of 7 December' });
+  const now = grid.locator('.kit-event-calendar__now');
+  await expect(now).toHaveCount(1);
+  await now.scrollIntoViewIfNeeded();
+  const slot = grid.getByRole('button', { name: /^Wednesday 2:30 PM/ }).locator('xpath=..');
+  await expect(slot.locator('.kit-event-calendar__now')).toHaveCount(1);
+  const line = (await now.boundingBox())!;
+  const cell = (await slot.boundingBox())!;
+  const today = (await grid.getByRole('columnheader').nth(2).boundingBox())!;
+  expect(Math.abs(line.x - today.x)).toBeLessThanOrEqual(1);
+  expect(Math.abs(line.width - today.width)).toBeLessThanOrEqual(1);
+  expect(Math.abs(line.y - (cell.y + cell.height / 3))).toBeLessThanOrEqual(2);
+  expect(line.height).toBeGreaterThanOrEqual(2);
+});
+
+test('event calendar hour grid keyboard move: Move, arrows choose a slot, Enter drops it there; Escape cancels and returns to Move', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto(calendarStory('keyboard-move'));
+  const grid = page.getByRole('grid', { name: 'Week of 7 December' });
+  const log = page.locator('[data-proof="hour-calendar-log"]');
+  await expect(grid.getByRole('button', { name: 'Move Ovens on since 4.' })).toHaveCount(0);
+  const move = grid.getByRole('button', { name: 'Move Sourdough is back Saturday. Pre-order by Friday noon.' });
+  await move.focus();
+  await page.keyboard.press('Enter');
+  await expect(grid.getByRole('button', { name: 'Wednesday 12:00 PM', exact: true })).toBeFocused();
+  await page.keyboard.press('ArrowUp');
+  await page.keyboard.press('ArrowRight');
+  const target = grid.getByRole('button', { name: 'Thursday 11:30 AM, empty' });
+  await expect(target).toBeFocused();
+  await expect(target.locator('xpath=..')).toHaveAttribute('data-drop-target');
+  await page.keyboard.press('Escape');
+  await expect(move).toBeFocused();
+  await expect(log).toHaveText('Slot: none. Moved: none.');
+  await expect(grid.locator('[data-drop-target]')).toHaveCount(0);
+
+  await page.keyboard.press('Enter');
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('Enter');
+  await expect(log).toHaveText('Slot: none. Moved: 9-720 to 2026-12-09T12:30:00.');
+  await expect(grid.getByRole('button', { name: 'Wednesday 12:30 PM', exact: true }).locator('xpath=..')).toContainText('Sourdough is back');
+});
+
+test('event calendar hour grid pointer drag: an entry dragged to another slot moves there', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto(calendarStory('drag-to-move'));
+  const grid = page.getByRole('grid', { name: 'Week of 7 December' });
+  const log = page.locator('[data-proof="hour-calendar-log"]');
+  const entry = grid.getByRole('link', { name: /Holiday market at Old Town/ });
+  const target = grid.getByRole('button', { name: 'Sunday 9:30 AM, empty' });
+  await expect(entry).toBeInViewport({ ratio: 1 });
+  await expect(target).toBeInViewport({ ratio: 1 });
+  const from = (await entry.boundingBox())!;
+  const to = (await target.boundingBox())!;
+  await page.mouse.move(from.x + from.width / 2, from.y + from.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(from.x + from.width / 2, from.y + from.height / 2 + 10, { steps: 4 });
+  await page.mouse.move(to.x + to.width / 2, to.y + to.height / 2, { steps: 12 });
+  await page.mouse.up();
+  await expect(log).toHaveText('Slot: none. Moved: 12-540 to 2026-12-13T09:30:00.');
+  await expect(grid.getByRole('button', { name: 'Sunday 9:30 AM', exact: true }).locator('xpath=..')).toContainText('Holiday market');
+});
+
+for (const [name, story, width, scale] of [['a phone', 'hours-phone-fallback', 390, 1], ['200% text', 'week-hours', 1280, 2]] as const) {
+  test(`event calendar hour grid on ${name}: the week falls back to the strip, nothing sideways, no axe violations`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(calendarStory(story));
+    if (scale === 2) await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+    const grid = page.getByRole('grid', { name: 'Week of 7 December' });
+    await expect(grid).toHaveAttribute('data-layout', 'strip');
+    await expect(grid.locator('.kit-event-calendar__slot')).toHaveCount(0);
+    await expect(grid.getByRole('gridcell')).toHaveCount(7);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    await page.addScriptTag({ path: axePath });
+    expect(await runAxeWcag(page, '.kit-event-calendar')).toEqual([]);
+  });
+}
+
 const agendaStory = (id: string) => `/iframe.html?id=components-agenda--${id}&viewMode=story&globals=mode:light;contrast:medium`;
 
 test('agenda: today at the top on mount, an unbroken spine, the now line between earlier and later rows, earlier rows in secondary ink, 48px rows, no axe violations', async ({ page }) => {

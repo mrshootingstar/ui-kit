@@ -688,11 +688,13 @@
 --kit-comp-event-calendar-corner-shape @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-shape-corner)
 --kit-comp-event-calendar-day @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-surface-container)
 --kit-comp-event-calendar-day-outside @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-surface-container-lowest)
+--kit-comp-event-calendar-drop-target @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-primary)
 --kit-comp-event-calendar-entry @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-surface-container-lowest)
 --kit-comp-event-calendar-entry-gap @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-space-100)
 --kit-comp-event-calendar-entry-outline @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-outline)
 --kit-comp-event-calendar-gap @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-space-050)
 --kit-comp-event-calendar-glyph-size @ :root	1rem
+--kit-comp-event-calendar-hours-max-height @ :root	40rem
 --kit-comp-event-calendar-label @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-on-surface)
 --kit-comp-event-calendar-label-variant @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-on-surface-variant)
 --kit-comp-event-calendar-mark-size @ :root	1.25rem
@@ -701,6 +703,8 @@
 --kit-comp-event-calendar-meter-gap @ :root	0.125rem
 --kit-comp-event-calendar-meter-step @ :root	0.5rem
 --kit-comp-event-calendar-month-day-min-height @ :root	7rem
+--kit-comp-event-calendar-now @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-tertiary)
+--kit-comp-event-calendar-now-width @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-border-thick)
 --kit-comp-event-calendar-numeral-font @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-typescale-headline-small-font)
 --kit-comp-event-calendar-numeral-line-height @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-typescale-headline-small-line-height)
 --kit-comp-event-calendar-numeral-size @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-typescale-headline-small-size)
@@ -713,6 +717,9 @@
 --kit-comp-event-calendar-selected-label @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-on-secondary-container)
 --kit-comp-event-calendar-selected-outline @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-secondary)
 --kit-comp-event-calendar-skeleton @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-surface-container-highest)
+--kit-comp-event-calendar-slot-entry-min-width @ :root	4rem
+--kit-comp-event-calendar-slot-gap @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-border-thin)
+--kit-comp-event-calendar-slot-min-height @ :root	3rem
 --kit-comp-event-calendar-status-font @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-typescale-label-medium-font)
 --kit-comp-event-calendar-status-line-height @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-typescale-label-medium-line-height)
 --kit-comp-event-calendar-status-size @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-typescale-label-medium-size)

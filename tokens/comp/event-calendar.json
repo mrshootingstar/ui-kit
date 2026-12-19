@@ -280,6 +280,40 @@
         "$type": "dimension",
         "$value": "{sys.border.thin}",
         "$description": "Between strip cells: a hairline, so seven 48px cells fit a 360px phone."
+      },
+      "hours-max-height": {
+        "$type": "dimension",
+        "$value": "40rem",
+        "$description": "The hour grid's most block size; past it the grid scrolls inside itself under its sticky day heads."
+      },
+      "slot-min-height": {
+        "$type": "dimension",
+        "$value": "3rem",
+        "$description": "An hour grid slot's least height; a slot with entries grows to fit them."
+      },
+      "slot-gap": {
+        "$type": "dimension",
+        "$value": "{sys.border.thin}",
+        "$description": "Between hour grid slots: a hairline."
+      },
+      "slot-entry-min-width": {
+        "$type": "dimension",
+        "$value": "4rem",
+        "$description": "The least inline size of entries side by side in one slot; past it they wrap to a new line."
+      },
+      "now": {
+        "$type": "color",
+        "$value": "{sys.color.tertiary}",
+        "$description": "The hour grid's current-time line on today."
+      },
+      "now-width": {
+        "$type": "dimension",
+        "$value": "{sys.border.thick}"
+      },
+      "drop-target": {
+        "$type": "color",
+        "$value": "{sys.color.primary}",
+        "$description": "The dashed outline of the slot a moving entry would drop into."
       }
     }
   }

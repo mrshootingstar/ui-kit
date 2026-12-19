@@ -50,3 +50,13 @@ export const summarize = (_day: string, list: readonly EventEntry[]) => {
   return drafts > 0 ? `${posts} · ${drafts} draft` : posts;
 };
 
+
+const clock = (minutes: number) => `${String(Math.floor(minutes / 60)).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}`;
+
+/** The same week with start times for the hour grid, two posts at 9:00 on Tuesday, and one all-day note. */
+export const hourEntries: EventEntry[] = [
+  ...entries.map((item) => ({ ...item, start: `${item.day}T${clock(item.minutes)}` })),
+  { ...entry(8, '9:00 AM', 540, 'Advent window number 8', 'scheduled', 'Scheduled', 1), start: '2026-12-08T09:00' },
+  { ...entry(8, '9:00 AM', 540, 'Gingerbread class sign-up', 'draft', 'Draft', 1), id: '8-540-b', start: '2026-12-08T09:00' },
+  { ...entry(11, 'All day', 0, 'Market stall all weekend', 'scheduled', 'Scheduled', 1), id: '11-all-day' },
+];

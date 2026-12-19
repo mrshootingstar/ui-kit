@@ -731,4 +731,203 @@
     background-color: var(--kit-comp-event-calendar-today-head);
     color: var(--kit-comp-event-calendar-today-head-label);
   }
+
+  /*
+   * The hour grid: a time column and a column per day, one row per slot, scrolling inside itself under sticky day
+   * heads. Rows are `display: contents`, so one slot row shares one height across the days and grows with its entries.
+   */
+  .kit-event-calendar[data-layout="hours"] {
+    grid-template-columns: auto repeat(var(--_kit-event-calendar-columns, 7), minmax(0, 1fr));
+    gap: var(--kit-comp-event-calendar-slot-gap) var(--kit-comp-event-calendar-gap);
+    max-block-size: var(--kit-comp-event-calendar-hours-max-height);
+    padding-block-start: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+
+  .kit-event-calendar__hour-row {
+    display: contents;
+  }
+
+  .kit-event-calendar__corner,
+  .kit-event-calendar__column-head {
+    position: sticky;
+    z-index: 2;
+    inset-block-start: 0;
+    background-color: var(--kit-comp-event-calendar-container);
+  }
+
+  .kit-event-calendar__column-head {
+    display: grid;
+    border-radius: var(--kit-comp-event-calendar-corner-shape);
+    background-color: var(--kit-comp-event-calendar-day);
+  }
+
+  .kit-event-calendar__column-head[data-today] {
+    background-color: var(--kit-comp-event-calendar-today-head);
+    color: var(--kit-comp-event-calendar-today-head-label);
+    outline: var(--kit-comp-event-calendar-outline-width) solid var(--kit-comp-event-calendar-today-outline);
+    outline-offset: calc(-1 * var(--kit-comp-event-calendar-outline-width));
+  }
+
+  .kit-event-calendar__time {
+    padding-inline-end: var(--kit-comp-event-calendar-padding);
+    color: var(--kit-comp-event-calendar-label-variant);
+    font-family: var(--kit-comp-event-calendar-weekday-font);
+    font-size: var(--kit-comp-event-calendar-weekday-size);
+    font-weight: var(--kit-comp-event-calendar-weekday-weight);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--kit-comp-event-calendar-weekday-line-height);
+    letter-spacing: var(--kit-comp-event-calendar-weekday-tracking);
+    text-align: end;
+    white-space: nowrap;
+  }
+
+  .kit-event-calendar__all-day,
+  .kit-event-calendar__slot {
+    position: relative;
+    box-sizing: border-box;
+    min-inline-size: 0;
+    min-block-size: max(var(--kit-sys-target-min), var(--kit-sys-target-floor), var(--kit-comp-event-calendar-slot-min-height, var(--kit-sys-target-min)));
+    background-color: var(--kit-comp-event-calendar-day);
+  }
+
+  .kit-event-calendar__all-day {
+    padding-block: var(--kit-comp-event-calendar-padding);
+  }
+
+  .kit-event-calendar__slot[data-today],
+  .kit-event-calendar__all-day[data-today] {
+    box-shadow: inset var(--kit-comp-event-calendar-outline-width) 0 var(--kit-comp-event-calendar-today-outline), inset calc(-1 * var(--kit-comp-event-calendar-outline-width)) 0 var(--kit-comp-event-calendar-today-outline);
+  }
+
+  .kit-event-calendar__slot[data-drop-target] {
+    outline: var(--kit-comp-event-calendar-outline-width) dashed var(--kit-comp-event-calendar-drop-target);
+    outline-offset: calc(-1 * var(--kit-comp-event-calendar-outline-width));
+  }
+
+  /* The slot's own target fills it under its entries, so a press beside them still starts there. */
+  .kit-event-calendar__slot-target {
+    --_kit-event-calendar-state: transparent;
+
+    position: absolute;
+    inset: 0;
+    box-sizing: border-box;
+    min-inline-size: var(--kit-sys-target-floor);
+    min-block-size: var(--kit-sys-target-floor);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    outline: none;
+    background-color: transparent;
+    background-image: linear-gradient(var(--_kit-event-calendar-state), var(--_kit-event-calendar-state));
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .kit-event-calendar__slot-target[data-hovered] {
+    --_kit-event-calendar-state: color-mix(in srgb, currentcolor var(--kit-sys-state-hover), transparent);
+  }
+
+  .kit-event-calendar__slot-target[data-pressed] {
+    --_kit-event-calendar-state: color-mix(in srgb, currentcolor var(--kit-sys-state-pressed), transparent);
+  }
+
+  .kit-event-calendar__slot:has(> .kit-event-calendar__slot-target[data-focus-visible]) {
+    outline: var(--kit-sys-focus-width) solid var(--kit-sys-focus-color);
+    outline-offset: calc(-1 * var(--kit-sys-focus-width));
+  }
+
+  /* Entries at one time sit side by side, wrapping only below their least width; never on top of each other. */
+  .kit-event-calendar__slot-entries {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--kit-sys-space-050);
+    margin: 0;
+    padding: var(--kit-sys-space-050);
+    list-style: none;
+    pointer-events: none;
+  }
+
+  .kit-event-calendar__slot-entries > .kit-event-calendar__entry {
+    flex: 1 1 0;
+    flex-direction: row;
+    gap: var(--kit-sys-space-050);
+    align-items: stretch;
+    min-inline-size: var(--kit-comp-event-calendar-slot-entry-min-width);
+    pointer-events: auto;
+  }
+
+  .kit-event-calendar__slot-entries > .kit-event-calendar__entry > :first-child {
+    flex: 1;
+    min-inline-size: 0;
+  }
+
+  .kit-event-calendar__entry[data-moving] > .kit-event {
+    border: var(--kit-comp-event-calendar-outline-width) dashed var(--kit-comp-event-calendar-drop-target);
+  }
+
+  .kit-event-calendar[data-layout="hours"] .kit-event {
+    padding: var(--kit-sys-space-050);
+  }
+
+  .kit-event-calendar[data-layout="hours"] .kit-event__marks {
+    display: none;
+  }
+
+  .kit-event-calendar[data-layout="hours"] .kit-event__status-word {
+    position: absolute;
+    inline-size: var(--kit-sys-border-thin);
+    block-size: var(--kit-sys-border-thin);
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* The Move button: a square drag handle beside its entry, at least 24 by 24. */
+  .kit-event-calendar__move {
+    --_kit-event-calendar-state: transparent;
+
+    display: grid;
+    flex: none;
+    place-items: center;
+    box-sizing: border-box;
+    min-inline-size: var(--kit-sys-target-floor);
+    min-block-size: var(--kit-sys-target-floor);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--kit-comp-event-calendar-corner-shape);
+    outline: none;
+    background-color: var(--kit-comp-event-calendar-entry);
+    background-image: linear-gradient(var(--_kit-event-calendar-state), var(--_kit-event-calendar-state));
+    color: var(--kit-comp-event-calendar-label-variant);
+    cursor: grab;
+  }
+
+  .kit-event-calendar__move[data-hovered] {
+    --_kit-event-calendar-state: color-mix(in srgb, currentcolor var(--kit-sys-state-hover), transparent);
+  }
+
+  .kit-event-calendar__move[data-focus-visible] {
+    outline: var(--kit-sys-focus-width) solid var(--kit-sys-focus-color);
+    outline-offset: calc(-1 * var(--kit-sys-focus-width));
+  }
+
+  .kit-event-calendar__move-glyph {
+    inline-size: var(--kit-comp-event-calendar-glyph-size);
+    block-size: var(--kit-comp-event-calendar-glyph-size);
+  }
+
+  /* The current time: a line across today's slot at its share of the slot. */
+  .kit-event-calendar__now {
+    position: absolute;
+    z-index: 1;
+    inset-inline: 0;
+    block-size: var(--kit-comp-event-calendar-now-width);
+    background-color: var(--kit-comp-event-calendar-now);
+    pointer-events: none;
+  }
 }

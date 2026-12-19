@@ -1,27 +1,27 @@
 {
   "api.txt": {
-    "sha256": "26471680ed71297ce3223db8fe817af079df48ef92cf4aa22c623984a47777e5",
-    "lines": 2493
+    "sha256": "cc04b822daf8a174e8a71ad784fb39a0405ee14d1324a8f3fdc8693d3b540b54",
+    "lines": 2494
   },
   "api-shapes.txt": {
-    "sha256": "410b008cdac8b45186e216448c5f6c2500642012cabd1db6f55e2b78f8c9e395",
-    "lines": 963
+    "sha256": "ffa4ecee526652cdb4c6d06148399ba11402ba01f246bd81e4d1730c2d4646e1",
+    "lines": 964
   },
   "token-values.txt": {
-    "sha256": "326aabbc480f7cea94e677d5cfebb4633cda382de0d5310ee666381a83eda091",
-    "lines": 2366
+    "sha256": "66a07b41e6cad888c14110522d50696cb5a85566254381bc1ae39611f2ce3dd0",
+    "lines": 2373
   },
   "data-hooks.txt": {
-    "sha256": "574a9e62390b5bf04522271b8a491cd15232424647fe4da6f0be10d0273cf626",
-    "lines": 718
+    "sha256": "385442ea023f0d8a156cbf9d61d22c31e525b07c0661bb87725840733a45a966",
+    "lines": 729
   },
   "classes.txt": {
-    "sha256": "f9c0f8e98de7a623a99e7566ba8f64404555eff5bb7c197589cc0a78fea4f59f",
-    "lines": 549
+    "sha256": "e6ce3ef5da677555c4f2d428867984ffaed710f9a0400a0df348c59bdf9e5594",
+    "lines": 560
   },
   "defaults.txt": {
-    "sha256": "3b22fde28d162563379765595b9bcd355f5a4d243f07a18a14f90d8311ae9a36",
-    "lines": 143
+    "sha256": "6a1e265a62ee0c049301b05d6e4e5de165daf0a7c0e95978492a31b351c605de",
+    "lines": 148
   },
   "presets.txt": {
     "sha256": "916fb8de97a0186785457bd17c23126e394d00ee5fa4dc29ec89643f083edd74",

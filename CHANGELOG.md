@@ -2,6 +2,23 @@
 
 All notable changes to this kit. Versions follow semantic versioning.
 
+## 10.11.0
+
+An hour grid for the event calendar, from consumer-h (#192).
+
+- **EventCalendar hour grid** (#192, consumer-h): `grid?: 'days' | 'hours'` (`days` by default) draws the week as an hour grid: a time column, a sticky head per day, an all-day row, then one row per slot. `hourSpan?: 'week' | 'day'` shows the whole week or the one day `anchor` names. `startHour?` and `endHour?` (0 and 24) set the hours and `slotMinutes?` (30) the slot. `scrollToHour?` scrolls the grid's own scroller to that hour on mount and never moves the page. The grid is at most `--kit-comp-event-calendar-hours-max-height` tall and scrolls inside itself.
+  - **Times:** `start?: string` on `EventEntry`, a local ISO date-time without an offset (such as `2026-12-09T09:30`), puts an entry in the slot that holds it; entries before or after the hours shown sit in the first or last slot. Entries without a `start` sit in the all-day row, headed `allDayLabel?`. Entries in one slot sit side by side in time order, wrapping only below `--kit-comp-event-calendar-slot-entry-min-width`, and never overlap. Slot times are wall-clock times, so a daylight-saving day keeps every slot.
+  - **Now:** `nowMinutes?` draws a line across today at the current time (`--kit-comp-event-calendar-now`, `-now-width`); `nowLabel?` names it for a screen reader. The app passes the time, as on `Agenda`.
+  - **Slots:** `onSlot?: (dateTime) => void` makes each slot a target of at least 24 by 24, named by its weekday and time plus `emptySlotLabel?` when it is empty ("Tuesday 9:30 AM, empty"). A click, Enter or Space calls it with the slot's local date-time (`2026-12-08T09:30:00`). The arrow keys move one tab stop between the day heads and the slots, up and down by slot; past the week they call `onAnchorChange`.
+  - **Moving:** `onMoveEntry?: (id, toDateTime) => void` lets each timed entry that `canMove?` allows be dragged to another slot with React Aria's `useDrag` and `useDrop`. Each also gets a Move button, a drag handle named by `moveLabel?`. Press it, choose a slot with the arrow keys (`moveHint?` is read with each), and press Enter or Space to drop it there; Escape cancels and returns focus to the Move button. Dropping where it was reports nothing. The slot it would land in wears a dashed outline (`--kit-comp-event-calendar-drop-target`, `[data-drop-target]`), and the moving entry too (`[data-moving]`).
+  - **Phone and large text:** where the week's columns would fall back to the strip (`weekLayout`, `auto` by default), the hour grid does too. The one-day grid never falls back.
+  - **Hooks and classes:** root `[data-layout="hours"]`; column head `[data-today]`, `[data-selected]`; slot `[data-today]`, `[data-hour]`, `[data-drop-target]`; entry `[data-moving]`. Classes `kit-event-calendar__hour-row`, `__corner`, `__column-head`, `__time`, `__all-day`, `__slot`, `__slot-target`, `__slot-entries`, `__move`, `__move-glyph` and `__now`. New tokens `--kit-comp-event-calendar-{hours-max-height,slot-min-height,slot-gap,slot-entry-min-width,now,now-width,drop-target}`.
+  - New stories `WeekHours`, `DayHours`, `OverlappingEntries`, `DragToMove`, `KeyboardMove` and `HoursPhoneFallback`. Unit tests cover the time math (slots, placement, date-times across daylight-saving days, the now line, keyboard moves and the move state) and the interactions. Proofs check named 24 by 24 slots, axe, entries side by side, the now line, a keyboard move and its cancel, a pointer drag, and the fallback on a phone and at 200% text.
+- **Icons** (#192, consumer-h): `drag_indicator` in `ui-kit/icons`, from the same Material Symbols package.
+- A new scroll-within port, with a browser adapter, scrolls the hour grid's own scroller and never the page.
+
+Every new proof fails with its fix taken out.
+
 ## 10.10.0
 
 Controlled selection for a formatting row above a plain-text field, from consumer-h (#193).

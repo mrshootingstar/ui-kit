@@ -152,6 +152,9 @@
     --kit-comp-event-calendar-mark-size: 1.25rem;
     --kit-comp-event-calendar-strip-min-height: 4rem; /** A strip cell's least height, with the 48px target floor. */
     --kit-comp-event-calendar-month-day-min-height: 7rem; /** A wide month cell's least height. */
+    --kit-comp-event-calendar-hours-max-height: 40rem; /** The hour grid's most block size; past it the grid scrolls inside itself under its sticky day heads. */
+    --kit-comp-event-calendar-slot-min-height: 3rem; /** An hour grid slot's least height; a slot with entries grows to fit them. */
+    --kit-comp-event-calendar-slot-entry-min-width: 4rem; /** The least inline size of entries side by side in one slot; past it they wrap to a new line. */
     --kit-comp-fab-height: 3.5rem;
     --kit-comp-file-drop-inline-content-min: 12rem; /** Below this the inline content wraps under the button instead of shrinking. */
     --kit-comp-file-drop-scrim-opacity: 32%;
@@ -748,6 +751,10 @@
     --kit-comp-event-calendar-status-tracking: var(--kit-sys-typescale-label-medium-tracking);
     --kit-comp-event-calendar-time-weight-strong: var(--kit-ref-weight-bold);
     --kit-comp-event-calendar-strip-gap: var(--kit-sys-border-thin); /** Between strip cells: a hairline, so seven 48px cells fit a 360px phone. */
+    --kit-comp-event-calendar-slot-gap: var(--kit-sys-border-thin); /** Between hour grid slots: a hairline. */
+    --kit-comp-event-calendar-now: var(--kit-sys-color-tertiary); /** The hour grid's current-time line on today. */
+    --kit-comp-event-calendar-now-width: var(--kit-sys-border-thick);
+    --kit-comp-event-calendar-drop-target: var(--kit-sys-color-primary); /** The dashed outline of the slot a moving entry would drop into. */
     --kit-comp-expandable-list-expanded-container: var(--kit-sys-color-surface-container-low);
     --kit-comp-expandable-list-chevron: var(--kit-sys-color-on-surface-variant);
     --kit-comp-fab-container: var(--kit-sys-color-primary-container);

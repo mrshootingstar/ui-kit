@@ -69,9 +69,14 @@ Dialog.role	'dialog'
 Disclosure.headingLevel	3
 Divider.inset	false
 Divider.orientation	'horizontal'
+EventCalendar.endHour	24
 EventCalendar.firstDayOfWeek	'mon'
+EventCalendar.grid	'days'
+EventCalendar.hourSpan	'week'
 EventCalendar.maxMarks	4
 EventCalendar.meter	{ max: 10 }
+EventCalendar.slotMinutes	30
+EventCalendar.startHour	0
 EventCalendar.weekLayout	'auto'
 ExpandableListItem.current	false
 FileButton.multiple	false

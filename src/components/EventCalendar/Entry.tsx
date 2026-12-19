@@ -26,6 +26,12 @@ export type EventEntry = {
    */
   repeats?: string;
   href?: string;
+  /**
+   * When the entry starts, as a local ISO date-time without an offset, such as `2026-12-09T09:30`; it places the
+   * entry in the hour grid (`grid="hours"`), and should agree with `day` and `minutes`. Left out, the hour grid lists
+   * the entry in its day's all-day row.
+   */
+  start?: string;
 };
 
 const statusGlyphs: Record<EventStatus, IconName> = {

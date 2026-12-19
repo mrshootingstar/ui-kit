@@ -123,3 +123,9 @@ export type TextSelectionPort = {
   /** Selects `range` in the control, clamped to its value; the platform keeps it while focus is elsewhere. */
   select: (control: HTMLTextAreaElement | HTMLInputElement, range: TextRange) => void;
 };
+
+/** Scrolls one scroller alone, never the page. */
+export type ScrollWithinPort = {
+  /** Scrolls `scroller` until `target`'s top meets `cover`'s bottom: `cover` is a sticky head inside the scroller that would hide it. */
+  alignBelow: (scroller: Element, target: Element, cover: Element) => void;
+};

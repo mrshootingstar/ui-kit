@@ -364,18 +364,22 @@ EventCalendar emits data-empty={list.length === 0 || undefined}
 EventCalendar emits data-filled={index < count || undefined}
 EventCalendar emits data-layout
 EventCalendar emits data-layout="columns"
+EventCalendar emits data-layout="hours"
 EventCalendar emits data-layout="month"
 EventCalendar emits data-layout="strip"
 EventCalendar emits data-outside={outside || undefined}
 EventCalendar emits data-selected={isSelected || undefined}
 EventCalendar emits data-today={isToday || undefined}
+EventCalendar styles data-drop-target
 EventCalendar styles data-filled
 EventCalendar styles data-focus-visible
 EventCalendar styles data-hovered
 EventCalendar styles data-layout
 EventCalendar styles data-layout="columns"
+EventCalendar styles data-layout="hours"
 EventCalendar styles data-layout="month"
 EventCalendar styles data-layout="strip"
+EventCalendar styles data-moving
 EventCalendar styles data-outside
 EventCalendar styles data-past
 EventCalendar styles data-pressed
@@ -439,6 +443,13 @@ HeatGrid styles data-step="3"
 HeatGrid styles data-step="4"
 HeatGrid styles data-step="empty"
 HeatGrid styles data-turns
+HourGrid emits data-all-day=""
+HourGrid emits data-drop-target={isDropTarget || isMoveTarget || undefined}
+HourGrid emits data-hour={isHour || undefined}
+HourGrid emits data-moving={isMoving || isDragging || undefined}
+HourGrid emits data-selected={day === selected || undefined}
+HourGrid emits data-today={day === today || undefined}
+HourGrid emits data-today={isToday || undefined}
 IconButton emits data-variant
 IconButton emits data-variant="filled"
 IconButton emits data-variant="outlined"

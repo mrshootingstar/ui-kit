@@ -1640,3 +1640,40 @@ export function Additions101000() {
     </>
   );
 }
+
+// 10.11.0
+import { EventCalendar as EventCalendar101100, type EventEntry as EventEntry101100 } from '../src/index.ts';
+
+const timed101100: EventEntry101100 = { id: 'a', day: '2026-12-08', time: '9:30', minutes: 570, title: 'Post', marks: [], status: 'scheduled', statusLabel: 'Scheduled', start: '2026-12-08T09:30' };
+
+export function Additions101100() {
+  return (
+    <EventCalendar101100
+      view="week"
+      anchor="2026-12-08"
+      entries={[timed101100]}
+      today="2026-12-08"
+      viewAll={String}
+      more={String}
+      summarize={() => ''}
+      emptyDayLabel="Nothing planned"
+      todayLabel="Today"
+      label="Week"
+      grid="hours"
+      hourSpan="day"
+      startHour={8}
+      endHour={20}
+      slotMinutes={15}
+      scrollToHour={9}
+      nowMinutes={600}
+      nowLabel={(minutes: number) => `Now ${minutes}`}
+      allDayLabel="All day"
+      onSlot={(dateTime: string) => void dateTime}
+      emptySlotLabel="empty"
+      onMoveEntry={(id: string, toDateTime: string) => void [id, toDateTime]}
+      canMove={(entry: EventEntry101100) => entry.status !== 'done'}
+      moveLabel={(entry: EventEntry101100) => `Move ${entry.title}`}
+      moveHint="Arrow keys choose a time"
+    />
+  );
+}
