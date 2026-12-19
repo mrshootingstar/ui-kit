@@ -104,6 +104,7 @@ MediaGrid.defaultSelectedKeys	[]
 MediaGrid.disabledKeys	[]
 MediaGrid.selectionMode	'none'
 MediaGrid.showOrder	false
+Menu.Item.newTabLabel	'opens in a new tab'
 MonthGrid.header	'default'
 MonthGrid.nextLabel	'Next month'
 MonthGrid.previousLabel	'Previous month'

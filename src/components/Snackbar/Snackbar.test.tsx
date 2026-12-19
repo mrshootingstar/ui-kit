@@ -192,6 +192,115 @@ describe('Snackbar', () => {
   });
 });
 
+describe('Snackbar onClose (#202)', () => {
+  function Controls() {
+    const snackbar = useSnackbar();
+    return (
+      <>
+        <button type="button" onClick={() => snackbar.show({ id: 'offline', label: 'Offline', durationMs: null })}>
+          Offline
+        </button>
+        <button type="button" onClick={() => snackbar.show({ id: 'deleted', label: 'Deleted', action: { label: 'Undo', onPress: () => {} } })}>
+          Delete
+        </button>
+        <button type="button" onClick={() => snackbar.show({ label: 'Saved' })}>
+          Save
+        </button>
+        <button type="button" onClick={() => snackbar.close()}>
+          Hide
+        </button>
+      </>
+    );
+  }
+
+  function setupClose() {
+    const time = fakeTime();
+    const onClose = vi.fn();
+    const user = userEvent.setup();
+    render(
+      <SnackbarHostView closeLabel="Dismiss" clock={time.clock} scheduler={time.scheduler} focus={browserFocus} onClose={onClose}>
+        <Controls />
+      </SnackbarHostView>,
+    );
+    const press = (name: string) => user.click(screen.getByRole('button', { name }));
+    return { user, onClose, press, advance: time.advance };
+  }
+
+  it('reports the Close button with the message id', async () => {
+    const { onClose, press } = setupClose();
+    await press('Offline');
+    expect(onClose).not.toHaveBeenCalled();
+    await press('Dismiss');
+    expect(onClose.mock.calls).toEqual([['offline', 'close']]);
+  });
+
+  it('reports Escape as close', async () => {
+    const { user, onClose, press } = setupClose();
+    await press('Delete');
+    act(() => screen.getByRole('button', { name: 'Undo' }).focus());
+    await user.keyboard('{Escape}');
+    expect(onClose.mock.calls).toEqual([['deleted', 'close']]);
+  });
+
+  it('reports the action, the timeout, a replacement and the app closing it, once each', async () => {
+    const { onClose, press, advance: tick } = setupClose();
+    await press('Delete');
+    await press('Undo');
+    await press('Save');
+    tick(6100);
+    await press('Offline');
+    await press('Delete');
+    await press('Hide');
+    await press('Hide');
+    expect(onClose.mock.calls).toEqual([
+      ['deleted', 'action'],
+      [undefined, 'timeout'],
+      ['offline', 'replace'],
+      ['deleted', 'app'],
+    ]);
+  });
+
+  it('keeps a message the action shows on screen until its own time runs out, reporting the old one as action only', async () => {
+    const time = fakeTime();
+    const onClose = vi.fn();
+    const user = userEvent.setup();
+    function Undoable() {
+      const snackbar = useSnackbar();
+      return (
+        <button
+          type="button"
+          onClick={() =>
+            snackbar.show({ id: 'deleted', label: 'Deleted', action: { label: 'Undo', onPress: () => snackbar.show({ id: 'restored', label: 'Restored' }) } })
+          }
+        >
+          Delete
+        </button>
+      );
+    }
+    render(
+      <SnackbarHostView closeLabel="Dismiss" clock={time.clock} scheduler={time.scheduler} focus={browserFocus} onClose={onClose}>
+        <Undoable />
+      </SnackbarHostView>,
+    );
+    const remove = screen.getByRole('button', { name: 'Delete' });
+    await user.click(remove);
+    await user.tab();
+    await user.keyboard('{Enter}');
+    expect(status()).toHaveTextContent('Restored');
+    expect(screen.queryByRole('button', { name: 'Undo' })).toBeNull();
+    expect(remove).toHaveFocus();
+    expect(onClose.mock.calls).toEqual([['deleted', 'action']]);
+    time.advance(5900);
+    expect(status()).toHaveTextContent('Restored');
+    time.advance(200);
+    expect(status()).toBeEmptyDOMElement();
+    expect(onClose.mock.calls).toEqual([
+      ['deleted', 'action'],
+      ['restored', 'timeout'],
+    ]);
+  });
+});
+
 describe('Snackbar above a modal', () => {
   it('stays reachable by assistive tech while a modal dialog is open', async () => {
     const time = fakeTime();

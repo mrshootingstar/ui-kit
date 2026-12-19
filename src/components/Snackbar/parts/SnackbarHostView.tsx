@@ -1,9 +1,19 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type FocusEvent, type KeyboardEvent, type ReactNode } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type FocusEvent, type KeyboardEvent, type ReactNode } from 'react';
 import { cx } from '../../../internal';
 import type { Clock, FocusPort, Scheduler } from '../../../ports';
 import { Button } from '../../Button';
 import { SnackbarContext } from './context';
-import { close, initialSnackbarState, msUntilExpiry, releaseLostFocus, setHold, show, type Hold, type SnackbarMessage } from './state';
+import {
+  close,
+  initialSnackbarState,
+  msUntilExpiry,
+  releaseLostFocus,
+  setHold,
+  show,
+  type Hold,
+  type SnackbarCloseReason,
+  type SnackbarMessage,
+} from './state';
 
 export type SnackbarHostViewProps = {
   children: ReactNode;
@@ -12,21 +22,43 @@ export type SnackbarHostViewProps = {
   clock: Clock;
   scheduler: Scheduler;
   focus: FocusPort;
+  onClose?: (id: string | undefined, reason: SnackbarCloseReason) => void;
 };
 
 /** The snackbar host with its platform ports injected. The public `SnackbarHost` passes the browser ones. */
-export function SnackbarHostView({ children, closeLabel, className, clock, scheduler, focus }: SnackbarHostViewProps) {
+export function SnackbarHostView({ children, closeLabel, className, clock, scheduler, focus, onClose }: SnackbarHostViewProps) {
   const [state, setState] = useState(initialSnackbarState);
   const root = useRef<HTMLDivElement>(null);
   const returnFocus = useRef<HTMLElement | null>(null);
+  // The message on screen as of the last show or close, so each one is reported once, with its reason.
+  const onScreen = useRef<SnackbarMessage | null>(null);
+  const latestOnClose = useRef(onClose);
+  useLayoutEffect(() => {
+    latestOnClose.current = onClose;
+  });
+  const report = useCallback((reason: SnackbarCloseReason, next: SnackbarMessage | null) => {
+    const gone = onScreen.current;
+    onScreen.current = next;
+    if (gone) latestOnClose.current?.(gone.id, reason);
+  }, []);
 
-  const dismiss = useCallback(() => {
-    if (focus.isWithin(root.current)) focus.moveTo(returnFocus.current);
-    returnFocus.current = null;
-    setState(close);
-  }, [focus]);
+  const dismiss = useCallback(
+    (reason: SnackbarCloseReason) => {
+      if (focus.isWithin(root.current)) focus.moveTo(returnFocus.current);
+      returnFocus.current = null;
+      setState(close);
+      report(reason, null);
+    },
+    [focus, report],
+  );
 
-  const showMessage = useCallback((message: SnackbarMessage) => setState((current) => show(current, message, clock.now())), [clock]);
+  const showMessage = useCallback(
+    (message: SnackbarMessage) => {
+      setState((current) => show(current, message, clock.now()));
+      report('replace', message);
+    },
+    [clock, report],
+  );
   const hold = (reason: Hold, isOn: boolean) => setState((current) => setHold(current, reason, isOn, clock.now()));
 
   // A replacement can remove the control that held focus (a message without an action). Then
@@ -42,10 +74,10 @@ export function SnackbarHostView({ children, closeLabel, className, clock, sched
 
   useEffect(() => {
     const ms = msUntilExpiry(state, clock.now());
-    return ms === null ? undefined : scheduler.after(ms, dismiss);
+    return ms === null ? undefined : scheduler.after(ms, () => dismiss('timeout'));
   }, [state, clock, scheduler, dismiss]);
 
-  const snackbars = useMemo(() => ({ show: showMessage, close: dismiss }), [showMessage, dismiss]);
+  const snackbars = useMemo(() => ({ show: showMessage, close: () => dismiss('app') }), [showMessage, dismiss]);
   const { shown } = state;
 
   const onFocus = (event: FocusEvent<HTMLDivElement>) => {
@@ -60,7 +92,7 @@ export function SnackbarHostView({ children, closeLabel, className, clock, sched
     if (event.key !== 'Escape' || !shown) return;
     event.preventDefault();
     event.stopPropagation();
-    dismiss();
+    dismiss('close');
   };
 
   return (
@@ -87,15 +119,16 @@ export function SnackbarHostView({ children, closeLabel, className, clock, sched
             variant="text"
             className="kit-snackbar__action"
             onPress={() => {
+              // Closed first, so a message the action shows (such as "Restored" after Undo) stays.
+              dismiss('action');
               shown.action?.onPress();
-              dismiss();
             }}
           >
             {shown.action.label}
           </Button>
         )}
         {shown && state.remainingMs === null && (
-          <Button variant="text" className="kit-snackbar__close" onPress={dismiss}>
+          <Button variant="text" className="kit-snackbar__close" onPress={() => dismiss('close')}>
             {closeLabel}
           </Button>
         )}

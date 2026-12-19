@@ -1,10 +1,21 @@
-import { Children, createContext, isValidElement, useContext, useState, type ReactNode, type Ref } from 'react';
+import {
+  Children,
+  createContext,
+  isValidElement,
+  useContext,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ReactNode,
+  type Ref,
+} from 'react';
 import {
   Button as AriaButton,
   Checkbox as AriaCheckbox,
   Disclosure as AriaDisclosure,
   DisclosureGroup,
   DisclosurePanel,
+  DisclosureStateContext,
   type Key,
 } from 'react-aria-components';
 import { cx, Mark } from '../../internal';
@@ -42,7 +53,9 @@ export type SelectableListProps = {
 type Choice = { chosen: readonly string[]; choose: (id: string, isSelected: boolean) => void; isDisabled: boolean };
 
 const ChoiceContext = createContext<Choice>({ chosen: [], choose: () => {}, isDisabled: false });
-const ItemContext = createContext<{ name: string; isExpandable: boolean }>({ name: '', isExpandable: true });
+type ItemState = { name: string; isExpandable: boolean; isMounted: { readonly current: boolean } };
+
+const ItemContext = createContext<ItemState>({ name: '', isExpandable: true, isMounted: { current: false } });
 
 /**
  * A list whose rows are chosen by their own checkbox and open in place to show more, such as the
@@ -123,6 +136,13 @@ function Item({ id, textValue, isDisabled = false, isExpandable, children, class
   const isSelected = chosen.includes(id);
   const isOff = isListDisabled || isDisabled;
   const opens = isExpandable ?? hasPanel(children);
+  const isMounted = useRef(false);
+  useLayoutEffect(() => {
+    isMounted.current = true;
+    return () => {
+      isMounted.current = false;
+    };
+  }, []);
   return (
     <li
       ref={ref}
@@ -141,7 +161,7 @@ function Item({ id, textValue, isDisabled = false, isExpandable, children, class
         >
           <span className="kit-checkbox__box">{isSelected && <Mark kind="check" className="kit-checkbox__mark" />}</span>
         </AriaCheckbox>
-        <ItemContext.Provider value={{ name: textValue, isExpandable: opens }}>{children}</ItemContext.Provider>
+        <ItemContext.Provider value={{ name: textValue, isExpandable: opens, isMounted }}>{children}</ItemContext.Provider>
       </AriaDisclosure>
     </li>
   );
@@ -179,7 +199,41 @@ function Panel({ children, className }: SelectableListPanelProps) {
   const { isExpandable } = useContext(ItemContext);
   // An empty fragment, not null, keeps Panel's public return type unchanged.
   if (!isExpandable) return <></>;
-  return <DisclosurePanel className={cx('kit-selectable-list-item__panel', className)}>{children}</DisclosurePanel>;
+  return <RowPanel className={className}>{children}</RowPanel>;
+}
+
+/**
+ * React Aria hides a closed panel (`hidden="until-found"`) and listens for find-in-page only when
+ * the row's open state changes, so a panel that mounts later in a closed row (one shown only while
+ * the row is chosen) would show. Such a late panel is hidden here the same way, and opens its row
+ * when find-in-page reveals it.
+ */
+function RowPanel({ children, className }: SelectableListPanelProps) {
+  const { isMounted } = useContext(ItemContext);
+  const state = useContext(DisclosureStateContext);
+  const latest = useRef(state);
+  const ref = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    latest.current = state;
+  });
+  // On the row's first render its own layout effect runs after this one, so `isMounted` is still false.
+  useLayoutEffect(() => {
+    const panel = ref.current;
+    if (!panel || !isMounted.current) return;
+    if (!latest.current?.isExpanded) {
+      panel.setAttribute('hidden', 'until-found');
+      panel.style.setProperty('--disclosure-panel-width', '0px');
+      panel.style.setProperty('--disclosure-panel-height', '0px');
+    }
+    const reveal = () => latest.current?.expand();
+    panel.addEventListener('beforematch', reveal);
+    return () => panel.removeEventListener('beforematch', reveal);
+  }, [isMounted]);
+  return (
+    <DisclosurePanel ref={ref} className={cx('kit-selectable-list-item__panel', className)}>
+      {children}
+    </DisclosurePanel>
+  );
 }
 
 export const SelectableList = /*#__PURE__*/ Object.assign(SelectableListRoot, { Item, Summary, Panel });

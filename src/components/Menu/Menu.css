@@ -81,14 +81,16 @@
   }
 
   .kit-menu__check,
-  .kit-menu__icon {
+  .kit-menu__icon,
+  .kit-menu__new-tab {
     display: inline-flex;
     flex: none;
     inline-size: var(--kit-comp-menu-icon-size);
     block-size: var(--kit-comp-menu-icon-size);
   }
 
-  .kit-menu__icon {
+  .kit-menu__icon,
+  .kit-menu__new-tab {
     color: var(--kit-comp-menu-supporting);
   }
 
@@ -97,7 +99,8 @@
   }
 
   .kit-menu__check > .kit-mark,
-  .kit-menu__icon > :is(svg, .kit-icon) {
+  .kit-menu__icon > :is(svg, .kit-icon),
+  .kit-menu__new-tab > .kit-mark {
     inline-size: 100%;
     block-size: 100%;
   }

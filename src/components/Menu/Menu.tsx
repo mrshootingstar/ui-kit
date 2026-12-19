@@ -7,6 +7,7 @@ import {
   MenuSection,
   MenuTrigger,
   Popover,
+  VisuallyHidden,
   type Key,
   type Selection,
 } from 'react-aria-components';
@@ -85,13 +86,30 @@ export type MenuItemProps = {
   icon?: ReactNode;
   /** A keyboard shortcut shown at the item's end, such as "Ctrl+S"; the app handles the key. */
   shortcut?: string;
+  /**
+   * Makes the item a real link (`<a role="menuitem">`) to this address. Choosing it follows the link,
+   * through an app-wide React Aria `RouterProvider` if there is one, and still calls `onAction`.
+   */
+  href?: string;
+  /**
+   * With `href`: where the link opens. `_blank` opens a new tab, adds `rel="noopener noreferrer"`
+   * (unless you set `rel`), draws an open-in-new arrow at the item's end and adds `newTabLabel` to its name.
+   */
+  target?: string;
+  /** With `href`: the link's `rel`. */
+  rel?: string;
+  /** With `target="_blank"`: the visually hidden words read after the item's text. Default "opens in a new tab". */
+  newTabLabel?: string;
   className?: string;
 };
 
-function Item({ children, icon, shortcut, className, textValue, ...rest }: MenuItemProps) {
+function Item({ children, icon, shortcut, className, textValue, href, target, rel, newTabLabel = 'opens in a new tab', ...rest }: MenuItemProps) {
+  const opensNewTab = href !== undefined && target === '_blank';
+  const link = href === undefined ? {} : { href, target, rel: rel ?? (opensNewTab ? 'noopener noreferrer' : undefined) };
   return (
     <MenuItem
       {...rest}
+      {...link}
       textValue={textValue ?? (typeof children === 'string' ? children : undefined)}
       className={cx('kit-menu__item', className)}
     >
@@ -107,8 +125,16 @@ function Item({ children, icon, shortcut, className, textValue, ...rest }: MenuI
               {icon}
             </span>
           )}
-          <span className="kit-menu__label">{children}</span>
+          <span className="kit-menu__label">
+            {children}
+            {opensNewTab && <VisuallyHidden elementType="span">{` ${newTabLabel}`}</VisuallyHidden>}
+          </span>
           {shortcut && <Keyboard className="kit-menu__shortcut">{shortcut}</Keyboard>}
+          {opensNewTab && (
+            <span className="kit-menu__new-tab" aria-hidden="true">
+              <Mark kind="open-in-new" />
+            </span>
+          )}
         </>
       )}
     </MenuItem>

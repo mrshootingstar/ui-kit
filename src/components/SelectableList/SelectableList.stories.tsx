@@ -15,7 +15,7 @@ A chosen row takes the chosen fill and ink and its checkbox's mark, so chosen di
 
 **Rows that can't be chosen:** \`isDisabled\` on an Item turns off its checkbox (a closed account); on the list it turns off every checkbox (while the choice is being sent). The checkbox is disabled for pointer, keyboard and assistive technology, and takes the kit's dashed disabled edge, unfilled, in an opaque colour that keeps 3:1 against the row (a chosen one keeps its mark, both drawn in the chosen row's ink); the open control and the summary's and panel's own buttons keep working. The list's \`isDisabled\` wins over an Item's \`false\`.
 
-**Rows with nothing to open:** an Item without a direct \`SelectableList.Panel\` child has no open control (no button, no chevron) and its summary takes the rest of the row. If the panel sits inside a fragment or your own component, set \`isExpandable\` on the Item; it overrides what the children suggest. A row that doesn't open never shows open or carries \`[data-expanded]\`, even while its \`id\` is in \`expandedKeys\` (as when a row's panel goes away while it is open), and a Panel in it renders nothing; the open look returns if the row gains a panel while its \`id\` is still there. The row stays the same element as its panel comes and goes, so its checkbox keeps focus.
+**Rows with nothing to open:** an Item without a direct \`SelectableList.Panel\` child has no open control (no button, no chevron) and its summary takes the rest of the row. If the panel sits inside a fragment or your own component, set \`isExpandable\` on the Item; it overrides what the children suggest. A row that doesn't open never shows open or carries \`[data-expanded]\`, even while its \`id\` is in \`expandedKeys\` (as when a row's panel goes away while it is open), and a Panel in it renders nothing; the open look returns if the row gains a panel while its \`id\` is still there. The row stays the same element as its panel comes and goes, so its checkbox keeps focus. A panel that arrives later in a closed row (one shown only while the row is chosen) is hidden like any closed panel (\`hidden="until-found"\`, so find-in-page still reaches it and opens the row), however late it mounts.
 
 **SelectableList props:** \`label\` (required), \`selectionMode\` (\`'multiple'\`, the default and only mode), \`selectedKeys\` (\`readonly string[]\`, controlled), \`defaultSelectedKeys\`, \`onSelectionChange\` (\`(keys: string[]) => void\`, in the order chosen), \`expandedKeys\` (\`readonly string[]\`, controlled), \`defaultExpandedKeys\`, \`onExpandedChange\` (\`(keys: string[]) => void\`), \`allowsMultipleExpanded\` (default \`false\`), \`isDisabled\` (default \`false\`: every checkbox off), \`children\`, \`className\`, \`ref\`.
 
@@ -163,9 +163,9 @@ export const WithoutPanel: Story = {
   ),
 };
 
-function PanelWhileChosen({ label }: { label: string }) {
+function PanelWhileChosen({ label, openAtFirst }: { label: string; openAtFirst: string[] }) {
   const [chosen, setChosen] = useState<string[]>([]);
-  const [open, setOpen] = useState<string[]>(['first', 'second']);
+  const [open, setOpen] = useState<string[]>(openAtFirst);
   return (
     <SelectableList label={label} selectedKeys={chosen} onSelectionChange={setChosen} expandedKeys={open} onExpandedChange={setOpen} allowsMultipleExpanded>
       {[
@@ -189,5 +189,10 @@ function PanelWhileChosen({ label }: { label: string }) {
 
 /** A row has settings only while chosen; its id stays in `expandedKeys`, so choosing it shows them open. */
 export const SettingsWhileChosen: Story = {
-  render: (args) => <PanelWhileChosen label={args.label} />,
+  render: (args) => <PanelWhileChosen label={args.label} openAtFirst={['first', 'second']} />,
+};
+
+/** The same rows, with `expandedKeys` empty at first: choosing a row adds its settings closed, out of sight and taking no room, until the row is opened. */
+export const SettingsWhileChosenClosed: Story = {
+  render: (args) => <PanelWhileChosen label={args.label} openAtFirst={[]} />,
 };

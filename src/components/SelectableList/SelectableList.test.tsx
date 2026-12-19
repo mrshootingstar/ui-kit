@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+import { act, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createRef, useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
@@ -398,5 +398,49 @@ describe('SelectableList', () => {
     expect(box).not.toBeChecked();
     expect(screen.queryByRole('button', { name: 'North site' })).toBeNull();
     expect(row.querySelector('[data-expanded]')).toBeNull();
+  });
+
+  it('hides a panel that mounts in a closed row, however late, and opens the row when find-in-page reveals it (#200)', async () => {
+    const user = userEvent.setup();
+    function Composer() {
+      const [chosen, setChosen] = useState<string[]>([]);
+      const [open, setOpen] = useState<string[]>([]);
+      return (
+        <SelectableList label="Sites" selectedKeys={chosen} onSelectionChange={setChosen} expandedKeys={open} onExpandedChange={setOpen}>
+          <SelectableList.Item id="north" textValue="North site">
+            <SelectableList.Summary>North site</SelectableList.Summary>
+            {chosen.includes('north') && (
+              <SelectableList.Panel>
+                <button type="button">Save north</button>
+              </SelectableList.Panel>
+            )}
+          </SelectableList.Item>
+        </SelectableList>
+      );
+    }
+    render(<Composer />);
+    const row = screen.getByRole('listitem');
+    const panel = () => row.querySelector('.kit-selectable-list-item__panel')!;
+    const box = checkbox('North site');
+    await user.tab();
+    await user.keyboard(' ');
+    expect(box).toHaveFocus();
+    expect(opener('North site')).toHaveAttribute('aria-expanded', 'false');
+    expect(panel()).toHaveAttribute('hidden', 'until-found');
+    expect(screen.queryByRole('button', { name: 'Save north' })).toBeNull();
+
+    await user.click(opener('North site'));
+    expect(panel()).not.toHaveAttribute('hidden');
+    expect(screen.getByRole('button', { name: 'Save north' })).toBeVisible();
+
+    await user.click(opener('North site'));
+    expect(panel()).toHaveAttribute('hidden', 'until-found');
+
+    panel().removeAttribute('hidden');
+    act(() => {
+      panel().dispatchEvent(new Event('beforematch'));
+    });
+    expect(opener('North site')).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getByRole('button', { name: 'Save north' })).toBeVisible();
   });
 });

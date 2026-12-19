@@ -2712,6 +2712,92 @@ test('selectable list: Space on a row whose settings show only while chosen keep
   expect(await fill()).toBe(false);
 });
 
+test('selectable list: a row chosen by keyboard while it is not in expandedKeys gains its settings closed, out of sight and taking no room, until it is opened (#200)', async ({ page }) => {
+  await openSelectable(page, 'settings-while-chosen-closed');
+  const row = page.locator('.kit-selectable-list-item').first();
+  const box = page.getByRole('checkbox', { name: 'First board' });
+  const field = page.getByRole('textbox', { name: 'First board title', includeHidden: true });
+  const rowHeight = () => row.evaluate((item) => item.getBoundingClientRect().height);
+  const panelLook = () =>
+    row.locator('.kit-selectable-list-item__panel').evaluate((panel) => ({ hidden: panel.getAttribute('hidden'), height: panel.getBoundingClientRect().height }));
+  const before = await rowHeight();
+  await page.locator('body').click({ position: { x: 1, y: 1 } });
+  await page.keyboard.press('Tab');
+  await expect(box).toBeFocused();
+
+  await page.keyboard.press('Space');
+  await expect(box).toBeChecked();
+  await expect(box).toBeFocused();
+  const trigger = page.getByRole('button', { name: 'First board' });
+  await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+  await expect(field).toBeHidden();
+  expect(await panelLook()).toEqual({ hidden: 'until-found', height: 0 });
+  expect(await rowHeight()).toBe(before);
+  await page.addScriptTag({ path: axePath });
+  expect(await runAxeWcag(page, '.kit-selectable-list')).toEqual([]);
+
+  await trigger.click();
+  await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+  await expect(field).toBeVisible();
+  expect((await panelLook()).hidden).toBeNull();
+  expect(await rowHeight()).toBeGreaterThan(before);
+});
+
+test('menu: a link item is a real link with role menuitem; a new-tab one has rel, a visible arrow and a hint in its name, passes axe, and Enter follows each (#201)', async ({ context, page }) => {
+  await context.route('https://example.com/**', (route) => route.fulfill({ contentType: 'text/html', body: '<title>Help</title>' }));
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/iframe.html?id=components-menu--link-items&viewMode=story&globals=mode:light;contrast:medium');
+  const help = page.getByRole('menuitem', { name: 'Help opens in a new tab' });
+  const profile = page.getByRole('menuitem', { name: 'Profile' });
+  await expect(help).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+
+  const look = await help.evaluate((item) => {
+    const arrow = item.querySelector('.kit-menu__new-tab')!;
+    const box = arrow.getBoundingClientRect();
+    const hint = [...item.querySelectorAll('span')].find((span) => span.textContent === ' opens in a new tab')!.getBoundingClientRect();
+    return {
+      tag: item.tagName,
+      href: item.getAttribute('href'),
+      target: item.getAttribute('target'),
+      rel: item.getAttribute('rel'),
+      arrowHidden: arrow.getAttribute('aria-hidden'),
+      arrowDrawn: box.width >= 16 && box.width === box.height && !!arrow.querySelector('svg path'),
+      arrowAtEnd: box.right <= item.getBoundingClientRect().right && box.left > item.querySelector('.kit-menu__label')!.getBoundingClientRect().left,
+      hintUnseen: hint.width <= 1 && hint.height <= 1,
+    };
+  });
+  expect(look).toEqual({
+    tag: 'A',
+    href: 'https://example.com/help/',
+    target: '_blank',
+    rel: 'noopener noreferrer',
+    arrowHidden: 'true',
+    arrowDrawn: true,
+    arrowAtEnd: true,
+    hintUnseen: true,
+  });
+  expect(await profile.evaluate((item) => [item.tagName, item.getAttribute('href'), item.hasAttribute('target'), !!item.querySelector('.kit-menu__new-tab')])).toEqual([
+    'A',
+    '#profile',
+    false,
+    false,
+  ]);
+  await page.addScriptTag({ path: axePath });
+  expect(await runAxeWcag(page, '.kit-menu')).toEqual([]);
+
+  await help.focus();
+  const [tab] = await Promise.all([context.waitForEvent('page'), page.keyboard.press('Enter')]);
+  await tab.waitForLoadState();
+  expect(tab.url()).toBe('https://example.com/help/');
+  await tab.close();
+
+  await page.reload();
+  await page.getByRole('menuitem', { name: 'Profile' }).focus();
+  await page.keyboard.press('Enter');
+  await expect.poll(() => page.evaluate(() => window.location.hash)).toBe('#profile');
+});
+
 test('card and list item text starts exactly at the item start edge plus its content-inset token, at every density (#185)', async ({ page }) => {
   // Today's offsets: a 1px edge, 16px of padding, and 4px less per density step.
   for (const [density, offset] of [['default', 17], ['compact', 13], ['dense', 9]] as const) {

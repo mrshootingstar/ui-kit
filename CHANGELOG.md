@@ -2,6 +2,19 @@
 
 All notable changes to this kit. Versions follow semantic versioning.
 
+## 10.15.0
+
+A fix for late SelectableList panels, link items in Menu and a close callback on SnackbarHost, from consumer-h and consumer-f (#200, #201, #202).
+
+- **SelectableList late panels** (#200, consumer-h, fix): a `SelectableList.Panel` that mounts after its row is rendered (one shown only while the row is chosen) in a row that is closed now gets `hidden="until-found"` like any closed panel, so it is out of sight and takes no room; React Aria set it only when the open state changed. Opening the row shows it as before, and find-in-page still reaches it and opens the row. The row stays the same element, so the checkbox keeps focus as the panel comes and goes. Consumers can drop a `[aria-hidden="true"] { display: none }` workaround. New story `SettingsWhileChosenClosed` (`expandedKeys` empty at first).
+- **Menu link items** (#201, consumer-h): `href?: string`, `target?: string`, `rel?: string` and `newTabLabel?: string` on `Menu.Item`. With `href` the item is a real link (`<a role="menuitem">`, React Aria's own link item): Enter or a press follows it, through an app-wide React Aria `RouterProvider` if there is one, and the menu's `onAction` still runs. With `target="_blank"` it takes `rel="noopener noreferrer"` (a `rel` you set wins), shows Link's open-in-new arrow at the item's end (class `kit-menu__new-tab`, the menu's icon size and supporting colour) and ends its name with `newTabLabel` (default "opens in a new tab"), visually hidden, as Link does with `isExternal`. New story `LinkItems`.
+- **SnackbarHost onClose** (#202, consumer-f): `onClose?: (id: string | undefined, reason: SnackbarCloseReason) => void` on `SnackbarHost`, called once when a shown snackbar goes away, with the new optional `id?: string` of its `SnackbarMessage`. New type `SnackbarCloseReason` = `'close' | 'action' | 'timeout' | 'replace' | 'app'`: its Close button or Escape, its action (reported before the action's own `onPress` runs), its time running out, a newer message taking its place (including one shown again to relabel it), or `useSnackbar().close()`. The union is complete now, since a callback's reasons can't grow in a minor.
+- **Snackbar action order** (fix): pressing a snackbar's action now closes it first and then runs the action's `onPress`, so a message the action shows (such as "Restored" after Undo) stays on screen for its own time; before, it was closed along with the pressed one. Focus still goes back to where it came from, and the new message is announced in the same status region.
+
+Unit tests cover a late panel hidden until-found in a closed row, shown when opened, hidden again when closed and opening its row on find-in-page, with the checkbox keeping focus; link items as `<a>` with role menuitem, `rel` added for a new tab or kept when set, the arrow and the hidden hint, plain items staying non-links, and Enter following a link through a `RouterProvider` with `onAction` still called; each close reason reported once with the message id, and an action that shows a new message keeping that message until its own time runs out, the old one reported only as `action`. Proofs check a row chosen by keyboard while not in `expandedKeys` whose panel is hidden until-found, 0px high and leaves the row's height unchanged, with axe, then visible once opened; and a menu link item that is a real `<a>` with role menuitem, `href`, `target` and `rel`, a drawn arrow at its end, an unseen hint in its name, axe, Enter opening a new tab on the outside link and following the in-app one. The Overview snapshots are unchanged.
+
+Every new proof fails with its fix taken out.
+
 ## 10.14.0
 
 Rows that can't be chosen and rows with nothing to open in SelectableList, from consumer-h (#199).

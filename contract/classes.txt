@@ -397,6 +397,7 @@ kit-menu__header
 kit-menu__icon
 kit-menu__item
 kit-menu__label
+kit-menu__new-tab
 kit-menu__popover
 kit-menu__section
 kit-menu__shortcut

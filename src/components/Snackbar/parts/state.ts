@@ -6,6 +6,8 @@
 export const snackbarDuration = { min: 4000, default: 6000, max: 10_000 } as const;
 
 export type SnackbarMessage = {
+  /** Your own id for the message, reported to the host's `onClose`. */
+  id?: string;
   /** The supporting text, one or two short lines. */
   label: string;
   /** At most one action; pressing it also closes the snackbar. */
@@ -15,6 +17,13 @@ export type SnackbarMessage = {
 };
 
 export type Shown = SnackbarMessage & { key: number };
+
+/**
+ * Why a shown snackbar went away: its Close button or Escape (`close`), its action (`action`), its
+ * time ran out (`timeout`), a newer message took its place (`replace`), or the app's own
+ * `useSnackbar().close()` (`app`).
+ */
+export type SnackbarCloseReason = 'close' | 'action' | 'timeout' | 'replace' | 'app';
 
 /** What holds the time: a pointer over the snackbar or focus inside it. */
 export type Hold = 'hover' | 'focus';
