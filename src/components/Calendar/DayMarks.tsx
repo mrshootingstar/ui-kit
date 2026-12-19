@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { iconPath, iconViewBox } from '../../icons';
+import { iconRepeat, iconViewBox } from '../../icons';
 import { cx } from '../../internal';
 
 /**
@@ -53,7 +53,7 @@ export function DayMarks({ items, max = 3, more = plus, className }: DayMarksPro
           <span className="kit-day-marks__text" data-text={item.text} />
           {item.repeats && (
             <svg className="kit-day-marks__repeat" viewBox={iconViewBox} fill="currentColor" aria-hidden="true" focusable="false">
-              <path d={iconPath('repeat')} />
+              <path d={iconRepeat} />
             </svg>
           )}
         </span>

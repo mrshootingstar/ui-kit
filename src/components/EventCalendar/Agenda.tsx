@@ -2,7 +2,7 @@ import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type Focu
 import { VisuallyHidden, useLocale } from 'react-aria-components';
 import { parseDate } from '@internationalized/date';
 import { browserFloatingCover, browserFocus, browserListScroll, browserScrollStart } from '../../adapters';
-import { iconPath, iconViewBox } from '../../icons';
+import { iconToday, iconViewBox } from '../../icons';
 import { cx } from '../../internal';
 import { Button } from '../Button';
 import { IconButton } from '../IconButton';
@@ -359,7 +359,7 @@ export function Agenda({
             label={jumpToTodayLabel}
             icon={
               <svg viewBox={iconViewBox} fill="currentColor">
-                <path d={iconPath('today')} />
+                <path d={iconToday} />
               </svg>
             }
             onPress={() => {

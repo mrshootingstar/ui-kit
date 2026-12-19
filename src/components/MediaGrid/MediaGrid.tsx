@@ -1,6 +1,6 @@
 import { Children, createContext, isValidElement, useContext, useState, type ReactNode, type Ref } from 'react';
 import { Checkbox as AriaCheckbox, GridList, GridListItem, type Selection } from 'react-aria-components';
-import { iconPath, iconViewBox } from '../../icons';
+import { iconVideocam, iconViewBox } from '../../icons';
 import { cx } from '../../internal';
 
 export type MediaGridSelectionMode = 'none' | 'multiple';
@@ -127,7 +127,7 @@ function Item({ id, label, thumb, name, detail, kind = 'image', disabledReason, 
             {kind === 'video' && (
               <span className="kit-media-grid__video" aria-hidden="true">
                 <svg viewBox={iconViewBox} fill="currentColor" focusable="false">
-                  <path d={iconPath('videocam')} />
+                  <path d={iconVideocam} />
                 </svg>
               </span>
             )}

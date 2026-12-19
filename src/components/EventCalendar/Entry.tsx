@@ -1,6 +1,6 @@
 import type { MouseEvent, ReactNode, Ref } from 'react';
 import { Button as AriaButton, VisuallyHidden } from 'react-aria-components';
-import { iconPath, iconViewBox, type IconName } from '../../icons';
+import { iconCheck, iconEditNote, iconRepeat, iconSchedule, iconSync, iconViewBox, iconWarning } from '../../icons';
 import type { EventStatus } from './days';
 
 /** One dated item the calendar and the agenda list. */
@@ -34,20 +34,20 @@ export type EventEntry = {
   start?: string;
 };
 
-const statusGlyphs: Record<EventStatus, IconName> = {
-  scheduled: 'schedule',
-  'in-progress': 'sync',
-  done: 'check',
-  attention: 'warning',
-  draft: 'edit_note',
-  projected: 'repeat',
+const statusGlyphs: Record<EventStatus, string> = {
+  scheduled: iconSchedule,
+  'in-progress': iconSync,
+  done: iconCheck,
+  attention: iconWarning,
+  draft: iconEditNote,
+  projected: iconRepeat,
 };
 
 /** A status's glyph, decorative: the status word always sits beside it. */
 export function StatusGlyph({ status, className = 'kit-event__glyph' }: { status: EventStatus; className?: string }) {
   return (
     <svg className={className} data-status={status} viewBox={iconViewBox} fill="currentColor" aria-hidden="true">
-      <path d={iconPath(statusGlyphs[status])} />
+      <path d={statusGlyphs[status]} />
     </svg>
   );
 }

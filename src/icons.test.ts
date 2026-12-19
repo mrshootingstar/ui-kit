@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest';
+import * as icons from './icons';
 import { iconNames, iconPath, iconViewBox, type IconName } from './icons';
+
+const constantName = (name: IconName) => `icon${name.replace(/(^|_)([a-z0-9])/g, (_, __, letter: string) => letter.toUpperCase())}`;
 
 describe('ui-kit/icons', () => {
   it('ships exactly the requested Material Symbols glyphs', () => {
@@ -14,5 +17,15 @@ describe('ui-kit/icons', () => {
 
   it('draws in the Material Symbols view box', () => {
     expect(iconViewBox).toBe('0 -960 960 960');
+  });
+
+  it.each(iconNames)('%s has its own constant with the same path', (name) => {
+    expect(icons[constantName(name) as keyof typeof icons]).toBe(iconPath(name));
+  });
+
+  it('exports a constant for each glyph and no other', () => {
+    const lookups = ['iconNames', 'iconPath', 'iconViewBox'];
+    const constants = Object.keys(icons).filter((key) => !lookups.includes(key));
+    expect(constants.sort()).toEqual(iconNames.map(constantName).sort());
   });
 });

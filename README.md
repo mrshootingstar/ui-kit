@@ -130,13 +130,24 @@ import { Button } from 'ui-kit/core'; // the components, no CSS
   check, chevron_right, circle, close, cloud_off, error, event_available, event_busy, expand_less,
   expand_more, globe, help, lock, mail, menu_book, pause, person, place, play_arrow, refresh,
   search, sms, star, sync, sync_problem, today, undo, verified, warning, plus info, trending_up, trending_down,
-  download, table_chart, more_vert, notifications, format_bold, format_underlined, format_h1, format_list_bulleted, link, drag_indicator, remove, zoom_in and zoom_out; Apache-2.0, see LICENSES.md), with a typed lookup:
+  download, table_chart, more_vert, notifications, format_bold, format_underlined, format_h1, format_list_bulleted, link, drag_indicator, remove, zoom_in and zoom_out; Apache-2.0, see LICENSES.md). Import each glyph by name, as
+  `icon` and its name in camel case (`iconVerified`, `iconMoreVert`, `iconFormatH1`); your bundler then
+  keeps only the glyphs you import:
 
   ```tsx
   import { Icon } from 'ui-kit';
-  import { iconPath, iconViewBox } from 'ui-kit/icons';
+  import { iconVerified, iconViewBox } from 'ui-kit/icons';
 
-  <Icon label="Verified" glyph={<svg viewBox={iconViewBox} fill="currentColor"><path d={iconPath('verified')} /></svg>} />;
+  <Icon label="Verified" glyph={<svg viewBox={iconViewBox} fill="currentColor"><path d={iconVerified} /></svg>} />;
+  ```
+
+  For a name known only at run time, the typed lookup `iconPath(name)` (with `IconName` and
+  `iconNames`) still works, but it brings every glyph into your bundle:
+
+  ```tsx
+  import { iconPath, type IconName } from 'ui-kit/icons';
+
+  <path d={iconPath(item.icon satisfies IconName)} />;
   ```
 - Navigation takes plain `href`s and an optional `onNavigate`; no router is required.
 

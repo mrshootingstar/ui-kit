@@ -1,7 +1,7 @@
 import { useEffect, useId, useMemo, useRef, useState, type FocusEvent, type KeyboardEvent, type ReactNode, type RefObject } from 'react';
 import { Button as AriaButton, VisuallyHidden, isTextDropItem, useDrag, useDrop, useLocale } from 'react-aria-components';
 import { parseDate, parseDateTime } from '@internationalized/date';
-import { iconPath, iconViewBox } from '../../icons';
+import { iconDragIndicator, iconViewBox } from '../../icons';
 import type { FocusPort, ScrollWithinPort } from '../../ports';
 import { isDayKey, type WeekStart } from './days';
 import { DefaultEntry, type EventEntry } from './Entry';
@@ -60,7 +60,7 @@ const dateTimeText = (locale: string, options: Intl.DateTimeFormatOptions) => {
 
 const dragGlyph = (
   <svg className="kit-event-calendar__move-glyph" viewBox={iconViewBox} fill="currentColor" aria-hidden="true">
-    <path d={iconPath('drag_indicator')} />
+    <path d={iconDragIndicator} />
   </svg>
 );
 

@@ -1,6 +1,6 @@
 import type { ReactNode, Ref } from 'react';
 import { browserRowScroll } from '../../adapters';
-import { iconPath, iconViewBox } from '../../icons';
+import { iconChevronLeft, iconChevronRight, iconError, iconViewBox } from '../../icons';
 import {
   Link as AriaLink,
   RouterProvider,
@@ -105,9 +105,9 @@ export type TabLinksProps = {
 
 const badgeCap = 999;
 
-const glyph = (name: 'error' | 'chevron_left' | 'chevron_right', className: string) => (
+const glyph = (path: string, className: string) => (
   <svg className={className} viewBox={iconViewBox} fill="currentColor" aria-hidden="true">
-    <path d={iconPath(name)} />
+    <path d={path} />
   </svg>
 );
 
@@ -118,7 +118,7 @@ function BadgeMark({ badge }: { badge: TabLinkBadge }) {
   const status = badge.status ?? 'neutral';
   return (
     <span className="kit-tabs__badge" data-status={status} data-dot={text === undefined && status === 'neutral' ? '' : undefined} aria-hidden="true">
-      {status === 'error' && glyph('error', 'kit-tabs__badge-glyph')}
+      {status === 'error' && glyph(iconError, 'kit-tabs__badge-glyph')}
       {text}
     </span>
   );
@@ -182,7 +182,7 @@ export function TabLinks({ label, variant = 'primary', items, current, onNavigat
   const scrollButton = (toward: 'start' | 'end') =>
     hints && (
       <button type="button" tabIndex={-1} aria-hidden="true" className="kit-tab-links__scroll" data-toward={toward} onClick={() => page(toward)}>
-        {glyph(toward === 'start' ? 'chevron_left' : 'chevron_right', 'kit-tab-links__scroll-glyph')}
+        {glyph(toward === 'start' ? iconChevronLeft : iconChevronRight, 'kit-tab-links__scroll-glyph')}
       </button>
     );
   const list = (

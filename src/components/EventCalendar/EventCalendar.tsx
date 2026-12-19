@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties, type Keyboard
 import { Button as AriaButton, VisuallyHidden, useLocale } from 'react-aria-components';
 import { parseDate } from '@internationalized/date';
 import { browserFocus, browserInlineSize, browserScrollWithin } from '../../adapters';
-import { iconPath, iconViewBox } from '../../icons';
+import { iconCheck, iconViewBox } from '../../icons';
 import { assignRef, cx } from '../../internal';
 import { byDay, inMonth, isDayKey, mostUrgent, movedDay, shownDays, type CalendarView, type WeekStart } from './days';
 import { DefaultEntry, StatusGlyph, type EventEntry } from './Entry';
@@ -120,7 +120,7 @@ function Meter({ count, max }: { count: number; max: number }) {
 
 const check = (
   <svg className="kit-event-calendar__check" viewBox={iconViewBox} fill="currentColor" aria-hidden="true">
-    <path d={iconPath('check')} />
+    <path d={iconCheck} />
   </svg>
 );
 
