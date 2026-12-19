@@ -165,4 +165,16 @@ describe('ConnectedButtonGroup required and error', () => {
     );
     expect(screen.getByRole('radiogroup', { name: 'Days' })).not.toHaveAttribute('data-segment-width');
   });
+
+  it('asks for its columns as a least inline size, never a flex basis that a column flexbox reads as height (#198)', () => {
+    const css = readFileSync(join(import.meta.dirname, 'ConnectedButtonGroup.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+    const ask = css.slice(css.indexOf(':is(.kit-connected-button-group[data-segment-width="equal"]')).split('}')[0]!;
+    expect(ask).toContain('flex: 1 0 auto;');
+    expect(ask).toMatch(/min-inline-size: min\(100%, calc\(var\(--_kit-connected-button-group-columns/);
+    expect(ask).not.toMatch(/flex(-basis)?:[^;]*calc/);
+    expect(ask).toContain('max-block-size: max-content;');
+    // The group inside its own field leaves the ask to the field.
+    expect(ask).toContain(':not([data-orientation="vertical"], .kit-connected-button-group-field > *)');
+  });
 });
+

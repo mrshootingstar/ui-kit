@@ -20,6 +20,7 @@ export default defineConfig({
   },
   test: {
     environment: 'jsdom',
+    maxWorkers: 2,
     setupFiles: ['./vitest.setup.ts'],
     include: ['src/**/*.test.{ts,tsx}', 'tokens/**/*.test.ts', 'tooling/**/*.test.ts', 'scripts/**/*.test.ts'],
     css: true,

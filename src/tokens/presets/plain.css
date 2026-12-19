@@ -166,6 +166,10 @@
     --kit-comp-icon-button-avatar-size: 32px; /** An Avatar used as an icon button's icon, such as an account menu; in px, so it fits the 48px target and a 64px bar at any text size. */
     --kit-comp-icon-button-avatar-label-size: 14px; /** That avatar's initials, in px so they stay inside it at large text; the button's label carries the name. */
     --kit-comp-icon-button-avatar-label-line-height: 20px; /** That avatar's initials' line height, in px with their size. */
+    --kit-comp-icon-button-badge-height: 1rem; /** The badge's least height and width; in rem, so it grows with the text and its figures always fit. */
+    --kit-comp-icon-button-badge-overlap-inline: 12px; /** How far the badge's start edge reaches back over the icon from its end edge (Material 3: 12dp). In px, so larger text grows the badge away from the glyph, never over it. */
+    --kit-comp-icon-button-badge-overlap-block: 14px; /** How far the badge's bottom edge reaches down over the icon from its top edge (Material 3: 14dp). In px, as above. */
+    --kit-comp-icon-button-badge-label-line-height: 1rem;
     --kit-comp-linear-progress-height: 0.25rem;
     --kit-comp-linear-progress-indeterminate-width: 40%;
     --kit-comp-linear-progress-period: 1500ms;
@@ -392,6 +396,7 @@
     --kit-comp-calendar-segment-focus-container: var(--kit-sys-color-primary);
     --kit-comp-calendar-segment-focus-label: var(--kit-sys-color-on-primary);
     --kit-comp-calendar-segment-placeholder: var(--kit-sys-color-on-surface-variant);
+    --kit-comp-calendar-segment-target: var(--kit-sys-target-floor); /** The least width and height of each editable date and time segment (hour, minute, AM/PM, day and so on), the figure centred in it; never below the 24px target floor (WCAG 2.5.8). */
     --kit-comp-calendar-display-container: var(--kit-sys-color-primary-container);
     --kit-comp-calendar-display-label: var(--kit-sys-color-on-primary-container);
     --kit-comp-calendar-display-figure-size: var(--kit-sys-typescale-display-small-size);
@@ -812,6 +817,10 @@
     --kit-comp-icon-button-tooltip-label-size: var(--kit-sys-typescale-body-small-size);
     --kit-comp-icon-button-tooltip-label-line-height: var(--kit-sys-typescale-body-small-line-height);
     --kit-comp-icon-button-tooltip-label-tracking: var(--kit-sys-typescale-body-small-tracking);
+    --kit-comp-icon-button-badge-container: var(--kit-sys-color-error);
+    --kit-comp-icon-button-badge-label: var(--kit-sys-color-on-error);
+    --kit-comp-icon-button-badge-label-size: var(--kit-sys-typescale-label-small-size);
+    --kit-comp-icon-button-badge-label-tracking: var(--kit-sys-typescale-label-small-tracking);
     --kit-comp-icon-size: var(--kit-sys-icon-size);
     --kit-comp-linear-progress-indicator: var(--kit-sys-color-primary);
     --kit-comp-linear-progress-track: var(--kit-sys-color-secondary-container);
@@ -1363,6 +1372,9 @@
     --kit-comp-icon-button-tooltip-padding-block: var(--kit-sys-space-050);
     --kit-comp-icon-button-tooltip-padding-inline: var(--kit-sys-space-100);
     --kit-comp-icon-button-tooltip-label-weight: var(--kit-sys-typescale-body-small-weight);
+    --kit-comp-icon-button-badge-padding-inline: var(--kit-sys-space-050);
+    --kit-comp-icon-button-badge-shape: var(--kit-sys-shape-corner);
+    --kit-comp-icon-button-badge-label-weight: var(--kit-sys-typescale-label-small-weight);
     --kit-comp-linear-progress-shape: var(--kit-sys-shape-bar);
     --kit-comp-linear-progress-progress-dot-shape: var(--kit-sys-shape-round-progress-dot);
     --kit-comp-link-shape: var(--kit-sys-shape-corner);
@@ -1407,7 +1419,7 @@
     --kit-comp-navigation-badge-padding-inline: var(--kit-sys-space-050);
     --kit-comp-navigation-badge-weight: var(--kit-sys-typescale-label-small-weight);
     --kit-comp-page-section-gap: var(--kit-sys-space-100);
-    --kit-comp-page-section-spacing: var(--kit-sys-space-300);
+    --kit-comp-page-section-spacing: var(--kit-sys-space-300); /** The one gap between two neighbouring sections; between plain sections the rule sits in its middle. */
     --kit-comp-page-section-title-width: var(--kit-sys-typescale-title-large-width);
     --kit-comp-page-section-title-weight: var(--kit-sys-typescale-title-large-weight);
     --kit-comp-page-section-label-weight: var(--kit-sys-typescale-label-large-weight);
@@ -1580,6 +1592,7 @@
     --kit-comp-heat-grid-cell-font: var(--kit-sys-typescale-label-medium-font);
     --kit-comp-heat-grid-legend-font: var(--kit-sys-typescale-label-medium-font);
     --kit-comp-icon-button-tooltip-label-font: var(--kit-sys-typescale-body-small-font);
+    --kit-comp-icon-button-badge-label-font: var(--kit-sys-typescale-label-small-font);
     --kit-comp-list-figure-font: var(--kit-sys-typescale-title-large-font);
     --kit-comp-list-label-font: var(--kit-sys-typescale-body-large-font);
     --kit-comp-list-supporting-font: var(--kit-sys-typescale-body-medium-font);

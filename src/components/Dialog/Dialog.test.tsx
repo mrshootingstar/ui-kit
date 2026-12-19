@@ -91,4 +91,28 @@ describe('Dialog', () => {
     expect(app).toContainElement(dialog);
     expect(app.closest('[aria-hidden="true"]')).toBeNull();
   });
+
+  it('ties its description to the dialog with aria-describedby (#194)', async () => {
+    render(
+      <Dialog
+        isOpen
+        role="alertdialog"
+        title="Delete 3 files?"
+        description="Files still in use stay."
+        actions={<Button slot="close">Delete</Button>}
+      >
+        More detail.
+      </Dialog>,
+    );
+    const dialog = await screen.findByRole('alertdialog', { name: 'Delete 3 files?' });
+    expect(dialog).toHaveAccessibleDescription('Files still in use stay.');
+    expect(dialog.querySelector('.kit-dialog__description')).toHaveTextContent('Files still in use stay.');
+  });
+
+  it('has no aria-describedby without a description', async () => {
+    render(<Dialog isOpen title="Notice" actions={<Button slot="close">OK</Button>} />);
+    const dialog = await screen.findByRole('dialog', { name: 'Notice' });
+    expect(dialog).not.toHaveAttribute('aria-describedby');
+    expect(dialog.querySelector('.kit-dialog__description')).toBeNull();
+  });
 });

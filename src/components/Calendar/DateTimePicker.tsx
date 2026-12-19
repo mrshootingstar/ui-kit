@@ -10,6 +10,7 @@ import type { DateFieldBaseProps } from './DateField';
 import { pickerClasses, PickerField, PickerPopover } from './PickerParts';
 import { Segments } from './Segments';
 import { momentOf, timeOf, toMomentValue, toTimeValue, useToday } from './iso';
+import { LocaleScope } from './LocaleScope';
 
 /** `field`: the filled field with day and time segments. `display`: the moment as a large figure on a filled bar. */
 export type DateTimePickerVariant = 'field' | 'display';
@@ -146,51 +147,53 @@ export function DateTimePicker({
   const look: DayLook = { today: useToday(today, browserDayClock) };
   const labelId = useId();
   return (
-    <AriaDatePicker<CalendarDateTime>
-      {...rest}
-      granularity="minute"
-      hourCycle={hourCycle}
-      shouldCloseOnSelect={false}
-      value={toMomentValue(value)}
-      defaultValue={toMomentValue(defaultValue)}
-      onChange={onChange && ((moment) => onChange(moment ? momentOf(moment) : null))}
-      placeholderValue={toMomentValue(`${look.today}T00:00`)!}
-      minValue={toMomentValue(minValue)}
-      maxValue={toMomentValue(maxValue)}
-      isInvalid={isInvalid || Boolean(error) || undefined}
-      className={cx('kit-date-picker', 'kit-date-time-picker', 'kit-field', className)}
-      data-variant={variant}
-      data-size={variant === 'display' && size === 'compact' ? 'compact' : undefined}
-      data-description={variant === 'display' && descriptionPlacement === 'inline' ? 'inline' : undefined}
-    >
-      <span ref={anchorRef} className="kit-date-picker__anchor" hidden />
-      {variant === 'display' ? (
-        <>
-          {label !== undefined && (
-            <span id={labelId} className="kit-date-time-picker__label">
-              <FieldLabel classes={pickerClasses} isRequired={rest.isRequired} requiredLabel={requiredLabel}>
-                {label}
-              </FieldLabel>
-            </span>
-          )}
-          <DisplayTrigger
-            placeholder={placeholder}
-            hourCycle={hourCycle}
-            naming={{ labelId: label !== undefined ? labelId : undefined, ariaLabel: rest['aria-label'], ariaLabelledby: rest['aria-labelledby'] }}
-          />
-        </>
-      ) : (
-        <PickerField label={label} isRequired={rest.isRequired} requiredLabel={requiredLabel} icon={undefined} calendarLabel={calendarLabel}>
-          <Segments />
-        </PickerField>
-      )}
-      <FieldSupport classes={pickerClasses} description={description} error={error} />
-      <PickerPopover boundary={boundary} isMeasured={isMeasured}>
-        <AriaCalendar<CalendarDateTime> firstDayOfWeek={firstDayOfWeek} className="kit-calendar">
-          <CalendarMonth look={look} previousLabel={previousLabel} nextLabel={nextLabel} />
-        </AriaCalendar>
-        <PopoverTime label={timeLabel} hourCycle={hourCycle} description={description} />
-      </PickerPopover>
-    </AriaDatePicker>
+    <LocaleScope locale={rest.locale}>
+      <AriaDatePicker<CalendarDateTime>
+        {...rest}
+        granularity="minute"
+        hourCycle={hourCycle}
+        shouldCloseOnSelect={false}
+        value={toMomentValue(value)}
+        defaultValue={toMomentValue(defaultValue)}
+        onChange={onChange && ((moment) => onChange(moment ? momentOf(moment) : null))}
+        placeholderValue={toMomentValue(`${look.today}T00:00`)!}
+        minValue={toMomentValue(minValue)}
+        maxValue={toMomentValue(maxValue)}
+        isInvalid={isInvalid || Boolean(error) || undefined}
+        className={cx('kit-date-picker', 'kit-date-time-picker', 'kit-field', className)}
+        data-variant={variant}
+        data-size={variant === 'display' && size === 'compact' ? 'compact' : undefined}
+        data-description={variant === 'display' && descriptionPlacement === 'inline' ? 'inline' : undefined}
+      >
+        <span ref={anchorRef} className="kit-date-picker__anchor" hidden />
+        {variant === 'display' ? (
+          <>
+            {label !== undefined && (
+              <span id={labelId} className="kit-date-time-picker__label">
+                <FieldLabel classes={pickerClasses} isRequired={rest.isRequired} requiredLabel={requiredLabel}>
+                  {label}
+                </FieldLabel>
+              </span>
+            )}
+            <DisplayTrigger
+              placeholder={placeholder}
+              hourCycle={hourCycle}
+              naming={{ labelId: label !== undefined ? labelId : undefined, ariaLabel: rest['aria-label'], ariaLabelledby: rest['aria-labelledby'] }}
+            />
+          </>
+        ) : (
+          <PickerField label={label} isRequired={rest.isRequired} requiredLabel={requiredLabel} icon={undefined} calendarLabel={calendarLabel}>
+            <Segments />
+          </PickerField>
+        )}
+        <FieldSupport classes={pickerClasses} description={description} error={error} />
+        <PickerPopover boundary={boundary} isMeasured={isMeasured}>
+          <AriaCalendar<CalendarDateTime> firstDayOfWeek={firstDayOfWeek} className="kit-calendar">
+            <CalendarMonth look={look} previousLabel={previousLabel} nextLabel={nextLabel} />
+          </AriaCalendar>
+          <PopoverTime label={timeLabel} hourCycle={hourCycle} description={description} />
+        </PickerPopover>
+      </AriaDatePicker>
+    </LocaleScope>
   );
 }

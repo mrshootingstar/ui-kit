@@ -12,6 +12,8 @@ Days, months and ranges are ISO strings (\`YYYY-MM-DD\`, \`{ start, end }\`); no
 
 **Narrow and large text:** in a calendar narrower than 20rem (as at 200% text in a phone column) the side padding and day gaps shrink to fixed hairlines and day figures shrink only as far as two digits need to fit a column; below 16rem the weekday row uses narrow names (one letter in English).
 
+**Locale:** wrap the calendars in \`LocaleProvider\` (\`locale\`, a BCP 47 tag such as \`fr-FR\`) for their month and day names and first day of the week; the page's locale holds otherwise.
+
 **Props (Calendar):** \`aria-label\` or \`aria-labelledby\` (one is required), \`value\` (ISO days), \`onPick(day)\`, \`bands\` (\`{ from, to, strong? }\`), \`minValue\`, \`maxValue\`, \`today\` (the platform's today when left out), \`unavailableReason\`, \`describeDay\`, \`firstDayOfWeek\` (\`sun\`…\`sat\`), \`isDisabled\`, \`isReadOnly\`, \`previousLabel\`, \`nextLabel\`, \`defaultFocusedDay\` (the ISO day it opens on while there is no value), \`className\`, \`ref\`. **RangeCalendar** takes \`value\`, \`defaultValue\`, \`onChange(range)\` in place of \`value\`, \`onPick\` and \`bands\`.
 
 **Classes:** \`kit-calendar\`, \`kit-calendar__header\`, \`kit-calendar__heading\`, \`kit-calendar__paging\`, \`kit-calendar__previous\`, \`kit-calendar__next\`, \`kit-calendar__previous-mark\`, \`kit-calendar__next-mark\`, \`kit-calendar__grid\`, \`kit-calendar__weekdays\`, \`kit-calendar__weekday\`, \`kit-calendar__body\`, \`kit-calendar__cell\`, \`kit-calendar__date\`, \`kit-calendar__note\`.

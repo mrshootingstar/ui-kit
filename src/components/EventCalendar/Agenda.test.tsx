@@ -1,6 +1,6 @@
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { Agenda, type AgendaProps } from './Agenda';
 import type { EventEntry } from './Entry';
 
@@ -103,3 +103,54 @@ describe('Agenda', () => {
     expect(container.querySelectorAll('.kit-event__repeats')).toHaveLength(1);
   });
 });
+
+describe('Agenda initial scroll (#186)', () => {
+  afterEach(() => Reflect.deleteProperty(Element.prototype, 'scrollIntoView'));
+  // A page a router has scrolled: the document's scroller stands `top` pixels from its start.
+  const scrolled = (top: number) => {
+    Object.defineProperty(document, 'scrollingElement', { configurable: true, get: () => ({ scrollTop: top }) });
+    return () => Reflect.deleteProperty(document, 'scrollingElement');
+  };
+  const intoView = () => {
+    const spy = vi.fn();
+    Element.prototype.scrollIntoView = spy;
+    return spy;
+  };
+
+  it('scrolls the initial day to the top while the page is at its start', () => {
+    const spy = intoView();
+    render(<Agenda {...base} />);
+    expect(spy).toHaveBeenCalledTimes(1);
+    expect(spy.mock.contexts[0]).toBe(screen.getByRole('region', { name: /Day 2026-12-09/ }));
+  });
+
+  it('keeps a position already restored when its entries arrive, and scrolls only once', () => {
+    const spy = intoView();
+    const { rerender } = render(<Agenda {...base} entries={[]} />);
+    const restore = scrolled(400);
+    try {
+      rerender(<Agenda {...base} />);
+      rerender(<Agenda {...base} entries={[...base.entries, entry('more', '2026-12-13', 600)]} />);
+      expect(spy).not.toHaveBeenCalled();
+    } finally {
+      restore();
+    }
+  });
+
+  it('scrolls anyway with initialScroll="day", and never with "none"', () => {
+    const restore = scrolled(400);
+    try {
+      const spy = intoView();
+      const { unmount } = render(<Agenda {...base} initialScroll="day" />);
+      expect(spy).toHaveBeenCalledTimes(1);
+      unmount();
+      spy.mockClear();
+      restore();
+      render(<Agenda {...base} initialScroll="none" />);
+      expect(spy).not.toHaveBeenCalled();
+    } finally {
+      restore();
+    }
+  });
+});
+

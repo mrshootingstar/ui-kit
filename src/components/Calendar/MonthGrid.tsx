@@ -6,6 +6,7 @@ import { browserDayClock } from '../../adapters';
 import type { CalendarFirstDay, CalendarNaming } from './Calendar';
 import { CalendarMonth } from './CalendarMonth';
 import { dayOf, firstOfMonth, monthOf, toDay, toDayValue, useToday } from './iso';
+import { LocaleScope } from './LocaleScope';
 
 /** `default` shows the month heading and paging buttons; `none` leaves them to the page. */
 export type MonthGridHeader = 'default' | 'none';
@@ -50,6 +51,11 @@ export type MonthGridProps = CalendarNaming & {
   nextLabel?: string;
   className?: string;
   ref?: Ref<HTMLDivElement>;
+  /**
+   * The BCP 47 locale for this grid, such as `fr-FR`: its month and day names and first day of the week. Inherited
+   * from the page (or an `I18nProvider` above) when left out. Changing it re-renders.
+   */
+  locale?: string;
 };
 
 /**
@@ -88,32 +94,34 @@ export function MonthGrid({
   const focusedValue = monthOf(focused) === shown ? focused : firstOfMonth(shown);
 
   return (
-    <AriaCalendar<CalendarDate>
-      {...rest}
-      ref={ref}
-      value={toDayValue(selected)}
-      defaultValue={toDayValue(defaultSelected)}
-      onChange={onSelect && ((date) => onSelect(dayOf(date)))}
-      focusedValue={focusedValue}
-      onFocusChange={(date) => {
-        setFocused(date);
-        if (monthOf(date) !== shown) onMonthChange?.(monthOf(date));
-      }}
-      minValue={toDayValue(minValue)}
-      maxValue={toDayValue(maxValue)}
-      className={cx('kit-calendar', 'kit-month-grid', className)}
-      data-header={header === 'none' ? 'none' : undefined}
-      data-preview-hidden={previewHidden ? 'true' : undefined}
-    >
-      {/* Escape hides the hover preview until the pointer enters another day. */}
-      <div className="kit-month-grid__frame" onKeyDown={(event) => event.key === 'Escape' && setPreviewHidden(true)}>
-        <CalendarMonth
-          look={{ today: currentToday, describeDay, renderDay, preview, onHoverDay: () => setPreviewHidden(false) }}
-          previousLabel={previousLabel}
-          nextLabel={nextLabel}
-          header={header}
-        />
-      </div>
-    </AriaCalendar>
+    <LocaleScope locale={rest.locale}>
+      <AriaCalendar<CalendarDate>
+        {...rest}
+        ref={ref}
+        value={toDayValue(selected)}
+        defaultValue={toDayValue(defaultSelected)}
+        onChange={onSelect && ((date) => onSelect(dayOf(date)))}
+        focusedValue={focusedValue}
+        onFocusChange={(date) => {
+          setFocused(date);
+          if (monthOf(date) !== shown) onMonthChange?.(monthOf(date));
+        }}
+        minValue={toDayValue(minValue)}
+        maxValue={toDayValue(maxValue)}
+        className={cx('kit-calendar', 'kit-month-grid', className)}
+        data-header={header === 'none' ? 'none' : undefined}
+        data-preview-hidden={previewHidden ? 'true' : undefined}
+      >
+        {/* Escape hides the hover preview until the pointer enters another day. */}
+        <div className="kit-month-grid__frame" onKeyDown={(event) => event.key === 'Escape' && setPreviewHidden(true)}>
+          <CalendarMonth
+            look={{ today: currentToday, describeDay, renderDay, preview, onHoverDay: () => setPreviewHidden(false) }}
+            previousLabel={previousLabel}
+            nextLabel={nextLabel}
+            header={header}
+          />
+        </div>
+      </AriaCalendar>
+    </LocaleScope>
   );
 }

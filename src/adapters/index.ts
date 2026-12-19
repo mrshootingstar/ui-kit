@@ -3,7 +3,7 @@
  * which inject them into internals. Each touches browser globals only when called.
  */
 import { getLocalTimeZone, today } from '@internationalized/date';
-import { themeAttributes, type ClipboardPort, type Clock, type DayClock, type FloatingCoverPort, type FocusPort, type InlineSizePort, type SharePort, type ListScrollPort, type PickerPort, type RowEdges, type RowScrollPort, type Scheduler, type ScrollPort, type ThemeContainerPort, type WordMeasure, type WordMeasurePort } from '../ports';
+import { themeAttributes, type AnnouncementPort, type ClipboardPort, type Clock, type DayClock, type FloatingCoverPort, type FocusPort, type InlineSizePort, type SharePort, type ListScrollPort, type PickerPort, type RowEdges, type RowScrollPort, type Scheduler, type ScrollPort, type ScrollStartPort, type ThemeContainerPort, type WordMeasure, type WordMeasurePort } from '../ports';
 
 export const browserClock: Clock = { now: () => Date.now() };
 
@@ -154,6 +154,10 @@ export const browserListScroll: ListScrollPort = {
   },
 };
 
+export const browserScrollStart: ScrollStartPort = {
+  hasScrolled: (element) => (scrollerOf(element)?.scrollTop ?? 0) > 0,
+};
+
 export const browserFloatingCover: FloatingCoverPort = {
   keepClear: (target, cover) => {
     if (!(target instanceof Element) || cover.contains(target)) return;
@@ -267,5 +271,23 @@ export const browserWordMeasure: WordMeasurePort = {
       resize?.disconnect();
       if (frame) view?.cancelAnimationFrame(frame);
     };
+  },
+};
+
+/** React Aria adds its first announcement on a page after 100ms; the second sweep waits past that. */
+const firstAnnouncementDelay = 150;
+
+export const browserAnnouncements: AnnouncementPort = {
+  forget: (control) => {
+    const ids = new Set([control, ...control.querySelectorAll('[id]')].map((node) => node.id).filter(Boolean));
+    if (ids.size === 0) return;
+    const doc = control.ownerDocument;
+    const sweep = () => {
+      for (const node of doc.querySelectorAll('[data-live-announcer] [aria-labelledby]')) {
+        if (node.getAttribute('aria-labelledby')!.split(/\s+/).some((id) => ids.has(id))) node.remove();
+      }
+    };
+    sweep();
+    setTimeout(sweep, firstAnnouncementDelay);
   },
 };

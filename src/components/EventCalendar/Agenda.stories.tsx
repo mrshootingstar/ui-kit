@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Button } from '../Button';
 import { Agenda, type AgendaProps } from './Agenda';
 import type { EventEntry } from './Entry';
@@ -14,7 +14,7 @@ One linear view of dated entries (the \`EventEntry\` of \`EventCalendar\`) throu
 - **Empty runs:** \`emptyRuns="collapse"\` with \`emptyRunLabel(from, to)\` shows loaded days with nothing as one quiet line; \`empty\` shows when there are no entries at all.
 - **Keyboard:** one row is in the tab order; arrow up and down move between rows, Home and End to the loaded ends.
 
-**Props:** \`entries\`, \`today\`, \`nowMinutes\`, \`nowLabel\`, \`initialDay\`, \`onOpenEntry\`, \`entryAction\`, \`hasEarlier\`, \`hasLater\`, \`onLoadEarlier\`, \`onLoadLater\`, \`isLoadingEarlier\`, \`isLoadingLater\`, \`earlierError\`, \`laterError\`, \`emptyRuns\`, \`emptyRunLabel\`, \`summarize\`, \`dayLabel\`, \`todayLabel\`, \`renderEntry\`, \`empty\`, \`earlierLabel\`, \`laterLabel\`, \`jumpToTodayLabel\`, \`endEarlierLabel\`, \`endLaterLabel\`, \`loadedLabel\`, \`maxMarks\`, \`label\`, \`className\`, \`ref\`.
+**Props:** \`entries\`, \`today\`, \`nowMinutes\`, \`nowLabel\`, \`initialDay\`, \`initialScroll\` (\`auto\` by default: the first entries scroll \`initialDay\` to the top only while the agenda's scroller is still at its start, so a position a router restored on Back, or one the reader scrolled to while the entries loaded, is kept; \`day\`: always; \`none\`: never), \`onOpenEntry\`, \`entryAction\`, \`hasEarlier\`, \`hasLater\`, \`onLoadEarlier\`, \`onLoadLater\`, \`isLoadingEarlier\`, \`isLoadingLater\`, \`earlierError\`, \`laterError\`, \`emptyRuns\`, \`emptyRunLabel\`, \`summarize\`, \`dayLabel\`, \`todayLabel\`, \`renderEntry\`, \`empty\`, \`earlierLabel\`, \`laterLabel\`, \`jumpToTodayLabel\`, \`endEarlierLabel\`, \`endLaterLabel\`, \`loadedLabel\`, \`maxMarks\`, \`label\`, \`className\`, \`ref\`.
 
 **Classes:** \`kit-agenda\`, \`__day\`, \`__band\`, \`__node\`, \`__header\`, \`__date\`, \`__today\`, \`__count\`, \`__rows\`, \`__row\`, \`__action\`, \`__now\`, \`__now-label\`, \`__run\`, \`__run-label\`, \`__end\`, \`__end-label\`, \`__skeletons\`, \`__skeleton\`, \`__empty\`, \`__jump\`; rows hold the \`kit-event\` entry.
 
@@ -84,5 +84,21 @@ export const OneDay: Story = {
   ...placeholder,
   render: () => <LoadingAgenda entries={entries.filter((item) => item.day === '2026-12-10')} hasEarlier={false} endEarlierLabel={undefined} endLaterLabel={undefined} emptyRuns="hide" />,
 };
+
+/** Entries that arrive after the page was scrolled, as when a router restores the scroll on Back before the data loads: the agenda keeps that position (#186). */
+function LateEntries() {
+  const [loaded, setLoaded] = useState<EventEntry[]>([]);
+  useEffect(() => {
+    const timer = setTimeout(() => setLoaded(entries), 1000);
+    return () => clearTimeout(timer);
+  }, []);
+  return (
+    <div data-proof="late-entries" style={{ minBlockSize: '300vh' }}>
+      <LoadingAgenda entries={loaded} hasEarlier={false} />
+    </div>
+  );
+}
+
+export const RestoredScroll: Story = { ...placeholder, render: () => <LateEntries /> };
 
 export const Empty: Story = { ...placeholder, render: () => <LoadingAgenda entries={[]} hasEarlier={false} empty={<p>Nothing planned yet. Posts you schedule show here.</p>} /> };

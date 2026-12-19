@@ -119,6 +119,59 @@
         "$type": "dimension",
         "$value": "20px",
         "$description": "That avatar's initials' line height, in px with their size."
+      },
+      "badge": {
+        "container": {
+          "$type": "color",
+          "$value": "{sys.color.error}"
+        },
+        "label": {
+          "$type": "color",
+          "$value": "{sys.color.on-error}"
+        },
+        "height": {
+          "$type": "dimension",
+          "$value": "1rem",
+          "$description": "The badge's least height and width; in rem, so it grows with the text and its figures always fit."
+        },
+        "padding-inline": {
+          "$type": "dimension",
+          "$value": "{sys.space.050}"
+        },
+        "shape": {
+          "$type": "dimension",
+          "$value": "{sys.shape.corner}"
+        },
+        "overlap-inline": {
+          "$type": "dimension",
+          "$value": "12px",
+          "$description": "How far the badge's start edge reaches back over the icon from its end edge (Material 3: 12dp). In px, so larger text grows the badge away from the glyph, never over it."
+        },
+        "overlap-block": {
+          "$type": "dimension",
+          "$value": "14px",
+          "$description": "How far the badge's bottom edge reaches down over the icon from its top edge (Material 3: 14dp). In px, as above."
+        },
+        "label-font": {
+          "$type": "fontFamily",
+          "$value": "{sys.typescale.label-small.font}"
+        },
+        "label-size": {
+          "$type": "dimension",
+          "$value": "{sys.typescale.label-small.size}"
+        },
+        "label-weight": {
+          "$type": "fontWeight",
+          "$value": "{sys.typescale.label-small.weight}"
+        },
+        "label-line-height": {
+          "$type": "dimension",
+          "$value": "1rem"
+        },
+        "label-tracking": {
+          "$type": "dimension",
+          "$value": "{sys.typescale.label-small.tracking}"
+        }
       }
     }
   }

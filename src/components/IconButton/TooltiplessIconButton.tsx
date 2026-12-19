@@ -1,11 +1,13 @@
-import { type ReactNode, type Ref } from 'react';
+import { createContext, useContext, type ReactNode, type Ref } from 'react';
 import {
   Button as AriaButton,
   Link as AriaLink,
+  useLocale,
   type ButtonProps as AriaButtonProps,
   type LinkProps as AriaLinkProps,
 } from 'react-aria-components';
-import { cx, Spinner } from '../../internal';
+import { cx, Spinner, useForgetAnnouncements } from '../../internal';
+import { browserAnnouncements } from '../../adapters';
 
 type Shared = {
   icon: ReactNode;
@@ -41,6 +43,22 @@ function Glyph({ icon }: { icon: ReactNode }) {
 
 type Variant = NonNullable<Shared['variant']>;
 
+/** IconButton's count badge (#195), handed to the shared control without changing its props. */
+export const IconButtonBadgeContext = createContext<{ count?: number; max?: number }>({});
+
+/** The count badge on the icon's corner; hidden from assistive technology, so the label carries the count. */
+function CountBadge() {
+  const { count, max = 99 } = useContext(IconButtonBadgeContext);
+  const { locale } = useLocale();
+  if (!count || count <= 0) return null;
+  const format = new Intl.NumberFormat(locale);
+  return (
+    <span className="kit-icon-button__badge" aria-hidden="true">
+      {count > max ? `${format.format(max)}+` : format.format(count)}
+    </span>
+  );
+}
+
 /**
  * The icon button itself, shared with IconButton, which wraps it in a tooltip trigger. Its props mirror
  * IconButton's (declared here so neither module imports the other's types); IconButton passing its
@@ -51,18 +69,22 @@ export function IconButtonControl({
   controlRef,
   ...props
 }: WithoutRef<Omit<ActionProps, 'variant'> | Omit<LinkProps, 'variant'>> & { 'data-variant': Variant; controlRef: Ref<HTMLElement> | undefined }) {
+  // The pending announcement names the button by reference; leaving drops it, so it never outlives the name (#189).
+  const buttonRef = useForgetAnnouncements(browserAnnouncements, controlRef);
   if (isLink(props)) {
     const { icon, label, className, ...rest } = props;
     return (
       <AriaLink {...rest} ref={controlRef as Ref<HTMLAnchorElement>} aria-label={label} className={cx('kit-icon-button', className)}>
         <Glyph icon={icon} />
+        <CountBadge />
       </AriaLink>
     );
   }
   const { icon, label, className, ...rest } = props;
   return (
-    <AriaButton {...rest} ref={controlRef as Ref<HTMLButtonElement>} aria-label={label} className={cx('kit-icon-button', className)}>
+    <AriaButton {...rest} ref={buttonRef} aria-label={label} className={cx('kit-icon-button', className)}>
       {rest.isPending ? <Spinner /> : <Glyph icon={icon} />}
+      <CountBadge />
     </AriaButton>
   );
 }

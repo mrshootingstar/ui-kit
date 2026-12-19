@@ -6,7 +6,7 @@ import { Grid } from '../Grid';
 import { PageSection } from './PageSection';
 
 const docs = `
-A page section: an optional label and the title sit above the content on the same column edge at every width, in DOM order. The section is named by its title; consecutive sections are parted by a rule. With \`tone\`, the section sits on a full-width band on that role's container (\`secondary\` or \`tertiary\`) with its on-container ink for the label, title and body; the band's fill parts it from its neighbours, so no rule sits next to it. The band fills the section's own box: place the section where it should run full width.
+A page section: an optional label and the title sit above the content on the same column edge at every width, in DOM order. The section is named by its title; consecutive sections are parted by a rule. Two neighbours are one section gap apart (\`--kit-comp-page-section-spacing\`, 24px): between plain sections the rule sits in the middle of it, and a band keeps the whole gap to its neighbours. With \`tone\`, the section sits on a full-width band on that role's container (\`secondary\` or \`tertiary\`) with its on-container ink for the label, title and body; the band's fill parts it from its neighbours, so no rule sits next to it. The band fills the section's own box: place the section where it should run full width.
 
 **Props:** \`title\` (required), \`label\`, \`id\` (the heading's id; generated when left out), \`headingLevel\` (2, 3 or 4; default 2), \`tone\` (\`secondary\` | \`tertiary\`; plain when left out), \`children\`, \`className\`, \`titleRef\` (the title heading, which then takes \`tabIndex={-1}\`, so a page opened at a section can move focus to its title on arrival; the title shows the focus ring).
 

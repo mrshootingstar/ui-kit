@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
@@ -89,3 +91,18 @@ describe('DateTimePicker display', () => {
     expect(screen.getByRole('button', { name: /When/ })).toBeDisabled();
   });
 });
+
+describe('DateTimePicker segment targets (#188)', () => {
+  it('gives every editable segment, and no literal, the 24px target floor', () => {
+    render(<DateTimePicker label="Starts" defaultValue="2026-12-06T07:00" hourCycle={12} />);
+    const types = screen.getAllByRole('spinbutton').map((segment) => segment.dataset.type);
+    expect(types).toEqual(expect.arrayContaining(['hour', 'minute', 'dayPeriod']));
+    expect(types).not.toContain('literal');
+    const css = readFileSync(join(import.meta.dirname, 'Calendar.css'), 'utf8');
+    const rule = css.slice(css.indexOf('.kit-date-field__segment:not([data-type="literal"]) {')).split('}')[0]!;
+    for (const side of ['min-inline-size', 'min-block-size']) {
+      expect(rule).toContain(`${side}: max(var(--kit-comp-calendar-segment-target, var(--kit-sys-target-floor)), var(--kit-sys-target-floor));`);
+    }
+  });
+});
+

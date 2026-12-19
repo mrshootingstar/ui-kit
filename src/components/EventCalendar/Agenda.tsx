@@ -1,7 +1,7 @@
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type FocusEvent, type KeyboardEvent, type ReactNode, type Ref } from 'react';
 import { VisuallyHidden, useLocale } from 'react-aria-components';
 import { parseDate } from '@internationalized/date';
-import { browserFloatingCover, browserFocus, browserListScroll } from '../../adapters';
+import { browserFloatingCover, browserFocus, browserListScroll, browserScrollStart } from '../../adapters';
 import { iconPath, iconViewBox } from '../../icons';
 import { cx } from '../../internal';
 import { Button } from '../Button';
@@ -10,6 +10,9 @@ import { byDay } from './days';
 import { DefaultEntry, type EventEntry } from './Entry';
 
 type End = 'earlier' | 'later';
+
+/** When the agenda scrolls its initial day to the top: see `AgendaProps.initialScroll`. */
+export type AgendaInitialScroll = 'auto' | 'day' | 'none';
 
 export type AgendaProps = {
   /** Any loaded range, in any order; grouped by day and sorted. */
@@ -22,6 +25,12 @@ export type AgendaProps = {
   nowLabel?: (minutes: number) => string;
   /** The day scrolled to the top on mount; today, or the next day with entries, by default. */
   initialDay?: string;
+  /**
+   * Whether the first entries scroll `initialDay` to the top. `auto` (the default): only while the agenda's scroller is
+   * still at its start, so a position a router restored on Back, or one the reader scrolled to while the entries
+   * loaded, is kept. `day`: always. `none`: never, for a page that places the scroll itself.
+   */
+  initialScroll?: AgendaInitialScroll;
   /** Called when a row opens. With an `href` too, a plain click calls it instead of loading the page; new-tab clicks stay native. */
   onOpenEntry?: (id: string) => void;
   /** One action at a row's end, outside the row's link, such as an outlined Button. */
@@ -150,6 +159,7 @@ export function Agenda({
   nowMinutes,
   nowLabel,
   initialDay,
+  initialScroll = 'auto',
   onOpenEntry,
   entryAction,
   hasEarlier,
@@ -195,14 +205,16 @@ export function Agenda({
   const rowRefs = useRef(new Map<string, HTMLElement>());
   const target = (day: string) => days.find((loaded) => loaded >= day) ?? days.at(-1);
 
-  // Scroll the first day into view once, without animation.
+  // Scroll the first day into view once, without animation; by default not over a restored or reader's position (#186).
   const placed = useRef(false);
   useLayoutEffect(() => {
     if (placed.current || days.length === 0) return;
+    placed.current = true;
     const day = target(initialDay ?? today);
     const node = day ? groupRefs.current.get(day) : undefined;
-    if (node) browserListScroll.bringToTop(node, false);
-    placed.current = true;
+    if (!node || initialScroll === 'none') return;
+    if (initialScroll === 'auto' && browserScrollStart.hasScrolled(node)) return;
+    browserListScroll.bringToTop(node, false);
   });
 
   // Keep the reading position when earlier days arrive above.

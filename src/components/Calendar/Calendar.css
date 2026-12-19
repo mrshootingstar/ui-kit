@@ -393,6 +393,14 @@
     outline: none;
   }
 
+  /* Every editable segment is a target at least --kit-comp-calendar-segment-target square, the figure centred in it (#188). */
+  .kit-date-field__segment:not([data-type="literal"]) {
+    box-sizing: border-box;
+    min-inline-size: max(var(--kit-comp-calendar-segment-target, var(--kit-sys-target-floor)), var(--kit-sys-target-floor));
+    min-block-size: max(var(--kit-comp-calendar-segment-target, var(--kit-sys-target-floor)), var(--kit-sys-target-floor));
+    text-align: center;
+  }
+
   .kit-date-field__segment[data-placeholder] {
     color: var(--kit-comp-calendar-segment-placeholder);
   }

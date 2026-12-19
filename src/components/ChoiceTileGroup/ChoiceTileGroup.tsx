@@ -1,6 +1,7 @@
 import { createContext, useContext, useState, type ReactNode, type Ref } from 'react';
 import { Button as AriaButton } from 'react-aria-components';
-import { cx, Mark, Spinner } from '../../internal';
+import { cx, Mark, Spinner, useForgetAnnouncements } from '../../internal';
+import { browserAnnouncements } from '../../adapters';
 
 export type ChoiceTileGroupProps = {
   /** Names the group of tiles for assistive technology, such as the question. */
@@ -72,6 +73,8 @@ export type ChoiceTileProps = {
 /** One choice of a ChoiceTileGroup: a tile button with an icon above its label. */
 function Tile({ id, children, icon, isDisabled = false, isBusy = false, isExpanded, controls, className, ref }: ChoiceTileProps) {
   const tiles = useContext(TilesContext);
+  // The pending announcement names the button by reference; leaving drops it (#189).
+  const buttonRef = useForgetAnnouncements<HTMLButtonElement>(browserAnnouncements);
   if (!tiles) throw new Error('ChoiceTileGroup.Tile must be inside a ChoiceTileGroup.');
   const selected = tiles.value === id;
   const locked = tiles.isDisabled || isDisabled;
@@ -85,6 +88,7 @@ function Tile({ id, children, icon, isDisabled = false, isBusy = false, isExpand
       aria-busy={isBusy || undefined}
     >
       <AriaButton
+        ref={buttonRef}
         className="kit-choice-tile__button"
         // A locked tile stays in the tab order (aria-disabled, not disabled), so its text can still be read.
         aria-disabled={locked || undefined}

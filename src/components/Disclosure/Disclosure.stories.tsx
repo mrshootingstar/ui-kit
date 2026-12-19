@@ -8,7 +8,7 @@ import { Disclosure } from './Disclosure';
 const docs = `
 Details behind a heading (React Aria \`Disclosure\`, \`Heading\`, \`Button slot="trigger"\` and \`DisclosurePanel\`). The heading holds the button, so the page outline keeps it; the title and summary stay readable while closed, and so does \`lead\`.
 
-**Props:** \`title\` (required), \`summary\`, \`lead\`, \`headingLevel\` (2, 3 or 4; default 3), \`children\`, \`className\`, \`isExpanded\`, \`defaultExpanded\`, \`onExpandedChange\`, \`isDisabled\`, \`id\`, \`triggerRef\` (the trigger button, to move focus to the section on arrival: \`triggerRef.current.focus()\`).
+**Props:** \`title\` (required), \`summary\`, \`lead\`, \`headingLevel\` (2, 3 or 4; default 3), \`children\`, \`className\`, \`isExpanded\`, \`defaultExpanded\`, \`onExpandedChange\`, \`isDisabled\`, \`id\` (the root's DOM id, a stable anchor, and its key in a group), \`triggerRef\` (the trigger button, to move focus to the section on arrival: \`triggerRef.current.focus()\`).
 
 **Classes:** \`kit-disclosure\`, \`kit-disclosure__heading\`, \`kit-disclosure__trigger\`, \`kit-disclosure__text\`, \`kit-disclosure__title\`, \`kit-disclosure__summary\`, \`kit-disclosure__chevron\`, \`kit-disclosure__lead\`, \`kit-disclosure__panel\`.
 

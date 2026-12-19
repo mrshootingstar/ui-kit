@@ -1578,3 +1578,51 @@ export function Additions10300() {
     </>
   );
 }
+
+// 10.9.0: Dialog description, IconButton badge, date and time locale, LocaleProvider, Agenda initialScroll (#194, #195, #196, #186).
+import {
+  Agenda as Agenda10900,
+  DateField as DateField10900,
+  DatePicker as DatePicker10900,
+  DateRangePicker as DateRangePicker10900,
+  DateTimePicker as DateTimePicker10900,
+  Dialog as Dialog10900,
+  IconButton as IconButton10900,
+  LocaleProvider as LocaleProvider10900,
+  MonthGrid as MonthGrid10900,
+  RangeCalendar as RangeCalendar10900,
+  TimeField as TimeField10900,
+  type AgendaInitialScroll as AgendaInitialScroll10900,
+  type LocaleProviderProps as LocaleProviderProps10900,
+} from '../src/index.ts';
+
+const scroll10900: AgendaInitialScroll10900 = 'auto';
+const locale10900: LocaleProviderProps10900 = { locale: 'fr-FR', children: null };
+
+export function Additions10900() {
+  return (
+    <LocaleProvider10900 {...locale10900}>
+      <Dialog10900 isOpen title="Delete?" description="It can't be undone." role="alertdialog" actions={null} />
+      <IconButton10900 icon={<span />} label="Notifications, 3 unread" badge={3} badgeMax={50} />
+      <DateField10900 label="Day" locale="fr-FR" />
+      <TimeField10900 label="Time" locale="en-GB" />
+      <DatePicker10900 label="Day" locale="de-DE" />
+      <DateRangePicker10900 label="Days" locale="de-DE" />
+      <DateTimePicker10900 label="When" locale="en-GB" />
+      <MonthGrid10900 aria-label="Month" locale="fr-FR" />
+      <RangeCalendar10900 aria-label="Range" />
+      <Agenda10900
+        entries={[]}
+        today="2026-12-09"
+        initialScroll={scroll10900}
+        summarize={() => ''}
+        dayLabel={String}
+        todayLabel="Today"
+        earlierLabel="Earlier"
+        laterLabel="Later"
+        jumpToTodayLabel="Today"
+        label="Agenda"
+      />
+    </LocaleProvider10900>
+  );
+}

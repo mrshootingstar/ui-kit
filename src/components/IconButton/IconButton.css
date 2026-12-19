@@ -7,6 +7,7 @@
     --kit-comp-avatar-label-size: var(--kit-comp-icon-button-avatar-label-size);
     --kit-comp-avatar-label-line-height: var(--kit-comp-icon-button-avatar-label-line-height);
 
+    position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -90,6 +91,32 @@
   .kit-icon-button__icon > :is(svg, .kit-icon) {
     inline-size: 100%;
     block-size: 100%;
+  }
+
+  /*
+   * The count badge on the icon's top-end corner (Material 3's large badge, #195). Its bottom-start corner is pinned
+   * over the icon by the overlap tokens, so larger text grows it up and towards the end, away from the glyph.
+   */
+  .kit-icon-button__badge {
+    position: absolute;
+    inset-block-end: calc(50% + var(--kit-comp-icon-button-icon-size) / 2 - var(--kit-comp-icon-button-badge-overlap-block));
+    inset-inline-start: calc(50% + var(--kit-comp-icon-button-icon-size) / 2 - var(--kit-comp-icon-button-badge-overlap-inline));
+    box-sizing: border-box;
+    min-inline-size: var(--kit-comp-icon-button-badge-height);
+    min-block-size: var(--kit-comp-icon-button-badge-height);
+    padding-inline: var(--kit-comp-icon-button-badge-padding-inline);
+    border-radius: var(--kit-comp-icon-button-badge-shape);
+    background-color: var(--kit-comp-icon-button-badge-container);
+    color: var(--kit-comp-icon-button-badge-label);
+    font-family: var(--kit-comp-icon-button-badge-label-font);
+    font-size: var(--kit-comp-icon-button-badge-label-size);
+    font-weight: var(--kit-comp-icon-button-badge-label-weight);
+    line-height: var(--kit-comp-icon-button-badge-label-line-height);
+    letter-spacing: var(--kit-comp-icon-button-badge-label-tracking);
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    white-space: nowrap;
+    pointer-events: none;
   }
 
   .kit-icon-button__tooltip {

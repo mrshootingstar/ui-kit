@@ -1913,3 +1913,174 @@ for (const mode of ['light', 'dark']) {
   }
 }
 
+
+// 10.9.0 (#183, #186, #188, #189, #194, #195, #198)
+
+test('alert dialog with a description: the message is the dialog\'s accessible description (#194)', async ({ page }) => {
+  await page.goto('/iframe.html?id=components-dialog--alert-dialog&viewMode=story&globals=mode:light;contrast:medium');
+  const dialog = page.getByRole('alertdialog', { name: 'Delete this list?' });
+  await expect(dialog).toBeVisible();
+  await expect(dialog).toHaveAccessibleDescription('This cannot be undone.');
+  await expect(dialog.locator('.kit-dialog__description')).toBeVisible();
+});
+
+for (const story of ['pending-then-gone', 'pending-then-gone-quickly']) {
+  test(`a pending button the view replaces leaves no unnamed announcement behind, and axe passes while it would last (${story}, #189)`, async ({ page }) => {
+    await page.goto(`/iframe.html?id=components-button--${story}&viewMode=story&globals=mode:light;contrast:medium`);
+    await page.getByRole('button', { name: 'Save' }).click();
+    await expect(page.getByRole('status')).toHaveText('Not saved. Try again later.');
+    // React Aria adds its first announcement after 100ms and removes it after 7s; check well inside that.
+    await page.waitForTimeout(400);
+    const unnamed = await page.evaluate(() =>
+      [...document.querySelectorAll('[data-live-announcer] [aria-labelledby]')].filter((node) =>
+        node.getAttribute('aria-labelledby')!.split(/\s+/).some((id) => !document.getElementById(id)),
+      ).length,
+    );
+    expect(unnamed).toBe(0);
+    await page.addScriptTag({ path: axePath });
+    const violations = await page.evaluate(async () => {
+      type Axe = { run: (context: object, options?: object) => Promise<{ violations: { id: string }[] }> };
+      const { axe } = window as unknown as { axe: Axe };
+      return (await axe.run(document, { runOnly: ['wcag2a', 'wcag2aa'] })).violations.map((violation) => violation.id);
+    });
+    expect(violations).not.toContain('role-img-alt');
+  });
+}
+
+for (const scale of [100, 200]) {
+  test(`date-time picker field in a 390px window at ${scale}% text: every hour, minute, AM/PM and date segment is a 24px target, axe target-size passes (#188)`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 800 });
+    await page.goto('/iframe.html?id=components-datetimepicker--field&viewMode=story&globals=mode:light;contrast:medium');
+    await page.addStyleTag({ content: `html { font-size: ${scale}% !important; }` });
+    const segments = page.getByRole('spinbutton');
+    await expect(segments).toHaveCount(6);
+    await page.evaluate(() => document.fonts.ready);
+    const boxes = await segments.evaluateAll((nodes) => nodes.map((node) => ({ type: (node as HTMLElement).dataset.type, width: node.getBoundingClientRect().width, height: node.getBoundingClientRect().height })));
+    expect(boxes.map((box) => box.type)).toEqual(expect.arrayContaining(['hour', 'minute', 'dayPeriod']));
+    expect(boxes.filter((box) => box.width < 24 - 0.01 || box.height < 24 - 0.01)).toEqual([]);
+    await page.addScriptTag({ path: axePath });
+    const violations = await page.evaluate(async () => {
+      type Axe = { run: (context: object, options?: object) => Promise<{ violations: { id: string; nodes: { target: string[] }[] }[] }> };
+      const { axe } = window as unknown as { axe: Axe };
+      const { violations } = await axe.run({ include: ['.kit-date-time-picker, .kit-date-picker, .kit-field'] }, { runOnly: ['target-size'] });
+      return violations.map((violation) => `${violation.id}: ${violation.nodes.map((node) => node.target.join(' ')).join(', ')}`);
+    });
+    expect(violations).toEqual([]);
+  });
+}
+
+for (const scale of [100, 200]) {
+  test(`icon button count badge at ${scale}% text: on the icon's top-end corner, growing away from the glyph, its figures inside it, hidden from assistive technology, readable (#195)`, async ({ page }) => {
+    await page.goto(chartStory('iconbutton--with-badge'));
+    await page.addStyleTag({ content: `html { font-size: ${scale}% !important; }` });
+    await page.evaluate(() => document.fonts.ready);
+    const buttons = page.locator('[data-proof="badge"] .kit-icon-button');
+    await expect(buttons).toHaveCount(4);
+    const looks = await buttons.evaluateAll((nodes) =>
+      nodes.map((node) => {
+        const icon = node.querySelector('.kit-icon-button__icon')!.getBoundingClientRect();
+        const badge = node.querySelector('.kit-icon-button__badge');
+        if (!badge) return null;
+        const box = badge.getBoundingClientRect();
+        const overlap = Math.max(0, Math.min(box.right, icon.right) - Math.max(box.left, icon.left)) * Math.max(0, Math.min(box.bottom, icon.bottom) - Math.max(box.top, icon.top));
+        return {
+          text: badge.textContent,
+          hidden: badge.getAttribute('aria-hidden'),
+          position: getComputedStyle(badge).position,
+          // The bottom-start corner, relative to the icon's top-end corner.
+          start: box.left - icon.right,
+          bottom: box.bottom - icon.top,
+          overlap,
+          fits: badge.scrollWidth <= badge.clientWidth + 0.5 && badge.scrollHeight <= badge.clientHeight + 0.5,
+          tallEnough: box.height >= 16 - 0.01 && box.width >= box.height - 0.01,
+          aboveIcon: box.top < icon.top,
+          pastIcon: box.right > icon.right,
+        };
+      }),
+    );
+    expect(looks.map((look) => look?.text ?? null)).toEqual(['3', '99+', '50+', null]);
+    for (const look of looks.slice(0, 3)) {
+      expect(look!.hidden).toBe('true');
+      expect(look!.position).toBe('absolute');
+      // Material 3: the badge reaches 12px back over the icon and 14px down, whatever the text size.
+      expect(Math.abs(look!.start + 12)).toBeLessThanOrEqual(0.5);
+      expect(Math.abs(look!.bottom - 14)).toBeLessThanOrEqual(0.5);
+      expect(look!.overlap).toBeLessThanOrEqual(12 * 14 + 1);
+      expect(look!.fits).toBe(true);
+      expect(look!.tallEnough).toBe(true);
+      expect(look!.aboveIcon && look!.pastIcon).toBe(true);
+    }
+    const ratios = await contrastOf(page, [{ selector: '.kit-icon-button__badge', ink: 'color', against: 'background-color' }]);
+    for (const { ratio } of ratios) expect(ratio).toBeGreaterThanOrEqual(4.5);
+  });
+}
+
+test('two plain page sections are one section gap apart, the rule in its middle (#183)', async ({ page }) => {
+  await page.goto('/iframe.html?id=layout-pagesection--sequence&viewMode=story&globals=mode:light;contrast:medium');
+  const sections = page.locator('.kit-page-section');
+  await expect(sections).toHaveCount(2);
+  const look = await sections.evaluateAll(([first, second]) => {
+    const probe = document.createElement('div');
+    probe.style.blockSize = 'var(--kit-comp-page-section-spacing)';
+    second!.append(probe);
+    const spacing = probe.getBoundingClientRect().height;
+    probe.remove();
+    const rule = parseFloat(getComputedStyle(second!).borderTopWidth);
+    const end = first!.getBoundingClientRect().bottom;
+    const ruleTop = second!.getBoundingClientRect().top;
+    const header = second!.querySelector('.kit-page-section__header')!.getBoundingClientRect().top;
+    return { spacing, rule, above: ruleTop - end, below: header - ruleTop - rule, total: header - end };
+  });
+  expect(look.spacing).toBe(24);
+  expect(look.rule).toBeGreaterThan(0);
+  expect(Math.abs(look.total - (look.spacing + look.rule))).toBeLessThanOrEqual(0.5);
+  expect(Math.abs(look.above - look.below)).toBeLessThanOrEqual(0.5);
+});
+
+test('agenda: entries that arrive after the page was scrolled (a router restoring Back) keep that position; a fresh visit still opens at today (#186)', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto(agendaStory('restored-scroll'));
+  await expect(page.locator('[data-proof="late-entries"]')).toBeAttached();
+  await page.evaluate(() => window.scrollTo(0, 400));
+  const today = page.getByRole('heading', { level: 3, name: /Wednesday 9 December/ });
+  await expect(today).toBeVisible();
+  await page.waitForTimeout(300);
+  expect(await page.evaluate(() => window.scrollY)).toBe(400);
+  await page.goto(agendaStory('default'));
+  await expect.poll(async () => Math.abs((await page.getByRole('heading', { level: 3, name: /Wednesday 9 December/ }).boundingBox())!.y)).toBeLessThan(24);
+});
+
+for (const scale of [100, 200]) {
+  test(`equal connected button group beside a taller sibling and in column flexboxes at 390px, ${scale}% text: segments keep their own height (#198)`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 1400 });
+    await page.goto(chartStory('connectedbuttongroup--equal-beside-taller-sibling'));
+    await page.addStyleTag({ content: `html { font-size: ${scale}% !important; }` });
+    await page.evaluate(() => document.fonts.ready);
+    for (const proof of ['row', 'column-field', 'column-bare']) {
+      const look = await page.locator(`[data-proof="${proof}"]`).evaluate((root) => {
+        const segments = [...root.querySelectorAll('.kit-connected-button')].map((node) => {
+          const box = node.getBoundingClientRect();
+          const label = node.querySelector('.kit-connected-button__label')!.getBoundingClientRect();
+          return { height: box.height, natural: label.height };
+        });
+        const groupNode = root.querySelector('.kit-connected-button-group')!;
+        const group = groupNode.getBoundingClientRect();
+        const gap = parseFloat(getComputedStyle(groupNode).rowGap) || 0;
+        const rows = new Set([...root.querySelectorAll('.kit-connected-button')].map((node) => Math.round(node.getBoundingClientRect().top))).size;
+        const sibling = root.firstElementChild!.getBoundingClientRect();
+        const field = root.querySelector('.kit-connected-button-group-field, .kit-connected-button-group')!.getBoundingClientRect();
+        return { segments, groupHeight: group.height, gap, rows, siblingBottom: sibling.bottom, fieldBottom: field.bottom };
+      });
+      expect(look.segments).toHaveLength(5);
+      // At most the target or the tallest wrapped words and their padding, never the row's or the column's height.
+      const tallest = Math.max(48, Math.max(...look.segments.map((segment) => segment.natural)) + 24) + 1;
+      for (const segment of look.segments) {
+        expect(segment.height).toBeGreaterThanOrEqual(48);
+        expect(segment.height).toBeLessThanOrEqual(tallest);
+      }
+      // The group is only as tall as its rows of segments.
+      expect(look.groupHeight).toBeLessThanOrEqual(look.rows * Math.max(...look.segments.map((segment) => segment.height)) + (look.rows - 1) * look.gap + 1);
+      if (proof === 'row') expect(Math.abs(look.fieldBottom - look.siblingBottom)).toBeLessThanOrEqual(1);
+    }
+  });
+}

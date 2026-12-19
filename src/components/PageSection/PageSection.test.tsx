@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { render, screen } from '@testing-library/react';
 import { createRef } from 'react';
 import { describe, expect, it } from 'vitest';
@@ -56,4 +58,18 @@ describe('PageSection', () => {
     render(<PageSection title="Plain">Body</PageSection>);
     expect(screen.getByRole('heading', { name: 'Plain' })).not.toHaveAttribute('tabindex');
   });
+
+  it('parts two plain sections by one section gap, not two: half above the rule and half below (#183)', () => {
+    const css = readFileSync(join(import.meta.dirname, 'PageSection.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+    const plain = css.match(/\.kit-page-section \+ \.kit-page-section \{([^}]*)\}/)![1]!;
+    const half = 'calc(var(--kit-comp-page-section-spacing) / 2)';
+    expect(plain).toContain(`margin-block-start: ${half}`);
+    expect(plain).toContain(`padding-block-start: ${half}`);
+    // Beside a band, which has no rule, the whole gap stays.
+    for (const selector of ['.kit-page-section[data-tone] + .kit-page-section', '.kit-page-section + .kit-page-section[data-tone]']) {
+      const block = css.slice(css.indexOf(`${selector} {`)).split('}')[0]!;
+      expect(block).toContain('margin-block-start: var(--kit-comp-page-section-spacing)');
+    }
+  });
 });
+

@@ -5,7 +5,8 @@ import {
   type ButtonProps as AriaButtonProps,
   type LinkProps as AriaLinkProps,
 } from 'react-aria-components';
-import { cx, Spinner, useHiddenDescription } from '../../internal';
+import { cx, Spinner, useForgetAnnouncements, useHiddenDescription } from '../../internal';
+import { browserAnnouncements } from '../../adapters';
 
 /** `secondary` is a filled button in the secondary colour, for a second brand colour stronger than `tonal`. */
 export type ButtonVariant = 'filled' | 'tonal' | 'secondary' | 'danger' | 'outlined' | 'text';
@@ -62,6 +63,12 @@ function Content({ iconStart, iconEnd, children, isPending, description }: Share
 
 const isLink = (props: ButtonProps): props is ButtonLinkProps => typeof props.href === 'string';
 
+/** React Aria's Button, which drops its pending announcement as it leaves, so none outlives its name (#189). */
+function AnnouncedButton({ ref, ...props }: AriaButtonProps & { ref?: Ref<HTMLButtonElement> }) {
+  const buttonRef = useForgetAnnouncements(browserAnnouncements, ref);
+  return <AriaButton {...props} ref={buttonRef} />;
+}
+
 // React Aria drops `aria-description` from the DOM; the hidden description stands in for it.
 export function Button(props: ButtonProps) {
   const description = useHiddenDescription(props['aria-description'], props['aria-describedby']);
@@ -77,10 +84,10 @@ export function Button(props: ButtonProps) {
   }
   const { variant = 'filled', size = 'default', iconStart, iconEnd, className, children, isPending, ...rest } = props;
   return (
-    <AriaButton {...rest} aria-describedby={description.describedBy} isPending={isPending} className={cx('kit-button', className)} data-variant={variant} data-size={size}>
+    <AnnouncedButton {...rest} aria-describedby={description.describedBy} isPending={isPending} className={cx('kit-button', className)} data-variant={variant} data-size={size}>
       <Content iconStart={iconStart} iconEnd={iconEnd} isPending={isPending} description={description.node}>
         {children}
       </Content>
-    </AriaButton>
+    </AnnouncedButton>
   );
 }

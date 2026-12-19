@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, userEvent, within } from 'storybook/test';
 import { Icon } from '../../stories/icons';
@@ -145,6 +146,33 @@ export const Pending: Story = {
     await expect(args.onPress).not.toHaveBeenCalled();
   },
 };
+
+/** A save that fails: the button goes pending, then the view replaces it with a message after `goneAfter` ms. */
+function SaveThatFails({ goneAfter }: { goneAfter: number }) {
+  const [state, setState] = useState<'idle' | 'pending' | 'failed'>('idle');
+  useEffect(() => {
+    if (state !== 'pending') return;
+    const timer = setTimeout(() => setState('failed'), goneAfter);
+    return () => clearTimeout(timer);
+  }, [state, goneAfter]);
+  return state === 'failed' ? (
+    <p role="status">Not saved. Try again later.</p>
+  ) : (
+    <Button isPending={state === 'pending'} onPress={() => setState('pending')}>
+      Save
+    </Button>
+  );
+}
+
+/**
+ * The view replaces a pending button (#189): its pending announcement names it by reference, so the
+ * button drops it as it leaves, and no unnamed \`role="img"\` is left in the live announcer. The visual
+ * suite presses it and runs axe while the announcement would still be there.
+ */
+export const PendingThenGone: Story = { render: () => <SaveThatFails goneAfter={600} /> };
+
+/** As above, gone before React Aria adds its first announcement on the page (100ms). */
+export const PendingThenGoneQuickly: Story = { render: () => <SaveThatFails goneAfter={20} /> };
 
 /** Every variant in every state hook, painted through the documented data-* attributes. */
 export const StateHooks: Story = {

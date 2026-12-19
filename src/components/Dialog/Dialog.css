@@ -55,6 +55,7 @@
     letter-spacing: var(--kit-comp-dialog-title-tracking);
   }
 
+  .kit-dialog__description,
   .kit-dialog__content {
     font-family: var(--kit-comp-dialog-supporting-font);
     font-size: var(--kit-comp-dialog-supporting-size);
@@ -91,6 +92,7 @@
     }
 
     .kit-dialog__title,
+    .kit-dialog__description,
     .kit-dialog__actions {
       flex: none;
     }

@@ -1,4 +1,5 @@
 import { createRef } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
@@ -62,4 +63,24 @@ describe('Disclosure', () => {
     act(() => triggerRef.current?.focus());
     expect(trigger).toHaveFocus();
   });
+
+  it('renders its id on the root, server-side too, and still forwards its ref (#179)', () => {
+    const markup = renderToStaticMarkup(
+      <Disclosure id="example-section" title="Details">
+        <p>Example content</p>
+      </Disclosure>,
+    );
+    expect(markup).toMatch(/^<div[^>]*class="kit-disclosure"[^>]*>/);
+    expect(markup.match(/^<div[^>]*>/)![0]).toContain('id="example-section"');
+    const ref = createRef<HTMLDivElement>();
+    render(
+      <Disclosure id="example-section" title="Details" ref={ref}>
+        Body
+      </Disclosure>,
+    );
+    expect(ref.current).toBe(document.getElementById('example-section'));
+    expect(ref.current).toHaveClass('kit-disclosure');
+    expect(screen.getByRole('button', { name: 'Details' }).id).not.toBe('example-section');
+  });
 });
+

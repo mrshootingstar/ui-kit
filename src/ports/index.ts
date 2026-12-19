@@ -69,6 +69,9 @@ export type ListScrollPort = {
   bringToTop: (element: Element, animate: boolean) => void;
 };
 
+/** Whether a list's scroller has already left its start, such as by a router restoring the page's scroll on Back. */
+export type ScrollStartPort = { hasScrolled: (element: Element) => boolean };
+
 /** Keeps focus clear of a control floating over a list. */
 export type FloatingCoverPort = {
   /** Scrolls a focused `target`'s scroller just enough that `cover`, a control floating over the list, hides none of it. */
@@ -99,3 +102,13 @@ export type WordMeasure = {
 
 /** Measures the words of the labels matching `labels` inside `container`; calls `onChange` now and whenever sizes or fonts change. Returns a function that stops. */
 export type WordMeasurePort = { watchWords: (container: Element, labels: string, onChange: (measure: WordMeasure) => void) => () => void };
+
+/** React Aria's live announcements that name a control by reference, such as a button's pending state. */
+export type AnnouncementPort = {
+  /**
+   * Drops the announcements whose `aria-labelledby` points into `control` (its id or an id inside it), now and once
+   * more after React Aria's first-announcement delay. Call it as the control leaves, while it is still in the
+   * document, so no announcement is left naming an id that is gone (an unnamed `role="img"`).
+   */
+  forget: (control: Element) => void;
+};

@@ -253,6 +253,7 @@ kit-dialog
 kit-dialog__actions
 kit-dialog__anchor
 kit-dialog__content
+kit-dialog__description
 kit-dialog__scrim
 kit-dialog__surface
 kit-dialog__title
@@ -338,6 +339,7 @@ kit-heat-grid__subtitle
 kit-heat-grid__table
 kit-icon
 kit-icon-button
+kit-icon-button__badge
 kit-icon-button__icon
 kit-icon-button__tooltip
 kit-large-top-app-bar

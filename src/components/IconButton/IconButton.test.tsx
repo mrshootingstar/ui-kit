@@ -90,4 +90,24 @@ describe('IconButton', () => {
     render(<IconButton icon={<svg />} label="Copy" variant={variant} />);
     expect(screen.getByRole('button', { name: 'Copy' })).toHaveAttribute('data-variant', variant);
   });
+
+  it('draws a count badge hidden from assistive technology, capped at its max, none for 0 (#195)', () => {
+    render(
+      <>
+        <IconButton icon={icon} label="Notifications, 3 unread" badge={3} />
+        <IconButton icon={icon} label="Notifications, 120 unread" badge={120} />
+        <IconButton icon={icon} label="Notifications, 64 unread" badge={64} badgeMax={50} />
+        <IconButton icon={icon} label="Notifications" badge={0} />
+        <IconButton icon={icon} label="Inbox, 2 unread" href="#inbox" badge={2} />
+      </>,
+    );
+    const badgeOf = (name: string) => screen.getByRole(name.startsWith('Inbox') ? 'link' : 'button', { name }).querySelector('.kit-icon-button__badge');
+    expect(badgeOf('Notifications, 3 unread')).toHaveTextContent(/^3$/);
+    expect(badgeOf('Notifications, 3 unread')).toHaveAttribute('aria-hidden', 'true');
+    expect(badgeOf('Notifications, 120 unread')).toHaveTextContent(/^99\+$/);
+    expect(badgeOf('Notifications, 64 unread')).toHaveTextContent(/^50\+$/);
+    expect(badgeOf('Notifications')).toBeNull();
+    expect(badgeOf('Inbox, 2 unread')).toHaveTextContent(/^2$/);
+  });
 });
+

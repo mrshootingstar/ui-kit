@@ -5,6 +5,7 @@ import { cx, FieldLabel, FieldSupport, type FieldClasses, type FieldNaming, focu
 import { browserFocus } from '../../adapters';
 import { Segments } from './Segments';
 import { dayOf, stepMinute, timeOf, toDayValue, toTimeValue } from './iso';
+import { LocaleScope } from './LocaleScope';
 
 const dateFieldClasses: FieldClasses = {
   label: 'kit-date-field__label',
@@ -29,6 +30,11 @@ export type DateFieldBaseProps = FieldNaming & {
   requiredLabel?: string;
   className?: string;
   ref?: Ref<HTMLDivElement>;
+  /**
+   * The BCP 47 locale for this field, such as `fr-FR`: its month and day names, first day of the week, date order and
+   * 12- or 24-hour time. Inherited from the page (or an `I18nProvider` above) when left out. Changing it re-renders.
+   */
+  locale?: string;
 };
 
 export type DateFieldProps = DateFieldBaseProps & {
@@ -90,21 +96,23 @@ export function DateField({
 }: DateFieldProps) {
   const firstSegment = useRef<HTMLDivElement>(null);
   return (
-    <AriaDateField<CalendarDate>
-      {...rest}
-      value={toDayValue(value)}
-      defaultValue={toDayValue(defaultValue)}
-      onChange={onChange && ((date) => onChange(date ? dayOf(date) : null))}
-      minValue={toDayValue(minValue)}
-      maxValue={toDayValue(maxValue)}
-      isInvalid={isInvalid || Boolean(error) || undefined}
-      className={cx('kit-date-field', 'kit-field', className)}
-    >
-      <FieldContainer label={label} isRequired={rest.isRequired} requiredLabel={requiredLabel} firstSegment={firstSegment}>
-        <Segments firstRef={firstSegment} />
-      </FieldContainer>
-      <FieldSupport classes={dateFieldClasses} description={description} error={error} />
-    </AriaDateField>
+    <LocaleScope locale={rest.locale}>
+      <AriaDateField<CalendarDate>
+        {...rest}
+        value={toDayValue(value)}
+        defaultValue={toDayValue(defaultValue)}
+        onChange={onChange && ((date) => onChange(date ? dayOf(date) : null))}
+        minValue={toDayValue(minValue)}
+        maxValue={toDayValue(maxValue)}
+        isInvalid={isInvalid || Boolean(error) || undefined}
+        className={cx('kit-date-field', 'kit-field', className)}
+      >
+        <FieldContainer label={label} isRequired={rest.isRequired} requiredLabel={requiredLabel} firstSegment={firstSegment}>
+          <Segments firstRef={firstSegment} />
+        </FieldContainer>
+        <FieldSupport classes={dateFieldClasses} description={description} error={error} />
+      </AriaDateField>
+    </LocaleScope>
   );
 }
 
@@ -144,20 +152,22 @@ export function TimeField({
   };
 
   return (
-    <AriaTimeField<Time>
-      {...rest}
-      value={toTimeValue(current)}
-      onChange={(time) => change(time ? timeOf(time) : null)}
-      hourCycle={hourCycle}
-      isInvalid={isInvalid || Boolean(error) || undefined}
-      className={cx('kit-date-field', 'kit-time-field', 'kit-field', className)}
-    >
-      <FieldContainer label={label} isRequired={rest.isRequired} requiredLabel={requiredLabel} firstSegment={firstSegment}>
-        <div className="kit-time-field__segments" onKeyDownCapture={stepKeys}>
-          <Segments firstRef={firstSegment} />
-        </div>
-      </FieldContainer>
-      <FieldSupport classes={dateFieldClasses} description={description} error={error} />
-    </AriaTimeField>
+    <LocaleScope locale={rest.locale}>
+      <AriaTimeField<Time>
+        {...rest}
+        value={toTimeValue(current)}
+        onChange={(time) => change(time ? timeOf(time) : null)}
+        hourCycle={hourCycle}
+        isInvalid={isInvalid || Boolean(error) || undefined}
+        className={cx('kit-date-field', 'kit-time-field', 'kit-field', className)}
+      >
+        <FieldContainer label={label} isRequired={rest.isRequired} requiredLabel={requiredLabel} firstSegment={firstSegment}>
+          <div className="kit-time-field__segments" onKeyDownCapture={stepKeys}>
+            <Segments firstRef={firstSegment} />
+          </div>
+        </FieldContainer>
+        <FieldSupport classes={dateFieldClasses} description={description} error={error} />
+      </AriaTimeField>
+    </LocaleScope>
   );
 }

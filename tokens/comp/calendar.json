@@ -57,6 +57,7 @@
       "segment-focus-container": { "$type": "color", "$value": "{sys.color.primary}" },
       "segment-focus-label": { "$type": "color", "$value": "{sys.color.on-primary}" },
       "segment-placeholder": { "$type": "color", "$value": "{sys.color.on-surface-variant}" },
+      "segment-target": { "$type": "dimension", "$value": "{sys.target.floor}", "$description": "The least width and height of each editable date and time segment (hour, minute, AM/PM, day and so on), the figure centred in it; never below the 24px target floor (WCAG 2.5.8)." },
       "display-container": { "$type": "color", "$value": "{sys.color.primary-container}" },
       "display-label": { "$type": "color", "$value": "{sys.color.on-primary-container}" },
       "display-shape": { "$type": "dimension", "$value": "{sys.shape.corner}" },

@@ -2,7 +2,7 @@
   "comp": {
     "page-section": {
       "gap": {"$type": "dimension", "$value": "{sys.space.100}"},
-      "spacing": {"$type": "dimension", "$value": "{sys.space.300}"},
+      "spacing": {"$type": "dimension", "$value": "{sys.space.300}", "$description": "The one gap between two neighbouring sections; between plain sections the rule sits in its middle."},
       "rule": {"$type": "color", "$value": "{sys.color.outline-variant}"},
       "rule-width": {"$type": "dimension", "$value": "{sys.border.thin}"},
       "title": {"$type": "color", "$value": "{sys.color.on-surface}"},

@@ -5,9 +5,10 @@
     gap: var(--kit-comp-page-section-gap);
   }
 
+  /* Two plain sections are one section gap apart, the rule in its middle; the halves never add to two gaps (#183). */
   .kit-page-section + .kit-page-section {
-    margin-block-start: var(--kit-comp-page-section-spacing);
-    padding-block-start: var(--kit-comp-page-section-spacing);
+    margin-block-start: calc(var(--kit-comp-page-section-spacing) / 2);
+    padding-block-start: calc(var(--kit-comp-page-section-spacing) / 2);
     border-block-start: var(--kit-comp-page-section-rule-width) solid var(--kit-comp-page-section-rule);
   }
 
@@ -35,11 +36,13 @@
   }
 
   .kit-page-section[data-tone] + .kit-page-section {
+    margin-block-start: var(--kit-comp-page-section-spacing);
     padding-block-start: 0;
     border-block-start: none;
   }
 
   .kit-page-section + .kit-page-section[data-tone] {
+    margin-block-start: var(--kit-comp-page-section-spacing);
     padding-block-start: var(--kit-comp-page-section-band-padding-block);
     border-block-start: none;
   }

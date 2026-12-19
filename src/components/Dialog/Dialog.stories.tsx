@@ -6,9 +6,9 @@ import { Dialog } from './Dialog';
 const docs = `
 A modal task or confirmation (React Aria \`ModalOverlay\`, \`Modal\`, \`Dialog\` and \`Heading\`). Focus moves in, stays inside and returns to the trigger; Escape closes it unless \`isKeyboardDismissDisabled\`. A press outside closes a \`dialog\` but not an \`alertdialog\` (override with \`isDismissable\`). A kit \`Button\` with \`slot="close"\` closes it. Open it with \`isOpen\` and \`onOpenChange\`, or put it after its trigger in \`Dialog.Trigger\`. It portals into the theme boundary it is placed in.\n\n**Scrolling:** in a window at least 30rem tall the title and actions stay in view and only the content scrolls, with a divider (\`--kit-comp-dialog-divider\`, \`-divider-width\`) at each edge that has content scrolled past it. A shorter window, such as a phone at 200% text, scrolls the whole dialog.
 
-**Props:** \`title\` (required), \`actions\` (required), \`role\` (\`dialog\` | \`alertdialog\`), \`children\`, \`className\`, \`isOpen\`, \`defaultOpen\`, \`onOpenChange\`, \`isDismissable\`, \`isKeyboardDismissDisabled\`.
+**Props:** \`title\` (required), \`actions\` (required), \`role\` (\`dialog\` | \`alertdialog\`), \`description\` (the message under the title, tied to the dialog with \`aria-describedby\` so it is read on open; an \`alertdialog\` should have one), \`children\`, \`className\`, \`isOpen\`, \`defaultOpen\`, \`onOpenChange\`, \`isDismissable\`, \`isKeyboardDismissDisabled\`.
 
-**Classes:** \`kit-dialog__anchor\`, \`kit-dialog__scrim\`, \`kit-dialog\`, \`kit-dialog__surface\`, \`kit-dialog__title\`, \`kit-dialog__content\`, \`kit-dialog__actions\`.
+**Classes:** \`kit-dialog__anchor\`, \`kit-dialog__scrim\`, \`kit-dialog\`, \`kit-dialog__surface\`, \`kit-dialog__title\`, \`kit-dialog__description\`, \`kit-dialog__content\`, \`kit-dialog__actions\`.
 
 **State hooks:** scrim and dialog \`[data-entering]\`, \`[data-exiting]\`.
 
@@ -105,8 +105,10 @@ export const TallContent: Story = {
 };
 
 export const AlertDialog: Story = {
-  args: { defaultOpen: true, role: 'alertdialog', title: 'Delete this list?', children: 'This cannot be undone.' },
+  args: { defaultOpen: true, role: 'alertdialog', title: 'Delete this list?', description: 'This cannot be undone.', children: undefined },
   play: async ({ canvasElement }) => {
-    await expect(await within(canvasElement.ownerDocument.body).findByRole('alertdialog', { name: 'Delete this list?' })).toBeVisible();
+    const dialog = await within(canvasElement.ownerDocument.body).findByRole('alertdialog', { name: 'Delete this list?' });
+    await expect(dialog).toBeVisible();
+    await expect(dialog).toHaveAccessibleDescription('This cannot be undone.');
   },
 };

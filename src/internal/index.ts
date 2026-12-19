@@ -10,5 +10,6 @@ export { Mark } from './Mark';
 export { LoadingStatus, Placeholder } from './Placeholder';
 export { Spinner } from './Spinner';
 export { useCollapsingBand } from './useCollapsingBand';
+export { useForgetAnnouncements } from './useForgetAnnouncements';
 export { useMeasuredThemeBoundary } from './useMeasuredThemeBoundary';
 export { useThemeBoundary } from './useThemeBoundary';

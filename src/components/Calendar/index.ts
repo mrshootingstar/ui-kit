@@ -12,3 +12,5 @@ export type { DateTimePickerProps, DateTimePickerVariant } from './DateTimePicke
 export { DayMarks } from './DayMarks';
 export type { DayMark, DayMarkStatus, DayMarksProps } from './DayMarks';
 export type { DateTimePickerDescriptionPlacement, DateTimePickerSize } from './DateTimePicker';
+export { LocaleProvider } from './LocaleScope';
+export type { LocaleProviderProps } from './LocaleScope';

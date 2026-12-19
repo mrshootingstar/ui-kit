@@ -1,4 +1,4 @@
-import type { ReactNode, Ref } from 'react';
+import { useId, type ReactNode, type Ref } from 'react';
 import {
   Dialog as AriaDialog,
   DialogTrigger,
@@ -22,6 +22,11 @@ export type DialogProps = {
   actions: ReactNode;
   /** `alertdialog` for an urgent confirmation; it is not dismissed by a press outside. */
   role?: 'dialog' | 'alertdialog';
+  /**
+   * The dialog's message, under its title, tied to it with `aria-describedby` so it is read when the
+   * dialog opens. An `alertdialog` should have one. Keep it short; longer content goes in `children`.
+   */
+  description?: ReactNode;
   children?: ReactNode;
   className?: string;
   ref?: Ref<HTMLDivElement>;
@@ -32,9 +37,11 @@ export type DialogProps = {
  * the trigger; Escape closes it unless `isKeyboardDismissDisabled`. Open it with `isOpen` and
  * `onOpenChange`, or place it in a `Dialog.Trigger` after the button that opens it.
  */
-function DialogRoot({ title, actions, role = 'dialog', children, className, isDismissable, ref, ...rest }: DialogProps) {
+function DialogRoot({ title, actions, role = 'dialog', description, children, className, isDismissable, ref, ...rest }: DialogProps) {
   // A hidden anchor where the dialog is placed finds its theme boundary; the overlay portals there.
   const [anchorRef, boundary, isMeasured] = useMeasuredThemeBoundary<HTMLSpanElement>(browserThemeContainer);
+  const descriptionId = useId();
+  const hasDescription = description !== undefined && description !== null;
   return (
     <>
       <span ref={anchorRef} className="kit-dialog__anchor" hidden />
@@ -47,10 +54,19 @@ function DialogRoot({ title, actions, role = 'dialog', children, className, isDi
         UNSTABLE_portalContainer={boundary}
       >
         <Modal className={cx('kit-dialog', className)}>
-          <AriaDialog role={role} className="kit-dialog__surface">
+          <AriaDialog
+            role={role}
+            className="kit-dialog__surface"
+            aria-describedby={hasDescription ? descriptionId : undefined}
+          >
             <Heading slot="title" className="kit-dialog__title">
               {title}
             </Heading>
+            {hasDescription && (
+              <div id={descriptionId} className="kit-dialog__description">
+                {description}
+              </div>
+            )}
             {children !== undefined && <div className="kit-dialog__content">{children}</div>}
             <div className="kit-dialog__actions">{actions}</div>
           </AriaDialog>

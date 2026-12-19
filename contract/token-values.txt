@@ -197,6 +197,7 @@
 --kit-comp-calendar-segment-focus-container @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-primary)
 --kit-comp-calendar-segment-focus-label @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-on-primary)
 --kit-comp-calendar-segment-placeholder @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-on-surface-variant)
+--kit-comp-calendar-segment-target @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-target-floor)
 --kit-comp-calendar-selected-container @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-primary)
 --kit-comp-calendar-selected-indicator-width @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-border-thick)
 --kit-comp-calendar-selected-label @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-on-primary)
@@ -853,6 +854,18 @@
 --kit-comp-icon-button-avatar-label-line-height @ :root	20px
 --kit-comp-icon-button-avatar-label-size @ :root	14px
 --kit-comp-icon-button-avatar-size @ :root	32px
+--kit-comp-icon-button-badge-container @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-error)
+--kit-comp-icon-button-badge-height @ :root	1rem
+--kit-comp-icon-button-badge-label @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-on-error)
+--kit-comp-icon-button-badge-label-font @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-typescale-label-small-font)
+--kit-comp-icon-button-badge-label-line-height @ :root	1rem
+--kit-comp-icon-button-badge-label-size @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-typescale-label-small-size)
+--kit-comp-icon-button-badge-label-tracking @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-typescale-label-small-tracking)
+--kit-comp-icon-button-badge-label-weight @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-typescale-label-small-weight)
+--kit-comp-icon-button-badge-overlap-block @ :root	14px
+--kit-comp-icon-button-badge-overlap-inline @ :root	12px
+--kit-comp-icon-button-badge-padding-inline @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-space-050)
+--kit-comp-icon-button-badge-shape @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-shape-corner)
 --kit-comp-icon-button-disabled-container @ .kit-card[data-variant="inverse"]:not([data-selected], [data-disabled]) .kit-card__content	var(--kit-comp-card-inverse-label)
 --kit-comp-icon-button-disabled-container @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-on-surface)
 --kit-comp-icon-button-disabled-icon @ .kit-card[data-variant="inverse"]:not([data-selected], [data-disabled]) .kit-card__content	var(--kit-comp-card-inverse-label)

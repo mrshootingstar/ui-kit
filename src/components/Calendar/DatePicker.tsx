@@ -16,6 +16,7 @@ import type { DateFieldBaseProps } from './DateField';
 import { pickerClasses, PickerField, PickerPopover } from './PickerParts';
 import { Segments } from './Segments';
 import { dayOf, toDay, toDayValue, useToday } from './iso';
+import { LocaleScope } from './LocaleScope';
 
 /** Props both pickers share beside the field's own. */
 type PickerProps = DateFieldBaseProps & {
@@ -114,29 +115,31 @@ export function DatePicker({
   const [anchorRef, boundary, isMeasured] = useMeasuredThemeBoundary<HTMLSpanElement>(browserThemeContainer);
   const look: DayLook = { today: useToday(today, browserDayClock), unavailableReason };
   return (
-    <AriaDatePicker<CalendarDate>
-      {...rest}
-      value={toDayValue(value)}
-      defaultValue={toDayValue(defaultValue)}
-      onChange={onChange && ((date) => onChange(date ? dayOf(date) : null))}
-      placeholderValue={toDay(defaultFocusedDay ?? look.today)}
-      minValue={toDayValue(minValue)}
-      maxValue={toDayValue(maxValue)}
-      isDateUnavailable={unavailable(unavailableReason)}
-      isInvalid={isInvalid || Boolean(error) || undefined}
-      className={cx('kit-date-picker', 'kit-field', className)}
-    >
-      <span ref={anchorRef} className="kit-date-picker__anchor" hidden />
-      <PickerField label={label} isRequired={rest.isRequired} requiredLabel={requiredLabel} icon={icon} calendarLabel={calendarLabel}>
-        <Segments />
-      </PickerField>
-      <FieldSupport classes={pickerClasses} description={description} error={error} />
-      <PickerPopover boundary={boundary} isMeasured={isMeasured}>
-        <AriaCalendar<CalendarDate> firstDayOfWeek={firstDayOfWeek} className="kit-calendar">
-          <CalendarMonth look={look} previousLabel={previousLabel} nextLabel={nextLabel} />
-        </AriaCalendar>
-      </PickerPopover>
-    </AriaDatePicker>
+    <LocaleScope locale={rest.locale}>
+      <AriaDatePicker<CalendarDate>
+        {...rest}
+        value={toDayValue(value)}
+        defaultValue={toDayValue(defaultValue)}
+        onChange={onChange && ((date) => onChange(date ? dayOf(date) : null))}
+        placeholderValue={toDay(defaultFocusedDay ?? look.today)}
+        minValue={toDayValue(minValue)}
+        maxValue={toDayValue(maxValue)}
+        isDateUnavailable={unavailable(unavailableReason)}
+        isInvalid={isInvalid || Boolean(error) || undefined}
+        className={cx('kit-date-picker', 'kit-field', className)}
+      >
+        <span ref={anchorRef} className="kit-date-picker__anchor" hidden />
+        <PickerField label={label} isRequired={rest.isRequired} requiredLabel={requiredLabel} icon={icon} calendarLabel={calendarLabel}>
+          <Segments />
+        </PickerField>
+        <FieldSupport classes={pickerClasses} description={description} error={error} />
+        <PickerPopover boundary={boundary} isMeasured={isMeasured}>
+          <AriaCalendar<CalendarDate> firstDayOfWeek={firstDayOfWeek} className="kit-calendar">
+            <CalendarMonth look={look} previousLabel={previousLabel} nextLabel={nextLabel} />
+          </AriaCalendar>
+        </PickerPopover>
+      </AriaDatePicker>
+    </LocaleScope>
   );
 }
 
@@ -170,33 +173,35 @@ export function DateRangePicker({
   const [anchorRef, boundary, isMeasured] = useMeasuredThemeBoundary<HTMLSpanElement>(browserThemeContainer);
   const look: DayLook = { today: useToday(today, browserDayClock), unavailableReason };
   return (
-    <AriaDateRangePicker<CalendarDate>
-      {...rest}
-      value={toRange(value)}
-      defaultValue={toRange(defaultValue)}
-      onChange={onChange && ((range) => onChange(range ? { start: dayOf(range.start), end: dayOf(range.end) } : null))}
-      placeholderValue={toDay(defaultFocusedDay ?? look.today)}
-      minValue={toDayValue(minValue)}
-      maxValue={toDayValue(maxValue)}
-      isDateUnavailable={unavailable(unavailableReason)}
-      isInvalid={isInvalid || Boolean(error) || undefined}
-      className={cx('kit-date-picker', 'kit-date-range-picker', 'kit-field', className)}
-    >
-      <span ref={anchorRef} className="kit-date-picker__anchor" hidden />
-      {onPartialChange && <PartialRange onPartialChange={onPartialChange} />}
-      <PickerField label={label} isRequired={rest.isRequired} requiredLabel={requiredLabel} icon={icon} calendarLabel={calendarLabel}>
-        <Segments slot="start" />
-        <span className="kit-date-picker__separator" aria-hidden="true">
-          –
-        </span>
-        <Segments slot="end" />
-      </PickerField>
-      <FieldSupport classes={pickerClasses} description={description} error={error} />
-      <PickerPopover boundary={boundary} isMeasured={isMeasured}>
-        <AriaRangeCalendar<CalendarDate> firstDayOfWeek={firstDayOfWeek} className="kit-calendar" data-range="true">
-          <CalendarMonth look={look} previousLabel={previousLabel} nextLabel={nextLabel} />
-        </AriaRangeCalendar>
-      </PickerPopover>
-    </AriaDateRangePicker>
+    <LocaleScope locale={rest.locale}>
+      <AriaDateRangePicker<CalendarDate>
+        {...rest}
+        value={toRange(value)}
+        defaultValue={toRange(defaultValue)}
+        onChange={onChange && ((range) => onChange(range ? { start: dayOf(range.start), end: dayOf(range.end) } : null))}
+        placeholderValue={toDay(defaultFocusedDay ?? look.today)}
+        minValue={toDayValue(minValue)}
+        maxValue={toDayValue(maxValue)}
+        isDateUnavailable={unavailable(unavailableReason)}
+        isInvalid={isInvalid || Boolean(error) || undefined}
+        className={cx('kit-date-picker', 'kit-date-range-picker', 'kit-field', className)}
+      >
+        <span ref={anchorRef} className="kit-date-picker__anchor" hidden />
+        {onPartialChange && <PartialRange onPartialChange={onPartialChange} />}
+        <PickerField label={label} isRequired={rest.isRequired} requiredLabel={requiredLabel} icon={icon} calendarLabel={calendarLabel}>
+          <Segments slot="start" />
+          <span className="kit-date-picker__separator" aria-hidden="true">
+            –
+          </span>
+          <Segments slot="end" />
+        </PickerField>
+        <FieldSupport classes={pickerClasses} description={description} error={error} />
+        <PickerPopover boundary={boundary} isMeasured={isMeasured}>
+          <AriaRangeCalendar<CalendarDate> firstDayOfWeek={firstDayOfWeek} className="kit-calendar" data-range="true">
+            <CalendarMonth look={look} previousLabel={previousLabel} nextLabel={nextLabel} />
+          </AriaRangeCalendar>
+        </PickerPopover>
+      </AriaDateRangePicker>
+    </LocaleScope>
   );
 }

@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { Button } from './Button';
@@ -153,5 +153,36 @@ describe('Button', () => {
   it('has no description without aria-description', () => {
     render(<Button>Save</Button>);
     expect(screen.getByRole('button')).not.toHaveAttribute('aria-describedby');
+  });
+
+  it('leaves no unnamed pending announcement after it unmounts (#189)', async () => {
+    vi.useFakeTimers();
+    try {
+      const unnamed = () => [...document.querySelectorAll('[data-live-announcer] [role="img"]')].filter((node) =>
+        node.getAttribute('aria-labelledby')!.split(' ').some((id) => !document.getElementById(id)),
+      );
+      const { rerender, unmount } = render(<Button>Save</Button>);
+      const button = screen.getByRole('button', { name: 'Save' });
+      act(() => button.focus());
+      rerender(<Button isPending>Save</Button>);
+      const announced = document.querySelector(`[data-live-announcer] [aria-labelledby~="${button.id}"]`);
+      expect(announced).not.toBeNull();
+      // React Aria adds its first announcement on a page after a delay; one that lands after the unmount goes too.
+      const late = announced!.cloneNode() as Element;
+      unmount();
+      expect(announced!.isConnected).toBe(false);
+      document.querySelector('[data-live-announcer] [role="log"]')!.append(late);
+      act(() => vi.advanceTimersByTime(200));
+      expect(late.isConnected).toBe(false);
+      expect(unnamed()).toEqual([]);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('keeps forwarding its ref to the button', () => {
+    let node: HTMLButtonElement | null = null;
+    render(<Button ref={(value) => { node = value; }}>Save</Button>);
+    expect(node).toBe(screen.getByRole('button'));
   });
 });

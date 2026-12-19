@@ -7,7 +7,7 @@ import { ConnectedButtonGroup } from './ConnectedButtonGroup';
 const docs = `
 Segmented choices (React Aria \`ToggleButtonGroup\` and \`ToggleButton\`), single by default or several with \`selectionMode="multiple"\`. A chosen segment shows a check mark as well as its fill. Arrow keys move between segments.
 
-**Equal segments:** \`segmentWidth="equal"\` lays short labels, such as weekday initials, in equal columns of at least 48px with tight padding, so seven fit one 390px phone row and choosing one never changes widths; a narrower row wraps into equal columns. As a flex item the group (or its labelled field) asks for all its columns, never more than its row. Give each short item its full name with \`aria-label\` ("Monday" for "M").
+**Equal segments:** \`segmentWidth="equal"\` lays short labels, such as weekday initials, in equal columns of at least 48px with tight padding, so seven fit one 390px phone row and choosing one never changes widths; a narrower row wraps into equal columns. As a flex item the group (or its labelled field) asks for the width of all its columns, never more than its row; the ask is a least inline size, not a flex basis, so beside a taller sibling or in a column flexbox the segments keep their own height. Give each short item its full name with \`aria-label\` ("Monday" for "M").
 
 **Props:** \`label\` (required, the group's accessible name), \`showLabel\` (draws \`label\` above the group in label-large and names the group by \`aria-labelledby\` instead of \`aria-label\`), \`description\` (a hint under the group, tied by \`aria-describedby\`), \`isRequired\` (an asterisk after the drawn label, named by \`requiredLabel\`, default "required"; and \`aria-required\` on a single-choice group), \`isInvalid\` and \`error\` (the error state: label, error line and unchosen outlines in the error colour; \`error\` replaces the description under the group and is its description; a single-choice group is \`aria-invalid\`), \`selectionMode\` (\`single\` | \`multiple\`), \`orientation\`, \`selectedKeys\`, \`defaultSelectedKeys\`, \`onSelectionChange\`, \`disallowEmptySelection\`, \`isDisabled\`, \`className\`. Segments are \`ConnectedButtonGroup.Item\` (\`id\`, \`isDisabled\`, \`className\`).
 
@@ -140,6 +140,46 @@ export const EqualInFlexRow: Story = {
       <span>every week</span>
     </div>
   ),
+};
+
+/**
+ * Equal segments beside a taller sibling and inside column flexboxes (#198): the segments keep their own height, never
+ * the row's or the column's. The first row ends-aligns a labelled group beside a 120px block; then a labelled and a
+ * bare group sit in 400px-tall column flexboxes.
+ */
+export const EqualBesideTallerSibling: Story = {
+  args: { label: 'Mode', showLabel: true, segmentWidth: 'equal', defaultSelectedKeys: ['day'] },
+  render: (args) => {
+    const segments = [
+      ['day', 'Day'],
+      ['week', 'Week'],
+      ['month', 'Month'],
+      ['year', 'Year'],
+      ['all', 'All'],
+    ].map(([id, name]) => (
+      <ConnectedButtonGroup.Item key={id} id={id!}>
+        {name}
+      </ConnectedButtonGroup.Item>
+    ));
+    return (
+      <div className="kit-showcase__stack">
+        <div data-proof="row" style={{ display: 'flex', alignItems: 'end', gap: 8 }}>
+          <div style={{ blockSize: 120 }}>Tall sibling</div>
+          <ConnectedButtonGroup {...args}>{segments}</ConnectedButtonGroup>
+        </div>
+        <div data-proof="column-field" style={{ display: 'flex', flexDirection: 'column', blockSize: 400 }}>
+          <ConnectedButtonGroup {...args} label="Range">
+            {segments}
+          </ConnectedButtonGroup>
+        </div>
+        <div data-proof="column-bare" style={{ display: 'flex', flexDirection: 'column', blockSize: 400 }}>
+          <ConnectedButtonGroup {...args} showLabel={false} label="Span">
+            {segments}
+          </ConnectedButtonGroup>
+        </div>
+      </div>
+    );
+  },
 };
 
 export const Vertical: Story = { args: { orientation: 'vertical', defaultSelectedKeys: ['week'] } };

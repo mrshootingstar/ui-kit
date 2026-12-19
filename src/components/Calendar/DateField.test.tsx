@@ -3,6 +3,8 @@ import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { DateField, TimeField } from './DateField';
 import { DatePicker, DateRangePicker } from './DatePicker';
+import { Calendar } from './Calendar';
+import { LocaleProvider } from './LocaleScope';
 
 const segments = (name: string) => within(screen.getByRole('group', { name })).getAllByRole('spinbutton');
 
@@ -161,6 +163,57 @@ describe('DatePicker starting month', () => {
     render(<DatePicker label="Start date" today="2026-11-20" defaultFocusedDay="2027-03-01" defaultOpen />);
     const dialog = await screen.findByRole('dialog');
     expect(dialog.querySelector('.kit-calendar__heading')).toHaveTextContent('March 2027');
+  });
+});
+
+describe('locale (#196)', () => {
+  it('orders a day and its time by the locale given, and re-renders when it changes', () => {
+    const { rerender } = render(
+      <>
+        <DateField label="Day" defaultValue="2026-11-25" locale="en-US" />
+        <TimeField label="Time" defaultValue="19:00" locale="en-US" />
+      </>,
+    );
+    expect(segments('Day').map((segment) => segment.textContent)).toEqual(['11', '25', '2026']);
+    expect(segments('Time').map((segment) => segment.dataset.type)).toEqual(['hour', 'minute', 'dayPeriod']);
+    rerender(
+      <>
+        <DateField label="Day" defaultValue="2026-11-25" locale="fr-FR" />
+        <TimeField label="Time" defaultValue="19:00" locale="fr-FR" />
+      </>,
+    );
+    expect(segments('Day').map((segment) => segment.textContent)).toEqual(['25', '11', '2026']);
+    expect(segments('Time').map((segment) => segment.dataset.type)).toEqual(['hour', 'minute']);
+  });
+
+  it('names the months and weekdays of a date picker in its locale', async () => {
+    render(<DatePicker label="Day" defaultValue="2026-12-06" defaultOpen locale="de-DE" />);
+    const dialog = await screen.findByRole('dialog');
+    expect(within(dialog).getByRole('heading').textContent).toMatch(/Dezember 2026/);
+    // German weeks start on Monday.
+    expect([...dialog.querySelectorAll('.kit-calendar__weekday-short')].map((day) => day.textContent)).toEqual(['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So']);
+  });
+
+  it('sets the locale of a calendar and the fields inside a LocaleProvider; a field\'s own locale wins', () => {
+    const { rerender } = render(
+      <LocaleProvider locale="de-DE">
+        <Calendar aria-label="Kalender" today="2026-12-06" />
+        <DateField label="Day" defaultValue="2026-11-25" />
+        <DateField label="Other" defaultValue="2026-11-25" locale="en-US" />
+      </LocaleProvider>,
+    );
+    const calendar = screen.getByRole('application', { name: /Kalender/ });
+    expect(within(calendar).getByRole('heading').textContent).toMatch(/Dezember 2026/);
+    expect(segments('Day').map((segment) => segment.textContent)).toEqual(['25', '11', '2026']);
+    expect(segments('Other').map((segment) => segment.textContent)).toEqual(['11', '25', '2026']);
+    rerender(
+      <LocaleProvider locale="en-US">
+        <Calendar aria-label="Kalender" today="2026-12-06" />
+        <DateField label="Day" defaultValue="2026-11-25" />
+      </LocaleProvider>,
+    );
+    expect(within(screen.getByRole('application', { name: /Kalender/ })).getByRole('heading').textContent).toMatch(/December 2026/);
+    expect(segments('Day').map((segment) => segment.textContent)).toEqual(['11', '25', '2026']);
   });
 });
 

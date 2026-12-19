@@ -1,4 +1,5 @@
 Agenda.emptyRuns	'hide'
+Agenda.initialScroll	'auto'
 Agenda.maxMarks	4
 Badge.status	'neutral'
 Button.size	'default'

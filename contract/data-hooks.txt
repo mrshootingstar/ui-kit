@@ -71,6 +71,8 @@ Calendar styles data-status="error"
 Calendar styles data-status="success"
 Calendar styles data-status="warning"
 Calendar styles data-today
+Calendar styles data-type
+Calendar styles data-type="literal"
 Calendar styles data-unavailable
 Calendar styles data-variant
 Calendar styles data-variant="display"
