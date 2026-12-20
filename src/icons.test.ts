@@ -7,7 +7,7 @@ const constantName = (name: IconName) => `icon${name.replace(/(^|_)([a-z0-9])/g,
 describe('ui-kit/icons', () => {
   it('ships exactly the requested Material Symbols glyphs', () => {
     expect(iconNames).toEqual([
-      'add', 'arrow_back', 'arrow_downward', 'arrow_forward', 'bar_chart', 'block', 'call_split', 'check', 'chevron_left', 'chevron_right', 'circle', 'close', 'cloud_off', 'delete', 'download', 'drag_indicator', 'edit_note', 'error', 'event_available', 'event_busy', 'expand_less', 'expand_more', 'format_bold', 'format_h1', 'format_list_bulleted', 'format_underlined', 'globe', 'help', 'info', 'link', 'lock', 'mail', 'menu_book', 'monitoring', 'more_vert', 'notifications', 'pause', 'person', 'place', 'play_arrow', 'refresh', 'remove', 'repeat', 'schedule', 'search', 'sms', 'star', 'sync', 'sync_problem', 'table_chart', 'today', 'trending_down', 'trending_up', 'undo', 'verified', 'videocam', 'warning', 'zoom_in', 'zoom_out',
+      'add', 'arrow_back', 'arrow_downward', 'arrow_forward', 'bar_chart', 'block', 'call_split', 'check', 'chevron_left', 'chevron_right', 'circle', 'close', 'cloud_off', 'delete', 'download', 'drag_indicator', 'edit_note', 'error', 'event_available', 'event_busy', 'expand_less', 'expand_more', 'format_bold', 'format_h1', 'format_list_bulleted', 'format_underlined', 'globe', 'help', 'info', 'link', 'lock', 'mail', 'menu_book', 'monitoring', 'more_vert', 'notifications', 'pause', 'person', 'place', 'play_arrow', 'redo', 'refresh', 'remove', 'repeat', 'schedule', 'search', 'sms', 'star', 'sync', 'sync_problem', 'table_chart', 'today', 'trending_down', 'trending_up', 'undo', 'verified', 'videocam', 'warning', 'zoom_in', 'zoom_out',
     ] satisfies IconName[]);
   });
 

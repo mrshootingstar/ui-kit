@@ -128,7 +128,7 @@ import { Button } from 'ui-kit/core'; // the components, no CSS
 - Icons are always `ReactNode` props; bring any icon set. `ui-kit/icons` holds the path data of
   a few Material Symbols that sit beside kit components (arrow_back, arrow_forward, bar_chart,
   check, chevron_right, circle, close, cloud_off, error, event_available, event_busy, expand_less,
-  expand_more, globe, help, lock, mail, menu_book, pause, person, place, play_arrow, refresh,
+  expand_more, globe, help, lock, mail, menu_book, pause, person, place, play_arrow, redo, refresh,
   search, sms, star, sync, sync_problem, today, undo, verified, warning, plus info, trending_up, trending_down,
   download, table_chart, more_vert, notifications, format_bold, format_underlined, format_h1, format_list_bulleted, link, drag_indicator, remove, zoom_in and zoom_out; Apache-2.0, see LICENSES.md). Import each glyph by name, as
   `icon` and its name in camel case (`iconVerified`, `iconMoreVert`, `iconFormatH1`); your bundler then

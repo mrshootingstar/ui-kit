@@ -53,6 +53,7 @@ export type IconName =
   | 'person'
   | 'place'
   | 'play_arrow'
+  | 'redo'
   | 'refresh'
   | 'remove'
   | 'repeat'
@@ -153,6 +154,8 @@ export const iconPerson = 'M372-523q-42-42-42-108t42-108q42-42 108-42t108 42q42 
 export const iconPlace = 'M529.5-510.5Q550-531 550-560t-20.5-49.5Q509-630 480-630t-49.5 20.5Q410-589 410-560t20.5 49.5Q451-490 480-490t49.5-20.5ZM480-159q133-121 196.5-219.5T740-552q0-118-75.5-193T480-820q-109 0-184.5 75T220-552q0 75 65 173.5T480-159Zm0 79Q319-217 239.5-334.5T160-552q0-150 96.5-239T480-880q127 0 223.5 89T800-552q0 100-79.5 217.5T480-80Zm0-480Z';
 /** The `play_arrow` glyph's path data. */
 export const iconPlayArrow = 'M320-203v-560l440 280-440 280Zm60-280Zm0 171 269-171-269-171v342Z';
+/** The `redo` glyph's path data. */
+export const iconRedo = 'M392-200q-95 0-163.5-64T160-422q0-94 68.5-158T392-644h294L572-758l42-42 186 186-186 186-42-42 114-114H391q-70 0-120.5 46.5T220-422q0 69 50.5 115.5T391-260h310v60H392Z';
 /** The `refresh` glyph's path data. */
 export const iconRefresh = 'M480-160q-133 0-226.5-93.5T160-480q0-133 93.5-226.5T480-800q85 0 149 34.5T740-671v-129h60v254H546v-60h168q-38-60-97-97t-137-37q-109 0-184.5 75.5T220-480q0 109 75.5 184.5T480-220q83 0 152-47.5T728-393h62q-29 105-115 169t-195 64Z';
 /** The `remove` glyph's path data. */
@@ -233,6 +236,7 @@ const paths: Record<IconName, string> = {
   person: iconPerson,
   place: iconPlace,
   play_arrow: iconPlayArrow,
+  redo: iconRedo,
   refresh: iconRefresh,
   remove: iconRemove,
   repeat: iconRepeat,
