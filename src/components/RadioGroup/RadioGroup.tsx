@@ -48,6 +48,11 @@ export type RadioGroupItemProps = {
   /** The value the group reports when this item is chosen. */
   value: string;
   children: ReactNode;
+  /**
+   * Something small before the label, such as a preview picture. It is decoration: the label
+   * stays the option's accessible name, so give pictures an empty `alt`.
+   */
+  leading?: ReactNode;
   isDisabled?: boolean;
   id?: string;
   className?: string;
@@ -55,12 +60,17 @@ export type RadioGroupItemProps = {
 };
 
 /** One choice of a RadioGroup; the whole row is the target. */
-function RadioGroupItem({ children, className, ...rest }: RadioGroupItemProps) {
+function RadioGroupItem({ children, leading, className, ...rest }: RadioGroupItemProps) {
   return (
     <Radio {...rest} className={cx('kit-radio', className)}>
       <span className="kit-radio__control">
         <span className="kit-radio__dot" />
       </span>
+      {leading !== undefined && (
+        <span className="kit-radio__leading" aria-hidden="true">
+          {leading}
+        </span>
+      )}
       <span className="kit-radio__label">{children}</span>
     </Radio>
   );

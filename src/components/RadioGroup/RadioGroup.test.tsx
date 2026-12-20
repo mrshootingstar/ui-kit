@@ -52,4 +52,22 @@ describe('RadioGroup', () => {
     const { container } = render(<Reminders orientation="horizontal" />);
     expect(container.firstElementChild).toHaveAttribute('data-orientation', 'horizontal');
   });
+
+  it('shows a leading picture after the ring, kept out of the name', () => {
+    const { container } = render(
+      <RadioGroup label="Card back">
+        <RadioGroup.Item value="red" leading={<img src="red.png" alt="" width={24} height={32} />}>
+          Red
+        </RadioGroup.Item>
+        <RadioGroup.Item value="blue">Blue</RadioGroup.Item>
+      </RadioGroup>,
+    );
+    expect(screen.getByRole('radio', { name: 'Red' })).toBeInTheDocument();
+    const [first, second] = Array.from(container.querySelectorAll('.kit-radio'));
+    const leading = first?.querySelector('.kit-radio__leading');
+    expect(leading).toHaveAttribute('aria-hidden', 'true');
+    expect(leading?.previousElementSibling).toHaveClass('kit-radio__control');
+    expect(leading?.nextElementSibling).toHaveClass('kit-radio__label');
+    expect(second?.querySelector('.kit-radio__leading')).toBeNull();
+  });
 });

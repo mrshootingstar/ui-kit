@@ -432,6 +432,7 @@ kit-radio-group__required
 kit-radio__control
 kit-radio__dot
 kit-radio__label
+kit-radio__leading
 kit-rating
 kit-rating__description
 kit-rating__error

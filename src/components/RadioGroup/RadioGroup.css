@@ -79,6 +79,19 @@
     transition: padding var(--kit-sys-motion-duration-short) var(--kit-sys-motion-easing-standard);
   }
 
+  /* Sits after the ring; the row's flex order mirrors it in right-to-left text. */
+  .kit-radio__leading {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    margin-inline-end: var(--kit-sys-space-100);
+  }
+
+  .kit-radio__leading > img,
+  .kit-radio__leading > svg {
+    display: block;
+  }
+
   .kit-radio[data-selected] {
     --_kit-radio-ring: var(--kit-comp-radio-selected);
   }
@@ -111,6 +124,10 @@
 
     color: color-mix(in srgb, var(--kit-comp-radio-disabled) var(--kit-sys-state-disabled-content), transparent);
     cursor: default;
+  }
+
+  .kit-radio[data-disabled] .kit-radio__leading {
+    opacity: var(--kit-sys-state-disabled-content);
   }
 
   .kit-radio[data-disabled] .kit-radio__dot {

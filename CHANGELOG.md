@@ -4,9 +4,10 @@ All notable changes to this kit. Versions follow semantic versioning.
 
 ## 10.16.0
 
-Each icon glyph as its own export, so a route pays only for the glyphs it draws, from consumer-f (#203).
+Each icon glyph as its own export, so a route pays only for the glyphs it draws, and a leading picture on radio options, from consumer-f (#203, #204).
 
 - **Named glyph exports** (#203, consumer-f): `ui-kit/icons` exports each glyph's path data as its own constant, `icon` plus its name in camel case (`iconMoreVert`, `iconFormatH1`, `iconZoomOut`; one for every `IconName`). Imported by name, a glyph brings no other glyph into the bundle; `iconPath(name)` still looks any glyph up by name, for names known only at run time, and still brings them all. `IconName`, `iconNames`, `iconViewBox` and `iconPath` are unchanged, and the lookup is built from the constants, so each path is written once.
+- **RadioGroup.Item leading** (#204, consumer-f): `leading?: ReactNode` on `RadioGroup.Item`, something small between the ring and the label, such as a preview picture (class `kit-radio__leading`). It is hidden from assistive tech, so the label stays the option's name; give a picture an empty `alt`. The row's flex order mirrors it in right-to-left text, the whole row stays the target, and a disabled option dims it with `--kit-sys-state-disabled-content`. New story `WithLeading`.
 - **Kit components draw their glyphs by name** (perf): TabLinks (its error badge and scroll chevrons), MediaGrid, EventCalendar, Agenda and DayMarks used `iconPath`, so any of them brought the whole glyph table even when the app never imported `ui-kit/icons`; they now import only the glyphs they draw. No change to what they render.
 
 Measured for a first-load route of ten core components (Button, Checkbox, Switch, Dialog, List, ListItem, TextField, SnackbarHost, useSnackbar, TabLinks), react-aria-components included and react left out, minified with esbuild and gzipped: 46,723 B with v10.15.0 and `iconPath`; 40,254 B with three glyphs imported by name; 46,972 B with `iconPath` still in use (the table now names its constants). v10.8.0 was 45,112 B.
