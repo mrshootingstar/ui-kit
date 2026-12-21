@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
+import { iconError, iconWarning } from '../../icons';
 import { Callout } from './Callout';
 
 describe('Callout', () => {
@@ -28,5 +29,20 @@ describe('Callout', () => {
   it('hides its icon from assistive technology', () => {
     const { container } = render(<Callout icon={<svg />}>Text</Callout>);
     expect(container.querySelector('.kit-callout__icon')).toHaveAttribute('aria-hidden', 'true');
+  });
+
+  it('gives a low callout its status glyph unless an icon or null is passed', () => {
+    const { container, rerender } = render(<Callout status="warning" emphasis="low">Text</Callout>);
+    const icon = () => container.querySelector('.kit-callout__icon');
+    expect(icon()).toHaveAttribute('aria-hidden', 'true');
+    expect(icon()?.querySelector('path')).toHaveAttribute('d', iconWarning);
+    rerender(<Callout status="error" emphasis="low">Text</Callout>);
+    expect(icon()?.querySelector('path')).toHaveAttribute('d', iconError);
+    rerender(<Callout status="neutral" emphasis="low" icon={<svg data-own="" />}>Text</Callout>);
+    expect(icon()?.querySelector('[data-own]')).not.toBeNull();
+    rerender(<Callout status="error" emphasis="low" icon={null}>Text</Callout>);
+    expect(icon()).toBeNull();
+    rerender(<Callout status="error">Text</Callout>);
+    expect(icon()).toBeNull();
   });
 });

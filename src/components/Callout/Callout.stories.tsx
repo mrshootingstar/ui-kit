@@ -7,7 +7,7 @@ import { Callout } from './Callout';
 const docs = `
 An inline message on a tonal container. \`status\` sets the tone (neutral, success, warning, error); the words carry the meaning, never the colour alone. \`announce\` makes it a live region: \`polite\` (\`role="status"\`) or \`assertive\` (\`role="alert"\`, for errors that block the task).
 
-**Props:** \`status\`, \`emphasis\` (\`high\` | \`low\`), \`title\`, \`icon\` (decorative), \`children\`, \`action\` (one action, such as a Button), \`announce\`, \`className\`, \`ref\`.
+**Props:** \`status\`, \`emphasis\` (\`high\` | \`low\`), \`title\`, \`icon\` (decorative; a \`low\` callout shows its status glyph when it is left out, \`null\` for none), \`children\`, \`action\` (one action, such as a Button), \`announce\`, \`className\`, \`ref\`.
 
 **Classes:** \`kit-callout\`, \`kit-callout__icon\`, \`kit-callout__main\` (the text and the action, wrapping), \`kit-callout__content\`, \`kit-callout__title\`, \`kit-callout__body\`, \`kit-callout__action\`.
 

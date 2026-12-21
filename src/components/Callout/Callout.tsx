@@ -1,4 +1,5 @@
 import type { ReactNode, Ref } from 'react';
+import { iconCheck, iconError, iconInfo, iconViewBox, iconWarning } from '../../icons';
 import { cx } from '../../internal';
 
 export type CalloutStatus = 'neutral' | 'success' | 'warning' | 'error';
@@ -7,6 +8,10 @@ export type CalloutProps = {
   /** The tone. Its words carry the meaning, never its colour alone. */
   status?: CalloutStatus;
   title?: ReactNode;
+  /**
+   * Decorative. Left out, a `low` callout shows its status glyph (info, check, warning or error); pass `null` for
+   * none. A `high` callout shows only the icon you pass.
+   */
   icon?: ReactNode;
   children?: ReactNode;
   /** One action beside the message, such as a text or tonal Button. */
@@ -27,13 +32,24 @@ export type CalloutProps = {
 
 const roles = { polite: 'status', assertive: 'alert' } as const;
 
+const statusGlyphs: Record<CalloutStatus, string> = { neutral: iconInfo, success: iconCheck, warning: iconWarning, error: iconError };
+
+function StatusGlyph({ status }: { status: CalloutStatus }) {
+  return (
+    <svg viewBox={iconViewBox} fill="currentColor">
+      <path d={statusGlyphs[status]} />
+    </svg>
+  );
+}
+
 /** An inline message on a tonal container: a note, a result, a warning or an error. */
 export function Callout({ status = 'neutral', title, icon, children, action, announce, emphasis = 'high', className, ref }: CalloutProps) {
+  const shownIcon = icon === undefined && emphasis === 'low' ? <StatusGlyph status={status} /> : icon;
   return (
     <div ref={ref} role={announce && roles[announce]} className={cx('kit-callout', className)} data-status={status} data-emphasis={emphasis}>
-      {icon && (
+      {shownIcon && (
         <span className="kit-callout__icon" aria-hidden="true">
-          {icon}
+          {shownIcon}
         </span>
       )}
       <div className="kit-callout__main">
