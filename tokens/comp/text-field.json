@@ -25,6 +25,7 @@
       "input-tracking": { "$type": "dimension", "$value": "{sys.typescale.body-large.tracking}" },
       "label-font": { "$type": "fontFamily", "$value": "{sys.typescale.body-small.font}" },
       "label-size": { "$type": "dimension", "$value": "{sys.typescale.body-small.size}" },
+      "label-weight": { "$type": "fontWeight", "$value": "{sys.typescale.body-small.weight}" },
       "label-line-height": { "$type": "dimension", "$value": "{sys.typescale.body-small.line-height}" },
       "label-tracking": { "$type": "dimension", "$value": "{sys.typescale.body-small.tracking}" },
       "supporting-font": { "$type": "fontFamily", "$value": "{sys.typescale.body-small.font}" },

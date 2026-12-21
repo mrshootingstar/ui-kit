@@ -6577,6 +6577,10 @@
           "$type": "dimension",
           "$value": "{sys.typescale.body-small.size}"
         },
+        "label-weight": {
+          "$type": "fontWeight",
+          "$value": "{sys.typescale.body-small.weight}"
+        },
         "label-line-height": {
           "$type": "dimension",
           "$value": "{sys.typescale.body-small.line-height}"

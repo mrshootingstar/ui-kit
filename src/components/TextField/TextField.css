@@ -39,6 +39,7 @@
     color: var(--kit-comp-text-field-label);
     font-family: var(--kit-comp-text-field-label-font);
     font-size: var(--kit-comp-text-field-label-size);
+    font-weight: var(--kit-comp-text-field-label-weight);
     line-height: var(--kit-comp-text-field-label-line-height);
     letter-spacing: var(--kit-comp-text-field-label-tracking);
     cursor: inherit;

@@ -1524,6 +1524,7 @@
     --kit-comp-text-field-padding-block: var(--kit-sys-space-100);
     --kit-comp-text-field-gap: var(--kit-sys-space-050);
     --kit-comp-text-field-prefix-gap: var(--kit-sys-space-050);
+    --kit-comp-text-field-label-weight: var(--kit-sys-typescale-body-small-weight);
     --kit-comp-tile-grid-gap: var(--kit-sys-space-100);
     --kit-comp-tile-grid-section-gap: var(--kit-sys-space-300);
     --kit-comp-tile-grid-title-gap: var(--kit-sys-space-050);
