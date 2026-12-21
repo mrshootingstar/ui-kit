@@ -3924,8 +3924,8 @@
         },
         "strip-gap": {
           "$type": "dimension",
-          "$value": "{sys.border.thin}",
-          "$description": "Between strip cells: a hairline, so seven 48px cells fit a 360px phone."
+          "$value": "{sys.space.100}",
+          "$description": "Between strip cells and narrow month cells: 8px between day targets, so seven 48px cells fit a 384px phone and stay above 44px at 360."
         },
         "hours-max-height": {
           "$type": "dimension",

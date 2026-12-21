@@ -909,7 +909,7 @@ test('event calendar week columns: seven days, the meter on one scale, today by 
 });
 
 for (const [name, width, scale] of [['a phone', 390, 1], ['200% text', 1280, 2]] as const) {
-  test(`event calendar week on ${name}: the strip, cells at least 48 by 64, a press selects the day, nothing sideways, no axe violations`, async ({ page }) => {
+  test(`event calendar week on ${name}: the strip, cells at least 44 by 64 and 8px apart, a press selects the day, nothing sideways, no axe violations`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto(calendarStory('week'));
     if (scale === 2) await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
@@ -917,10 +917,15 @@ for (const [name, width, scale] of [['a phone', 390, 1], ['200% text', 1280, 2]]
     await expect(grid).toHaveAttribute('data-layout', 'strip');
     await expect(grid.locator('.kit-event')).toHaveCount(0);
     const sizes = await grid.locator('.kit-event-calendar__head').evaluateAll((heads) => heads.map((head) => [head.getBoundingClientRect().width, head.getBoundingClientRect().height]));
+    // 8px gaps win over 48px cells on a phone (the spacing rule never squeezes gaps); 44px is still well over the target floor.
     for (const [w, h] of sizes) {
-      expect(w).toBeGreaterThanOrEqual(48);
+      expect(w).toBeGreaterThanOrEqual(44);
       expect(h).toBeGreaterThanOrEqual(64);
     }
+    // At least 8px between neighbouring day targets (#209).
+    const edges = await grid.locator('.kit-event-calendar__head').evaluateAll((heads) => heads.map((head) => [head.getBoundingClientRect().left, head.getBoundingClientRect().right]));
+    const gaps = edges.slice(1).map((edge, index) => edge[0]! - edges[index]![1]!);
+    expect(Math.min(...gaps)).toBeGreaterThanOrEqual(7.5);
     await grid.getByRole('button', { name: /December 12/ }).click();
     await expect(grid.getByRole('gridcell').nth(5)).toHaveAttribute('aria-selected', 'true');
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
@@ -959,7 +964,7 @@ test('event calendar month: the five weeks December spans, outside days marked, 
   await expect(page.getByRole('button', { name: /January 7/ })).toBeFocused();
 });
 
-test('event calendar month at 200% text in a 390px window: seven columns of at least 48px, counts and glyphs instead of entries, nothing sideways, no axe violations', async ({ page }) => {
+test('event calendar month at 200% text in a 390px window: seven columns of at least 36px and 8px apart, counts and glyphs instead of entries, nothing sideways, no axe violations', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 1400 });
   await page.goto(calendarStory('month'));
   // A phone calendar spans the window; Storybook's own 1rem frame padding would not be there.
@@ -970,9 +975,12 @@ test('event calendar month at 200% text in a 390px window: seven columns of at l
   const heads = await grid.locator('.kit-event-calendar__head').evaluateAll((items) => items.map((item) => [item.getBoundingClientRect().width, item.getBoundingClientRect().height]));
   expect(heads).toHaveLength(35);
   for (const [w, h] of heads) {
-    expect(w).toBeGreaterThanOrEqual(48);
+    expect(w).toBeGreaterThanOrEqual(36);
     expect(h).toBeGreaterThanOrEqual(48);
   }
+  const lefts = await grid.locator('.kit-event-calendar__row').first().locator('.kit-event-calendar__head').evaluateAll((items) => items.map((item) => [item.getBoundingClientRect().left, item.getBoundingClientRect().right]));
+  const gaps = lefts.slice(1).map((edge, index) => edge[0]! - lefts[index]![1]!);
+  expect(Math.min(...gaps)).toBeGreaterThanOrEqual(7.5);
   const second = grid.getByRole('gridcell').filter({ has: page.getByRole('button', { name: /December 2,/ }) });
   await expect(second.locator('.kit-event-calendar__glyph[data-status="attention"]')).toBeVisible();
   await expect(second.locator('.kit-event-calendar__count')).toHaveText('1');

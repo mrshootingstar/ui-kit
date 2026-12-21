@@ -804,7 +804,6 @@
     --kit-comp-event-calendar-status-line-height: var(--kit-sys-typescale-label-medium-line-height);
     --kit-comp-event-calendar-status-tracking: var(--kit-sys-typescale-label-medium-tracking);
     --kit-comp-event-calendar-time-weight-strong: var(--kit-ref-weight-bold);
-    --kit-comp-event-calendar-strip-gap: var(--kit-sys-border-thin); /** Between strip cells: a hairline, so seven 48px cells fit a 360px phone. */
     --kit-comp-event-calendar-slot-gap: var(--kit-sys-border-thin); /** Between hour grid slots: a hairline. */
     --kit-comp-event-calendar-now: var(--kit-sys-color-tertiary); /** The hour grid's current-time line on today. */
     --kit-comp-event-calendar-now-width: var(--kit-sys-border-thick);
@@ -1408,6 +1407,7 @@
     --kit-comp-event-calendar-title-weight: var(--kit-sys-typescale-body-medium-weight);
     --kit-comp-event-calendar-status-weight: var(--kit-sys-typescale-label-medium-weight);
     --kit-comp-event-calendar-corner-shape: var(--kit-sys-shape-corner); /** Days and entries. */
+    --kit-comp-event-calendar-strip-gap: var(--kit-sys-space-100); /** Between strip cells and narrow month cells: 8px between day targets, so seven 48px cells fit a 384px phone and stay above 44px at 360. */
     --kit-comp-expandable-list-panel-padding-block: var(--kit-sys-space-200);
     --kit-comp-expandable-list-stack-gap: var(--kit-sys-space-050);
     --kit-comp-fab-elevation: var(--kit-sys-elevation-level3);

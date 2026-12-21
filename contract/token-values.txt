@@ -727,7 +727,7 @@
 --kit-comp-event-calendar-status-size @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-typescale-label-medium-size)
 --kit-comp-event-calendar-status-tracking @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-typescale-label-medium-tracking)
 --kit-comp-event-calendar-status-weight @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-typescale-label-medium-weight)
---kit-comp-event-calendar-strip-gap @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-border-thin)
+--kit-comp-event-calendar-strip-gap @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-space-100)
 --kit-comp-event-calendar-strip-meter-height @ :root	0.25rem
 --kit-comp-event-calendar-strip-min-height @ :root	4rem
 --kit-comp-event-calendar-summary-font @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-typescale-body-small-font)
