@@ -8,6 +8,9 @@ import { byDay, inMonth, isDayKey, mostUrgent, movedDay, movedRow, shownDays, ty
 import { DefaultEntry, StatusGlyph, type EventEntry } from './Entry';
 import { HourGrid } from './HourGrid';
 
+/** A day's meter squares: `filled`, then `partial` ones in a lighter fill. */
+export type EventMeterCount = { filled: number; partial?: number };
+
 export type EventCalendarProps = {
   view: CalendarView;
   /** Any ISO day in the week or month shown. */
@@ -53,6 +56,12 @@ export type EventCalendarProps = {
   todayLabel: string;
   /** One square per entry on one fixed scale, `max` filled meaning max or more; `{ max: 10 }` by default, or `false`. */
   meter?: { max: number } | false;
+  /**
+   * A week day's meter squares in place of one per entry: `filled`, then `partial` in a lighter fill, such as drafts.
+   * It is asked for every week day, and a day with neither draws no meter. The meter is decorative, so say both in
+   * `summarize`.
+   */
+  meterCount?: (day: string, entries: readonly EventEntry[]) => EventMeterCount;
   /** Draws an entry in place of the default one. */
   renderEntry?: (entry: EventEntry) => ReactNode;
   isLoading?: boolean;
@@ -113,11 +122,12 @@ const dateText = (locale: string, options: Intl.DateTimeFormatOptions) => {
   return (day: string) => format.format(parseDate(day).toDate('UTC'));
 };
 
-function Meter({ count, max }: { count: number; max: number }) {
+function Meter({ filled: count, partial = 0, max }: EventMeterCount & { max: number }) {
+  if (count + partial <= 0) return null;
   return (
     <span className="kit-event-calendar__meter" aria-hidden="true">
       {Array.from({ length: max }, (_, index) => (
-        <span key={index} className="kit-event-calendar__meter-step" data-filled={index < count || undefined} />
+        <span key={index} className="kit-event-calendar__meter-step" data-filled={index < count || undefined} data-partial={(index >= count && index < count + partial) || undefined} />
       ))}
     </span>
   );
@@ -156,6 +166,7 @@ export function EventCalendar({
   emptyDayLabelFor,
   todayLabel,
   meter = { max: 10 },
+  meterCount,
   renderEntry,
   isLoading,
   error,
@@ -287,7 +298,7 @@ export function EventCalendar({
               {urgent !== 'draft' && statuses.includes('draft') && <StatusGlyph status="draft" className="kit-event-calendar__glyph" />}
             </span>
           )}
-          {meter && list.length > 0 && layout !== 'month' && <Meter count={Math.min(list.length, meter.max)} max={meter.max} />}
+          {meter && layout !== 'month' && <Meter {...(meterCount?.(day, list) ?? { filled: list.length })} max={meter.max} />}
         </AriaButton>
         {showsEntries && isLoading && (
           <div className="kit-event-calendar__entries" aria-hidden="true">

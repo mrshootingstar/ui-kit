@@ -370,6 +370,7 @@ EventCalendar emits data-layout="hours"
 EventCalendar emits data-layout="month"
 EventCalendar emits data-layout="strip"
 EventCalendar emits data-outside={outside || undefined}
+EventCalendar emits data-partial={(index >= count && index < count + partial) || undefined}
 EventCalendar emits data-selected={isSelected || undefined}
 EventCalendar emits data-today={isToday || undefined}
 EventCalendar styles data-drop-target
@@ -383,6 +384,7 @@ EventCalendar styles data-layout="month"
 EventCalendar styles data-layout="strip"
 EventCalendar styles data-moving
 EventCalendar styles data-outside
+EventCalendar styles data-partial
 EventCalendar styles data-past
 EventCalendar styles data-pressed
 EventCalendar styles data-selected

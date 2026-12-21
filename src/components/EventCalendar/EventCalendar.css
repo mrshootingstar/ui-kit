@@ -169,6 +169,11 @@
     background-color: var(--kit-comp-event-calendar-meter);
   }
 
+  .kit-event-calendar__meter-step[data-partial] {
+    border-color: var(--kit-comp-event-calendar-meter);
+    background-color: var(--kit-comp-event-calendar-meter-partial);
+  }
+
   .kit-event-calendar__glyphs {
     display: none;
     grid-column: 1 / -1;
@@ -665,6 +670,11 @@
 
   .kit-event-calendar[data-layout="strip"] .kit-event-calendar__meter-step[data-filled] {
     background-color: var(--kit-comp-event-calendar-meter);
+  }
+
+  .kit-event-calendar[data-layout="strip"] .kit-event-calendar__meter-step[data-partial] {
+    border: var(--kit-sys-border-thin) solid var(--kit-comp-event-calendar-meter);
+    background-color: var(--kit-comp-event-calendar-meter-partial);
   }
 
   /* The month: a numeral and the count line; wide cells list one-line entries, with the glyph standing for the word. */

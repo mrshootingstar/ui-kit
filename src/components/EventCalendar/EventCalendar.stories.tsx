@@ -8,7 +8,7 @@ import { EventCalendar, type EventCalendarProps } from './EventCalendar';
 const docs = `
 A calendar the app feeds with dated entries instead of rendering cells itself: \`view="week"\` shows seven day columns, or the same week as a compact strip; \`view="month"\` a month grid. All three come from the same \`entries\` (\`{ id, day, time, minutes, title, marks, status, statusLabel, href? }\`).
 
-- **Each day** shows how full it is: the \`summarize\` line in text, and a meter of one square per entry on one fixed scale (\`meter.max\`, 10 by default; \`aria-hidden\`). An empty week day shows \`emptyDayLabel\`; an empty month day its numeral only, never a zero.
+- **Each day** shows how full it is: the \`summarize\` line in text, and a meter of one square per entry on one fixed scale (\`meter.max\`, 10 by default; \`aria-hidden\`); \`meterCount(day, entries)\` returns \`{ filled, partial }\` instead, partial squares in a lighter fill, such as drafts. An empty week day shows \`emptyDayLabel\`; an empty month day its numeral only, never a zero.
 - **Today** is the visible \`todayLabel\` and a 2px outline (plus the tertiary head strip in columns and wide month cells), never a fill alone; \`aria-current="date"\`. **Selected** is the secondary-container fill, a 2px outline and a check; \`aria-selected\`. The secondary container marks selection only.
 - **Overflow:** a day over \`maxPerDay\` (6 in the week, 3 in the month) lists one fewer and a button, \`viewAll(total)\` or \`more(hidden)\`, that calls \`onOpenDay\`.
 - **Entries:** time, title (2 lines in columns, 1 in month cells), marks folding to "+N" past \`maxMarks\`, and a status glyph with its word; \`draft\` and \`projected\` add a dashed outline. Each is one link (\`href\`) or button (\`onOpenEntry\`), at least 48px. \`renderEntry\` replaces the default.
@@ -19,13 +19,13 @@ A calendar the app feeds with dated entries instead of rendering cells itself: \
 - **Moving:** with \`onMoveEntry\`, each timed entry \`canMove\` allows can be dragged to another slot (React Aria's \`useDrag\` and \`useDrop\`) and has a Move button (\`moveLabel\`): press it, and the arrow keys choose a slot (its dashed outline, \`moveHint\` read with each), Enter or Space drops there and calls \`onMoveEntry(id, toDateTime)\`, Escape cancels and returns to the Move button. Dropping where it was reports nothing.
 - **Loading and errors:** \`isLoading\` draws skeleton entries and sets \`aria-busy\`; \`error\` replaces the grid.
 
-**Props:** \`view\`, \`anchor\`, \`onAnchorChange\`, \`entries\`, \`today\`, \`selected\`, \`onSelect\`, \`onOpenDay\`, \`onOpenEntry\`, \`firstDayOfWeek\` (\`mon\` | \`sun\`), \`weekLayout\`, \`weekKeyAxis\` (\`horizontal\` | \`both\`), \`maxPerDay\`, \`maxMarks\`, \`viewAll\`, \`more\`, \`summarize\`, \`emptyDayLabel\`, \`emptyDayLabelFor\`, \`todayLabel\`, \`meter\`, \`renderEntry\`, \`isLoading\`, \`error\`, \`label\`, \`className\`, \`ref\`; the hour grid's \`grid\` (\`days\` | \`hours\`), \`hourSpan\` (\`week\` | \`day\`), \`startHour\`, \`endHour\`, \`slotMinutes\`, \`scrollToHour\`, \`nowMinutes\`, \`nowLabel\`, \`allDayLabel\`, \`onSlot\`, \`emptySlotLabel\`, \`onMoveEntry\`, \`canMove\`, \`moveLabel\`, \`moveHint\`; and \`start\` on each entry.
+**Props:** \`view\`, \`anchor\`, \`onAnchorChange\`, \`entries\`, \`today\`, \`selected\`, \`onSelect\`, \`onOpenDay\`, \`onOpenEntry\`, \`firstDayOfWeek\` (\`mon\` | \`sun\`), \`weekLayout\`, \`weekKeyAxis\` (\`horizontal\` | \`both\`), \`maxPerDay\`, \`maxMarks\`, \`viewAll\`, \`more\`, \`summarize\`, \`emptyDayLabel\`, \`emptyDayLabelFor\`, \`todayLabel\`, \`meter\`, \`meterCount\`, \`renderEntry\`, \`isLoading\`, \`error\`, \`label\`, \`className\`, \`ref\`; the hour grid's \`grid\` (\`days\` | \`hours\`), \`hourSpan\` (\`week\` | \`day\`), \`startHour\`, \`endHour\`, \`slotMinutes\`, \`scrollToHour\`, \`nowMinutes\`, \`nowLabel\`, \`allDayLabel\`, \`onSlot\`, \`emptySlotLabel\`, \`onMoveEntry\`, \`canMove\`, \`moveLabel\`, \`moveHint\`; and \`start\` on each entry.
 
 **Classes:** \`kit-event-calendar\`, \`__row\`, \`__weekdays\`, \`__weekday-head\` (its \`__weekday-short\` and, in narrow months, \`__weekday-narrow\` name), \`__day\`, \`__head\`, \`__weekday\`, \`__numeral\`, \`__today\`, \`__summary\`, \`__count\`, \`__check\`, \`__meter\`, \`__meter-step\`, \`__glyphs\`, \`__glyph\`, \`__entries\`, \`__entry\`, \`__overflow\`, \`__skeleton\`, \`__error\`; the hour grid's \`__hour-row\`, \`__corner\`, \`__column-head\`, \`__time\`, \`__all-day\`, \`__slot\`, \`__slot-target\`, \`__slot-entries\`, \`__move\`, \`__move-glyph\`, \`__now\`; entries \`kit-event\`, \`kit-event__time\`, \`__title\`, \`__marks\`, \`__mark\`, \`__more\`, \`__status\`, \`__status-word\`, \`__glyph\`.
 
-**State hooks:** root \`[data-layout]\` (\`columns\` | \`strip\` | \`month\` | \`hours\`); day \`[data-today]\`, \`[data-selected]\`, \`[data-outside]\`, \`[data-empty]\`, \`[data-attention]\`; entry \`[data-status]\`; meter step \`[data-filled]\`; hour grid column head \`[data-today]\`, \`[data-selected]\`; slot \`[data-today]\`, \`[data-hour]\` (starts an hour), \`[data-drop-target]\` (a dragged or keyboard-moved entry would land there); hour grid entry \`[data-moving]\`.
+**State hooks:** root \`[data-layout]\` (\`columns\` | \`strip\` | \`month\` | \`hours\`); day \`[data-today]\`, \`[data-selected]\`, \`[data-outside]\`, \`[data-empty]\`, \`[data-attention]\`; entry \`[data-status]\`; meter step \`[data-filled]\`, \`[data-partial]\`; hour grid column head \`[data-today]\`, \`[data-selected]\`; slot \`[data-today]\`, \`[data-hour]\` (starts an hour), \`[data-drop-target]\` (a dragged or keyboard-moved entry would land there); hour grid entry \`[data-moving]\`.
 
-**Custom properties:** \`--kit-comp-event-calendar-*\`; the hour grid's \`-hours-max-height\`, \`-slot-min-height\`, \`-slot-gap\`, \`-slot-entry-min-width\`, \`-now\`, \`-now-width\` and \`-drop-target\`.
+**Custom properties:** \`--kit-comp-event-calendar-*\`, such as \`-meter\`, \`-meter-partial\` and \`-meter-empty\`; the hour grid's \`-hours-max-height\`, \`-slot-min-height\`, \`-slot-gap\`, \`-slot-entry-min-width\`, \`-now\`, \`-now-width\` and \`-drop-target\`.
 `;
 
 function Calendar(props: Partial<EventCalendarProps> & { view: EventCalendarProps['view'] }) {
@@ -75,6 +75,17 @@ export const Week: Story = {
 
 /** The same week forced to the strip, as on a phone: each cell selects its day. */
 export const WeekStrip: Story = { ...placeholder, render: () => <Calendar view="week" weekLayout="strip" /> };
+
+const countDrafts = (_day: string, list: readonly EventEntry[]) => {
+  const partial = list.filter((item) => item.status === 'draft').length;
+  return { filled: list.length - partial, partial };
+};
+
+/** Drafts as lighter squares after the filled ones: Wednesday shows three filled and one partial. */
+export const PartialMeter: Story = { ...placeholder, render: () => <Calendar view="week" meterCount={countDrafts} /> };
+
+/** The same meter in the strip. */
+export const PartialMeterStrip: Story = { ...placeholder, render: () => <Calendar view="week" weekLayout="strip" meterCount={countDrafts} /> };
 
 export const Month: Story = {
   ...placeholder,

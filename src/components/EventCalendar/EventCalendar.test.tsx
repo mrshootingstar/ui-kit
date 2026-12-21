@@ -126,6 +126,27 @@ describe('EventCalendar linked entries', () => {
   });
 });
 
+describe('EventCalendar meter', () => {
+  const steps = (cell: HTMLElement) =>
+    [...cell.querySelectorAll('.kit-event-calendar__meter-step')].map((step) => (step.hasAttribute('data-filled') ? 'F' : step.hasAttribute('data-partial') ? 'p' : '.')).join('');
+
+  it('fills one square per entry by default, and none on an empty day', () => {
+    render(inBritish(<EventCalendar {...base} />));
+    expect(screen.getAllByRole('gridcell').map(steps)).toEqual(['', '', 'FF........', 'FFFFFFF...', '', '', '']);
+  });
+
+  it('draws partial squares after the filled ones from meterCount, up to max, also on a day without entries', () => {
+    const counts: Record<string, { filled: number; partial?: number }> = {
+      '2026-12-07': { filled: 0, partial: 1 },
+      '2026-12-09': { filled: 4, partial: 1 },
+      '2026-12-10': { filled: 4, partial: 3 },
+      '2026-12-11': { filled: 7 },
+    };
+    render(inBritish(<EventCalendar {...base} meter={{ max: 5 }} meterCount={(day) => counts[day] ?? { filled: 0 }} />));
+    expect(screen.getAllByRole('gridcell').map(steps)).toEqual(['p....', '', 'FFFFp', 'FFFFp', 'FFFFF', '', '']);
+  });
+});
+
 describe('EventCalendar empty days', () => {
   it('takes the empty word per day from a function, and shows nothing for an empty string', () => {
     const { container } = render(inBritish(<EventCalendar {...base} entries={[]} emptyDayLabelFor={(day) => (day < '2026-12-10' ? 'Nothing planned' : '')} />));

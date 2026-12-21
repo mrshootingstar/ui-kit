@@ -57,6 +57,11 @@
         "$type": "color",
         "$value": "{sys.color.primary}"
       },
+      "meter-partial": {
+        "$type": "color",
+        "$value": "color-mix(in oklab, {sys.color.primary} 40%, {sys.color.surface-container-highest})",
+        "$description": "The fill of a partial step, such as a draft; its edge is the meter's own colour."
+      },
       "meter-empty": {
         "$type": "color",
         "$value": "{sys.color.outline-variant}"

@@ -705,6 +705,7 @@
 --kit-comp-event-calendar-meter @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-primary)
 --kit-comp-event-calendar-meter-empty @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-outline-variant)
 --kit-comp-event-calendar-meter-gap @ :root	0.125rem
+--kit-comp-event-calendar-meter-partial @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	color-mix(in oklab, var(--kit-sys-color-primary) 40%, var(--kit-sys-color-surface-container-highest))
 --kit-comp-event-calendar-meter-step @ :root	0.5rem
 --kit-comp-event-calendar-month-day-min-height @ :root	7rem
 --kit-comp-event-calendar-now @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-tertiary)

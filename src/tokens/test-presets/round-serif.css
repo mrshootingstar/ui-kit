@@ -779,6 +779,7 @@
     --kit-comp-event-calendar-selected-outline: var(--kit-sys-color-secondary);
     --kit-comp-event-calendar-outline-width: var(--kit-sys-border-thick);
     --kit-comp-event-calendar-meter: var(--kit-sys-color-primary);
+    --kit-comp-event-calendar-meter-partial: color-mix(in oklab, var(--kit-sys-color-primary) 40%, var(--kit-sys-color-surface-container-highest)); /** The fill of a partial step, such as a draft; its edge is the meter's own colour. */
     --kit-comp-event-calendar-meter-empty: var(--kit-sys-color-outline-variant);
     --kit-comp-event-calendar-entry: var(--kit-sys-color-surface-container-lowest);
     --kit-comp-event-calendar-entry-outline: var(--kit-sys-color-outline); /** The dashed outline of draft and projected entries. */

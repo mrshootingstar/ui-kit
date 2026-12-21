@@ -816,6 +816,25 @@ test('hugging segments: each as wide as its label, spare room at the row end, wh
   }
 });
 
+test('event calendar partial meter: drafts edged like a filled square, in a lighter fill, in columns and strip (#215)', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 1000 });
+  for (const story of ['partial-meter', 'partial-meter-strip']) {
+    await page.goto(calendarStory(story));
+    const wednesday = page.getByRole('gridcell').nth(2);
+    await expect(wednesday.locator('.kit-event-calendar__meter-step[data-filled]')).toHaveCount(3);
+    const partial = wednesday.locator('.kit-event-calendar__meter-step[data-partial]');
+    await expect(partial).toHaveCount(1);
+    const look = (node: Element) => ({ fill: getComputedStyle(node).backgroundColor, edge: getComputedStyle(node).borderTopColor, width: getComputedStyle(node).borderTopWidth });
+    const full = await wednesday.locator('.kit-event-calendar__meter-step[data-filled]').first().evaluate(look);
+    const light = await partial.evaluate(look);
+    const empty = await wednesday.locator('.kit-event-calendar__meter-step:not([data-filled], [data-partial])').first().evaluate(look);
+    expect(light.edge).toBe(full.fill);
+    expect(light.width).toBe('1px');
+    expect(light.fill).not.toBe(full.fill);
+    expect(light.fill).not.toBe(empty.fill);
+  }
+});
+
 test('checkbox group: the label in the radio group label role, items on its start edge, item descriptions under their labels, no axe violations', async ({ page }) => {
   await page.goto('/iframe.html?id=components-checkboxgroup--default&viewMode=story&globals=mode:light;contrast:medium');
   const group = page.getByRole('group', { name: 'Post to' });
