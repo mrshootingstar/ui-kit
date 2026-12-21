@@ -740,6 +740,7 @@
     grid-template-columns: auto repeat(var(--_kit-event-calendar-columns, 7), minmax(0, 1fr));
     gap: var(--kit-comp-event-calendar-slot-gap) var(--kit-comp-event-calendar-gap);
     max-block-size: var(--kit-comp-event-calendar-hours-max-height);
+    position: relative;
     padding-block-start: 0;
     overflow: auto;
     overscroll-behavior: contain;
@@ -770,7 +771,9 @@
     outline-offset: calc(-1 * var(--kit-comp-event-calendar-outline-width));
   }
 
+  /* Positioned, so its visually hidden half-hour label stays in its row inside the scroller (#207). */
   .kit-event-calendar__time {
+    position: relative;
     padding-inline-end: var(--kit-comp-event-calendar-padding);
     color: var(--kit-comp-event-calendar-label-variant);
     font-family: var(--kit-comp-event-calendar-weekday-font);

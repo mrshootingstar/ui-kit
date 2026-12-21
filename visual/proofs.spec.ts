@@ -1018,6 +1018,10 @@ test('event calendar hour grid: every slot a named target of at least 24 by 24, 
   expect(Math.abs(eight!.y - (head!.y + head!.height))).toBeLessThanOrEqual(4);
   expect(await grid.evaluate((node) => node.scrollTop)).toBeGreaterThan(0);
   expect(await page.evaluate(() => window.scrollY)).toBe(0);
+  // Its hidden half-hour labels stay inside the scroller, so the page is no taller than the calendar (#207).
+  const pageHeight = await page.evaluate(() => document.documentElement.scrollHeight);
+  const gridBottom = await grid.evaluate((node) => node.getBoundingClientRect().bottom + window.scrollY);
+  expect(pageHeight).toBeLessThanOrEqual(Math.max(900, Math.ceil(gridBottom) + 64));
   await page.addScriptTag({ path: axePath });
   expect(await runAxeWcag(page, '.kit-event-calendar')).toEqual([]);
 });
