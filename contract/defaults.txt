@@ -123,6 +123,7 @@ Select.requiredLabel	'required'
 SelectableList.Item.isDisabled	false
 SelectableList.allowsMultipleExpanded	false
 SelectableList.isDisabled	false
+SelectableList.openIndicator	'down'
 Sheet.isDismissable	true
 Sheet.size	'default'
 SnackbarHost.closeLabel	'Close'

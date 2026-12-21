@@ -22,6 +22,8 @@ import { cx, Mark } from '../../internal';
 
 /** How many rows can be chosen; several, each by its own checkbox. */
 export type SelectableListSelectionMode = 'multiple';
+/** Which way a closed row's open chevron points: `down` (the default), or `end`, toward the row's inline end (right, or left in right-to-left text); either way it points down while the row is open. */
+export type SelectableListOpenIndicator = 'down' | 'end';
 
 export type SelectableListProps = {
   /** Names the list for assistive technology. */
@@ -44,6 +46,8 @@ export type SelectableListProps = {
   allowsMultipleExpanded?: boolean;
   /** Turns off choosing on every row; the rows still open and their own buttons still work. */
   isDisabled?: boolean;
+  /** `end` points each closed row's chevron toward the row's end, for rows that read as "more about this row"; it turns to point down while the row is open. */
+  openIndicator?: SelectableListOpenIndicator;
   /** The rows, as `SelectableList.Item` elements. */
   children: ReactNode;
   className?: string;
@@ -72,6 +76,7 @@ function SelectableListRoot({
   onExpandedChange,
   allowsMultipleExpanded = false,
   isDisabled = false,
+  openIndicator = 'down',
   children,
   className,
   ref,
@@ -88,6 +93,7 @@ function SelectableListRoot({
     <DisclosureGroup
       ref={ref}
       className={cx('kit-selectable-list', className)}
+      data-open-indicator={openIndicator === 'end' ? 'end' : undefined}
       expandedKeys={expandedKeys}
       defaultExpandedKeys={defaultExpandedKeys}
       allowsMultipleExpanded={allowsMultipleExpanded}

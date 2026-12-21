@@ -6,3 +6,4 @@ export type {
   SelectableListSelectionMode,
   SelectableListSummaryProps,
 } from './SelectableList';
+export type { SelectableListOpenIndicator } from './SelectableList';

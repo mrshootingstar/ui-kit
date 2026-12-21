@@ -17,7 +17,7 @@ A chosen row takes the chosen fill and ink and its checkbox's mark, so chosen di
 
 **Rows with nothing to open:** an Item without a direct \`SelectableList.Panel\` child has no open control (no button, no chevron) and its summary takes the rest of the row. If the panel sits inside a fragment or your own component, set \`isExpandable\` on the Item; it overrides what the children suggest. A row that doesn't open never shows open or carries \`[data-expanded]\`, even while its \`id\` is in \`expandedKeys\` (as when a row's panel goes away while it is open), and a Panel in it renders nothing; the open look returns if the row gains a panel while its \`id\` is still there. The row stays the same element as its panel comes and goes, so its checkbox keeps focus. A panel that arrives later in a closed row (one shown only while the row is chosen) is hidden like any closed panel (\`hidden="until-found"\`, so find-in-page still reaches it and opens the row), however late it mounts.
 
-**SelectableList props:** \`label\` (required), \`selectionMode\` (\`'multiple'\`, the default and only mode), \`selectedKeys\` (\`readonly string[]\`, controlled), \`defaultSelectedKeys\`, \`onSelectionChange\` (\`(keys: string[]) => void\`, in the order chosen), \`expandedKeys\` (\`readonly string[]\`, controlled), \`defaultExpandedKeys\`, \`onExpandedChange\` (\`(keys: string[]) => void\`), \`allowsMultipleExpanded\` (default \`false\`), \`isDisabled\` (default \`false\`: every checkbox off), \`children\`, \`className\`, \`ref\`.
+**SelectableList props:** \`label\` (required), \`selectionMode\` (\`'multiple'\`, the default and only mode), \`selectedKeys\` (\`readonly string[]\`, controlled), \`defaultSelectedKeys\`, \`onSelectionChange\` (\`(keys: string[]) => void\`, in the order chosen), \`expandedKeys\` (\`readonly string[]\`, controlled), \`defaultExpandedKeys\`, \`onExpandedChange\` (\`(keys: string[]) => void\`), \`allowsMultipleExpanded\` (default \`false\`), \`isDisabled\` (default \`false\`: every checkbox off), \`openIndicator\` (\`'down'\`, the default, or \`'end'\`: a closed row's chevron points to the row's end, left in right-to-left text, and turns to point down while the row is open), \`children\`, \`className\`, \`ref\`.
 
 **SelectableList.Item props:** \`id\` (required), \`textValue\` (required: names the checkbox and the open control), \`isDisabled\` (default \`false\`: this row's checkbox off), \`isExpandable\` (default: whether a direct \`SelectableList.Panel\` child is present), \`children\` (a \`SelectableList.Summary\`, then a \`SelectableList.Panel\` if the row opens), \`className\`, \`ref\`.
 
@@ -25,7 +25,7 @@ A chosen row takes the chosen fill and ink and its checkbox's mark, so chosen di
 
 **Classes:** \`kit-selectable-list\`, \`kit-selectable-list__list\` (also \`kit-list\`), \`kit-selectable-list-item\` (also \`kit-list-item\`), \`kit-selectable-list-item__disclosure\`, \`kit-selectable-list-item__check\` (also \`kit-checkbox\`, with \`kit-checkbox__box\` and \`kit-checkbox__mark\`), \`kit-selectable-list-item__summary\`, \`kit-selectable-list-item__trigger\`, \`kit-selectable-list-item__chevron\`, \`kit-selectable-list-item__panel\`.
 
-**State hooks:** item \`[data-selected]\`, \`[data-disabled]\` (its checkbox is off), \`[data-expandable]\` (it has an open control); disclosure and panel \`[data-expanded]\` (rows that open only), disclosure \`[data-focus-visible-within]\`; checkbox \`[data-selected]\`, \`[data-disabled]\`, \`[data-hovered]\`, \`[data-pressed]\`, \`[data-focus-visible]\`; open control \`[data-hovered]\`, \`[data-pressed]\`, \`[data-focus-visible]\`.
+**State hooks:** list \`[data-open-indicator]\` (\`end\`); item \`[data-selected]\`, \`[data-disabled]\` (its checkbox is off), \`[data-expandable]\` (it has an open control); disclosure and panel \`[data-expanded]\` (rows that open only), disclosure \`[data-focus-visible-within]\`; checkbox \`[data-selected]\`, \`[data-disabled]\`, \`[data-hovered]\`, \`[data-pressed]\`, \`[data-focus-visible]\`; open control \`[data-hovered]\`, \`[data-pressed]\`, \`[data-focus-visible]\`.
 
 **Custom properties:** \`--kit-comp-selectable-list-selected-container\`, \`--kit-comp-selectable-list-selected-label\`, \`--kit-comp-selectable-list-expanded-container\`, \`--kit-comp-selectable-list-chevron\`, \`--kit-comp-selectable-list-disabled-box\`, \`--kit-comp-selectable-list-panel-padding-block\`; rows share the List tokens (\`--kit-comp-list-*\`, the start inset \`--kit-comp-list-item-content-inset\` included) and the checkbox the Checkbox tokens (\`--kit-comp-checkbox-*\`).
 `;
@@ -92,6 +92,15 @@ export const Destinations: Story = {
 
 export const Closed: Story = {
   render: (args) => <SelectableList {...args}>{rows}</SelectableList>,
+};
+
+/** `openIndicator="end"`: closed rows' chevrons point to the row's end (left in right-to-left text); the open row's points down. */
+export const OpenIndicatorEnd: Story = {
+  render: (args) => (
+    <SelectableList {...args} openIndicator="end" defaultExpandedKeys={['first']}>
+      {rows}
+    </SelectableList>
+  ),
 };
 
 export const OneOpenAtATime: Story = {

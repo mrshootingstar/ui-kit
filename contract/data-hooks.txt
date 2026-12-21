@@ -599,12 +599,16 @@ Select styles data-pressed
 Select styles data-selected
 SelectableList emits data-disabled={isOff || undefined}
 SelectableList emits data-expandable={opens || undefined}
+SelectableList emits data-open-indicator
+SelectableList emits data-open-indicator="end"
 SelectableList emits data-selected={isSelected || undefined}
 SelectableList styles data-disabled
 SelectableList styles data-expandable
 SelectableList styles data-expanded
 SelectableList styles data-focus-visible
 SelectableList styles data-hovered
+SelectableList styles data-open-indicator
+SelectableList styles data-open-indicator="end"
 SelectableList styles data-pressed
 SelectableList styles data-selected
 Sheet emits data-size

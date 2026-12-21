@@ -1754,3 +1754,19 @@ export function Additions101300() {
     </SelectableList101300>
   );
 }
+
+// 10.16.0: SelectableList openIndicator (#212)
+import { SelectableList as SelectableList101600, type SelectableListOpenIndicator as SelectableListOpenIndicator101600 } from '../src/index.ts';
+
+export const selectableListOpenIndicators101600: SelectableListOpenIndicator101600[] = ['down', 'end'];
+
+export function SelectableListOpenIndicator101600() {
+  return (
+    <SelectableList101600 label="Boards" openIndicator="end">
+      <SelectableList101600.Item id="a" textValue="Board">
+        <SelectableList101600.Summary>Board</SelectableList101600.Summary>
+        <SelectableList101600.Panel>Settings</SelectableList101600.Panel>
+      </SelectableList101600.Item>
+    </SelectableList101600>
+  );
+}

@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { act, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createRef, useState } from 'react';
@@ -442,5 +444,29 @@ describe('SelectableList', () => {
     });
     expect(opener('North site')).toHaveAttribute('aria-expanded', 'true');
     expect(screen.getByRole('button', { name: 'Save north' })).toBeVisible();
+  });
+
+  it('marks an end-pointing open indicator on the list, and nothing by default (#212)', async () => {
+    const user = userEvent.setup();
+    const { container, rerender } = renderList();
+    const list = container.querySelector('.kit-selectable-list')!;
+    expect(list).not.toHaveAttribute('data-open-indicator');
+    rerender(
+      <SelectableList label="Sites" openIndicator="end">
+        <Rows />
+      </SelectableList>,
+    );
+    expect(list).toHaveAttribute('data-open-indicator', 'end');
+    expect(container.querySelectorAll('.kit-selectable-list-item__chevron')).toHaveLength(2);
+    await user.click(opener('North site'));
+    expect(opener('North site')).toHaveAttribute('aria-expanded', 'true');
+  });
+
+  it('turns an end chevron toward the inline end, mirrored in right-to-left text, and down when open (#212)', () => {
+    const css = readFileSync(join(import.meta.dirname, 'SelectableList.css'), 'utf8');
+    const end = '.kit-selectable-list[data-open-indicator="end"]';
+    expect(css).toContain(`${end} .kit-selectable-list-item__chevron {\n    transform: rotate(-0.25turn);`);
+    expect(css).toContain(`${end} .kit-selectable-list-item__chevron:dir(rtl) {\n    transform: rotate(0.25turn);`);
+    expect(css).toContain(`${end} .kit-selectable-list-item__disclosure[data-expanded] .kit-selectable-list-item__chevron {\n    transform: none;`);
   });
 });

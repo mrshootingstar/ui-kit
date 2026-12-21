@@ -134,6 +134,19 @@
     transform: rotate(0.5turn);
   }
 
+  /* openIndicator="end": a closed row's chevron points to the row's end, mirrored in right-to-left text; open, it points down. */
+  .kit-selectable-list[data-open-indicator="end"] .kit-selectable-list-item__chevron {
+    transform: rotate(-0.25turn);
+  }
+
+  .kit-selectable-list[data-open-indicator="end"] .kit-selectable-list-item__chevron:dir(rtl) {
+    transform: rotate(0.25turn);
+  }
+
+  .kit-selectable-list[data-open-indicator="end"] .kit-selectable-list-item__disclosure[data-expanded] .kit-selectable-list-item__chevron {
+    transform: none;
+  }
+
   .kit-selectable-list-item__panel {
     grid-column: summary / end;
     min-inline-size: 0;

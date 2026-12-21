@@ -2592,6 +2592,36 @@ async function openSelectable(page: Page, id: string, mode?: string, contrast?: 
   await page.evaluate(() => document.fonts.ready);
 }
 
+for (const dir of ['ltr', 'rtl'] as const) {
+  test(`selectable list openIndicator="end" (${dir}): a closed row's chevron points to the row's end, an open row's points down (#212)`, async ({ page }) => {
+    await openSelectable(page, 'open-indicator-end');
+    // An RTL page sets both; the Storybook build rewrites :dir(rtl) as a list of right-to-left :lang()s, the package keeps :dir(rtl).
+    if (dir === 'rtl') await page.evaluate(() => Object.assign(document.documentElement, { dir: 'rtl', lang: 'ar' }));
+    // The chevron is a down mark; its transform turns the down vector (0, 1) to (c, d).
+    const pointing = () =>
+      page.locator('.kit-selectable-list-item__chevron').evaluateAll((marks) =>
+        marks.map((mark) => {
+          const { c, d } = new DOMMatrix(getComputedStyle(mark).transform === 'none' ? undefined : getComputedStyle(mark).transform);
+          const open = mark.closest('.kit-selectable-list-item__disclosure')!.hasAttribute('data-expanded');
+          return { open, way: Math.abs(d) > 0.99 ? (d > 0 ? 'down' : 'up') : c > 0.99 ? 'right' : c < -0.99 ? 'left' : `${c},${d}` };
+        }),
+      );
+    const end = dir === 'rtl' ? 'left' : 'right';
+    await expect.poll(pointing).toEqual([
+      { open: true, way: 'down' },
+      { open: false, way: end },
+      { open: false, way: end },
+    ]);
+    const name = (await page.locator('.kit-selectable-list-item').nth(1).locator('.kit-selectable-list-item__summary strong').textContent())!;
+    await page.getByRole('button', { name, exact: true }).click();
+    await expect.poll(pointing).toEqual([
+      { open: false, way: end },
+      { open: true, way: 'down' },
+      { open: false, way: end },
+    ]);
+  });
+}
+
 test('selectable list: the checkbox and the open control are separate targets of at least 48px; a button in the summary or panel is inside neither and takes its own press (#187)', async ({ page }) => {
   await openSelectable(page, 'destinations');
   const rows = await page.locator('.kit-selectable-list-item').evaluateAll((items) => {
