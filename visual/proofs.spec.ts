@@ -783,6 +783,39 @@ test('status chip outline: none by default, drawn by its token, a projected chip
   expect((await chips.nth(2).evaluate(outline))[0]).toBe('dashed');
 });
 
+test('hugging segments: each as wide as its label, spare room at the row end, whole segments wrap on a phone (#219)', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 600 });
+  await page.goto('/iframe.html?id=components-connectedbuttongroup--hug&viewMode=story&globals=mode:light;contrast:medium');
+  const group = page.locator('.kit-connected-button-group');
+  await expect(group).toBeVisible();
+  const measure = () =>
+    group.evaluate((node) => {
+      const row = node.getBoundingClientRect();
+      return {
+        rowRight: row.right,
+        segments: [...node.querySelectorAll('.kit-connected-button')].map((item) => {
+          const box = item.getBoundingClientRect();
+          const label = item.querySelector('.kit-connected-button__label')!.getBoundingClientRect();
+          const style = getComputedStyle(item);
+          const start = parseFloat(style.paddingInlineStart) + parseFloat(style.borderInlineStartWidth);
+          return { top: box.top, right: box.right, width: box.width, height: box.height, selected: item.hasAttribute('data-selected'), hug: Math.max(48, label.width + 2 * start) };
+        }),
+      };
+    });
+  const wide = await measure();
+  expect(new Set(wide.segments.map((item) => item.top)).size).toBe(1);
+  for (const item of wide.segments.filter(({ selected }) => !selected)) expect(Math.abs(item.width - item.hug)).toBeLessThanOrEqual(1);
+  expect(wide.rowRight - Math.max(...wide.segments.map((item) => item.right))).toBeGreaterThan(100);
+  await page.setViewportSize({ width: 390, height: 700 });
+  const narrow = await measure();
+  expect(new Set(narrow.segments.map((item) => item.top)).size).toBeGreaterThan(1);
+  for (const [index, item] of narrow.segments.entries()) {
+    expect(item.right).toBeLessThanOrEqual(narrow.rowRight + 0.5);
+    expect(Math.abs(item.width - wide.segments[index]!.width)).toBeLessThanOrEqual(1);
+    expect(item.height).toBeLessThanOrEqual(49);
+  }
+});
+
 test('checkbox group: the label in the radio group label role, items on its start edge, item descriptions under their labels, no axe violations', async ({ page }) => {
   await page.goto('/iframe.html?id=components-checkboxgroup--default&viewMode=story&globals=mode:light;contrast:medium');
   const group = page.getByRole('group', { name: 'Post to' });

@@ -97,13 +97,17 @@
     -webkit-tap-highlight-color: transparent;
   }
 
+  /* Hugging segments take no share of the spare room; one longer than the row still shrinks into it. */
+  .kit-connected-button-group[data-segment-width="hug"]:not([data-orientation="vertical"]) > .kit-connected-button {
+    flex-grow: 0;
+  }
+
   /* Equal segments fill their column with tight padding, so a short label and the check fit the target size. */
   .kit-connected-button-group[data-segment-width="equal"]:not([data-orientation="vertical"]) > .kit-connected-button {
     min-inline-size: 0;
     padding-inline: var(--kit-comp-connected-button-group-equal-padding-inline);
     column-gap: var(--kit-comp-connected-button-group-equal-icon-gap);
   }
-
 
   .kit-connected-button[data-selected] {
     --_kit-connected-button-container: var(--kit-comp-connected-button-group-selected-container);

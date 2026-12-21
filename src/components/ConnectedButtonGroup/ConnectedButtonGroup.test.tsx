@@ -157,6 +157,15 @@ describe('ConnectedButtonGroup required and error', () => {
     expect(monday).toHaveAttribute('aria-pressed', 'true');
   });
 
+  it('hooks segments that hug their labels', () => {
+    render(
+      <ConnectedButtonGroup label="Sort" segmentWidth="hug">
+        <ConnectedButtonGroup.Item id="new">Newest</ConnectedButtonGroup.Item>
+      </ConnectedButtonGroup>,
+    );
+    expect(screen.getByRole('radiogroup', { name: 'Sort' })).toHaveAttribute('data-segment-width', 'hug');
+  });
+
   it('writes no segment-width hook by default', () => {
     render(
       <ConnectedButtonGroup label="Days">

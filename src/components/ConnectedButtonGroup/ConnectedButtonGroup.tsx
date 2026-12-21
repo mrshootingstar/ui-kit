@@ -5,9 +5,10 @@ import { assignRef, cx, Mark } from '../../internal';
 /**
  * `content`: each segment as wide as its label, sharing out the spare room. `equal`: equal columns of at
  * least the target size, for short labels such as weekday initials; a row too narrow for all of them wraps
- * into equal columns, and choosing a segment never changes its width.
+ * into equal columns, and choosing a segment never changes its width. `hug`: each segment as wide as its
+ * label, the spare room left empty at the row's end; a narrower row wraps whole segments.
  */
-export type ConnectedButtonGroupSegmentWidth = 'content' | 'equal';
+export type ConnectedButtonGroupSegmentWidth = 'content' | 'equal' | 'hug';
 
 export type ConnectedButtonGroupProps = {
   /** Names the group for assistive technology. */
@@ -33,7 +34,7 @@ export type ConnectedButtonGroupProps = {
   /** In single mode, whether the last choice can be cleared. */
   disallowEmptySelection?: boolean;
   orientation?: 'horizontal' | 'vertical';
-  /** `equal` lays short segments out in equal columns, such as seven weekday initials in one phone row; `content` by default. Horizontal only. */
+  /** `equal` lays short segments out in equal columns, such as seven weekday initials in one phone row; `hug` keeps each as wide as its label and leaves the spare room at the row's end; `content` by default. Horizontal only. */
   segmentWidth?: ConnectedButtonGroupSegmentWidth;
   isDisabled?: boolean;
   id?: string;
@@ -98,7 +99,7 @@ function ConnectedButtonGroupRoot({
       aria-describedby={hasDescription ? descriptionId : undefined}
       ref={setRef}
       className={cx('kit-connected-button-group', className)}
-      data-segment-width={segmentWidth === 'equal' ? 'equal' : undefined}
+      data-segment-width={segmentWidth === 'content' ? undefined : segmentWidth}
       style={columns}
     >
       {children}

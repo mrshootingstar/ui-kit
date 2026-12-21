@@ -9,6 +9,8 @@ Segmented choices (React Aria \`ToggleButtonGroup\` and \`ToggleButton\`), singl
 
 **Equal segments:** \`segmentWidth="equal"\` lays short labels, such as weekday initials, in equal columns of at least 48px with tight padding, so seven fit one 390px phone row and choosing one never changes widths; a narrower row wraps into equal columns. As a flex item the group (or its labelled field) asks for the width of all its columns, never more than its row; the ask is a least inline size, not a flex basis, so beside a taller sibling or in a column flexbox the segments keep their own height. Give each short item its full name with \`aria-label\` ("Monday" for "M").
 
+**Hugging segments:** \`segmentWidth="hug"\` keeps each segment as wide as its label and leaves the spare room empty at the row's end; a narrower row wraps whole segments. The chosen segment is wider by its check mark.
+
 **Props:** \`label\` (required, the group's accessible name), \`showLabel\` (draws \`label\` above the group in label-large and names the group by \`aria-labelledby\` instead of \`aria-label\`), \`description\` (a hint under the group, tied by \`aria-describedby\`), \`isRequired\` (an asterisk after the drawn label, named by \`requiredLabel\`, default "required"; and \`aria-required\` on a single-choice group), \`isInvalid\` and \`error\` (the error state: label, error line and unchosen outlines in the error colour; \`error\` replaces the description under the group and is its description; a single-choice group is \`aria-invalid\`), \`selectionMode\` (\`single\` | \`multiple\`), \`orientation\`, \`selectedKeys\`, \`defaultSelectedKeys\`, \`onSelectionChange\`, \`disallowEmptySelection\`, \`isDisabled\`, \`className\`. Segments are \`ConnectedButtonGroup.Item\` (\`id\`, \`isDisabled\`, \`className\`).
 
 **Classes:** \`kit-connected-button-group\`, \`kit-connected-button-group-field\` (the column around the group, drawn only with \`showLabel\`, \`description\` or the error state; \`className\` and \`ref\` stay on the group), \`kit-connected-button-group-field__label\`, \`kit-connected-button-group-field__description\`, \`kit-connected-button\`, \`kit-connected-button__check\`, \`kit-connected-button__label\`.
@@ -124,6 +126,20 @@ export const WeekdaysEqual: Story = {
       ].map(([id, initial, name]) => (
         <ConnectedButtonGroup.Item key={id} id={id!} aria-label={name}>
           {initial}
+        </ConnectedButtonGroup.Item>
+      ))}
+    </ConnectedButtonGroup>
+  ),
+};
+
+/** Seven sort choices, each as wide as its label, the spare room left at the row's end. */
+export const Hug: Story = {
+  args: { label: 'Sort by', showLabel: true, segmentWidth: 'hug', defaultSelectedKeys: ['newest'] },
+  render: (args) => (
+    <ConnectedButtonGroup {...args}>
+      {['Newest', 'Oldest', 'Name', 'Size', 'Type', 'Most used', 'Unused'].map((name) => (
+        <ConnectedButtonGroup.Item key={name} id={name.toLowerCase()}>
+          {name}
         </ConnectedButtonGroup.Item>
       ))}
     </ConnectedButtonGroup>
