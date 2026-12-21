@@ -312,6 +312,7 @@ export function EventCalendar({
   for (let index = 0; index < days.length; index += 7) rows.push(days.slice(index, index + 7));
   const weekdayHeads = layout === 'month' ? rows[0]! : [];
   const weekdayName = dateText(locale, { weekday: 'long' });
+  const narrowDay = dateText(locale, { weekday: 'narrow' });
 
   return (
     <div
@@ -367,7 +368,8 @@ export function EventCalendar({
         <div role="row" className="kit-event-calendar__weekdays">
           {weekdayHeads.map((day) => (
             <div key={day} role="columnheader" className="kit-event-calendar__weekday-head" aria-label={weekdayName(day)}>
-              {shortDay(day)}
+              <span className="kit-event-calendar__weekday-short">{shortDay(day)}</span>
+              <span className="kit-event-calendar__weekday-narrow">{narrowDay(day)}</span>
             </div>
           ))}
         </div>

@@ -117,5 +117,12 @@ describe('EventCalendar empty days', () => {
     const summaries = [...container.querySelectorAll('.kit-event-calendar__summary')].map((node) => node.textContent);
     expect(summaries).toEqual(['Nothing planned', 'Nothing planned', 'Nothing planned']);
   });
-});
 
+  it('gives month weekday heads a short and a single-letter form, named by the full weekday', () => {
+    render(inBritish(<EventCalendar {...base} view="month" label="December" />));
+    const monday = screen.getAllByRole('columnheader')[0]!;
+    expect(monday).toHaveAccessibleName('Monday');
+    expect(monday.querySelector('.kit-event-calendar__weekday-short')).toHaveTextContent('Mon');
+    expect(monday.querySelector('.kit-event-calendar__weekday-narrow')).toHaveTextContent('M');
+  });
+});

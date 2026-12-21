@@ -299,6 +299,8 @@ kit-event-calendar__time
 kit-event-calendar__today
 kit-event-calendar__weekday
 kit-event-calendar__weekday-head
+kit-event-calendar__weekday-narrow
+kit-event-calendar__weekday-short
 kit-event-calendar__weekdays
 kit-event__glyph
 kit-event__mark

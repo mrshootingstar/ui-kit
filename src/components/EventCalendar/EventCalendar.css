@@ -175,13 +175,23 @@
     gap: var(--kit-sys-space-050);
   }
 
+  .kit-event-calendar__weekday-narrow {
+    display: none;
+  }
+
   .kit-event-calendar__glyph {
+    flex: none;
     inline-size: var(--kit-comp-event-calendar-glyph-size);
     block-size: var(--kit-comp-event-calendar-glyph-size);
   }
 
   .kit-event-calendar__glyph[data-status="attention"] {
     color: var(--kit-comp-event-calendar-attention);
+  }
+
+  /* On today's and the selected day's fills the attention glyph takes the fill's own label colour; its shape marks it. */
+  .kit-event-calendar__day:is([data-today], [data-selected]) .kit-event-calendar__glyph[data-status="attention"] {
+    color: inherit;
   }
 
   .kit-event-calendar__entries {
@@ -670,6 +680,11 @@
     min-block-size: var(--kit-comp-event-calendar-month-day-min-height);
   }
 
+  /* Days of the next and previous months are context, not holes: no cell of their own, a quieter numeral. */
+  .kit-event-calendar[data-layout="month"] .kit-event-calendar__day[data-outside]:not([data-selected], [data-today]) {
+    background-color: transparent;
+  }
+
   .kit-event-calendar[data-layout="month"] .kit-event {
     flex-direction: row;
     gap: var(--kit-sys-space-050);
@@ -705,6 +720,20 @@
 
     .kit-event-calendar[data-layout="month"] .kit-event-calendar__day {
       min-block-size: max(var(--kit-sys-target-min), var(--kit-sys-target-floor));
+      padding-block-end: 0;
+    }
+
+    /* Single-letter weekday heads; each head keeps the full name as its accessible name. */
+    .kit-event-calendar[data-layout="month"] .kit-event-calendar__weekday-short {
+      display: none;
+    }
+
+    .kit-event-calendar[data-layout="month"] .kit-event-calendar__weekday-narrow {
+      display: inline;
+    }
+
+    .kit-event-calendar[data-layout="month"] .kit-event-calendar__glyphs {
+      flex-wrap: wrap;
     }
 
     .kit-event-calendar[data-layout="month"] :is(.kit-event-calendar__entries, .kit-event-calendar__summary, .kit-event-calendar__check, .kit-event-calendar__day[data-today] .kit-event-calendar__today) {
@@ -715,13 +744,19 @@
       display: flex;
     }
 
+    /* The day's button fills its cell, so today's fill, selection and the state layer cover the whole cell. */
     .kit-event-calendar[data-layout="month"] .kit-event-calendar__head {
+      flex: 1;
       grid-template-columns: minmax(0, 1fr);
+      justify-items: center;
       padding-inline: var(--kit-sys-space-050);
+      text-align: center;
     }
 
     .kit-event-calendar[data-layout="month"] .kit-event-calendar__numeral {
       font-size: var(--kit-comp-event-calendar-time-size);
+      font-variant-numeric: proportional-nums;
+      white-space: nowrap;
       line-height: var(--kit-comp-event-calendar-time-line-height);
     }
   }

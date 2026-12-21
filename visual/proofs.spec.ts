@@ -978,6 +978,11 @@ test('event calendar month at 200% text in a 390px window: seven columns of at l
     expect(w).toBeGreaterThanOrEqual(36);
     expect(h).toBeGreaterThanOrEqual(48);
   }
+  // Each day's button fills its cell, so today's fill and the selection cover the whole cell; outside days have no cell.
+  const fills = await grid.locator('.kit-event-calendar__day').evaluateAll((days) => days.map((day) => day.getBoundingClientRect().bottom - day.querySelector('.kit-event-calendar__head')!.getBoundingClientRect().bottom));
+  expect(Math.max(...fills)).toBeLessThanOrEqual(1);
+  const outside = await grid.locator('.kit-event-calendar__day[data-outside]').first().evaluate((day) => getComputedStyle(day).backgroundColor);
+  expect(outside).toBe('rgba(0, 0, 0, 0)');
   const lefts = await grid.locator('.kit-event-calendar__row').first().locator('.kit-event-calendar__head').evaluateAll((items) => items.map((item) => [item.getBoundingClientRect().left, item.getBoundingClientRect().right]));
   const gaps = lefts.slice(1).map((edge, index) => edge[0]! - lefts[index]![1]!);
   expect(Math.min(...gaps)).toBeGreaterThanOrEqual(7.5);
