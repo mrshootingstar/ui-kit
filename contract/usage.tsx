@@ -1770,3 +1770,16 @@ export function SelectableListOpenIndicator101600() {
     </SelectableList101600>
   );
 }
+
+// 10.16.0: FileDrop actionPlacement none (#213)
+import { FileButton as FileButton101600, FileDrop as FileDrop101600, type FileDropActionPlacement as FileDropActionPlacement101600 } from '../src/index.ts';
+
+export const fileDropPlacements101600: FileDropActionPlacement101600[] = ['start', 'end', 'none'];
+
+export function FileDropNone101600() {
+  return (
+    <FileDrop101600 label="Files" buttonLabel="Add" onFiles={() => undefined} actionPlacement="none">
+      <FileButton101600 onFiles={() => undefined}>Add</FileButton101600>
+    </FileDrop101600>
+  );
+}

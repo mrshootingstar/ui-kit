@@ -511,6 +511,52 @@ test('file drop inline on a band at 560px: one line within 56px, a filled button
   expect(fills.actual).toBe(fills.filled);
 });
 
+test('file drop actionPlacement="none": the page\'s FileButton leads its actions row, a drag over a gap lands on the region, and the drop target\'s focus rings the region (#213)', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 600, height: 700 });
+  await page.goto('/iframe.html?id=components-filedrop--page-placed-button&viewMode=story&globals=mode:light;contrast:medium');
+  const zone = page.locator('.kit-file-drop');
+  const add = page.getByRole('button', { name: 'Add photo or video', exact: true });
+  await expect(add).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  expect(await zone.locator('.kit-file-drop__action').count()).toBe(0);
+  expect(await page.getByRole('button', { name: 'Add photo or video' }).count()).toBe(1);
+  const look = await zone.evaluate((region) => {
+    const field = region.querySelector('.kit-field')!.getBoundingClientRect();
+    const add = [...region.querySelectorAll('button')].find((button) => button.textContent === 'Add photo or video')!;
+    const row = add.parentElement!;
+    const next = [...row.querySelectorAll('button')].find((button) => button !== add)!.getBoundingClientRect();
+    const own = add.getBoundingClientRect();
+    return { first: row.firstElementChild === add, below: own.top >= field.bottom, gap: next.left - own.right, gapPoint: { x: (own.right + next.left) / 2, y: own.top + own.height / 2 } };
+  });
+  expect(look.first).toBe(true);
+  expect(look.below).toBe(true);
+  expect(look.gap).toBeGreaterThanOrEqual(8);
+  // A file dragged over the gap between the two buttons marks the whole region as the drop target.
+  const inRegion = await page.evaluate(({ x, y }) => {
+    const target = document.elementFromPoint(x, y)!;
+    const dataTransfer = new DataTransfer();
+    dataTransfer.items.add(new File(['x'], 'photo.png', { type: 'image/png' }));
+    // A constructed DataTransfer allows no effect outside a real drag; a file dragged from the desktop allows all.
+    Object.defineProperty(dataTransfer, 'effectAllowed', { value: 'all' });
+    for (const type of ['dragenter', 'dragover']) target.dispatchEvent(new DragEvent(type, { bubbles: true, cancelable: true, clientX: x, clientY: y, dataTransfer }));
+    return !!target.closest('.kit-file-drop');
+  }, look.gapPoint);
+  expect(inRegion).toBe(true);
+  await expect(zone).toHaveAttribute('data-drop-target', 'true');
+  await page.evaluate(({ x, y }) => document.elementFromPoint(x, y)!.dispatchEvent(new DragEvent('dragleave', { bubbles: true, clientX: -1, clientY: -1, dataTransfer: new DataTransfer() })), look.gapPoint);
+  // Keyboard focus on the hidden drop target rings the whole region.
+  await page.locator('body').click({ position: { x: 1, y: 1 } });
+  let onTarget = false;
+  for (let step = 0; step < 8 && !onTarget; step += 1) {
+    await page.keyboard.press('Tab');
+    onTarget = await page.getByRole('button', { name: 'Photos or video', exact: true }).evaluate((node) => node === document.activeElement);
+  }
+  expect(onTarget).toBe(true);
+  await expect(zone).toHaveAttribute('data-focus-visible', 'true');
+  expect(await zone.evaluate((node) => parseFloat(getComputedStyle(node).outlineWidth))).toBeGreaterThan(0);
+});
+
 test('media grid status chip: opaque, raised, on the picture, clear of the check box', async ({ page }) => {
   await page.goto('/iframe.html?id=components-mediagrid--pick-with-order&viewMode=story&globals=mode:light;contrast:medium');
   const chip = page.locator('.kit-media-grid__status');

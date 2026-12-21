@@ -1,6 +1,7 @@
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
+import { FileButton } from './FileButton';
 import { FileDrop, type FileDropProps } from './FileDrop';
 
 const file = (name: string, type: string, size = 10) => new File(['x'.repeat(size)], name, { type });
@@ -118,6 +119,53 @@ describe('FileDrop actionPlacement', () => {
     const { zone } = setup({ actionPlacement: 'end' });
     expect(order(zone)).toEqual(['content', 'action']);
     expect(zone.lastElementChild).toHaveClass('kit-file-drop__overlay');
+  });
+
+  it('renders no button of its own with none; the region still takes drops anywhere on it (#213)', async () => {
+    const { zone, onFiles } = setup({ actionPlacement: 'none' });
+    expect(order(zone)).toEqual(['content']);
+    expect(zone.querySelector('.kit-file-drop__action, input[type="file"]')).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Choose files' })).toBeNull();
+    expect(screen.getByRole('button', { name: 'Upload files' })).toBeInTheDocument();
+    const dataTransfer = transfer([photo]);
+    const content = zone.querySelector('p')!;
+    fireEvent.dragEnter(content, { dataTransfer });
+    expect(zone).toHaveAttribute('data-drop-target', 'true');
+    await act(async () => {
+      fireEvent.drop(content, { dataTransfer });
+    });
+    await waitFor(() => expect(onFiles).toHaveBeenCalledWith([photo]));
+  });
+
+  it('takes a FileButton the page places inside it, with the same rules for picked and dropped files (#213)', async () => {
+    const user = userEvent.setup({ applyAccept: false });
+    const onFiles = vi.fn();
+    const onReject = vi.fn();
+    const rules = { accept: ['image/*', '.pdf'], maxSize: 1000, multiple: true, onFiles, onReject };
+    const { container } = render(
+      <FileDrop label="Upload files" buttonLabel="Add photo" actionPlacement="none" {...rules}>
+        <p>Text first</p>
+        <div className="actions">
+          <FileButton {...rules}>Add photo</FileButton>
+          <button type="button">From your library</button>
+        </div>
+      </FileDrop>,
+    );
+    const zone = container.querySelector('.kit-file-drop') as HTMLElement;
+    expect(zone.querySelector('.kit-file-drop__action')).toBeNull();
+    const buttons = [...zone.querySelectorAll('.actions button')].map((button) => button.textContent);
+    expect(buttons).toEqual(['Add photo', 'From your library']);
+    await user.upload(zone.querySelector('input[type="file"]') as HTMLInputElement, [photo, notes]);
+    expect(onFiles).toHaveBeenLastCalledWith([photo]);
+    expect(onReject).toHaveBeenLastCalledWith([{ file: notes, reason: 'type' }]);
+    const dataTransfer = transfer([scan, large]);
+    const gap = zone.querySelector('.actions')!;
+    fireEvent.dragEnter(gap, { dataTransfer });
+    await act(async () => {
+      fireEvent.drop(gap, { dataTransfer });
+    });
+    await waitFor(() => expect(onFiles).toHaveBeenLastCalledWith([scan]));
+    expect(onReject).toHaveBeenLastCalledWith([{ file: large, reason: 'size' }]);
   });
 
   it('marks the inline layout and draws a filled button when asked', () => {

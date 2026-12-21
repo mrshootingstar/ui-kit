@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { expect, fireEvent, fn, waitFor, within } from 'storybook/test';
+import { Button } from '../Button';
 import { TextArea } from '../TextField';
 import { FileButton, FileDrop, type FileDropProps, type FileDropRejection } from '.';
 
@@ -9,7 +10,7 @@ A page region that takes files dropped anywhere on it, built on React Aria \`Dro
 
 Dropped, pasted and picked files all pass the same rules: \`accept\` matches MIME types (\`application/pdf\`), wildcards (\`image/*\`) and extensions (\`.pdf\`, by the end of the name, case-insensitive); \`maxSize\` is in bytes and inclusive. The type is checked before the size. Accepted files go to \`onFiles(files)\`, turned-away ones to \`onReject([{ file, reason: 'type' | 'size' }])\`; neither is called with an empty list. Without \`multiple\` only the first file of a drop or pick counts. Folders and dragged text are ignored. It shows no upload list or progress: that is the page's job.
 
-**Props:** \`accept\` (\`string[]\`, absent accepts any type), \`multiple\` (default \`false\`), \`maxSize\` (bytes), \`onFiles\`, \`onReject\`, \`label\` (names the drop target), \`buttonLabel\` (the picker button's text), \`dropLabel\` (the overlay text, defaults to \`label\`), \`children\`, \`actionPlacement\` (\`start\`, the default, puts the button before \`children\`; \`end\` after them, in reading and focus order, such as an editor card whose text comes first), \`layout\` (\`stack\`, the default, or \`inline\`: the button and the content on one line, wrapping when out of room, hook \`[data-layout]\`, token \`--kit-comp-file-drop-inline-gap\`), \`buttonVariant\` (\`tonal\`, the default, or \`filled\` where a tonal button would not stand out, such as on a tinted band), \`className\`, \`ref\` (the region). Translate every label.
+**Props:** \`accept\` (\`string[]\`, absent accepts any type), \`multiple\` (default \`false\`), \`maxSize\` (bytes), \`onFiles\`, \`onReject\`, \`label\` (names the drop target), \`buttonLabel\` (the picker button's text), \`dropLabel\` (the overlay text, defaults to \`label\`), \`children\`, \`actionPlacement\` (\`start\`, the default, puts the button before \`children\`; \`end\` after them, in reading and focus order, such as an editor card whose text comes first; \`none\` renders no button, so the page places a \`FileButton\` inside \`children\` wherever its design wants it, such as first in an actions row after the text: give it the same \`accept\`, \`multiple\`, \`maxSize\`, \`onFiles\` and \`onReject\` so picked files follow the same rules as dropped ones; \`buttonLabel\` and \`buttonVariant\` are then unused, and the region, its gaps and its focus ring keep working), \`layout\` (\`stack\`, the default, or \`inline\`: the button and the content on one line, wrapping when out of room, hook \`[data-layout]\`, token \`--kit-comp-file-drop-inline-gap\`), \`buttonVariant\` (\`tonal\`, the default, or \`filled\` where a tonal button would not stand out, such as on a tinted band), \`className\`, \`ref\` (the region). Translate every label.
 
 **Classes:** \`kit-file-drop\` (the region), \`kit-file-drop__action\` (holds the picker button), \`kit-file-drop__overlay\`, \`kit-file-drop__label\`.
 
@@ -107,6 +108,28 @@ export const ActionAtEnd: Story = {
     const field = within(zone).getByRole('textbox', { name: 'Text' });
     const button = within(zone).getByRole('button', { name: 'Add photo or video' });
     await expect(field.compareDocumentPosition(button) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  },
+};
+
+/** \`actionPlacement="none"\`: the region renders no button; the page puts a \`FileButton\` first in its own actions row after the text, with the same rules. The whole region, gaps included, still takes drops. */
+export const PagePlacedButton: Story = {
+  args: { label: 'Photos or video', buttonLabel: 'Add photo or video', dropLabel: 'Drop to add', actionPlacement: 'none', multiple: true, accept: ['image/*', 'video/*'] },
+  render: (args) => (
+    <FileDrop {...args}>
+      <TextArea label="Text" />
+      <div className="kit-showcase__row">
+        <FileButton accept={args.accept} multiple={args.multiple} maxSize={args.maxSize} onFiles={args.onFiles} onReject={args.onReject}>
+          Add photo or video
+        </FileButton>
+        <Button variant="tonal">From your library</Button>
+      </div>
+    </FileDrop>
+  ),
+  play: async ({ canvasElement }) => {
+    const zone = canvasElement.querySelector('.kit-file-drop') as HTMLElement;
+    await expect(zone.querySelector('.kit-file-drop__action')).toBeNull();
+    const row = within(zone).getByRole('button', { name: 'Add photo or video' }).parentElement!;
+    await expect(row.firstElementChild).toHaveTextContent('Add photo or video');
   },
 };
 
