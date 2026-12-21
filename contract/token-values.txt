@@ -988,6 +988,7 @@
 --kit-comp-media-grid-check-selected-label @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-on-secondary)
 --kit-comp-media-grid-check-shape @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-shape-corner)
 --kit-comp-media-grid-check-size @ :root	1.5rem
+--kit-comp-media-grid-check-target-size @ :root	3rem
 --kit-comp-media-grid-detail @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-on-surface-variant)
 --kit-comp-media-grid-detail-font @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-typescale-body-small-font)
 --kit-comp-media-grid-detail-line-height @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-typescale-body-small-line-height)

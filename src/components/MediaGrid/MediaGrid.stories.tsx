@@ -6,7 +6,7 @@ import { MediaGrid, type MediaGridProps } from './MediaGrid';
 const docs = `
 A grid of picture and video thumbnails, such as a media library or a pick-from-library sheet. Built on React Aria \`GridList\` (grid layout): arrow keys move across the grid, Enter or a press opens an item through \`onAction\`. As many columns as fit, never narrower than \`--kit-comp-media-grid-size\`; each item is a square picture (the caller's \`img\`, cropped to fill) with a caption below.
 
-**Choosing:** \`selectionMode="multiple"\` adds a check box (a 24px+ target) in each picture's top start corner. A chosen item has a filled check and a thick ring over the picture, never colour alone. \`selectedKeys\` / \`defaultSelectedKeys\` and \`onSelectionChange(keys)\` use an array in choosing order (a new key is always last); \`showOrder\` shows each chosen item's place in that order in its check box. \`disabledKeys\` cannot be chosen but can still be focused and opened; such an item has a faded picture, a dashed edge and its \`disabledReason\` in place of \`detail\`.
+**Choosing:** \`selectionMode="multiple"\` adds a check box in each picture's top start corner: the drawn box is \`--kit-comp-media-grid-check-size\` (24px) and its hit area is padded out to \`--kit-comp-media-grid-check-target-size\` (48px by default, never below the 24px target floor), so the status chip at the top end stays clear of it. A chosen item has a filled check and a thick ring over the picture, never colour alone. \`selectedKeys\` / \`defaultSelectedKeys\` and \`onSelectionChange(keys)\` use an array in choosing order (a new key is always last); \`showOrder\` shows each chosen item's place in that order in its check box. \`disabledKeys\` cannot be chosen but can still be focused and opened; such an item has a faded picture, a dashed edge and its \`disabledReason\` in place of \`detail\`.
 
 **Status:** \`status\` puts a short opaque chip with a raised edge on the picture's top end, such as "In this post", read with the item; the caption keeps its detail line. Class \`kit-media-grid__status\`, tokens \`--kit-comp-media-grid-status-*\`.
 
@@ -18,7 +18,7 @@ A grid of picture and video thumbnails, such as a media library or a pick-from-l
 
 **State hooks:** grid \`[data-selection-mode]\`; item \`[data-kind]\`, \`[data-selected]\`, \`[data-unavailable]\` (in \`disabledKeys\`; it stays focusable), \`[data-hovered]\`, \`[data-pressed]\`, \`[data-focus-visible]\`; check box \`[data-selected]\`, \`[data-disabled]\`, \`[data-focus-visible]\`.
 
-**Custom properties:** \`--kit-comp-media-grid-*\`: \`size\`, \`gap\`, \`caption-gap\`, \`thumb-container\`, \`shape\`, \`selected-outline\`, \`selected-outline-width\`, \`check-size\`, \`check-inset\`, \`check-container\`, \`check-outline\`, \`check-selected-container\`, \`check-selected-label\`, \`check-shape\`, \`video-container\`, \`video-icon\`, \`video-size\`, \`video-shape\`, \`name\`, \`detail\`, \`name-*\` and \`detail-*\` type.
+**Custom properties:** \`--kit-comp-media-grid-*\`: \`size\`, \`gap\`, \`caption-gap\`, \`thumb-container\`, \`shape\`, \`selected-outline\`, \`selected-outline-width\`, \`check-size\`, \`check-target-size\`, \`check-inset\`, \`check-container\`, \`check-outline\`, \`check-selected-container\`, \`check-selected-label\`, \`check-shape\`, \`video-container\`, \`video-icon\`, \`video-size\`, \`video-shape\`, \`name\`, \`detail\`, \`name-*\` and \`detail-*\` type.
 `;
 
 const media = [

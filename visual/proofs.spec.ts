@@ -528,6 +528,51 @@ test('media grid status chip: opaque, raised, on the picture, clear of the check
   expect(look.clear).toBe(true);
 });
 
+for (const width of [1000, 360] as const) {
+  test(`media grid check in a ${width}px window: a 48px target reached by padding, the drawn box keeps 24px, no target overlaps another`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/iframe.html?id=components-mediagrid--pick-with-order&viewMode=story&globals=mode:light;contrast:medium');
+    await expect(page.getByRole('row')).toHaveCount(6);
+    await page.evaluate(() => document.fonts.ready);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    const look = await page.getByRole('row').evaluateAll((rows) =>
+      rows.map((row) => {
+        const item = row.getBoundingClientRect();
+        const thumb = row.querySelector('.kit-media-grid__thumb')!.getBoundingClientRect();
+        const check = row.querySelector('.kit-media-grid__check')!.getBoundingClientRect();
+        const box = row.querySelector('.kit-media-grid__box')!.getBoundingClientRect();
+        const status = row.querySelector('.kit-media-grid__status')?.getBoundingClientRect();
+        const hit = document.elementFromPoint(check.right - 2, check.bottom - 2);
+        return {
+          check: { left: check.left, top: check.top, right: check.right, bottom: check.bottom },
+          size: [check.width, check.height],
+          box: [box.width, box.height, box.left - item.left, box.top - item.top],
+          inside: check.right <= thumb.right && check.bottom <= thumb.bottom,
+          clear: status ? status.left >= check.right : true,
+          hitsCheck: !!hit?.closest('.kit-media-grid__check'),
+        };
+      }),
+    );
+    for (const item of look) {
+      expect(item.size[0]).toBeGreaterThanOrEqual(48);
+      expect(item.size[1]).toBeGreaterThanOrEqual(48);
+      expect(item.box[0]).toBeCloseTo(24, 0);
+      expect(item.box[1]).toBeCloseTo(24, 0);
+      expect(item.box[2]).toBeCloseTo(4, 0);
+      expect(item.box[3]).toBeCloseTo(4, 0);
+      expect(item.inside).toBe(true);
+      expect(item.clear).toBe(true);
+      expect(item.hitsCheck).toBe(true);
+    }
+    for (const [i, a] of look.entries()) {
+      for (const b of look.slice(i + 1)) {
+        const apart = a.check.right <= b.check.left || b.check.right <= a.check.left || a.check.bottom <= b.check.top || b.check.bottom <= a.check.top;
+        expect(apart).toBe(true);
+      }
+    }
+  });
+}
+
 test('date-time picker compact bar beside a 158px action in a 390px window: the description gives way instead of wrapping, so it never adds height', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 600 });
   await page.goto('/iframe.html?id=components-datetimepicker--display-compact-in-row&viewMode=story&globals=mode:light;contrast:medium');

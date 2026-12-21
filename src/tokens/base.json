@@ -4889,6 +4889,11 @@
           "$type": "dimension",
           "$value": "1.5rem"
         },
+        "check-target-size": {
+          "$type": "dimension",
+          "$value": "3rem",
+          "$description": "The check box's hit area, width and height, reached by padding around the drawn box (which keeps check-size); never below the 24px target floor."
+        },
         "check-inset": {
           "$type": "dimension",
           "$value": "{sys.space.050}"

@@ -9,6 +9,7 @@
       "selected-outline": { "$type": "color", "$value": "{sys.color.secondary}" },
       "selected-outline-width": { "$type": "dimension", "$value": "0.1875rem" },
       "check-size": { "$type": "dimension", "$value": "1.5rem" },
+      "check-target-size": { "$type": "dimension", "$value": "3rem", "$description": "The check box's hit area, width and height, reached by padding around the drawn box (which keeps check-size); never below the 24px target floor." },
       "check-inset": { "$type": "dimension", "$value": "{sys.space.050}" },
       "check-container": { "$type": "color", "$value": "{sys.color.surface-container-highest}" },
       "check-outline": { "$type": "color", "$value": "{sys.color.on-surface-variant}" },

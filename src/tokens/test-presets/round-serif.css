@@ -242,6 +242,7 @@
     --kit-comp-media-grid-size: 9rem; /** The smallest thumbnail column; as many columns as fit. */
     --kit-comp-media-grid-selected-outline-width: 0.1875rem;
     --kit-comp-media-grid-check-size: 1.5rem;
+    --kit-comp-media-grid-check-target-size: 3rem; /** The check box's hit area, width and height, reached by padding around the drawn box (which keeps check-size); never below the 24px target floor. */
     --kit-comp-media-grid-video-size: 1.5rem;
     --kit-comp-menu-min-width: 7rem;
     --kit-comp-menu-max-height: 24rem;

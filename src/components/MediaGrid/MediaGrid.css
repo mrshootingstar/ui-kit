@@ -86,7 +86,7 @@
     inset-inline-end: var(--kit-comp-media-grid-check-inset);
     z-index: 1;
     box-sizing: border-box;
-    max-inline-size: calc(100% - 2 * var(--kit-comp-media-grid-check-inset) - var(--kit-sys-target-floor) - var(--kit-comp-media-grid-check-inset));
+    max-inline-size: calc(100% - 2 * var(--kit-comp-media-grid-check-inset) - max(var(--kit-comp-media-grid-check-target-size, var(--kit-sys-target-min)), var(--kit-sys-target-floor)));
     padding-block: var(--kit-comp-media-grid-status-padding-block);
     padding-inline: var(--kit-comp-media-grid-status-padding-inline);
     overflow: hidden;
@@ -122,17 +122,18 @@
     block-size: 100%;
   }
 
-  /* The check box: a 24px+ target in the picture's top start corner. */
+  /* The check box: a 48px target (check-target-size) in the picture's top start corner, reached by
+     padding; the drawn box keeps check-size and sits check-inset from the corner. */
   .kit-media-grid__check {
     position: absolute;
     inset-block-start: 0;
     inset-inline-start: 0;
     z-index: 1;
     display: grid;
-    place-items: center;
-    box-sizing: content-box;
-    min-inline-size: var(--kit-sys-target-floor);
-    min-block-size: var(--kit-sys-target-floor);
+    place-items: start;
+    box-sizing: border-box;
+    inline-size: max(var(--kit-comp-media-grid-check-target-size, var(--kit-sys-target-min)), var(--kit-sys-target-floor));
+    block-size: max(var(--kit-comp-media-grid-check-target-size, var(--kit-sys-target-min)), var(--kit-sys-target-floor));
     padding: var(--kit-comp-media-grid-check-inset);
     outline: none;
     cursor: pointer;

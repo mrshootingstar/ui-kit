@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
@@ -111,5 +113,16 @@ describe('MediaGrid', () => {
     expect(within(row).getByText('In this post')).toHaveClass('kit-media-grid__status');
     expect(within(row).getByText('In this post').closest('.kit-media-grid__thumb')).not.toBeNull();
     expect(within(row).getByText('2.1 MB')).toBeInTheDocument();
+  });
+
+  it('pads the check box out to its target size, keeping the drawn box at check-size', () => {
+    const css = readFileSync(join(import.meta.dirname, 'MediaGrid.css'), 'utf8');
+    const check = /\.kit-media-grid__check \{([^}]*)\}/.exec(css)![1]!;
+    expect(check).toMatch(/inline-size: max\(var\(--kit-comp-media-grid-check-target-size, var\(--kit-sys-target-min\)\), var\(--kit-sys-target-floor\)/);
+    expect(check).toMatch(/block-size: max\(var\(--kit-comp-media-grid-check-target-size, var\(--kit-sys-target-min\)\), var\(--kit-sys-target-floor\)/);
+    expect(check).toMatch(/padding: var\(--kit-comp-media-grid-check-inset\)/);
+    const tokens = readFileSync(join(import.meta.dirname, '../../tokens/tokens.css'), 'utf8');
+    expect(tokens).toMatch(/--kit-comp-media-grid-check-target-size: 3rem;/);
+    expect(tokens).toMatch(/--kit-comp-media-grid-check-size: 1\.5rem;/);
   });
 });
