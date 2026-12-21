@@ -1,6 +1,14 @@
 @layer kit {
   .kit-select__container {
+    position: relative;
     cursor: pointer;
+  }
+
+  /* The listbox trigger's target is the whole filled field, label and padding included (#220). */
+  .kit-select__trigger:not(:has(> .kit-select__native))::after {
+    position: absolute;
+    inset: 0;
+    content: "";
   }
 
   .kit-select__trigger {

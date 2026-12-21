@@ -1,4 +1,4 @@
-import { useRef, type ReactNode, type Ref } from 'react';
+import { type ReactNode, type Ref } from 'react';
 import {
   Button as AriaButton,
   ListBox,
@@ -8,8 +8,8 @@ import {
   SelectValue,
   type Key,
 } from 'react-aria-components';
-import { cx, FieldLabel, FieldSupport, focusFromContainer, Mark, useThemeBoundary } from '../../internal';
-import { browserFocus, browserThemeContainer } from '../../adapters';
+import { cx, FieldLabel, FieldSupport, Mark, useThemeBoundary } from '../../internal';
+import { browserThemeContainer } from '../../adapters';
 import { fieldClasses } from './fieldClasses';
 import { NativeSelectField, SelectOption, type NativeSelectProps } from './NativeSelect';
 
@@ -65,7 +65,6 @@ function ListSelect({
   ...rest
 }: SelectListProps & { requiredLabel: string }) {
   const [rootRef, boundary] = useThemeBoundary(browserThemeContainer, ref);
-  const triggerRef = useRef<HTMLButtonElement>(null);
 
   return (
     <AriaSelect
@@ -75,11 +74,11 @@ function ListSelect({
       isInvalid={isInvalid || Boolean(error) || undefined}
       className={cx('kit-select', 'kit-field', className)}
     >
-      <div className={cx('kit-select__container', 'kit-field__container')} onMouseDown={(event) => focusFromContainer(event, triggerRef.current, browserFocus)}>
+      <div className={cx('kit-select__container', 'kit-field__container')}>
         <FieldLabel classes={fieldClasses} isRequired={rest.isRequired} requiredLabel={requiredLabel}>
           {label}
         </FieldLabel>
-        <AriaButton ref={triggerRef} className="kit-select__trigger">
+        <AriaButton className="kit-select__trigger">
           <SelectValue className="kit-select__value" />
           <Mark kind="chevron" className="kit-select__chevron" />
         </AriaButton>

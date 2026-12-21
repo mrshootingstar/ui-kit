@@ -835,6 +835,35 @@ test('event calendar partial meter: drafts edged like a filled square, in a ligh
   }
 });
 
+test('listbox select: a press on the label, the padding or the value opens the list, never when disabled (#220)', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 700 });
+  const story = (id: string) => `/iframe.html?id=components-select--${id}&viewMode=story&globals=mode:light;contrast:medium`;
+  await page.goto(story('with-value'));
+  const field = page.locator('.kit-select__container');
+  const trigger = field.getByRole('button');
+  const points = async () => {
+    const box = (await field.boundingBox())!;
+    const label = (await field.locator('.kit-field__label').boundingBox())!;
+    return [
+      [label.x + label.width / 2, label.y + label.height / 2],
+      [box.x + 4, box.y + 4],
+      [box.x + box.width - 4, box.y + box.height - 4],
+      [box.x + box.width / 2, box.y + box.height / 2],
+    ] as const;
+  };
+  for (const [x, y] of await points()) {
+    await page.mouse.click(x, y);
+    await expect(page.getByRole('listbox')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('listbox')).toHaveCount(0);
+    await expect(trigger).toBeFocused();
+  }
+  await page.goto(story('disabled'));
+  await expect(trigger).toBeDisabled();
+  for (const [x, y] of await points()) await page.mouse.click(x, y);
+  await expect(page.getByRole('listbox')).toHaveCount(0);
+});
+
 test('checkbox group: the label in the radio group label role, items on its start edge, item descriptions under their labels, no axe violations', async ({ page }) => {
   await page.goto('/iframe.html?id=components-checkboxgroup--default&viewMode=story&globals=mode:light;contrast:medium');
   const group = page.getByRole('group', { name: 'Post to' });
