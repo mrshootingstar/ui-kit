@@ -11,7 +11,7 @@ One moment, a day and a time to the minute (React Aria \`DatePicker\` at minute 
 
 Values are ISO local date-times to the minute (\`YYYY-MM-DDTHH:mm\`), with no time zone: the app converts to and from its zone.
 
-**Props:** everything DateField takes, plus \`value\`, \`defaultValue\`, \`onChange\`, \`minValue\`, \`maxValue\` (all ISO moments), \`hourCycle\` (12 | 24; the locale's by default), \`variant\`, \`placeholder\` (the display figure while empty, default "Choose a date and time"), \`today\`, \`firstDayOfWeek\`, \`isOpen\`, \`defaultOpen\`, \`onOpenChange\`, \`calendarLabel\`, \`previousLabel\`, \`nextLabel\`, \`timeLabel\` (the time field's label, default "Time"). Translate every label.
+**Props:** everything DateField takes, plus \`value\`, \`defaultValue\`, \`onChange\`, \`minValue\`, \`maxValue\` (all ISO moments), \`hourCycle\` (12 | 24; the locale's by default), \`variant\`, \`placeholder\` (the display figure while empty, default "Choose a date and time"), \`displayFormat\` (\`Intl.DateTimeFormatOptions\` for the display figure in place of the default weekday, day, short month, hour and minute; the locale, set by \`locale\` or \`LocaleProvider\`, still orders the parts; \`hourCycle\` applies unless the options set \`hourCycle\` or \`hour12\`; a time zone in them is ignored), \`today\`, \`firstDayOfWeek\`, \`isOpen\`, \`defaultOpen\`, \`onOpenChange\`, \`calendarLabel\`, \`previousLabel\`, \`nextLabel\`, \`timeLabel\` (the time field's label, default "Time"). Translate every label.
 
 **Classes:** the DatePicker classes, plus \`kit-date-time-picker\`, \`kit-date-time-picker__label\`, \`kit-date-time-picker__bar\`, \`kit-date-time-picker__trigger\`, \`kit-date-time-picker__figure\` (\`[data-placeholder]\` while empty), \`kit-date-time-picker__time\`.
 
@@ -83,6 +83,25 @@ export const DisplayCompactInline: Story = {
   ),
   play: async ({ canvasElement }) => {
     await expect(within(canvasElement).getByRole('button', { name: /^Post time / })).toBeVisible();
+  },
+};
+
+/** The compact figure with its own parts and a day-before-month locale: `displayFormat` picks the parts, `locale` orders them ("Sat 19 Dec, 7:00 am"). */
+export const DisplayFormat: Story = {
+  render: () => (
+    <DateTimePicker
+      variant="display"
+      label="Post time"
+      size="compact"
+      locale="en-GB"
+      hourCycle={12}
+      displayFormat={{ weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }}
+      defaultValue="2026-12-19T07:00"
+      today="2026-12-01"
+    />
+  ),
+  play: async ({ canvasElement }) => {
+    await expect(within(canvasElement).getByRole('button', { name: /^Post time Sat 19 Dec, 7:00\sam$/ })).toBeVisible();
   },
 };
 

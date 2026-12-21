@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
-import { DateTimePicker } from './DateTimePicker';
+import { DateTimePicker, displayFormatOptions } from './DateTimePicker';
 
 describe('DateTimePicker field', () => {
   it('shows day and time segments and reports the moment to the minute', async () => {
@@ -89,6 +89,33 @@ describe('DateTimePicker display', () => {
   it('is disabled with the field', () => {
     render(<DateTimePicker variant="display" label="When" value="2026-12-06T07:00" isDisabled />);
     expect(screen.getByRole('button', { name: /When/ })).toBeDisabled();
+  });
+});
+
+describe('DateTimePicker displayFormat (#211)', () => {
+  const figure = (container: HTMLElement) => container.querySelector('.kit-date-time-picker__figure')!.textContent!.replace(/\s/g, ' ');
+
+  it('keeps the default figure when left out', () => {
+    const { container } = render(<DateTimePicker variant="display" label="When" value="2026-12-19T07:00" locale="en-US" />);
+    expect(figure(container)).toBe('Sat, Dec 19, 7:00 AM');
+    expect(displayFormatOptions(undefined, undefined)).toEqual({ weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', timeZone: 'UTC' });
+    expect(displayFormatOptions(undefined, 24)).toMatchObject({ hourCycle: 'h23' });
+  });
+
+  it('formats the figure with the given parts, in the locale\'s order', () => {
+    const parts: Intl.DateTimeFormatOptions = { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' };
+    const { container, rerender } = render(<DateTimePicker variant="display" label="When" value="2026-12-19T07:00" locale="en-GB" hourCycle={12} displayFormat={parts} />);
+    expect(figure(container)).toBe('Sat 19 Dec, 7:00 am');
+    rerender(<DateTimePicker variant="display" label="When" value="2026-12-19T07:00" locale="en-US" displayFormat={{ month: 'long', day: 'numeric' }} />);
+    expect(figure(container)).toBe('December 19');
+    expect(screen.getByRole('button', { name: 'When December 19' })).toBeInTheDocument();
+  });
+
+  it('lets the options set the hour cycle and ignores a time zone', () => {
+    expect(displayFormatOptions({ hour: 'numeric', hour12: false }, 12)).toEqual({ hour: 'numeric', hour12: false, timeZone: 'UTC' });
+    expect(displayFormatOptions({ hour: 'numeric', timeZone: 'Asia/Tokyo', timeZoneName: 'short' }, 24)).toEqual({ hour: 'numeric', timeZone: 'UTC', hourCycle: 'h23' });
+    const { container } = render(<DateTimePicker variant="display" label="When" value="2026-12-19T07:00" locale="en-US" displayFormat={{ hour: 'numeric', minute: '2-digit', timeZone: 'Asia/Tokyo' }} />);
+    expect(figure(container)).toBe('7:00 AM');
   });
 });
 

@@ -38,6 +38,13 @@ export type DateTimePickerProps = DateFieldBaseProps & {
   descriptionPlacement?: DateTimePickerDescriptionPlacement;
   /** The display figure's text while there is no value, such as "Choose a time"; translate it. */
   placeholder?: string;
+  /**
+   * The parts and style of the display figure (`Intl.DateTimeFormatOptions`), in place of the default weekday, day,
+   * short month, hour and minute; the locale still sets their order. `display` variant only. `hourCycle` applies
+   * unless these options set `hourCycle` or `hour12`; `timeZone` and `timeZoneName` are ignored, since the moment
+   * is a local time.
+   */
+  displayFormat?: Intl.DateTimeFormatOptions;
   /** The ISO day drawn with the today marker; the platform's today when left out. */
   today?: string;
   firstDayOfWeek?: CalendarFirstDay;
@@ -73,6 +80,21 @@ function PopoverTime({ label, hourCycle, description }: { label: string; hourCyc
   );
 }
 
+const defaultDisplayParts: Intl.DateTimeFormatOptions = { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' };
+
+/** The display figure's formatter options: the caller's parts (or the default ones), the hour cycle, and UTC, since the moment is a local time read as UTC. */
+export function displayFormatOptions(displayFormat: Intl.DateTimeFormatOptions | undefined, hourCycle: 12 | 24 | undefined): Intl.DateTimeFormatOptions {
+  const parts = { ...(displayFormat ?? defaultDisplayParts) };
+  delete parts.timeZone;
+  delete parts.timeZoneName;
+  const setsCycle = parts.hourCycle !== undefined || parts.hour12 !== undefined;
+  return {
+    ...parts,
+    timeZone: 'UTC',
+    ...(hourCycle === undefined || setsCycle ? undefined : { hourCycle: hourCycle === 12 ? 'h12' : 'h23' }),
+  };
+}
+
 type DisplayNaming = { labelId?: string; ariaLabel?: string; ariaLabelledby?: string };
 
 /**
@@ -80,22 +102,14 @@ type DisplayNaming = { labelId?: string; ariaLabel?: string; ariaLabelledby?: st
  * field's name (the drawn label, `aria-labelledby` or `aria-label`) followed by the moment, and it
  * references only elements that are rendered.
  */
-function DisplayTrigger({ placeholder, hourCycle, naming }: { placeholder: string; hourCycle?: 12 | 24; naming: DisplayNaming }) {
+function DisplayTrigger({ placeholder, hourCycle, displayFormat, naming }: { placeholder: string; hourCycle?: 12 | 24; displayFormat?: Intl.DateTimeFormatOptions; naming: DisplayNaming }) {
   const state = useContext(DatePickerStateContext)!;
   const { locale } = useLocale();
   const figureId = useId();
   const buttonId = useId();
   const name = naming.labelId ?? naming.ariaLabelledby ?? (naming.ariaLabel ? buttonId : undefined);
   const moment = state.value as CalendarDateTime | null;
-  const format = new DateFormatter(locale, {
-    weekday: 'short',
-    day: 'numeric',
-    month: 'short',
-    hour: 'numeric',
-    minute: '2-digit',
-    timeZone: 'UTC',
-    ...(hourCycle === undefined ? undefined : { hourCycle: hourCycle === 12 ? 'h12' : 'h23' }),
-  });
+  const format = new DateFormatter(locale, displayFormatOptions(displayFormat, hourCycle));
   return (
     <Group className="kit-date-time-picker__bar">
       <AriaButton
@@ -132,6 +146,7 @@ export function DateTimePicker({
   size = 'default',
   descriptionPlacement = 'below',
   placeholder = 'Choose a date and time',
+  displayFormat,
   today,
   firstDayOfWeek,
   calendarLabel = 'Show calendar',
@@ -178,6 +193,7 @@ export function DateTimePicker({
             <DisplayTrigger
               placeholder={placeholder}
               hourCycle={hourCycle}
+              displayFormat={displayFormat}
               naming={{ labelId: label !== undefined ? labelId : undefined, ariaLabel: rest['aria-label'], ariaLabelledby: rest['aria-labelledby'] }}
             />
           </>
