@@ -40,6 +40,7 @@ export type IconName =
   | 'format_list_bulleted'
   | 'format_underlined'
   | 'globe'
+  | 'graphic_eq'
   | 'help'
   | 'info'
   | 'link'
@@ -129,6 +130,8 @@ export const iconFormatListBulleted = 'M377-198v-60h463v60H377Zm0-252v-60h463v60
 export const iconFormatUnderlined = 'M200-140v-60h560v60H200Zm123.5-198.5Q267-397 267-497v-343h83v343q0 63 34 101t96 38q62 0 96-38t34-101v-343h83v343q0 100-56.5 158.5T480-280q-100 0-156.5-58.5Z';
 /** The `globe` glyph's path data. */
 export const iconGlobe = 'M324-111.5Q251-143 197-197t-85.5-127Q80-397 80-480t31.5-156Q143-709 197-763t127-85.5Q397-880 480-880t156 31.5Q709-817 763-763t85.5 127Q880-563 880-480t-31.5 156Q817-251 763-197t-127 85.5Q563-80 480-80t-156-31.5ZM437-141v-82q-35 0-59-26t-24-61v-44L149-559q-5 20-7 39.5t-2 39.5q0 130 84.5 227T437-141Zm294-108q44-48 66.5-107.5T820-480q0-106-58-192.5T607-799v18q0 35-24 61t-59 26h-87v87q0 17-13.5 28T393-568h-83v88h258q17 0 28 13t11 30v127h43q29 0 51 17t30 44Z';
+/** The `graphic_eq` glyph's path data. */
+export const iconGraphicEq = 'M285-240v-480h60v480h-60ZM450-80v-800h60v800h-60ZM120-400v-160h60v160h-60Zm495 160v-480h60v480h-60Zm165-160v-160h60v160h-60Z';
 /** The `help` glyph's path data. */
 export const iconHelp = 'M511-258q11-11 11-27t-11-27q-11-11-27-11t-27 11q-11 11-11 27t11 27q11 11 27 11t27-11Zm-62-135h59q0-26 6.5-47.5T555-490q31-26 44-51t13-55q0-53-34.5-85T486-713q-49 0-86.5 24.5T345-621l53 20q11-28 33-43.5t52-15.5q34 0 55 18.5t21 47.5q0 22-13 41.5T508-512q-30 26-44.5 51.5T449-393Zm31 313q-82 0-155-31.5t-127.5-86Q143-252 111.5-325T80-480q0-83 31.5-156t86-127Q252-817 325-848.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 82-31.5 155T763-197.5q-54 54.5-127 86T480-80Zm0-60q142 0 241-99.5T820-480q0-142-99-241t-241-99q-141 0-240.5 99T140-480q0 141 99.5 240.5T480-140Zm0-340Z';
 /** The `info` glyph's path data. */
@@ -226,6 +229,7 @@ const paths: Record<IconName, string> = {
   format_list_bulleted: iconFormatListBulleted,
   format_underlined: iconFormatUnderlined,
   globe: iconGlobe,
+  graphic_eq: iconGraphicEq,
   help: iconHelp,
   info: iconInfo,
   link: iconLink,
