@@ -412,6 +412,8 @@
 --kit-comp-chip-status-icon-size @ :root	1.25rem
 --kit-comp-chip-status-neutral-container @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-surface-container-highest)
 --kit-comp-chip-status-neutral-label @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-on-surface-variant)
+--kit-comp-chip-status-outline @ :root	transparent
+--kit-comp-chip-status-outline-width @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-comp-chip-outline-width)
 --kit-comp-chip-status-primary-container @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-primary-container)
 --kit-comp-chip-status-primary-label @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-on-primary-container)
 --kit-comp-chip-status-projected-label @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-on-surface-variant)

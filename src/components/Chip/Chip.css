@@ -102,8 +102,9 @@
 
   .kit-chip[data-kind="status"] .kit-chip__container {
     --_kit-chip-container: var(--kit-comp-chip-status-neutral-container);
-    --_kit-chip-outline: transparent;
+    --_kit-chip-outline: var(--kit-comp-chip-status-outline);
 
+    border-width: var(--kit-comp-chip-status-outline-width);
     color: var(--kit-comp-chip-status-neutral-label);
   }
 

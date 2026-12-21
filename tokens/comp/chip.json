@@ -20,6 +20,8 @@
       "label-weight": { "$type": "fontWeight", "$value": "{sys.typescale.label-large.weight}" },
       "label-line-height": { "$type": "dimension", "$value": "{sys.typescale.label-large.line-height}" },
       "label-tracking": { "$type": "dimension", "$value": "{sys.typescale.label-large.tracking}" },
+      "status-outline": { "$type": "color", "$value": "transparent", "$description": "A status chip's outline; none by default. A projected chip keeps its own dashed outline colour." },
+      "status-outline-width": { "$type": "dimension", "$value": "{comp.chip.outline-width}" },
       "status-icon-size": { "$type": "dimension", "$value": "1.25rem" },
       "status-neutral-container": { "$type": "color", "$value": "{sys.color.surface-container-highest}" },
       "status-neutral-label": { "$type": "color", "$value": "{sys.color.on-surface-variant}" },

@@ -184,6 +184,7 @@
     --kit-comp-chip-height: 2rem;
     --kit-comp-chip-icon-size: 1.125rem;
     --kit-comp-chip-container: transparent;
+    --kit-comp-chip-status-outline: transparent; /** A status chip's outline; none by default. A projected chip keeps its own dashed outline colour. */
     --kit-comp-chip-status-icon-size: 1.25rem;
     --kit-comp-choice-list-min-height: 3.5rem;
     --kit-comp-choice-tile-group-min-height: 7rem; /** The shortest tile, in rem so tiles grow with the text size; never below the target tokens. */
@@ -1314,6 +1315,7 @@
     --kit-comp-chip-selected-edge-color: var(--kit-comp-chip-selected-container);
     --kit-comp-chip-shape: var(--kit-sys-shape-corner);
     --kit-comp-chip-label-weight: var(--kit-sys-typescale-label-large-weight);
+    --kit-comp-chip-status-outline-width: var(--kit-comp-chip-outline-width);
     --kit-comp-choice-list-gap: var(--kit-sys-space-100);
     --kit-comp-choice-list-padding-block: var(--kit-sys-space-150);
     --kit-comp-choice-list-padding-inline: var(--kit-sys-space-200);

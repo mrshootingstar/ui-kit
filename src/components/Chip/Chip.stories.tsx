@@ -14,7 +14,7 @@ A compact filter, action or link, or a status. \`kind="status"\` is not interact
 
 **State hooks:** \`[data-kind]\`, \`[data-status]\` (status chips), \`[data-selected]\`, \`[data-hovered]\`, \`[data-pressed]\`, \`[data-focus-visible]\`, \`[data-disabled]\`.
 
-**Custom properties:** \`--kit-comp-chip-container\` (an unchosen chip's fill; \`transparent\` by default, set a surface-container tier for chips on a tinted page), \`--kit-comp-chip-height\`, \`--kit-comp-chip-padding-inline\`, \`--kit-comp-chip-gap\`, \`--kit-comp-chip-icon-size\`, \`--kit-comp-chip-outline\`, \`--kit-comp-chip-outline-width\`, \`--kit-comp-chip-label\`, \`--kit-comp-chip-icon\`, \`--kit-comp-chip-selected-container\`, \`--kit-comp-chip-selected-label\`, \`--kit-comp-chip-disabled\`, \`--kit-comp-chip-shape\`, \`--kit-comp-chip-label-*\`, \`--kit-comp-chip-status-icon-size\`, \`--kit-comp-chip-status-{neutral,success,warning,error,primary,tertiary}-container\`, \`--kit-comp-chip-status-{neutral,success,warning,error,primary,tertiary}-label\`, \`--kit-comp-chip-status-projected-outline\`, \`--kit-comp-chip-status-projected-label\`. Shared: \`--kit-sys-target-min\`, \`--kit-sys-focus-*\`, \`--kit-sys-state-*\`.
+**Custom properties:** \`--kit-comp-chip-container\` (an unchosen chip's fill; \`transparent\` by default, set a surface-container tier for chips on a tinted page), \`--kit-comp-chip-height\`, \`--kit-comp-chip-padding-inline\`, \`--kit-comp-chip-gap\`, \`--kit-comp-chip-icon-size\`, \`--kit-comp-chip-outline\`, \`--kit-comp-chip-outline-width\`, \`--kit-comp-chip-status-outline\` (a status chip's outline, \`transparent\` by default; a projected chip keeps its own), \`--kit-comp-chip-status-outline-width\`, \`--kit-comp-chip-label\`, \`--kit-comp-chip-icon\`, \`--kit-comp-chip-selected-container\`, \`--kit-comp-chip-selected-label\`, \`--kit-comp-chip-disabled\`, \`--kit-comp-chip-shape\`, \`--kit-comp-chip-label-*\`, \`--kit-comp-chip-status-icon-size\`, \`--kit-comp-chip-status-{neutral,success,warning,error,primary,tertiary}-container\`, \`--kit-comp-chip-status-{neutral,success,warning,error,primary,tertiary}-label\`, \`--kit-comp-chip-status-projected-outline\`, \`--kit-comp-chip-status-projected-label\`. Shared: \`--kit-sys-target-min\`, \`--kit-sys-focus-*\`, \`--kit-sys-state-*\`.
 `;
 
 const meta = {
@@ -115,6 +115,19 @@ export const Status: Story = {
     await expect(canvas.queryByRole('button')).toBeNull();
     await expect(canvas.getByText('Free on your dates').closest('.kit-chip')).toHaveAttribute('data-status', 'success');
   },
+};
+
+/** Tag chips drawn with a thin outline, by `--kit-comp-chip-status-outline` on their row. */
+export const StatusOutline: Story = {
+  render: () => (
+    <div className="kit-showcase__row" style={{ '--kit-comp-chip-status-outline': 'var(--kit-sys-color-outline)' } as CSSProperties}>
+      <Chip kind="status">Bakery</Chip>
+      <Chip kind="status">Holiday</Chip>
+      <Chip kind="status" status="projected">
+        Next: Wed 9 Dec
+      </Chip>
+    </div>
+  ),
 };
 
 /** \`status="projected"\`: upcoming dates that are planned but not yet real, by a dashed outline and the words. */

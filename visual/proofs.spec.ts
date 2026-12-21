@@ -767,6 +767,22 @@ test('projected chip: a dashed outline and no fill, readable, no axe violations'
   expect(await runAxe(page, '.kit-showcase__row')).toEqual([]);
 });
 
+test('status chip outline: none by default, drawn by its token, a projected chip keeps its dashes (#218)', async ({ page }) => {
+  const outline = (node: Element) => {
+    const style = getComputedStyle(node);
+    return [style.borderTopStyle, style.borderTopWidth, style.borderTopColor];
+  };
+  await page.goto('/iframe.html?id=components-chip--status&viewMode=story&globals=mode:light;contrast:medium');
+  const plain = page.locator('.kit-chip[data-kind="status"] .kit-chip__container').first();
+  expect(await plain.evaluate(outline)).toEqual(['solid', '1px', 'rgba(0, 0, 0, 0)']);
+  await page.goto('/iframe.html?id=components-chip--status-outline&viewMode=story&globals=mode:light;contrast:medium');
+  const chips = page.locator('.kit-chip[data-kind="status"] .kit-chip__container');
+  const [style, width, color] = await chips.first().evaluate(outline);
+  expect([style, width]).toEqual(['solid', '1px']);
+  expect(color).not.toBe('rgba(0, 0, 0, 0)');
+  expect((await chips.nth(2).evaluate(outline))[0]).toBe('dashed');
+});
+
 test('checkbox group: the label in the radio group label role, items on its start edge, item descriptions under their labels, no axe violations', async ({ page }) => {
   await page.goto('/iframe.html?id=components-checkboxgroup--default&viewMode=story&globals=mode:light;contrast:medium');
   const group = page.getByRole('group', { name: 'Post to' });
