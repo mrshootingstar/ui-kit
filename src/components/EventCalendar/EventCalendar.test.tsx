@@ -74,6 +74,21 @@ describe('EventCalendar', () => {
     expect(onAnchorChange).toHaveBeenLastCalledWith('2026-12-14');
   });
 
+  it('moves by day with Up and Down in the week only when asked', async () => {
+    const onAnchorChange = vi.fn();
+    const { rerender } = render(inBritish(<EventCalendar {...base} onAnchorChange={onAnchorChange} />));
+    await userEvent.tab();
+    await userEvent.keyboard('{ArrowDown}');
+    expect(screen.getByRole('button', { name: /Wednesday 9 December/ })).toHaveFocus();
+    rerender(inBritish(<EventCalendar {...base} weekKeyAxis="both" onAnchorChange={onAnchorChange} />));
+    await userEvent.keyboard('{ArrowDown}');
+    expect(screen.getByRole('button', { name: /Thursday 10 December/ })).toHaveFocus();
+    await userEvent.keyboard('{ArrowUp}{ArrowUp}');
+    expect(screen.getByRole('button', { name: /Tuesday 8 December/ })).toHaveFocus();
+    await userEvent.keyboard('{Home}{ArrowUp}');
+    expect(onAnchorChange).toHaveBeenLastCalledWith('2026-12-06');
+  });
+
   it('shows the error in place of the grid, and skeletons while loading', () => {
     const { rerender } = render(inBritish(<EventCalendar {...base} error={<p>Could not load</p>} />));
     expect(screen.queryByRole('grid')).toBeNull();

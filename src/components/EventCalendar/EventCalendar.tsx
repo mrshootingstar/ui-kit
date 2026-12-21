@@ -4,7 +4,7 @@ import { parseDate } from '@internationalized/date';
 import { browserFocus, browserInlineSize, browserScrollWithin } from '../../adapters';
 import { iconCheck, iconViewBox } from '../../icons';
 import { assignRef, cx } from '../../internal';
-import { byDay, inMonth, isDayKey, mostUrgent, movedDay, shownDays, type CalendarView, type WeekStart } from './days';
+import { byDay, inMonth, isDayKey, mostUrgent, movedDay, movedRow, shownDays, type CalendarView, type WeekStart } from './days';
 import { DefaultEntry, StatusGlyph, type EventEntry } from './Entry';
 import { HourGrid } from './HourGrid';
 
@@ -27,6 +27,11 @@ export type EventCalendarProps = {
   firstDayOfWeek?: WeekStart;
   /** `auto` shows the strip when a column would be under 7.5rem: on a phone, or at large text sizes. */
   weekLayout?: 'auto' | 'columns' | 'strip';
+  /**
+   * `both` lets Up and Down also move to the previous and next day in the week, for a page that stacks the week's
+   * days as rows; `horizontal` by default. The month and the hour grid keep their own Up and Down.
+   */
+  weekKeyAxis?: 'horizontal' | 'both';
   /** The most entries a day lists (6 in the week, 3 in the month); a day over it lists one fewer and its overflow button. */
   maxPerDay?: number;
   /** The slots for an entry's marks, 4 by default; past it the last slot becomes "+N", so 4 shows three marks and "+7" for ten. */
@@ -141,6 +146,7 @@ export function EventCalendar({
   onOpenEntry,
   firstDayOfWeek = 'mon',
   weekLayout = 'auto',
+  weekKeyAxis = 'horizontal',
   maxPerDay,
   maxMarks = 4,
   viewAll,
@@ -197,7 +203,8 @@ export function EventCalendar({
 
   const onKeyDown = (event: KeyboardEvent) => {
     if (!isDayKey(event.key) || event.target !== controls.current.get(focused)) return;
-    const next = movedDay(event.key, focused, view, direction === 'rtl', locale, firstDayOfWeek);
+    const row = view === 'week' && weekKeyAxis === 'both' ? movedRow(event.key, focused) : null;
+    const next = row ?? movedDay(event.key, focused, view, direction === 'rtl', locale, firstDayOfWeek);
     if (!next) return;
     event.preventDefault();
     const inSpan = days.includes(next) && (view === 'week' || inMonth(next, anchor));

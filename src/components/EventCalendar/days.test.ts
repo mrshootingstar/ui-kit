@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { byDay, inMonth, mostUrgent, movedDay, shownDays } from './days';
+import { byDay, inMonth, mostUrgent, movedDay, movedRow, shownDays } from './days';
 
 describe('shownDays', () => {
   it('is the week around the anchor from its first day', () => {
@@ -24,6 +24,12 @@ describe('movedDay', () => {
     expect(move('ArrowDown', '2026-12-10', 'week')).toBeNull();
     expect([move('Home', '2026-12-10'), move('End', '2026-12-10')]).toEqual(['2026-12-07', '2026-12-13']);
     expect([move('PageDown', '2026-12-10', 'week'), move('PageUp', '2026-12-10')]).toEqual(['2026-12-17', '2026-11-10']);
+  });
+});
+
+describe('movedRow', () => {
+  it('moves a day with Up and Down, and leaves every other key alone', () => {
+    expect([movedRow('ArrowUp', '2026-12-10'), movedRow('ArrowDown', '2026-12-31'), movedRow('ArrowRight', '2026-12-10')]).toEqual(['2026-12-09', '2027-01-01', null]);
   });
 });
 

@@ -61,6 +61,10 @@ export function movedDay(key: DayKey, day: string, view: CalendarView, rtl: bool
   }
 }
 
+/** The day Up or Down moves to in a week whose days are stacked as rows; null for any other key. */
+export const movedRow = (key: DayKey, day: string): string | null =>
+  key === 'ArrowUp' || key === 'ArrowDown' ? parseDate(day).add({ days: key === 'ArrowDown' ? 1 : -1 }).toString() : null;
+
 /** The status that matters most among several, for a narrow cell's one glyph. */
 const urgency = ['attention', 'in-progress', 'scheduled', 'draft', 'projected', 'done'] as const;
 export type EventStatus = (typeof urgency)[number];
