@@ -45,6 +45,12 @@ export type DateTimePickerProps = DateFieldBaseProps & {
    * is a local time.
    */
   displayFormat?: Intl.DateTimeFormatOptions;
+  /**
+   * Writes the display figure's text itself, from the moment as in `value`, for a wording no locale gives, such as
+   * "Mon 21 Dec, 7:15 PM". It wins over `displayFormat`, and `hourCycle` then sets only the time entry; the button's
+   * name follows the figure. `display` variant only.
+   */
+  formatDisplay?: (value: string) => string;
   /** The ISO day drawn with the today marker; the platform's today when left out. */
   today?: string;
   firstDayOfWeek?: CalendarFirstDay;
@@ -102,14 +108,21 @@ type DisplayNaming = { labelId?: string; ariaLabel?: string; ariaLabelledby?: st
  * field's name (the drawn label, `aria-labelledby` or `aria-label`) followed by the moment, and it
  * references only elements that are rendered.
  */
-function DisplayTrigger({ placeholder, hourCycle, displayFormat, naming }: { placeholder: string; hourCycle?: 12 | 24; displayFormat?: Intl.DateTimeFormatOptions; naming: DisplayNaming }) {
+function DisplayTrigger({
+  placeholder,
+  hourCycle,
+  displayFormat,
+  formatDisplay,
+  naming,
+}: Pick<DateTimePickerProps, 'hourCycle' | 'displayFormat' | 'formatDisplay'> & { placeholder: string; naming: DisplayNaming }) {
   const state = useContext(DatePickerStateContext)!;
   const { locale } = useLocale();
   const figureId = useId();
   const buttonId = useId();
   const name = naming.labelId ?? naming.ariaLabelledby ?? (naming.ariaLabel ? buttonId : undefined);
   const moment = state.value as CalendarDateTime | null;
-  const format = new DateFormatter(locale, displayFormatOptions(displayFormat, hourCycle));
+  const figure = (value: CalendarDateTime) =>
+    formatDisplay ? formatDisplay(momentOf(value)) : new DateFormatter(locale, displayFormatOptions(displayFormat, hourCycle)).format(value.toDate('UTC'));
   return (
     <Group className="kit-date-time-picker__bar">
       <AriaButton
@@ -119,7 +132,7 @@ function DisplayTrigger({ placeholder, hourCycle, displayFormat, naming }: { pla
         aria-labelledby={name ? `${name} ${figureId}` : figureId}
       >
         <span id={figureId} className="kit-date-time-picker__figure" data-placeholder={moment ? undefined : ''}>
-          {moment ? format.format(moment.toDate('UTC')) : placeholder}
+          {moment ? figure(moment) : placeholder}
         </span>
         <Mark kind="chevron" className="kit-date-picker__chevron" />
       </AriaButton>
@@ -147,6 +160,7 @@ export function DateTimePicker({
   descriptionPlacement = 'below',
   placeholder = 'Choose a date and time',
   displayFormat,
+  formatDisplay,
   today,
   firstDayOfWeek,
   calendarLabel = 'Show calendar',
@@ -194,6 +208,7 @@ export function DateTimePicker({
               placeholder={placeholder}
               hourCycle={hourCycle}
               displayFormat={displayFormat}
+              formatDisplay={formatDisplay}
               naming={{ labelId: label !== undefined ? labelId : undefined, ariaLabel: rest['aria-label'], ariaLabelledby: rest['aria-labelledby'] }}
             />
           </>

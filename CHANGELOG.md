@@ -2,6 +2,12 @@
 
 All notable changes to this kit. Versions follow semantic versioning.
 
+## 10.17.0
+
+A caller-written figure for DateTimePicker's display variant, from consumer-h (#222).
+
+- **DateTimePicker formatDisplay** (#222, consumer-h): `formatDisplay?: (value: string) => string` on `DateTimePicker` writes the display variant's figure from the moment (as in `value`), for a wording no locale gives, such as "Mon 21 Dec, 7:15 PM". It wins over `displayFormat`, the button's name follows it, and the placeholder still shows while empty. Left out, nothing changes.
+
 ## 10.16.1
 
 EventCalendar's month keeps its entries and weekday names at more widths, from consumer-h (#221).

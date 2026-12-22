@@ -1,10 +1,10 @@
 {
   "api.txt": {
-    "sha256": "de6123d68ff58b167ed324d5378a4ea25aae5eab6bd4c6393aff710eaf2cdf74",
+    "sha256": "3f5f75aa22a2dc73f88d682b52eaa0dec75faa8e5d81521c2296c163d4053750",
     "lines": 2738
   },
   "api-shapes.txt": {
-    "sha256": "0af72b36ca89756149362e49a35f29204575551c97f1315aa2f8b98d6c7d7abb",
+    "sha256": "772d608f7eb2abd68b1a54bf49cf6fc0633454b64f5eccbbe862d6a68fede3c6",
     "lines": 1133
   },
   "token-values.txt": {

@@ -119,6 +119,19 @@ describe('DateTimePicker displayFormat (#211)', () => {
   });
 });
 
+describe('DateTimePicker formatDisplay (#222)', () => {
+  it('writes the figure and the button name from the moment, over displayFormat, and leaves the placeholder alone', () => {
+    const formatDisplay = vi.fn(() => 'Mon 21 Dec, 7:15 PM');
+    const props = { variant: 'display', label: 'When', placeholder: 'Choose a time', displayFormat: { month: 'long' }, formatDisplay } as const;
+    const { rerender } = render(<DateTimePicker {...props} value={null} />);
+    expect(screen.getByRole('button', { name: 'When Choose a time' })).toBeInTheDocument();
+    expect(formatDisplay).not.toHaveBeenCalled();
+    rerender(<DateTimePicker {...props} value="2026-12-21T19:15" />);
+    expect(screen.getByRole('button', { name: 'When Mon 21 Dec, 7:15 PM' })).toBeInTheDocument();
+    expect(formatDisplay).toHaveBeenLastCalledWith('2026-12-21T19:15');
+  });
+});
+
 describe('DateTimePicker segment targets (#188)', () => {
   it('gives every editable segment, and no literal, the 24px target floor', () => {
     render(<DateTimePicker label="Starts" defaultValue="2026-12-06T07:00" hourCycle={12} />);
