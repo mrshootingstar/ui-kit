@@ -421,7 +421,17 @@ const runAxe = (page: Page, include: string) =>
   page.evaluate(async (selector) => {
     type Axe = { run: (context: object, options?: object) => Promise<{ violations: { id: string; nodes: { target: string[] }[] }[] }> };
     const { axe } = window as unknown as { axe: Axe };
-    const { violations } = await axe.run({ include: [selector] });
+    let result;
+    // Storybook's accessibility panel may be running axe in the same page; wait for it to finish.
+    for (let attempt = 0; !result; attempt += 1) {
+      try {
+        result = await axe.run({ include: [selector] });
+      } catch (error) {
+        if (attempt > 20 || !String(error).includes('already running')) throw error;
+        await new Promise((done) => setTimeout(done, 250));
+      }
+    }
+    const { violations } = result;
     return violations.map((violation) => `${violation.id}: ${violation.nodes.map((node) => node.target.join(' ')).join(', ')}`);
   }, include);
 
@@ -862,6 +872,39 @@ test('listbox select: a press on the label, the padding or the value opens the l
   await expect(trigger).toBeDisabled();
   for (const [x, y] of await points()) await page.mouse.click(x, y);
   await expect(page.getByRole('listbox')).toHaveCount(0);
+});
+
+test('event calendar month steps: entries from 50rem, short weekday names from 30rem, single letters below, nothing cut off (#221)', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 1000 });
+  await page.goto(calendarStory('month'));
+  const grid = page.getByRole('grid', { name: 'December 2026' });
+  // Outer widths; the grid's own padding takes 8px of each.
+  for (const [width, entries, short] of [[843, true, true], [808, true, true], [806, false, true], [488, false, true], [486, false, false]] as const) {
+    await grid.evaluate((node, size) => {
+      node.style.boxSizing = 'border-box';
+      node.style.inlineSize = `${size}px`;
+    }, width);
+    await expect(grid.locator('.kit-event').first()).toBeVisible({ visible: entries });
+    await expect(grid.locator('.kit-event-calendar__weekday-short').first()).toBeVisible({ visible: short });
+    await expect(grid.locator('.kit-event-calendar__weekday-narrow').first()).toBeVisible({ visible: !short });
+    const cut = await grid.locator('.kit-event-calendar__weekday-head, .kit-event-calendar__head').evaluateAll((heads) => heads.filter((head) => head.scrollWidth > head.clientWidth + 1).length);
+    expect(cut).toBe(0);
+    if (!entries) continue;
+    // Each entry keeps its time on one line and room for its title, at the 48px target.
+    const looks = await grid.locator('.kit-event').evaluateAll((items) =>
+      items.map((item) => {
+        const time = item.querySelector('.kit-event__time')!;
+        return {
+          height: item.getBoundingClientRect().height,
+          timeLines: Math.round(time.getBoundingClientRect().height / parseFloat(getComputedStyle(time).lineHeight)),
+          timeCut: time.scrollWidth > time.clientWidth + 1,
+          title: item.querySelector('.kit-event__title')!.getBoundingClientRect().width,
+        };
+      }),
+    );
+    for (const look of looks) expect(look).toMatchObject({ height: 48, timeLines: 1, timeCut: false });
+    expect(Math.min(...looks.map((look) => look.title))).toBeGreaterThanOrEqual(32);
+  }
 });
 
 test('checkbox group: the label in the radio group label role, items on its start edge, item descriptions under their labels, no axe violations', async ({ page }) => {

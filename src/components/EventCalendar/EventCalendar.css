@@ -722,8 +722,30 @@
     white-space: nowrap;
   }
 
-  /* Narrow month cells (under 7.5rem): the count figure and the most urgent glyph, no entries. */
-  @container kit-event-calendar (inline-size < 52.5rem) {
+  /* Cells too narrow for a time and a title on one line: the time takes its own line, the title and glyph the next. */
+  @container kit-event-calendar (inline-size < 75rem) {
+    .kit-event-calendar[data-layout="month"] .kit-event {
+      flex-wrap: wrap;
+      row-gap: 0;
+      align-content: center;
+    }
+
+    .kit-event-calendar[data-layout="month"] .kit-event__time {
+      flex: 1 0 100%;
+      white-space: nowrap;
+    }
+
+    .kit-event-calendar[data-layout="month"] .kit-event__title {
+      flex: 1 1 0;
+    }
+
+    .kit-event-calendar[data-layout="month"] .kit-event__status {
+      flex: none;
+    }
+  }
+
+  /* Narrow month cells (under about 6.9rem): the count figure and the most urgent glyph, no entries. */
+  @container kit-event-calendar (inline-size < 50rem) {
     .kit-event-calendar[data-layout="month"] :is(.kit-event-calendar__row, .kit-event-calendar__weekdays) {
       gap: var(--kit-comp-event-calendar-strip-gap);
     }
@@ -731,15 +753,6 @@
     .kit-event-calendar[data-layout="month"] .kit-event-calendar__day {
       min-block-size: max(var(--kit-sys-target-min), var(--kit-sys-target-floor));
       padding-block-end: 0;
-    }
-
-    /* Single-letter weekday heads; each head keeps the full name as its accessible name. */
-    .kit-event-calendar[data-layout="month"] .kit-event-calendar__weekday-short {
-      display: none;
-    }
-
-    .kit-event-calendar[data-layout="month"] .kit-event-calendar__weekday-narrow {
-      display: inline;
     }
 
     .kit-event-calendar[data-layout="month"] .kit-event-calendar__glyphs {
@@ -768,6 +781,17 @@
       font-variant-numeric: proportional-nums;
       white-space: nowrap;
       line-height: var(--kit-comp-event-calendar-time-line-height);
+    }
+  }
+
+  /* Single-letter weekday heads once a short name may not fit; each head keeps the full name as its accessible name. */
+  @container kit-event-calendar (inline-size < 30rem) {
+    .kit-event-calendar[data-layout="month"] .kit-event-calendar__weekday-short {
+      display: none;
+    }
+
+    .kit-event-calendar[data-layout="month"] .kit-event-calendar__weekday-narrow {
+      display: inline;
     }
   }
 

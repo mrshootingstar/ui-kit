@@ -2,6 +2,12 @@
 
 All notable changes to this kit. Versions follow semantic versioning.
 
+## 10.16.1
+
+EventCalendar's month keeps its entries and weekday names at more widths, from consumer-h (#221).
+
+- **EventCalendar month steps** (#221, consumer-h): the month lists its entries from a content box of 50rem (was 52.5rem), so a grid in 8 of 12 desktop columns shows them. Below that, weekday heads keep their short names ("Mon") down to 30rem instead of turning to single letters at the same step. Below 75rem an entry puts its time on one line and its title and status glyph on the next, where the title had been squeezed out of sight. All three steps follow the text size.
+
 ## 10.16.0
 
 Each icon glyph as its own export, so a route pays only for the glyphs it draws, a leading picture on radio options, redo and question-mark icons, status glyphs on low callouts, wider gaps between strip days, a fix for hour grids that stretched the page, a 48px MediaGrid check target, a display format for DateTimePicker, an end-pointing open chevron for SelectableList, a FileDrop without its own button, a field label weight token, a waveform icon, status chip outline tokens, connected segments that hug their labels, Up and Down keys and partial meter squares for EventCalendar's week, and a Select that opens from anywhere in its field, from consumer-f, consumer-h and consumer-i (#203 to #220).
