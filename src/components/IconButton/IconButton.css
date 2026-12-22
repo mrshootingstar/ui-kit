@@ -131,6 +131,18 @@
     pointer-events: none;
   }
 
+  /*
+   * A long count, or large text, takes the badge past the button; the margin keeps that much room, so it never covers
+   * the next control (#225). 0.75em a character leaves room for wider faces.
+   */
+  .kit-icon-button:has(> .kit-icon-button__badge) {
+    --_kit-icon-button-half: calc(max(var(--kit-sys-target-min), var(--kit-sys-target-floor)) / 2);
+    --_kit-icon-button-badge-start: calc(var(--kit-comp-icon-button-icon-size) / 2 - var(--kit-comp-icon-button-badge-overlap-inline));
+    --_kit-icon-button-badge-width: calc(var(--_kit-icon-button-badge-characters, 1) * 0.75 * var(--kit-comp-icon-button-badge-label-size) + 2 * var(--kit-comp-icon-button-badge-padding-inline));
+
+    margin-inline-end: max(0 * var(--_kit-icon-button-half), var(--_kit-icon-button-badge-start) + var(--_kit-icon-button-badge-width) - var(--_kit-icon-button-half));
+  }
+
   .kit-icon-button__tooltip {
     box-sizing: border-box;
     max-inline-size: max-content;

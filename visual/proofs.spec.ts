@@ -2454,6 +2454,32 @@ for (const scale of [100, 200]) {
   });
 }
 
+for (const [scale, dir] of [[100, 'ltr'], [200, 'ltr'], [200, 'rtl']] as const) {
+  test(`icon button count badge at ${scale}% text, ${dir}: never covers the control right beside it, and a short count moves nothing (#225)`, async ({ page }) => {
+    await page.goto(chartStory('iconbutton--with-badge'));
+    await page.addStyleTag({ content: `html { font-size: ${scale}% !important; } [data-proof="badge"] { gap: 0 !important; }` });
+    await expect(page.locator('[data-proof="badge"] .kit-icon-button')).toHaveCount(4);
+    await page.evaluate((value) => {
+      document.documentElement.dir = value;
+      return document.fonts.ready;
+    }, dir);
+    const looks = await page.locator('[data-proof="badge"] .kit-icon-button').evaluateAll((nodes, rtl) =>
+      nodes.map((node, index) => {
+        const badge = node.querySelector('.kit-icon-button__badge')?.getBoundingClientRect();
+        const next = nodes[index + 1]?.getBoundingClientRect();
+        const room = parseFloat(getComputedStyle(node).marginInlineEnd);
+        if (!badge || !next) return { room, over: 0, spare: 0 };
+        const box = node.getBoundingClientRect();
+        return { room, over: rtl ? next.right - badge.left : badge.right - next.left, spare: room - (rtl ? box.left - badge.left : badge.right - box.right) };
+      }), dir === 'rtl');
+    for (const look of looks) expect(look.over).toBeLessThanOrEqual(0.5);
+    // The room is the badge's own overhang, not a guess far past it.
+    for (const look of looks.filter(({ room }) => room > 0)) expect(look.spare).toBeLessThanOrEqual(scale === 200 ? 10 : 5);
+    expect(looks[3]!.room).toBe(0);
+    if (scale === 100) expect(looks[0]!.room).toBe(0);
+  });
+}
+
 test('two plain page sections are one section gap apart, the rule in its middle (#183)', async ({ page }) => {
   await page.goto('/iframe.html?id=layout-pagesection--sequence&viewMode=story&globals=mode:light;contrast:medium');
   const sections = page.locator('.kit-page-section');

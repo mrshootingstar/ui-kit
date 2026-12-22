@@ -2,6 +2,12 @@
 
 All notable changes to this kit. Versions follow semantic versioning.
 
+## 10.17.1
+
+An IconButton count badge that never covers the next control, from consumer-h (#225).
+
+- **IconButton badge keeps its room** (#225, consumer-h): when a count badge reaches past its button, as "50+" does at 200% text, the button now takes a margin on its end side as wide as that overhang, so the badge never covers the control beside it. The button, its icon and the badge keep their size and place. A one- or two-character badge at default text needs no margin, so nothing moves; a three-character one ("99+") moves the next control by a few pixels.
+
 ## 10.17.0
 
 A caller-written figure for DateTimePicker's display variant, a Badge and a Callout action that stay inside narrow containers at large text, and month entries and weekday names at more calendar widths, from consumer-h (#221 to #224).

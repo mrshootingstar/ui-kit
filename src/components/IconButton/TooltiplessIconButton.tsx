@@ -1,4 +1,4 @@
-import { createContext, useContext, type ReactNode, type Ref } from 'react';
+import { createContext, useContext, type CSSProperties, type ReactNode, type Ref } from 'react';
 import {
   Button as AriaButton,
   Link as AriaLink,
@@ -49,18 +49,27 @@ export const IconButtonBadgeContext = createContext<{ count?: number; max?: numb
 /** IconButton's toggle state (#193), `isSelected`, handed to the shared control without changing its props. */
 export const IconButtonToggleContext = createContext<boolean | undefined>(undefined);
 
-/** The count badge on the icon's corner; hidden from assistive technology, so the label carries the count. */
-function CountBadge() {
+/** The count badge's text, or undefined when there is nothing to count. */
+function useBadgeText() {
   const { count, max = 99 } = useContext(IconButtonBadgeContext);
   const { locale } = useLocale();
-  if (!count || count <= 0) return null;
+  if (!count || count <= 0) return undefined;
   const format = new Intl.NumberFormat(locale);
+  return count > max ? `${format.format(max)}+` : format.format(count);
+}
+
+/** The count badge on the icon's corner; hidden from assistive technology, so the label carries the count. */
+function CountBadge({ text }: { text: string | undefined }) {
+  if (!text) return null;
   return (
     <span className="kit-icon-button__badge" aria-hidden="true">
-      {count > max ? `${format.format(max)}+` : format.format(count)}
+      {text}
     </span>
   );
 }
+
+/** The badge's length, from which the styles reserve the room it takes past the button (#225). */
+const badgeRoom = (text: string | undefined) => (text ? ({ '--_kit-icon-button-badge-characters': text.length } as CSSProperties) : undefined);
 
 /**
  * The icon button itself, shared with IconButton, which wraps it in a tooltip trigger. Its props mirror
@@ -75,21 +84,22 @@ export function IconButtonControl({
   // The pending announcement names the button by reference; leaving drops it, so it never outlives the name (#189).
   const buttonRef = useForgetAnnouncements(browserAnnouncements, controlRef);
   const isSelected = useContext(IconButtonToggleContext);
+  const badge = useBadgeText();
   if (isLink(props)) {
     const { icon, label, className, ...rest } = props;
     return (
-      <AriaLink {...rest} ref={controlRef as Ref<HTMLAnchorElement>} aria-label={label} className={cx('kit-icon-button', className)}>
+      <AriaLink {...rest} ref={controlRef as Ref<HTMLAnchorElement>} aria-label={label} className={cx('kit-icon-button', className)} style={badgeRoom(badge)}>
         <Glyph icon={icon} />
-        <CountBadge />
+        <CountBadge text={badge} />
       </AriaLink>
     );
   }
   const { icon, label, className, ...rest } = props;
   const toggle = isSelected === undefined ? {} : { 'aria-pressed': isSelected, 'data-selected': isSelected || undefined };
   return (
-    <AriaButton {...rest} {...toggle} ref={buttonRef} aria-label={label} className={cx('kit-icon-button', className)}>
+    <AriaButton {...rest} {...toggle} ref={buttonRef} aria-label={label} className={cx('kit-icon-button', className)} style={badgeRoom(badge)}>
       {rest.isPending ? <Spinner /> : <Glyph icon={icon} />}
-      <CountBadge />
+      <CountBadge text={badge} />
     </AriaButton>
   );
 }
