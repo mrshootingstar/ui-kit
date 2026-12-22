@@ -52,6 +52,7 @@ kit-calendar__weekday-short
 kit-calendar__weekdays
 kit-callout
 kit-callout__action
+kit-callout__action-row
 kit-callout__body
 kit-callout__content
 kit-callout__icon

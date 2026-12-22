@@ -88,15 +88,37 @@
 
   /*
    * The text and the action share a wrapping row: when the text would get narrower than its least
-   * width (a phone, or large text), the action moves under it, flush with the text.
+   * width (a phone, or large text), the action moves under it, flush with the text; an action too
+   * wide for the text's column starts further out, as far as under the icon (#224).
    */
   .kit-callout__main {
+    --_kit-callout-indent: calc(0 * var(--kit-comp-callout-gap));
+
     display: flex;
     flex: 1;
     flex-wrap: wrap;
     gap: var(--kit-comp-callout-gap);
     align-items: center;
     min-inline-size: 0;
+  }
+
+  .kit-callout__icon + .kit-callout__main {
+    --_kit-callout-indent: calc(var(--kit-comp-callout-icon-size) + var(--kit-comp-callout-gap));
+  }
+
+  /* Reaches out under the icon by the indent, and its spacer gives that room back unless the action needs it. */
+  .kit-callout__action-row {
+    display: flex;
+    flex: none;
+    max-inline-size: calc(100% + var(--_kit-callout-indent));
+    margin-inline-start: calc(-1 * var(--_kit-callout-indent));
+    pointer-events: none;
+  }
+
+  .kit-callout__action-row::before {
+    flex: 0 9999 auto;
+    inline-size: var(--_kit-callout-indent);
+    content: "";
   }
 
   .kit-callout__content {
@@ -130,7 +152,7 @@
     --kit-comp-button-text-label: var(--_kit-callout-label);
     --kit-comp-icon-button-standard-icon: var(--_kit-callout-label);
 
-    flex: none;
-    max-inline-size: 100%;
+    min-inline-size: 0;
+    pointer-events: auto;
   }
 }

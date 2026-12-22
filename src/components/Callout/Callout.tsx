@@ -57,7 +57,11 @@ export function Callout({ status = 'neutral', title, icon, children, action, ann
           {title && <p className="kit-callout__title">{title}</p>}
           {children && <div className="kit-callout__body">{children}</div>}
         </div>
-        {action && <div className="kit-callout__action">{action}</div>}
+        {action && (
+          <div className="kit-callout__action-row">
+            <div className="kit-callout__action">{action}</div>
+          </div>
+        )}
       </div>
     </div>
   );

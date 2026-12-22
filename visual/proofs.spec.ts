@@ -1513,6 +1513,56 @@ test('callout at 200% text on a phone: the action moves under the text, flush wi
   expect(await runAxe(page, '.kit-callout')).toEqual([]);
 });
 
+test('badge: one line while it fits, also in a flex row; a long label wraps inside a narrow container (#223)', async ({ page }) => {
+  await page.goto(componentStory('badge--long-label'));
+  const badge = page.locator('.kit-badge');
+  await expect(badge).toBeVisible();
+  const measure = () =>
+    badge.evaluate((node) => ({
+      over: node.getBoundingClientRect().width - node.parentElement!.getBoundingClientRect().width,
+      lines: Math.round(node.querySelector('.kit-badge__label')!.getBoundingClientRect().height / parseFloat(getComputedStyle(node).lineHeight)),
+      cut: node.scrollWidth > node.clientWidth + 1,
+    }));
+  const narrow = await measure();
+  expect(narrow.over).toBeLessThanOrEqual(0.5);
+  expect(narrow.lines).toBeGreaterThan(1);
+  expect(narrow.cut).toBe(false);
+  // Beside long text in a flex row, the text gives way and the badge keeps its line.
+  await badge.evaluate((node) => {
+    const row = node.parentElement!;
+    row.style.cssText = 'display: flex; align-items: center; inline-size: 20rem';
+    row.prepend(document.createTextNode('A long line of text that has to wrap to leave the badge its room'));
+  });
+  expect((await measure()).lines).toBe(1);
+});
+
+test('callout with an action wider than its text column: the action starts under the icon and stays inside; one that fits stays flush with the text (#224)', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(componentStory('callout--wide-action-narrow'));
+  const callout = page.locator('.kit-callout');
+  await expect(callout).toBeVisible();
+  const measure = () =>
+    callout.evaluate((node) => {
+      const box = (selector: string) => node.querySelector(selector)!.getBoundingClientRect();
+      const [icon, content, action, button] = [box('.kit-callout__icon'), box('.kit-callout__content'), box('.kit-callout__action'), box('.kit-callout__action .kit-button')];
+      return {
+        fromIcon: action.left - icon.left,
+        fromText: action.left - content.left,
+        below: action.top - content.bottom,
+        spare: node.getBoundingClientRect().right - button.right,
+      };
+    });
+  const plain = await measure();
+  expect(Math.abs(plain.fromText)).toBeLessThanOrEqual(1);
+  await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+  const large = await measure();
+  expect(large.below).toBeGreaterThanOrEqual(0);
+  expect(large.fromIcon).toBeGreaterThanOrEqual(-0.5);
+  expect(large.fromText).toBeLessThan(-1);
+  expect(large.spare).toBeGreaterThanOrEqual(-0.5);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+});
+
 test('callout in a wide window: the action stays beside the text', async ({ page }) => {
   await page.setViewportSize({ width: 1100, height: 600 });
   await page.goto(componentStory('callout--link-and-action'));

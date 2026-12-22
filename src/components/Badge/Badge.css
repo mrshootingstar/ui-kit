@@ -1,12 +1,15 @@
 @layer kit {
+  /* One line while it fits its container: in a flex row other items give way first. Past the container the label wraps. */
   .kit-badge {
     --_kit-badge-container: var(--kit-comp-badge-neutral-container);
     --_kit-badge-label: var(--kit-comp-badge-neutral-label);
 
     display: inline-flex;
+    flex-shrink: 0;
     gap: var(--kit-comp-badge-gap);
     align-items: center;
     box-sizing: border-box;
+    max-inline-size: 100%;
     min-block-size: var(--kit-comp-badge-height);
     padding-inline: var(--kit-comp-badge-padding-inline);
     border-radius: var(--kit-comp-badge-shape);
@@ -18,7 +21,6 @@
     line-height: var(--kit-comp-badge-label-line-height);
     letter-spacing: var(--kit-comp-badge-label-tracking);
     font-variant-numeric: tabular-nums;
-    white-space: nowrap;
   }
 
   .kit-badge[data-status="success"] {
@@ -41,8 +43,15 @@
     --_kit-badge-label: var(--kit-comp-badge-tertiary-label);
   }
 
+  /* A single word longer than the badge breaks inside it. */
+  .kit-badge__label {
+    min-inline-size: 0;
+    overflow-wrap: break-word;
+  }
+
   .kit-badge__icon {
     display: inline-flex;
+    flex: none;
     inline-size: var(--kit-comp-badge-icon-size);
     block-size: var(--kit-comp-badge-icon-size);
   }

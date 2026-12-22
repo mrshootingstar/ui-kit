@@ -35,6 +35,16 @@ export const Neutral: Story = {
   },
 };
 
+/** In a narrow container a long label wraps and the badge grows taller; it never passes the container's edge. */
+export const LongLabel: Story = {
+  args: { label: 'Added to every new post' },
+  render: (args) => (
+    <div style={{ inlineSize: '8rem' }}>
+      <Badge {...args} />
+    </div>
+  ),
+};
+
 export const Statuses: Story = {
   render: () => (
     <div className="kit-showcase__row">

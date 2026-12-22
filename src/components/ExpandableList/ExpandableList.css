@@ -6,7 +6,7 @@
   /* Columns shared by the trigger (as a subgrid) and the panel, so the panel lines up with the row's text. */
   .kit-expandable-list-item__disclosure {
     display: grid;
-    grid-template-columns: [leading] auto [text] minmax(0, 1fr) [trailing] auto [chevron] auto [end];
+    grid-template-columns: [leading] auto [text] minmax(0, 1fr) [trailing] fit-content(40%) [chevron] auto [end];
     border-radius: var(--kit-comp-list-shape);
   }
 
@@ -63,6 +63,7 @@
 
   .kit-expandable-list-item__trailing {
     grid-column: trailing;
+    max-inline-size: none; /* The track holds the 40% cap; a share of the track itself would squeeze a badge. */
     margin-inline-start: var(--kit-comp-list-gap);
   }
 

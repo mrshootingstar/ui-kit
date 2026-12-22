@@ -9,7 +9,7 @@ An inline message on a tonal container. \`status\` sets the tone (neutral, succe
 
 **Props:** \`status\`, \`emphasis\` (\`high\` | \`low\`), \`title\`, \`icon\` (decorative; a \`low\` callout shows its status glyph when it is left out, \`null\` for none), \`children\`, \`action\` (one action, such as a Button), \`announce\`, \`className\`, \`ref\`.
 
-**Classes:** \`kit-callout\`, \`kit-callout__icon\`, \`kit-callout__main\` (the text and the action, wrapping), \`kit-callout__content\`, \`kit-callout__title\`, \`kit-callout__body\`, \`kit-callout__action\`.
+**Classes:** \`kit-callout\`, \`kit-callout__icon\`, \`kit-callout__main\` (the text and the action, wrapping), \`kit-callout__content\`, \`kit-callout__title\`, \`kit-callout__body\`, \`kit-callout__action-row\`, \`kit-callout__action\`.
 
 **State hooks:** \`[data-status]\`, \`[data-emphasis]\`.
 
@@ -68,6 +68,16 @@ export const LinkAndAction: Story = {
     ),
     action: <Button variant="text">Reconnect</Button>,
   },
+};
+
+/** On a phone at large text an action wider than the text's column starts under the icon instead of passing the edge. */
+export const WideActionNarrow: Story = {
+  args: { status: 'warning', emphasis: 'low', title: 'Sin conexión', children: 'No se pudo cargar.', action: <Button variant="tonal">Reintentar</Button> },
+  render: (args) => (
+    <div style={{ maxInlineSize: 278 }}>
+      <Callout {...args} />
+    </div>
+  ),
 };
 
 /** Outlined and text buttons take each status callout's label ink. */
