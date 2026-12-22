@@ -4,16 +4,11 @@ All notable changes to this kit. Versions follow semantic versioning.
 
 ## 10.17.0
 
-A caller-written figure for DateTimePicker's display variant, and a Badge and a Callout action that stay inside narrow containers at large text, from consumer-h (#222 to #224).
+A caller-written figure for DateTimePicker's display variant, a Badge and a Callout action that stay inside narrow containers at large text, and month entries and weekday names at more calendar widths, from consumer-h (#221 to #224).
 
 - **DateTimePicker formatDisplay** (#222, consumer-h): `formatDisplay?: (value: string) => string` on `DateTimePicker` writes the display variant's figure from the moment (as in `value`), for a wording no locale gives, such as "Mon 21 Dec, 7:15 PM". It wins over `displayFormat`, the button's name follows it, and the placeholder still shows while empty. Left out, nothing changes.
 - **Badge wraps instead of widening the page** (#223, consumer-h): a badge is never wider than its container; a longer label wraps and the badge grows taller, as at 200% text on a phone. It keeps one line while it fits, and in a flex row the other items give way first. Inside a wrapper that itself shrinks, give the wrapper `flex-shrink: 0` to keep the badge on one line. In an ExpandableList row the trailing column is now capped at 40% of the row, so its badge no longer spills out of its box. New story `LongLabel`.
 - **Callout action stays inside a narrow callout** (#224, consumer-h): when the action has moved under the text and is wider than the text's column, as at 200% text on a phone, it starts further out, as far as the callout's padding edge under the icon, instead of passing the callout's edge. An action that fits stays flush with the text. The action sits in a new wrapper, `kit-callout__action-row`. New story `WideActionNarrow`.
-
-## 10.16.1
-
-EventCalendar's month keeps its entries and weekday names at more widths, from consumer-h (#221).
-
 - **EventCalendar month steps** (#221, consumer-h): the month lists its entries from a content box of 50rem (was 52.5rem), so a grid in 8 of 12 desktop columns shows them. Below that, weekday heads keep their short names ("Mon") down to 30rem instead of turning to single letters at the same step. Below 75rem an entry puts its time on one line and its title and status glyph on the next, where the title had been squeezed out of sight. All three steps follow the text size.
 
 ## 10.16.0
