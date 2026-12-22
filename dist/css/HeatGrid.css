@@ -1,0 +1,286 @@
+@layer kit;
+
+/*
+ * The kit's three accessibility fallbacks: the only built-in sizes in core, a documented exception to
+ * the no-literal rule. They take effect only where no token file supplies a value, so a project's
+ * tokens always decide the look.
+ * 1. Target floor: targets stay at least 24px square.
+ * 2. Focus: keyboard focus always draws a visible ring.
+ * 3. Reduced motion: kit animations and transitions stop when the person asks for less motion.
+ */
+/* stylelint-disable unit-disallowed-list, color-no-hex -- the documented fallbacks above */
+@layer kit {
+  @property --kit-sys-target-floor {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 24px;
+  }
+
+  @property --kit-sys-target-min {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 24px;
+  }
+
+  @property --kit-sys-focus-width {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 2px;
+  }
+
+  @property --kit-sys-focus-offset {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 2px;
+  }
+
+  @property --kit-sys-focus-color {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: #000;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :where([class^="kit-"], [class*=" kit-"]),
+    :where([class^="kit-"], [class*=" kit-"])::before,
+    :where([class^="kit-"], [class*=" kit-"])::after {
+      /* Important in a layer: a person's motion setting outranks any styling. */
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+    }
+  }
+}
+/* stylelint-enable unit-disallowed-list, color-no-hex */
+
+@layer kit {
+  .kit-placeholder {
+    display: block;
+    border-radius: var(--kit-comp-placeholder-shape);
+    background: var(--kit-comp-placeholder-container);
+    animation: kit-placeholder-pulse var(--kit-comp-placeholder-period) var(--kit-sys-motion-easing-standard) infinite alternate;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .kit-placeholder {
+      animation: none;
+    }
+  }
+
+  @keyframes kit-placeholder-pulse {
+    to {
+      opacity: 0.5;
+    }
+  }
+}
+
+@layer kit {
+  /* HeatGrid: a caption, a table of cells in five steps of one hue, each showing its value, and a legend. */
+  .kit-heat-grid {
+    display: flex;
+    flex-direction: column;
+    gap: var(--kit-comp-heat-grid-gap);
+    min-inline-size: 0;
+    margin: 0;
+    container: kit-heat-grid / inline-size;
+  }
+
+  .kit-heat-grid__caption {
+    display: flex;
+    flex-direction: column;
+    gap: var(--kit-comp-heat-grid-caption-gap);
+  }
+
+  .kit-heat-grid__subtitle {
+    color: var(--kit-comp-heat-grid-subtitle);
+    font-family: var(--kit-comp-heat-grid-subtitle-font);
+    font-size: var(--kit-comp-heat-grid-subtitle-size);
+    font-weight: var(--kit-comp-heat-grid-subtitle-weight);
+    line-height: var(--kit-comp-heat-grid-subtitle-line-height);
+    letter-spacing: var(--kit-comp-heat-grid-subtitle-tracking);
+  }
+
+  .kit-heat-grid__label {
+    margin: 0;
+    color: var(--kit-comp-heat-grid-label);
+    font-family: var(--kit-comp-heat-grid-label-font);
+    font-size: var(--kit-comp-heat-grid-label-size);
+    font-stretch: var(--kit-comp-heat-grid-label-width);
+    font-weight: var(--kit-comp-heat-grid-label-weight);
+    line-height: var(--kit-comp-heat-grid-label-line-height);
+    letter-spacing: var(--kit-comp-heat-grid-label-tracking);
+  }
+
+  /* A grid wider than its column scrolls inside this region, never the page; it holds its hidden header words too. */
+  .kit-heat-grid__scroll {
+    position: relative;
+    max-inline-size: 100%;
+    overflow-x: auto;
+  }
+
+  .kit-heat-grid__scroll:focus-visible {
+    outline: var(--kit-sys-focus-width) solid var(--kit-sys-focus-color);
+    outline-offset: var(--kit-sys-focus-offset);
+  }
+
+  .kit-heat-grid__table {
+    border-spacing: var(--kit-comp-heat-grid-cell-gap);
+    border-collapse: separate;
+  }
+
+  .kit-heat-grid__header {
+    padding: 0 var(--kit-sys-space-050);
+    color: var(--kit-comp-heat-grid-header-label);
+    font-family: var(--kit-comp-heat-grid-header-font);
+    font-size: var(--kit-comp-heat-grid-header-size);
+    font-weight: var(--kit-comp-heat-grid-header-weight);
+    line-height: var(--kit-comp-heat-grid-header-line-height);
+    letter-spacing: var(--kit-comp-heat-grid-header-tracking);
+    white-space: nowrap;
+  }
+
+  tbody .kit-heat-grid__header {
+    text-align: start;
+  }
+
+  .kit-heat-grid__cell,
+  .kit-heat-grid__key {
+    --_kit-heat-grid-fill: var(--kit-comp-heat-grid-step-none);
+    --_kit-heat-grid-ink: var(--kit-comp-heat-grid-step-none-label);
+
+    border-radius: var(--kit-comp-heat-grid-cell-shape);
+    background-color: var(--_kit-heat-grid-fill);
+    color: var(--_kit-heat-grid-ink);
+  }
+
+  :is(.kit-heat-grid__cell, .kit-heat-grid__key)[data-step="1"] {
+    --_kit-heat-grid-fill: var(--kit-comp-heat-grid-step-1);
+    --_kit-heat-grid-ink: var(--kit-comp-heat-grid-step-1-label);
+  }
+
+  :is(.kit-heat-grid__cell, .kit-heat-grid__key)[data-step="2"] {
+    --_kit-heat-grid-fill: var(--kit-comp-heat-grid-step-2);
+    --_kit-heat-grid-ink: var(--kit-comp-heat-grid-step-2-label);
+  }
+
+  :is(.kit-heat-grid__cell, .kit-heat-grid__key)[data-step="3"] {
+    --_kit-heat-grid-fill: var(--kit-comp-heat-grid-step-3);
+    --_kit-heat-grid-ink: var(--kit-comp-heat-grid-step-3-label);
+  }
+
+  :is(.kit-heat-grid__cell, .kit-heat-grid__key)[data-step="4"] {
+    --_kit-heat-grid-fill: var(--kit-comp-heat-grid-step-4);
+    --_kit-heat-grid-ink: var(--kit-comp-heat-grid-step-4-label);
+  }
+
+  :is(.kit-heat-grid__cell, .kit-heat-grid__key, .kit-heat-grid__fold)[data-step="empty"] {
+    --_kit-heat-grid-fill: var(--kit-comp-heat-grid-step-empty);
+    --_kit-heat-grid-ink: var(--kit-comp-heat-grid-step-empty-label);
+
+    outline: var(--kit-sys-border-thin) dashed var(--kit-comp-heat-grid-step-empty-edge);
+    outline-offset: calc(-1 * var(--kit-sys-border-thin));
+  }
+
+  /* A folded run of empty rows: its words across the whole row, on the no-data look, so they never widen the header column. */
+  .kit-heat-grid__fold {
+    border-radius: var(--kit-comp-heat-grid-cell-shape);
+    background-color: var(--_kit-heat-grid-fill);
+    color: var(--_kit-heat-grid-ink);
+    white-space: normal;
+  }
+
+  .kit-heat-grid__cell[data-marked] {
+    outline: var(--kit-sys-border-thick) solid var(--kit-comp-heat-grid-marked-edge);
+    outline-offset: 0;
+    box-shadow: inset 0 0 0 var(--kit-sys-border-thin) var(--kit-comp-heat-grid-marked-ring);
+    font-weight: var(--kit-comp-heat-grid-marked-weight);
+  }
+
+  .kit-heat-grid__cell {
+    min-inline-size: var(--kit-comp-heat-grid-cell-min-size);
+    block-size: var(--kit-comp-heat-grid-cell-min-size);
+    padding: 0 var(--kit-sys-space-050);
+    font-family: var(--kit-comp-heat-grid-cell-font);
+    font-size: var(--kit-comp-heat-grid-cell-size);
+    font-weight: var(--kit-comp-heat-grid-cell-weight);
+    line-height: var(--kit-comp-heat-grid-cell-line-height);
+    letter-spacing: var(--kit-comp-heat-grid-cell-tracking);
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  /* Loading: the cells pulse as placeholders and the legend keeps its room unseen, so nothing shifts. */
+  .kit-heat-grid[data-loading] .kit-heat-grid__cell {
+    outline: none;
+    background: var(--kit-comp-placeholder-container);
+    animation: kit-placeholder-pulse var(--kit-comp-placeholder-period) var(--kit-sys-motion-easing-standard) infinite alternate;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .kit-heat-grid[data-loading] .kit-heat-grid__cell {
+      animation: none;
+    }
+  }
+
+  /* With figures on marked cells only, the other cells hold no visible words and narrow to a swatch. */
+  .kit-heat-grid[data-figures="marked"] .kit-heat-grid__cell:not([data-marked]) {
+    min-inline-size: var(--kit-comp-heat-grid-swatch-size);
+    padding: 0;
+  }
+
+  .kit-heat-grid__legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--kit-comp-heat-grid-key-gap) var(--kit-comp-heat-grid-legend-gap);
+    align-items: center;
+    color: var(--kit-comp-heat-grid-legend-label);
+    font-family: var(--kit-comp-heat-grid-legend-font);
+    font-size: var(--kit-comp-heat-grid-legend-size);
+    font-weight: var(--kit-comp-heat-grid-legend-weight);
+    line-height: var(--kit-comp-heat-grid-legend-line-height);
+    letter-spacing: var(--kit-comp-heat-grid-legend-tracking);
+  }
+
+  .kit-heat-grid__keys {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--kit-comp-heat-grid-key-gap) var(--kit-comp-heat-grid-legend-gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .kit-heat-grid__key-item {
+    display: flex;
+    gap: var(--kit-comp-heat-grid-key-gap);
+    align-items: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .kit-heat-grid__key {
+    inline-size: var(--kit-comp-heat-grid-key-size);
+    block-size: var(--kit-comp-heat-grid-key-size);
+    box-shadow: inset 0 0 0 var(--kit-sys-border-thin) var(--kit-sys-color-outline-variant);
+  }
+
+  /* One form shows at a time; a grid with more columns than rows turns in a narrow container. */
+  .kit-heat-grid__table[data-form="turned"] {
+    display: none;
+  }
+
+  @container kit-heat-grid (inline-size < 36rem) {
+    .kit-heat-grid[data-turns] .kit-heat-grid__table[data-form="wide"] {
+      display: none;
+    }
+
+    .kit-heat-grid[data-turns] .kit-heat-grid__table[data-form="turned"] {
+      display: table;
+    }
+  }
+
+  /* While loading, the legend keeps its room unseen. */
+  .kit-heat-grid[data-loading] .kit-heat-grid__legend {
+    visibility: hidden;
+  }
+}
