@@ -6579,6 +6579,10 @@
           "$type": "dimension",
           "$value": "{sys.typescale.body-large.line-height}"
         },
+        "input-weight": {
+          "$type": "fontWeight",
+          "$value": "{sys.typescale.body-large.weight}"
+        },
         "input-tracking": {
           "$type": "dimension",
           "$value": "{sys.typescale.body-large.tracking}"

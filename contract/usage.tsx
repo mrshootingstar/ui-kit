@@ -1783,3 +1783,15 @@ export function FileDropNone101600() {
     </FileDrop101600>
   );
 }
+
+// 10.18.0: PressTarget aria-current (#227)
+import { PressTarget as PressTarget101800 } from '../src/index.ts';
+
+export function PressTargetCurrent101800() {
+  return (
+    <>
+      <PressTarget101800 aria-current>Shown</PressTarget101800>
+      <PressTarget101800 aria-current="page">Page</PressTarget101800>
+    </>
+  );
+}

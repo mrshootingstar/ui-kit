@@ -8,7 +8,7 @@ A pressable with no geometry of its own, for content the caller positions: label
 
 The kit paints only the states: the focus ring, a state layer over the caller's paint (a background image, so paint the fill with \`background-color\`, not the \`background\` shorthand; it follows the caller's corners), the pressed and disabled looks and the target floor (at least the target size wide and tall, centring the content). It has no container fill, shape, padding or size beyond that floor; the caller's \`className\` paints the content and \`style\` places it.
 
-**Props:** \`children\` (visible content, the accessible name) or \`aria-label\` (required when the content is not text; one of the two is always given), \`isDisabled\`, \`onPress\`, \`onHoverChange(isHovering)\`, \`onFocusChange(isFocused)\`, \`className\`, \`style\` (position), \`ref\` (the \`button\`).
+**Props:** \`children\` (visible content, the accessible name) or \`aria-label\` (required when the content is not text; one of the two is always given), \`aria-current\` (on the target whose item is shown now, such as the tile in a preview; the kit draws nothing for it, so mark it for sighted readers in your own paint, by more than colour), \`isDisabled\`, \`onPress\`, \`onHoverChange(isHovering)\`, \`onFocusChange(isFocused)\`, \`className\`, \`style\` (position), \`ref\` (the \`button\`).
 
 **Classes:** \`kit-press-target\`.
 
@@ -56,6 +56,33 @@ export const OverAScene: Story = {
     await expect(canvas.getByRole('button', { name: 'Closed gate' })).toBeDisabled();
   },
 };
+
+/** A rail of tiles beside a preview: the shown tile carries \`aria-current\` and the caller's own mark. */
+export const CurrentTile: Story = {
+  render: () => <Rail />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole('button', { name: 'Harbour' }));
+    await expect(canvas.getByRole('button', { name: 'Harbour' })).toHaveAttribute('aria-current', 'true');
+    await expect(canvas.getByRole('button', { name: 'Garden' })).not.toHaveAttribute('aria-current');
+  },
+};
+
+function Rail() {
+  const [shown, setShown] = useState('Garden');
+  return (
+    <div className="kit-showcase__stack">
+      <div className="kit-showcase__row">
+        {['Garden', 'Harbour', 'Market'].map((name) => (
+          <PressTarget key={name} className="kit-showcase__tag" aria-current={name === shown || undefined} onPress={() => setShown(name)}>
+            {name === shown ? <strong>{name}</strong> : name}
+          </PressTarget>
+        ))}
+      </div>
+      <p className="kit-showcase__text">{`Showing ${shown}`}</p>
+    </div>
+  );
+}
 
 function Timeline() {
   const [hovered, setHovered] = useState(false);

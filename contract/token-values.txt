@@ -1425,6 +1425,7 @@
 --kit-comp-text-field-input-line-height @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-typescale-body-large-line-height)
 --kit-comp-text-field-input-size @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-typescale-body-large-size)
 --kit-comp-text-field-input-tracking @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-typescale-body-large-tracking)
+--kit-comp-text-field-input-weight @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-typescale-body-large-weight)
 --kit-comp-text-field-label @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-on-surface-variant)
 --kit-comp-text-field-label-focus @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-primary)
 --kit-comp-text-field-label-font @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-typescale-body-small-font)

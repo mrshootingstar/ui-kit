@@ -2191,6 +2191,30 @@ test('text area with autoGrow at 200% text in a phone column: the placeholder an
   expect(capped).toBe(4);
 });
 
+test('input weight token: the text takes it in both fields, and an autoGrow area measures its lines at that weight', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const weigh = (weight: string) => page.evaluate((value) => document.documentElement.style.setProperty('--kit-comp-text-field-input-weight', value), weight);
+  await page.goto('/iframe.html?id=components-textfield--default&viewMode=story&globals=mode:light;contrast:medium');
+  const weightOf = () => page.getByRole('textbox').evaluate((node) => getComputedStyle(node).fontWeight);
+  expect(await weightOf()).toBe('400');
+  await weigh('600');
+  expect(await weightOf()).toBe('600');
+
+  await page.goto('/iframe.html?id=components-textarea--auto-grow&viewMode=story&globals=mode:light;contrast:medium');
+  const area = page.getByRole('textbox');
+  await area.fill('The quick brown fox jumps over the lazy dog while many more warm words follow along. '.repeat(6));
+  await page.evaluate(() => document.fonts.ready);
+  const measure = () => area.evaluate((node) => ({ weight: getComputedStyle(node).fontWeight, mirror: getComputedStyle(node.parentElement!.querySelector('.kit-text-area__mirror')!).fontWeight, clipped: node.scrollHeight > node.clientHeight + 1, height: node.clientHeight }));
+  const regular = await measure();
+  expect(regular).toMatchObject({ weight: '400', mirror: '400', clipped: false });
+  await weigh('900');
+  await page.evaluate(() => document.fonts.ready);
+  const heavy = await measure();
+  expect(heavy).toMatchObject({ weight: '900', mirror: '900', clipped: false });
+  // The heavier text needs more lines, so a copy left at the regular weight would cut the last ones off.
+  expect(heavy.height).toBeGreaterThan(regular.height);
+});
+
 test('list rows at 200% text on a phone: label, supporting and trailing text wrap inside their own columns, never overlap', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/iframe.html?id=components-list--settings-rows&viewMode=story&globals=mode:light;contrast:medium');

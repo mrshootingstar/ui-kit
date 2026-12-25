@@ -2,9 +2,12 @@
 
 All notable changes to this kit. Versions follow semantic versioning.
 
-## 10.17.1
+## 10.18.0
 
-An IconButton count badge that never covers the next control, from consumer-h (#225).
+A weight token for the text people type, `aria-current` on PressTarget, and an IconButton count badge that never covers the next control, from consumer-h (#225 to #227). There is no 10.17.1; its fix is here.
+
+- **Field input weight token** (#226, consumer-h): `--kit-comp-text-field-input-weight` (default `--kit-sys-typescale-body-large-weight`, so fields look the same) sets the weight of the text, placeholder and prefix in TextField and TextArea, beside the input font, size, line-height and tracking tokens. A TextArea with `autoGrow` measures its lines at that weight, so heavier text is never cut off. Set it on the field, as with the other tokens.
+- **PressTarget aria-current** (#227, consumer-h): `aria-current` on `PressTarget`, with the same values as `Button`'s, is written on the `button`: for a rail of tiles where one shows its item in a preview. The kit draws nothing for it, so mark the shown tile in your own paint too. New story `CurrentTile`.
 
 - **IconButton badge keeps its room** (#225, consumer-h): when a count badge reaches past its button, as "50+" does at 200% text, the button now takes a margin on its end side as wide as that overhang, so the badge never covers the control beside it. The button, its icon and the badge keep their size and place. A one- or two-character badge at default text needs no margin, so nothing moves; a three-character one ("99+") moves the next control by a few pixels.
 

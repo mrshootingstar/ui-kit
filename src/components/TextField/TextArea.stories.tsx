@@ -21,7 +21,7 @@ A filled, multi-line text field. It shares the TextField look and its tokens.
 
 **State hooks:** on the root \`[data-invalid]\`, \`[data-disabled]\`, \`[data-readonly]\`, \`[data-required]\`; on the text area \`[data-focused]\`, \`[data-focus-visible]\`, \`[data-hovered]\`.
 
-**Custom properties:** the TextField set, \`--kit-comp-text-field-*\`. Shared: \`--kit-sys-target-min\`, \`--kit-sys-density-scale\`, \`--kit-sys-focus-*\`, \`--kit-sys-state-disabled-outline-style\`.
+**Custom properties:** the TextField set, \`--kit-comp-text-field-*\`; \`--kit-comp-text-field-input-weight\` sets the text's weight, and \`autoGrow\` measures the text at that weight. Shared: \`--kit-sys-target-min\`, \`--kit-sys-density-scale\`, \`--kit-sys-focus-*\`, \`--kit-sys-state-disabled-outline-style\`.
 `;
 
 const meta = {

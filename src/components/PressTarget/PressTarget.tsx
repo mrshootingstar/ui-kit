@@ -8,6 +8,8 @@ export type PressTargetNaming =
   | { children?: ReactNode; 'aria-label': string };
 
 export type PressTargetProps = PressTargetNaming & {
+  /** Says the target stands for what is shown now, such as the tile whose item is in a preview beside it. The kit draws nothing for it. */
+  'aria-current'?: boolean | 'page' | 'step' | 'location' | 'date' | 'time' | 'true' | 'false';
   isDisabled?: boolean;
   onPress?: () => void;
   onHoverChange?: (isHovering: boolean) => void;
@@ -20,11 +22,12 @@ export type PressTargetProps = PressTargetNaming & {
 };
 
 /** A pressable with no geometry of its own, for content the caller positions (canvas labels, timeline markers). */
-export function PressTarget({ children, 'aria-label': ariaLabel, isDisabled, onPress, onHoverChange, onFocusChange, className, style, ref }: PressTargetProps) {
+export function PressTarget({ children, 'aria-label': ariaLabel, 'aria-current': ariaCurrent, isDisabled, onPress, onHoverChange, onFocusChange, className, style, ref }: PressTargetProps) {
   return (
     <AriaButton
       ref={ref}
       aria-label={ariaLabel}
+      aria-current={ariaCurrent}
       isDisabled={isDisabled}
       onPress={onPress}
       onHoverChange={onHoverChange}

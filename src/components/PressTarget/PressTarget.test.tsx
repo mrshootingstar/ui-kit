@@ -45,6 +45,19 @@ describe('PressTarget', () => {
     expect(onPress).toHaveBeenCalledTimes(1);
   });
 
+  it('passes aria-current to the button, and writes none when left out', () => {
+    render(
+      <>
+        <PressTarget aria-current>Shown</PressTarget>
+        <PressTarget aria-current="page">Page</PressTarget>
+        <PressTarget>Other</PressTarget>
+      </>,
+    );
+    expect(screen.getByRole('button', { name: 'Shown' })).toHaveAttribute('aria-current', 'true');
+    expect(screen.getByRole('button', { name: 'Page' })).toHaveAttribute('aria-current', 'page');
+    expect(screen.getByRole('button', { name: 'Other' })).not.toHaveAttribute('aria-current');
+  });
+
   it('does nothing while disabled', async () => {
     const onPress = vi.fn();
     render(
