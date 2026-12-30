@@ -3024,6 +3024,8 @@ test('selectable list: a press or a key on a disabled checkbox chooses nothing, 
   await open.click();
   await expect(open).toHaveAttribute('aria-expanded', 'true');
   await expect(third).not.toBeChecked();
+  // Opening this row closes the second one; React Aria marks its panel aria-hidden just before it hides it.
+  await expect(page.locator('.kit-selectable-list-item__panel[aria-hidden="true"]:not([hidden])')).toHaveCount(0);
   await page.addScriptTag({ path: axePath });
   expect(await runAxeWcag(page, '.kit-selectable-list')).toEqual([]);
 });
