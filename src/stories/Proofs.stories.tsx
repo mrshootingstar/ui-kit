@@ -14,10 +14,12 @@ import { List, ListItem } from '../components/List';
 import { PageSection } from '../components/PageSection';
 import { SelectableList } from '../components/SelectableList';
 import { DateField } from '../components/Calendar';
+import { Checkbox } from '../components/Checkbox';
 import { Chip } from '../components/Chip';
 import { ComboBox } from '../components/ComboBox';
 import { SearchField } from '../components/SearchField';
 import { Select } from '../components/Select';
+import { Switch } from '../components/Switch';
 import { TextArea, TextField } from '../components/TextField';
 import { Icon } from './icons';
 import { Overview } from './Overview';
@@ -105,6 +107,17 @@ function OnFill() {
       <Disclosure title="Details" headingLevel={2} defaultExpanded><Controls /></Disclosure>
       <CodeBlock code="npm install example-package" label="Example" language="Shell" />
       <TextField label="Field" trailing={<IconButton icon={<Icon name="close" />} label="Clear" />} />
+      <SearchField label="Search" defaultValue="Item" icon={<Icon name="search" />} clearIcon={<Icon name="close" />} />
+      <div className="kit-showcase__row">
+        <Button>Filled</Button>
+        <Button variant="tonal">Tonal</Button>
+        <Chip kind="filter">Filter</Chip>
+        <Checkbox>Checkbox</Checkbox>
+        <Switch>Switch</Switch>
+      </div>
+      <Card action={{ label: 'Open the plain card', onPress: () => {} }}>Plain card</Card>
+      <Card variant="tertiary" action={{ label: 'Open the tertiary card', onPress: () => {} }}>Tertiary card</Card>
+      <Card include={{ isIncluded: true, onIncludedChange: () => {}, empty: 'Notes', addLabel: 'Add Notes', removeLabel: 'Leave out Notes' }}>Notes</Card>
       <Card variant="secondary">
         <Controls />
         <Card variant="outlined"><Controls /></Card>

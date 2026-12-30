@@ -566,6 +566,7 @@ Navigation styles data-pressed
 OnFill styles data-current
 OnFill styles data-disabled
 OnFill styles data-expanded
+OnFill styles data-focus-visible
 OnFill styles data-selected
 OnFill styles data-tone
 OnFill styles data-variant

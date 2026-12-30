@@ -3417,11 +3417,15 @@ test('open panels: the space under and beside their content follows the tokens, 
   }
 });
 
+/** Final styles at once, and every element found where it is painted (a card's content lets presses through). */
+const settledStyles = '* { transition-property: none !important; pointer-events: auto !important; }';
+
 for (const mode of ['light', 'dark'] as const) {
   for (const contrast of ['standard', 'medium', 'high'] as const) {
     test(`filled surfaces in ${mode} at ${contrast} contrast: buttons and links reach 4.5:1 and icons 3:1, on the fill and on a plain surface inside it (#231)`, async ({ page }) => {
       await page.goto(`/iframe.html?id=proofs--filled-surfaces-proof&viewMode=story&globals=mode:${mode};contrast:${contrast}`);
       await expect(page.getByRole('heading', { level: 1, name: 'Filled surfaces' })).toBeVisible();
+      await page.addStyleTag({ content: settledStyles });
       const seen = await page.locator('[data-proof="filled-surfaces"]').evaluate((root) => {
         const canvas = document.createElement('canvas').getContext('2d', { willReadFrequently: true })!;
         const pixel = (color: string) => {
@@ -3435,8 +3439,10 @@ for (const mode of ['light', 'dark'] as const) {
           return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
         };
         return [...root.querySelectorAll('.kit-button, .kit-link, .kit-icon-button')].map((control) => {
-          let ground: Element | null = control;
-          while (ground && pixel(getComputedStyle(ground).backgroundColor)[3]! < 250) ground = ground.parentElement;
+          // What is painted there, not what holds it: a field's trailing button lies over the field, beside it in the DOM.
+          control.scrollIntoView({ block: 'center' });
+          const box = control.getBoundingClientRect();
+          const ground = document.elementsFromPoint(box.left + box.width / 2, box.top + box.height / 2).find((element) => pixel(getComputedStyle(element).backgroundColor)[3]! >= 250);
           const pair = [getComputedStyle(control).color, getComputedStyle(ground ?? document.body).backgroundColor].map((color) => luminance(pixel(color)));
           return {
             name: `${control.className} ${control.textContent ?? ''} on ${ground?.className}`,
@@ -3447,6 +3453,67 @@ for (const mode of ['light', 'dark'] as const) {
       });
       expect(seen.length).toBeGreaterThan(200);
       expect([...new Set(seen.filter((each) => each.ratio < each.floor).map((each) => `${each.name}: ${each.ratio.toFixed(2)}`))]).toEqual([]);
+    });
+  }
+}
+
+for (const mode of ['light', 'dark'] as const) {
+  for (const contrast of ['standard', 'medium', 'high'] as const) {
+    test(`filled surfaces in ${mode} at ${contrast} contrast: every keyboard focus ring reaches 3:1 against what it is drawn on (#231)`, async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await page.goto(`/iframe.html?id=proofs--filled-surfaces-proof&viewMode=story&globals=mode:${mode};contrast:${contrast}`);
+      await expect(page.getByRole('heading', { level: 1, name: 'Filled surfaces' })).toBeVisible();
+      await page.addStyleTag({ content: settledStyles });
+      const weak = new Set<string>();
+      let rings = 0;
+      for (;;) {
+        await page.keyboard.press('Tab');
+        const seen = await page.evaluate(() => {
+          const active = document.activeElement as HTMLElement | null;
+          const root = document.querySelector('[data-proof="filled-surfaces"]')!;
+          // Firefox stays on the last control instead of leaving the page.
+          if (!active || !root.contains(active) || active.dataset.proofSeen) return null;
+          active.dataset.proofSeen = 'true';
+          active.scrollIntoView({ block: 'center' });
+          const ringed = (element: Element) => {
+            const style = getComputedStyle(element);
+            return style.outlineStyle === 'solid' && parseFloat(style.outlineWidth) >= 2;
+          };
+          let near: Element = active;
+          while (near !== root && !ringed(near) && ![...near.querySelectorAll('*')].some(ringed)) near = near.parentElement!;
+          const drawn = ringed(near) ? near : [...near.querySelectorAll('*')].find(ringed);
+          if (!drawn || near === root) return { name: `${active.className}: no ring`, ratio: 0 };
+          const canvas = document.createElement('canvas').getContext('2d', { willReadFrequently: true })!;
+          const pixel = (color: string) => {
+            canvas.clearRect(0, 0, 1, 1);
+            canvas.fillStyle = color;
+            canvas.fillRect(0, 0, 1, 1);
+            return [...canvas.getImageData(0, 0, 1, 1).data];
+          };
+          const luminance = (color: number[]) => {
+            const [r, g, b] = color.map((value) => (value / 255 <= 0.04045 ? value / 255 / 12.92 : ((value / 255 + 0.055) / 1.055) ** 2.4));
+            return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
+          };
+          const style = getComputedStyle(drawn);
+          const box = drawn.getBoundingClientRect();
+          const reach = parseFloat(style.outlineOffset) + parseFloat(style.outlineWidth) / 2;
+          const middle = [box.left + box.width / 2, box.top + box.height / 2] as const;
+          const points = [[box.left - reach, middle[1]], [box.right + reach, middle[1]], [middle[0], box.top - reach], [middle[0], box.bottom + reach]] as const;
+          const ring = luminance(pixel(style.outlineColor));
+          const ratios = points.map(([x, y]) => {
+            const ground = document.elementsFromPoint(x, y).find((element) => pixel(getComputedStyle(element).backgroundColor)[3]! >= 250);
+            const under = luminance(pixel(getComputedStyle(ground ?? document.body).backgroundColor));
+            return { on: ground?.className ?? 'page', ratio: (Math.max(ring, under) + 0.05) / (Math.min(ring, under) + 0.05) };
+          });
+          const worst = ratios.reduce((a, b) => (b.ratio < a.ratio ? b : a));
+          return { name: `${drawn.className} on ${worst.on}`, ratio: worst.ratio };
+        });
+        if (!seen) break;
+        rings += 1;
+        if (seen.ratio < 3) weak.add(`${seen.name}: ${seen.ratio.toFixed(2)}`);
+      }
+      expect(rings).toBeGreaterThan(200);
+      expect([...weak]).toEqual([]);
     });
   }
 }

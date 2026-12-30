@@ -39,6 +39,7 @@
     --_kit-plain-link-current: var(--kit-comp-link-current-label);
     --_kit-plain-icon-standard: var(--kit-comp-icon-button-standard-icon);
     --_kit-plain-icon-outlined: var(--kit-comp-icon-button-outlined-icon);
+    --_kit-plain-focus: var(--kit-sys-focus-color);
   }
 
   :where(
@@ -73,6 +74,7 @@
     .kit-large-top-app-bar,
     .kit-bottom-app-bar,
     .kit-field__container,
+    .kit-text-field__trailing,
     .kit-search-field__container,
     .kit-expandable-list-item:not([data-current]) > .kit-expandable-list-item__disclosure[data-expanded],
     .kit-selectable-list-item:not([data-selected]) > .kit-selectable-list-item__disclosure[data-expanded]
@@ -83,5 +85,58 @@
     --kit-comp-link-current-label: var(--_kit-plain-link-current);
     --kit-comp-icon-button-standard-icon: var(--_kit-plain-icon-standard);
     --kit-comp-icon-button-outlined-icon: var(--_kit-plain-icon-outlined);
+  }
+
+  /*
+   * A focus ring reads on what it is drawn on. The ring of a whole card or field is drawn outside it, so
+   * it keeps the colour of what is behind; only the rings inside change.
+   */
+  :where(
+    .kit-selectable-list-item[data-selected],
+    .kit-list-item[data-current],
+    .kit-card:is([data-variant="secondary"], [data-variant="tertiary"], [data-selected]):not([data-disabled]),
+    .kit-page-section[data-tone]
+  ) > :where(:not(.kit-card__action)) {
+    --kit-sys-focus-color: var(--_kit-fill-ink);
+  }
+
+  :where(
+    .kit-selectable-list-item[data-selected],
+    .kit-list-item[data-current],
+    .kit-card:is([data-variant="secondary"], [data-variant="tertiary"], [data-selected]):not([data-disabled]),
+    .kit-page-section[data-tone]
+  ) :where(
+    .kit-card:not(:is([data-variant="secondary"], [data-variant="tertiary"], [data-selected]):not([data-disabled])) > :not(.kit-card__action, .kit-card__add),
+    .kit-callout,
+    .kit-disclosure,
+    .kit-code-block,
+    .kit-data-table,
+    .kit-calendar,
+    .kit-event-calendar,
+    .kit-navigation,
+    .kit-top-app-bar,
+    .kit-large-top-app-bar,
+    .kit-bottom-app-bar,
+    .kit-field__container > *,
+    .kit-text-field__trailing,
+    .kit-search-field__container > *,
+    .kit-expandable-list-item:not([data-current]) > .kit-expandable-list-item__disclosure[data-expanded],
+    .kit-selectable-list-item:not([data-selected]) > .kit-selectable-list-item__disclosure[data-expanded]
+  ) {
+    --kit-sys-focus-color: var(--_kit-plain-focus);
+  }
+
+  /* These reach the edge of their plain surface: on a fill, their ring moves inside, so it never straddles the two. */
+  :where(
+    .kit-selectable-list-item[data-selected],
+    .kit-list-item[data-current],
+    .kit-card:is([data-variant="secondary"], [data-variant="tertiary"], [data-selected]):not([data-disabled]),
+    .kit-page-section[data-tone]
+  ) :is(
+    .kit-disclosure .kit-disclosure__trigger,
+    .kit-field__container .kit-icon-button,
+    .kit-text-field__trailing .kit-icon-button
+  )[data-focus-visible] {
+    outline-offset: calc(-1 * var(--kit-sys-focus-width));
   }
 }
