@@ -12,7 +12,7 @@ Details behind a heading (React Aria \`Disclosure\`, \`Heading\`, \`Button slot=
 
 **Classes:** \`kit-disclosure\`, \`kit-disclosure__heading\`, \`kit-disclosure__trigger\`, \`kit-disclosure__text\`, \`kit-disclosure__title\`, \`kit-disclosure__summary\`, \`kit-disclosure__chevron\`, \`kit-disclosure__lead\`, \`kit-disclosure__panel\`.
 
-**State hooks:** root \`[data-expanded]\`, \`[data-disabled]\`, \`[data-focus-visible-within]\`; trigger \`[data-hovered]\`, \`[data-pressed]\`, \`[data-focus-visible]\`; panel \`[data-expanded]\`.
+**State hooks:** root \`[data-expanded]\`, \`[data-disabled]\`, \`[data-focus-visible-within]\`; trigger \`[data-hovered]\`, \`[data-pressed]\`, \`[data-focus-visible]\`.
 
 **Custom properties:** \`--kit-comp-disclosure-container\`, \`--kit-comp-disclosure-label\`, \`--kit-comp-disclosure-supporting\`, \`--kit-comp-disclosure-shape\`, \`--kit-comp-disclosure-padding-block\`, \`--kit-comp-disclosure-padding-inline\`, \`--kit-comp-disclosure-gap\`, \`--kit-comp-disclosure-title-*\`, \`--kit-comp-disclosure-summary-*\`. Shared: \`--kit-sys-state-disabled-outline-style\`.
 `;

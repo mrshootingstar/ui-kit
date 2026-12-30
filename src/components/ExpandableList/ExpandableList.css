@@ -88,7 +88,7 @@
     padding-inline-end: var(--kit-comp-list-padding-inline);
   }
 
-  .kit-expandable-list-item__panel[data-expanded] {
+  .kit-expandable-list-item__disclosure[data-expanded] > .kit-expandable-list-item__panel {
     padding-block-end: var(--kit-comp-expandable-list-panel-padding-block);
   }
 

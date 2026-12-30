@@ -3381,3 +3381,36 @@ test('phone frame: keeps each phone\'s proportions at any width and its content 
     }
   }
 });
+
+test('open panels: the space under and beside their content follows the tokens, and a closed panel takes none', async ({ page }) => {
+  for (const [id, panel, block, inline] of [
+    ['disclosure--open', '.kit-disclosure__panel', '--kit-comp-disclosure-padding-block', '--kit-comp-disclosure-padding-inline'],
+    ['expandablelist--open-at-first', '.kit-expandable-list-item__panel', '--kit-comp-expandable-list-panel-padding-block', '--kit-comp-list-padding-inline'],
+    ['selectablelist--destinations', '.kit-selectable-list-item__panel', '--kit-comp-selectable-list-panel-padding-block', '--kit-comp-list-padding-inline'],
+  ] as const) {
+    await page.goto(effectStory(id));
+    await expect(page.locator(`${panel}[aria-hidden="false"]`).first()).toBeVisible();
+    const panels = await page.locator(panel).evaluateAll((nodes, tokens) => nodes.map((node) => {
+      const probe = node.appendChild(document.createElement('div'));
+      probe.style.cssText = `position: absolute; padding-block-end: var(${tokens[0]}); padding-inline-end: var(${tokens[1]})`;
+      const wanted = getComputedStyle(probe);
+      const seen = getComputedStyle(node);
+      const result = {
+        open: node.getAttribute('aria-hidden') === 'false',
+        block: seen.paddingBlockEnd, wantedBlock: wanted.paddingBlockEnd,
+        inline: seen.paddingInlineEnd, wantedInline: wanted.paddingInlineEnd,
+        height: node.getBoundingClientRect().height,
+      };
+      probe.remove();
+      return result;
+    }), [block, inline]);
+    for (const each of panels) {
+      if (each.open) {
+        expect(parseFloat(each.wantedBlock), id).toBeGreaterThan(0);
+        expect([each.block, each.inline], id).toEqual([each.wantedBlock, each.wantedInline]);
+      } else {
+        expect(each.height, id).toBe(0);
+      }
+    }
+  }
+});

@@ -154,7 +154,7 @@
     overflow-wrap: anywhere;
   }
 
-  .kit-selectable-list-item__panel[data-expanded] {
+  .kit-selectable-list-item__disclosure[data-expanded] > .kit-selectable-list-item__panel {
     padding-block-end: var(--kit-comp-selectable-list-panel-padding-block);
   }
 }

@@ -20,7 +20,7 @@ A semantic list (\`ul\`) whose rows open one at a time, built on React Aria \`Di
 
 **Classes:** \`kit-expandable-list\`, \`kit-expandable-list__list\` (also \`kit-list\`), \`kit-expandable-list-item\` (also \`kit-list-item\`), \`kit-expandable-list-item__disclosure\`, \`kit-expandable-list-item__trigger\`, \`kit-expandable-list-item__leading\`, \`kit-expandable-list-item__text\`, \`kit-expandable-list-item__trailing\`, \`kit-expandable-list-item__chevron\`, \`kit-expandable-list-item__panel\`, \`kit-list-figure\`; the row's text uses the List classes \`kit-list-item__leading\`, \`kit-list-item__text\`, \`kit-list-item__overline\`, \`kit-list-item__label\`, \`kit-list-item__supporting\`, \`kit-list-item__trailing\`.
 
-**State hooks:** item \`[data-current]\`; disclosure and panel \`[data-expanded]\`, disclosure \`[data-focus-visible-within]\`; trigger \`[data-hovered]\`, \`[data-pressed]\`, \`[data-focus-visible]\`.
+**State hooks:** item \`[data-current]\`; disclosure \`[data-expanded]\`, disclosure \`[data-focus-visible-within]\`; trigger \`[data-hovered]\`, \`[data-pressed]\`, \`[data-focus-visible]\`.
 
 **Custom properties:** \`--kit-comp-expandable-list-expanded-container\`, \`--kit-comp-expandable-list-chevron\`, \`--kit-comp-expandable-list-panel-padding-block\`, \`--kit-comp-expandable-list-stack-gap\`, \`--kit-comp-list-figure-font\`, \`--kit-comp-list-figure-width\`, \`--kit-comp-list-figure-size\`, \`--kit-comp-list-figure-weight\`, \`--kit-comp-list-figure-line-height\`, \`--kit-comp-list-figure-tracking\`; rows share the List tokens (\`--kit-comp-list-*\`).
 `;

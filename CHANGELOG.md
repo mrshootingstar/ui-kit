@@ -4,7 +4,7 @@ All notable changes to this kit. Versions follow semantic versioning.
 
 ## 10.19.0
 
-A phone frame and four motion effects (#229). The effects are off until you turn them on, so existing screens look and move as before. All of them hold still under reduced motion.
+A phone frame and four motion effects (#229), and a spacing fix for open panels (#230, consumer-d). The effects are off until you turn them on and hold still under reduced motion; the fix changes how open panels look.
 
 - **PhoneFrame:** `<PhoneFrame device="iphone" | "android">` draws a phone around its children. The screen is laid out at the phone's real size (iPhone 17, 402 by 874; Pixel 10, 412 by 924) and scaled as one piece to the frame's width. `--kit-comp-phone-frame-safe-top` and `--kit-comp-phone-frame-safe-bottom` hold the room to keep clear of the camera and the home bar; the frame adds no padding itself. Put `inert` on a live screen that is only a picture. Tokens `--kit-comp-phone-frame-case`, `-edge`, `-edge-width`, `-screen`, `-content` and `-home-bar`.
 - **LinearProgress indeterminateStyle:** `'sweep'` (the default, unchanged) or `'flow'`, the theme's three brand colours flowing along the whole track, for an answer being written or a search. Tokens `--kit-comp-linear-progress-flow-start`, `-flow-middle`, `-flow-end` and `-flow-period`; hook `[data-indeterminate-style]`.
@@ -13,6 +13,8 @@ A phone frame and four motion effects (#229). The effects are off until you turn
 - **Field line growth:** `--kit-comp-text-field-indicator-grow-duration` (default `0ms`) grows the focus line from the centre in every field with the filled look.
 
 To turn on all three, set each duration to `var(--kit-sys-motion-duration-medium)` in your theme.
+
+- **Open panels get their padding** (#230, consumer-d, fix): the space of an open panel in Disclosure, ExpandableList and SelectableList was never applied, because the styles read `[data-expanded]` on the panel and only the element around it carries it. An open ExpandableList or SelectableList row now has `--kit-comp-expandable-list-panel-padding-block` or `--kit-comp-selectable-list-panel-padding-block` (16px) under its content, and an open Disclosure has `--kit-comp-disclosure-padding-inline` (16px) at its sides and `--kit-comp-disclosure-padding-block` (12px) under it. If you padded the content yourself, remove that padding or set the token to `0px`, or the space doubles. The docs no longer list `[data-expanded]` on the panel.
 
 ## 10.18.0
 

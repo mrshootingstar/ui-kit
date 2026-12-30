@@ -81,7 +81,7 @@
   }
 
   .kit-disclosure__lead,
-  .kit-disclosure__panel[data-expanded] {
+  .kit-disclosure[data-expanded] > .kit-disclosure__panel {
     padding-inline: var(--kit-comp-disclosure-padding-inline);
     padding-block-end: var(--kit-comp-disclosure-padding-block);
   }
