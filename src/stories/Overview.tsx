@@ -41,6 +41,7 @@ import { List, ListFigure, ListItem } from '../components/List';
 import { Menu } from '../components/Menu';
 import { NavigationBar, NavigationRail, type Destination } from '../components/Navigation';
 import { PageSection } from '../components/PageSection';
+import { PhoneFrame } from '../components/PhoneFrame';
 import { PressTarget } from '../components/PressTarget';
 import { RadioGroup } from '../components/RadioGroup';
 import { Rating } from '../components/Rating';
@@ -582,6 +583,7 @@ export function Overview({ title = 'UI kit overview' }: { title?: string }) {
             <LinearProgress label="Empty" value={0} />
             <LinearProgress label="Complete" value={100} />
             <LinearProgress label="Indeterminate" isIndeterminate />
+            <LinearProgress label="Indeterminate, flowing" isIndeterminate indeterminateStyle="flow" />
           </div>
         </Group>
         <Group label="Stacked meter">
@@ -773,6 +775,22 @@ export function Overview({ title = 'UI kit overview' }: { title?: string }) {
             <PressTarget className="kit-showcase__tag" style={{ left: '70%', top: '65%' }} isDisabled>
               Disabled label
             </PressTarget>
+          </div>
+        </Group>
+        <Group label="Phone frame">
+          <div className="kit-showcase__handsets">
+            <PhoneFrame>
+              <div className="kit-showcase__handset-screen">
+                <p className="kit-showcase__handset-title">iPhone</p>
+                <p className="kit-showcase__handset-end">Above the home bar</p>
+              </div>
+            </PhoneFrame>
+            <PhoneFrame device="android">
+              <div className="kit-showcase__handset-screen">
+                <p className="kit-showcase__handset-title">Android</p>
+                <p className="kit-showcase__handset-end">Above the home bar</p>
+              </div>
+            </PhoneFrame>
           </div>
         </Group>
         <Group label="Divider">

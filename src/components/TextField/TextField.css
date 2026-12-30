@@ -9,6 +9,7 @@
 
   .kit-field__container {
     --_kit-field-indicator: var(--kit-comp-text-field-indicator);
+    --_kit-field-indicator-rest: var(--kit-comp-text-field-indicator);
     --_kit-field-indicator-width: var(--kit-comp-text-field-indicator-width);
 
     display: flex;
@@ -28,6 +29,41 @@
   .kit-field__container:focus-within {
     --_kit-field-indicator: var(--kit-comp-text-field-indicator-focus);
     --_kit-field-indicator-width: var(--kit-comp-text-field-indicator-width-focus);
+
+    animation: kit-field-indicator-grow var(--kit-comp-text-field-indicator-grow-duration) var(--kit-sys-motion-easing-standard);
+  }
+
+  /* While it runs, two painted lines stand in for the indicator: the focus line growing over the resting one. */
+  @keyframes kit-field-indicator-grow {
+    from {
+      background-image:
+        linear-gradient(var(--_kit-field-indicator), var(--_kit-field-indicator)),
+        linear-gradient(var(--_kit-field-indicator-rest), var(--_kit-field-indicator-rest));
+      background-position: bottom;
+      background-repeat: no-repeat;
+      background-size:
+        0% var(--_kit-field-indicator-width),
+        100% var(--kit-comp-text-field-indicator-width);
+      box-shadow: none;
+    }
+
+    to {
+      background-image:
+        linear-gradient(var(--_kit-field-indicator), var(--_kit-field-indicator)),
+        linear-gradient(var(--_kit-field-indicator-rest), var(--_kit-field-indicator-rest));
+      background-position: bottom;
+      background-repeat: no-repeat;
+      background-size:
+        100% var(--_kit-field-indicator-width),
+        100% var(--kit-comp-text-field-indicator-width);
+      box-shadow: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .kit-field__container:focus-within {
+      animation: none;
+    }
   }
 
   .kit-field__container:has([data-focus-visible]) {
@@ -61,6 +97,7 @@
 
   .kit-field[data-invalid] .kit-field__container {
     --_kit-field-indicator: var(--kit-comp-text-field-error);
+    --_kit-field-indicator-rest: var(--kit-comp-text-field-error);
   }
 
   .kit-field[data-invalid] .kit-field__label,

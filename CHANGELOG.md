@@ -2,6 +2,18 @@
 
 All notable changes to this kit. Versions follow semantic versioning.
 
+## 10.19.0
+
+A phone frame and four motion effects (#229). The effects are off until you turn them on, so existing screens look and move as before. All of them hold still under reduced motion.
+
+- **PhoneFrame:** `<PhoneFrame device="iphone" | "android">` draws a phone around its children. The screen is laid out at the phone's real size (iPhone 17, 402 by 874; Pixel 10, 412 by 924) and scaled as one piece to the frame's width. `--kit-comp-phone-frame-safe-top` and `--kit-comp-phone-frame-safe-bottom` hold the room to keep clear of the camera and the home bar; the frame adds no padding itself. Put `inert` on a live screen that is only a picture. Tokens `--kit-comp-phone-frame-case`, `-edge`, `-edge-width`, `-screen`, `-content` and `-home-bar`.
+- **LinearProgress indeterminateStyle:** `'sweep'` (the default, unchanged) or `'flow'`, the theme's three brand colours flowing along the whole track, for an answer being written or a search. Tokens `--kit-comp-linear-progress-flow-start`, `-flow-middle`, `-flow-end` and `-flow-period`; hook `[data-indeterminate-style]`.
+- **Checkbox drawn mark:** `--kit-comp-checkbox-mark-draw-duration` (default `0ms`) draws the check mark along its stroke when a person checks the box, never on load or when the app changes the value first. Hook `[data-drawn]` on the box.
+- **Switch slide:** `--kit-comp-switch-toggle-duration` (default `0ms`) slides the handle across; `--kit-comp-switch-toggle-easing` overshoots a little by default.
+- **Field line growth:** `--kit-comp-text-field-indicator-grow-duration` (default `0ms`) grows the focus line from the centre in every field with the filled look.
+
+To turn on all three, set each duration to `var(--kit-sys-motion-duration-medium)` in your theme.
+
 ## 10.18.0
 
 A weight token for the text people type, `aria-current` on PressTarget, and an IconButton count badge that never covers the next control, from consumer-h (#225 to #227). There is no 10.17.1; its fix is here.

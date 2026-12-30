@@ -3259,3 +3259,125 @@ test('a card and a list row under a page wrapper that sets the padding tokens ta
   expect(row.inset).toBe(24);
   expect(row.start).toBeCloseTo(row.inset, 1);
 });
+
+const effectStory = (id: string) => `/iframe.html?id=components-${id}&viewMode=story&globals=mode:light;contrast:medium`;
+
+/** Pauses every running animation and transition part way, so a test can look at the middle of a movement. */
+const pauseAt = (page: Page, share: number) =>
+  page.evaluate((share) => {
+    const running = document.getAnimations().filter((each) => Number(each.effect!.getComputedTiming().duration) > 1);
+    for (const each of running) {
+      each.pause();
+      each.currentTime = Number(each.effect!.getComputedTiming().duration) * share;
+    }
+    return running.map((each) => (each instanceof CSSAnimation ? each.animationName : each instanceof CSSTransition ? each.transitionProperty : ''));
+  }, share);
+
+for (const direction of ['ltr', 'rtl'] as const) {
+  test(`switch: the handle rests at the same inset on both ends, slides only when asked (${direction})`, async ({ page }) => {
+    const insets = () =>
+      page.locator('.kit-switch__track').evaluate((track) => {
+        const outer = track.getBoundingClientRect();
+        const handle = track.firstElementChild!.getBoundingClientRect();
+        return { left: handle.left - outer.left, right: outer.right - handle.right };
+      });
+    const start = direction === 'ltr' ? 'left' : 'right';
+    const end = direction === 'ltr' ? 'right' : 'left';
+    for (const [id, slides] of [['switch--on', false], ['switch--springy', true]] as const) {
+      await page.goto(effectStory(id));
+      await page.evaluate((dir) => (document.documentElement.dir = dir), direction);
+      const input = page.getByRole('switch');
+      await expect(input).toBeVisible();
+      await input.focus();
+      if (!(await input.isChecked())) await page.keyboard.press('Space');
+      await expect(input).toBeChecked();
+      await expect.poll(async () => Math.round((await insets())[end] * 10) / 10).toBe(4);
+      await page.keyboard.press('Space');
+      await expect.poll(async () => Math.round((await insets())[start] * 10) / 10).toBe(8);
+      await page.keyboard.press('Space');
+      const moving = await pauseAt(page, 0.2);
+      expect(moving.some((name) => name.startsWith('margin'))).toBe(slides);
+      if (slides) {
+        const { left, right } = await insets();
+        expect(Math.min(left, right)).toBeGreaterThan(5);
+      }
+    }
+  });
+}
+
+test('checkbox: the mark is drawn for a person, never on load, and not at all by default', async ({ page }) => {
+  for (const [id, draws] of [['checkbox--unchecked', false], ['checkbox--drawn-mark', true]] as const) {
+    await page.goto(effectStory(id));
+    const box = page.getByRole('checkbox');
+    await expect(box).toBeVisible();
+    await box.focus();
+    if (await box.isChecked()) await page.keyboard.press('Space');
+    await expect(box).not.toBeChecked();
+    await page.keyboard.press('Space');
+    expect((await pauseAt(page, 0.5)).includes('kit-checkbox-draw')).toBe(draws);
+  }
+});
+
+test('field: the focus line grows only when asked and ends as the usual indicator', async ({ page }) => {
+  const resting = [];
+  for (const [id, grows] of [['textfield--with-value', false], ['textfield--growing-indicator', true]] as const) {
+    await page.goto(effectStory(id));
+    const input = page.getByRole('textbox');
+    await expect(input).toBeVisible();
+    await input.focus();
+    expect((await pauseAt(page, 0.5)).includes('kit-field-indicator-grow')).toBe(grows);
+    await page.evaluate(() => document.getAnimations().forEach((each) => each.finish()));
+    resting.push(await page.locator('.kit-field__container').evaluate((node) => [getComputedStyle(node).boxShadow, getComputedStyle(node).backgroundImage]));
+  }
+  expect(resting[1]).toEqual(resting[0]);
+  expect(resting[0]![1]).toBe('none');
+});
+
+test('reduced motion: none of the opted-in effects move', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const id of ['switch--springy', 'checkbox--drawn-mark', 'textfield--growing-indicator', 'linearprogress--flow']) {
+    await page.goto(effectStory(id));
+    const control = page.locator('input, [role="progressbar"]').first();
+    await expect(control).toBeAttached();
+    if (id !== 'linearprogress--flow') await control.focus();
+    await page.keyboard.press('Space');
+    expect(await pauseAt(page, 0.5), id).toEqual([]);
+  }
+});
+
+test('phone frame: keeps each phone\'s proportions at any width and its content clear of the safe areas', async ({ page }) => {
+  for (const [id, width, height, safeTop, safeBottom] of [['phoneframe--i-phone', 430, 902, 62, 34], ['phoneframe--android', 434, 946, 54, 24]] as const) {
+    for (const [viewport, dir] of [[320, 'ltr'], [320, 'rtl'], [1280, 'ltr']] as const) {
+      await page.setViewportSize({ width: viewport, height: 900 });
+      await page.goto(effectStory(id));
+      await expect(page.locator('.kit-phone-frame')).toBeVisible();
+      await page.evaluate((value) => (document.documentElement.dir = value), dir);
+      const seen = await page.locator('.kit-phone-frame').evaluate((frame) => {
+        const rect = (selector: string) => frame.querySelector(selector)!.getBoundingClientRect();
+        const outer = frame.getBoundingClientRect();
+        const body = rect('.kit-phone-frame__body');
+        const screen = rect('.kit-phone-frame__screen');
+        return {
+          outer: [outer.width, outer.height],
+          body: [body.width, body.height],
+          shift: body.left - outer.left,
+          top: rect('.kit-showcase__handset-title').top - screen.top,
+          bottom: screen.bottom - rect('.kit-showcase__handset-end').bottom,
+          camera: rect('.kit-phone-frame__camera').bottom - screen.top,
+          bar: screen.bottom - rect('.kit-phone-frame__home-bar').top,
+          page: document.documentElement.scrollWidth,
+        };
+      });
+      const scale = seen.outer[0]! / width;
+      expect(seen.outer[1]! / seen.outer[0]!).toBeCloseTo(height / width, 2);
+      expect(seen.body[0]!).toBeCloseTo(seen.outer[0]!, 0);
+      expect(seen.body[1]!).toBeCloseTo(seen.outer[1]!, 0);
+      expect(seen.shift).toBeCloseTo(0, 0);
+      expect(seen.top).toBeCloseTo(safeTop * scale, 0);
+      expect(seen.bottom).toBeCloseTo(safeBottom * scale, 0);
+      expect(seen.camera).toBeLessThan(seen.top);
+      expect(seen.bar).toBeLessThan(seen.bottom);
+      expect(seen.page).toBeLessThanOrEqual(viewport);
+    }
+  }
+});

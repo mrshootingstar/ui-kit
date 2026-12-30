@@ -11,6 +11,7 @@
       "disabled": { "$type": "color", "$value": "{sys.color.on-surface}" },
       "disabled-mark": { "$type": "color", "$value": "{sys.color.surface}" },
       "label": { "$type": "color", "$value": "{sys.color.on-surface}" },
+      "mark-draw-duration": { "$type": "duration", "$value": "0ms", "$description": "Above 0, the check mark is drawn when a person checks the box." },
       "shape": { "$type": "dimension", "$value": "{sys.shape.corner}" },
       "gap": { "$type": "dimension", "$value": "{sys.space.050}" },
       "label-font": { "$type": "fontFamily", "$value": "{sys.typescale.body-large.font}" },

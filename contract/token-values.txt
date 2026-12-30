@@ -382,6 +382,7 @@
 --kit-comp-checkbox-label-line-height @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-typescale-body-large-line-height)
 --kit-comp-checkbox-label-size @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-typescale-body-large-size)
 --kit-comp-checkbox-label-tracking @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-typescale-body-large-tracking)
+--kit-comp-checkbox-mark-draw-duration @ :root	0ms
 --kit-comp-checkbox-outline @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-on-surface-variant)
 --kit-comp-checkbox-outline-width @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-border-thick)
 --kit-comp-checkbox-selected-container @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-primary)
@@ -919,6 +920,10 @@
 --kit-comp-icon-button-tooltip-padding-inline @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-space-100)
 --kit-comp-icon-button-tooltip-shape @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-shape-corner)
 --kit-comp-icon-size @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-icon-size)
+--kit-comp-linear-progress-flow-end @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-secondary)
+--kit-comp-linear-progress-flow-middle @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-tertiary)
+--kit-comp-linear-progress-flow-period @ :root	2400ms
+--kit-comp-linear-progress-flow-start @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-primary)
 --kit-comp-linear-progress-height @ :root	0.25rem
 --kit-comp-linear-progress-indeterminate-width @ :root	40%
 --kit-comp-linear-progress-indicator @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-primary)
@@ -1151,6 +1156,12 @@
 --kit-comp-page-section-title-tracking @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-typescale-title-large-tracking)
 --kit-comp-page-section-title-weight @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-typescale-title-large-weight)
 --kit-comp-page-section-title-width @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-typescale-title-large-width)
+--kit-comp-phone-frame-case @ :root	#0b0b0f
+--kit-comp-phone-frame-content @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-on-surface)
+--kit-comp-phone-frame-edge @ :root	#55555f
+--kit-comp-phone-frame-edge-width @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-border-thick)
+--kit-comp-phone-frame-home-bar @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-on-surface)
+--kit-comp-phone-frame-screen @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-surface)
 --kit-comp-placeholder-container @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-surface-container-highest)
 --kit-comp-placeholder-period @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-motion-period-pulse)
 --kit-comp-placeholder-shape @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-shape-corner)
@@ -1368,6 +1379,8 @@
 --kit-comp-switch-selected-icon @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-on-primary-container)
 --kit-comp-switch-selected-track @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-primary)
 --kit-comp-switch-shape @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-shape-round-switch)
+--kit-comp-switch-toggle-duration @ :root	0ms
+--kit-comp-switch-toggle-easing @ :root	cubic-bezier(0.3, 1.5, 0.6, 1)
 --kit-comp-switch-track @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-surface-container-highest)
 --kit-comp-switch-track-height @ :root	2rem
 --kit-comp-switch-track-width @ :root	3.25rem
@@ -1418,6 +1431,7 @@
 --kit-comp-text-field-gap @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-space-050)
 --kit-comp-text-field-indicator @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-on-surface-variant)
 --kit-comp-text-field-indicator-focus @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-primary)
+--kit-comp-text-field-indicator-grow-duration @ :root	0ms
 --kit-comp-text-field-indicator-width @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-border-thin)
 --kit-comp-text-field-indicator-width-focus @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-border-thick)
 --kit-comp-text-field-input @ :where(:root, [data-theme], [data-mode], [data-contrast], [data-density])	var(--kit-sys-color-on-surface)

@@ -9,6 +9,7 @@
       "indicator-focus": { "$type": "color", "$value": "{sys.color.primary}" },
       "indicator-width": { "$type": "dimension", "$value": "{sys.border.thin}" },
       "indicator-width-focus": { "$type": "dimension", "$value": "{sys.border.thick}" },
+      "indicator-grow-duration": { "$type": "duration", "$value": "0ms", "$description": "Above 0, the focus line grows from the centre." },
       "supporting": { "$type": "color", "$value": "{sys.color.on-surface-variant}" },
       "prefix": { "$type": "color", "$value": "{sys.color.on-surface-variant}" },
       "error": { "$type": "color", "$value": "{sys.color.error}" },

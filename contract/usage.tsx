@@ -1795,3 +1795,26 @@ export function PressTargetCurrent101800() {
     </>
   );
 }
+
+// 10.19.0: PhoneFrame and LinearProgress indeterminateStyle (#229)
+import {
+  LinearProgress as LinearProgress101900,
+  PhoneFrame as PhoneFrame101900,
+  type LinearProgressIndeterminateStyle as LinearProgressIndeterminateStyle101900,
+  type PhoneFrameDevice as PhoneFrameDevice101900,
+  type PhoneFrameProps as PhoneFrameProps101900,
+} from '../src/index.ts';
+
+export const indeterminateStyles101900: LinearProgressIndeterminateStyle101900[] = ['sweep', 'flow'];
+export const phoneFrameDevices101900: PhoneFrameDevice101900[] = ['iphone', 'android'];
+export const phoneFrameProps101900: PhoneFrameProps101900 = { device: 'android', className: 'extra', children: 'Screen' };
+
+export function MotionAndFrames101900() {
+  return (
+    <>
+      <PhoneFrame101900>Screen</PhoneFrame101900>
+      <PhoneFrame101900 {...phoneFrameProps101900} />
+      <LinearProgress101900 label="Answer" isIndeterminate indeterminateStyle="flow" />
+    </>
+  );
+}

@@ -181,6 +181,7 @@
     --kit-comp-chart-key-size: 1rem; /** The legend key: a line segment or a bar swatch with its marker. */
     --kit-comp-chart-zero-tick: 2px; /** A bar for a reading of 0: a tick on the baseline, so a real 0 differs from a missing reading, which draws nothing. */
     --kit-comp-checkbox-box-size: 1.125rem;
+    --kit-comp-checkbox-mark-draw-duration: 0ms; /** Above 0, the check mark is drawn when a person checks the box. */
     --kit-comp-chip-height: 2rem;
     --kit-comp-chip-icon-size: 1.125rem;
     --kit-comp-chip-container: transparent;
@@ -234,6 +235,7 @@
     --kit-comp-linear-progress-height: 0.25rem;
     --kit-comp-linear-progress-indeterminate-width: 40%;
     --kit-comp-linear-progress-period: 1500ms;
+    --kit-comp-linear-progress-flow-period: 2400ms;
     --kit-comp-link-underline-offset: 0.15em;
     --kit-comp-link-icon-size: 1.25em;
     --kit-comp-link-icon-gap: 0.125em;
@@ -253,6 +255,8 @@
     --kit-comp-navigation-badge-dot-size: 0.375rem;
     --kit-comp-navigation-badge-height: 1rem;
     --kit-comp-one-time-code-field-tracking: 0.25em;
+    --kit-comp-phone-frame-case: #0b0b0f; /** The phone's body and camera; dark in every mode, as the phone is. */
+    --kit-comp-phone-frame-edge: #55555f;
     --kit-comp-radio-ring-size: 1.25rem;
     --kit-comp-radio-dot-inset: 0.1875rem;
     --kit-comp-search-field-indicator-width: 0px; /** The indicator line's width; 0 (none) by default. Set it, such as to 1px, for a 3:1 boundary that does not depend on the fill. */
@@ -281,11 +285,14 @@
     --kit-comp-switch-selected-handle-size: 1.5rem;
     --kit-comp-switch-pressed-handle-size: 1.75rem;
     --kit-comp-switch-icon-size: 1rem;
+    --kit-comp-switch-toggle-duration: 0ms; /** Above 0, the handle slides across instead of jumping. */
+    --kit-comp-switch-toggle-easing: cubic-bezier(0.3, 1.5, 0.6, 1); /** Overshoots a little, then settles. */
     --kit-comp-tabs-primary-indicator-height: 0.1875rem;
     --kit-comp-tabs-count-min-width: 1rem;
     --kit-comp-tabs-badge-dot-size: 0.375rem;
     --kit-comp-tabs-badge-glyph-size: 0.875rem;
     --kit-comp-tabs-scroll-button-icon-size: 1.5rem;
+    --kit-comp-text-field-indicator-grow-duration: 0ms; /** Above 0, the focus line grows from the centre. */
     --kit-comp-text-field-container-height: 3.5rem;
     --kit-comp-tile-grid-text-size: 3rem; /** The tile size the label and icon need, in rem so tiles grow with the text size. */
     --kit-comp-tile-grid-icon-size: 0.875rem;
@@ -891,6 +898,9 @@
     --kit-comp-icon-size: var(--kit-sys-icon-size);
     --kit-comp-linear-progress-indicator: var(--kit-sys-color-primary);
     --kit-comp-linear-progress-track: var(--kit-sys-color-secondary-container);
+    --kit-comp-linear-progress-flow-start: var(--kit-sys-color-primary);
+    --kit-comp-linear-progress-flow-middle: var(--kit-sys-color-tertiary);
+    --kit-comp-linear-progress-flow-end: var(--kit-sys-color-secondary);
     --kit-comp-link-label: var(--kit-sys-color-primary);
     --kit-comp-link-current-label: var(--kit-sys-color-on-surface);
     --kit-comp-link-current-weight: var(--kit-ref-weight-bold);
@@ -985,6 +995,10 @@
     --kit-comp-page-section-secondary-label: var(--kit-sys-color-on-secondary-container);
     --kit-comp-page-section-tertiary-container: var(--kit-sys-color-tertiary-container);
     --kit-comp-page-section-tertiary-label: var(--kit-sys-color-on-tertiary-container);
+    --kit-comp-phone-frame-edge-width: var(--kit-sys-border-thick);
+    --kit-comp-phone-frame-screen: var(--kit-sys-color-surface);
+    --kit-comp-phone-frame-content: var(--kit-sys-color-on-surface);
+    --kit-comp-phone-frame-home-bar: var(--kit-sys-color-on-surface);
     --kit-comp-placeholder-container: var(--kit-sys-color-surface-container-highest); /** The block that holds a component's place while its data loads. */
     --kit-comp-press-target-focus-offset: var(--kit-sys-focus-offset);
     --kit-comp-press-target-disabled-opacity: var(--kit-sys-state-disabled-content);

@@ -180,11 +180,15 @@ Chart styles data-side
 Chart styles data-side="below"
 Chart styles data-zero
 Checkbox emits data-disabled={rest.isDisabled || undefined}
+Checkbox emits data-drawn={wasPressed || undefined}
 Checkbox styles data-disabled
+Checkbox styles data-drawn
 Checkbox styles data-focus-visible
 Checkbox styles data-hovered
 Checkbox styles data-indeterminate
 Checkbox styles data-invalid
+Checkbox styles data-mark
+Checkbox styles data-mark="check"
 Checkbox styles data-pressed
 Checkbox styles data-selected
 CheckboxGroup emits data-orientation
@@ -483,8 +487,13 @@ IconButton styles data-variant="filled"
 IconButton styles data-variant="outlined"
 IconButton styles data-variant="tonal"
 LargeTopAppBar emits data-collapsed={collapsed || undefined}
+LinearProgress emits data-indeterminate-style
+LinearProgress emits data-indeterminate-style="flow"
+LinearProgress emits data-indeterminate-style="sweep"
 LinearProgress emits data-indeterminate={rest.isIndeterminate || undefined}
 LinearProgress styles data-indeterminate
+LinearProgress styles data-indeterminate-style
+LinearProgress styles data-indeterminate-style="flow"
 Link styles data-current
 Link styles data-disabled
 Link styles data-focus-visible
@@ -563,6 +572,9 @@ PageSection styles data-subgrid
 PageSection styles data-tone
 PageSection styles data-tone="secondary"
 PageSection styles data-tone="tertiary"
+PhoneFrame emits data-device
+PhoneFrame emits data-device="android"
+PhoneFrame emits data-device="iphone"
 PressTarget styles data-disabled
 PressTarget styles data-focus-visible
 PressTarget styles data-hovered

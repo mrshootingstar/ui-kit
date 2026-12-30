@@ -20,4 +20,14 @@ describe('LinearProgress', () => {
     expect(bar).toHaveAttribute('data-indeterminate', 'true');
     expect(bar.querySelector('.kit-linear-progress__stop')).toBeNull();
   });
+
+  it('names its indeterminate style only while the amount is unknown', () => {
+    const { rerender } = render(<LinearProgress label="Answer" isIndeterminate />);
+    const bar = screen.getByRole('progressbar');
+    expect(bar).toHaveAttribute('data-indeterminate-style', 'sweep');
+    rerender(<LinearProgress label="Answer" isIndeterminate indeterminateStyle="flow" />);
+    expect(bar).toHaveAttribute('data-indeterminate-style', 'flow');
+    rerender(<LinearProgress label="Answer" value={40} indeterminateStyle="flow" />);
+    expect(bar).not.toHaveAttribute('data-indeterminate-style');
+  });
 });

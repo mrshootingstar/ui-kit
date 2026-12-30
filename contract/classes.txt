@@ -423,6 +423,11 @@ kit-page-section__body
 kit-page-section__header
 kit-page-section__label
 kit-page-section__title
+kit-phone-frame
+kit-phone-frame__body
+kit-phone-frame__camera
+kit-phone-frame__home-bar
+kit-phone-frame__screen
 kit-placeholder
 kit-press-target
 kit-radio

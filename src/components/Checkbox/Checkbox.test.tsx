@@ -63,4 +63,13 @@ describe('Checkbox', () => {
     const { container } = render(<Checkbox>Post automatically</Checkbox>);
     expect(container.querySelector('.kit-checkbox-field')).toBeNull();
   });
+
+  it('marks a check mark as drawn only after a person puts it there', async () => {
+    const { container } = render(<Checkbox defaultSelected>Remind me</Checkbox>);
+    const box = () => container.querySelector('.kit-checkbox__box');
+    expect(box()).not.toHaveAttribute('data-drawn');
+    await userEvent.click(screen.getByRole('checkbox'));
+    await userEvent.click(screen.getByRole('checkbox'));
+    expect(box()).toHaveAttribute('data-drawn', 'true');
+  });
 });

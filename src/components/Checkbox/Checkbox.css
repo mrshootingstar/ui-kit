@@ -61,6 +61,31 @@
     block-size: 100%;
   }
 
+  /* Drawn along its stroke: the short leg first, then the long one. Off while the duration is 0. */
+  .kit-checkbox__box[data-drawn] .kit-checkbox__mark[data-mark="check"]::before {
+    animation: kit-checkbox-draw var(--kit-comp-checkbox-mark-draw-duration) var(--kit-sys-motion-easing-standard);
+  }
+
+  @keyframes kit-checkbox-draw {
+    0% {
+      clip-path: inset(calc(100% - var(--kit-comp-mark-stroke)) 100% 0 0);
+    }
+
+    35% {
+      clip-path: inset(calc(100% - var(--kit-comp-mark-stroke)) 0 0 0);
+    }
+
+    100% {
+      clip-path: inset(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .kit-checkbox__box[data-drawn] .kit-checkbox__mark[data-mark="check"]::before {
+      animation: none;
+    }
+  }
+
   .kit-checkbox:is([data-selected], [data-indeterminate]) {
     --_kit-checkbox-box: var(--kit-comp-checkbox-selected-container);
     --_kit-checkbox-outline: var(--kit-comp-checkbox-selected-container);

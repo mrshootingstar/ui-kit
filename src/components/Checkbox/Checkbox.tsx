@@ -1,4 +1,4 @@
-import { useId, type ReactNode, type Ref } from 'react';
+import { useId, useState, type ReactNode, type Ref } from 'react';
 import { Checkbox as AriaCheckbox } from 'react-aria-components';
 import { cx, Mark } from '../../internal';
 
@@ -29,12 +29,18 @@ export type CheckboxProps = {
  */
 export function Checkbox({ children, description, className, ...rest }: CheckboxProps) {
   const descriptionId = useId();
+  // Only a mark a person puts there is drawn in, never one that is there on load.
+  const [wasPressed, setWasPressed] = useState(false);
+  const change = (isSelected: boolean) => {
+    setWasPressed(true);
+    rest.onChange?.(isSelected);
+  };
   const hasDescription = description != null && description !== false && description !== '';
   const checkbox = (
-    <AriaCheckbox {...rest} aria-describedby={hasDescription ? descriptionId : undefined} className={cx('kit-checkbox', className)}>
+    <AriaCheckbox {...rest} onChange={change} aria-describedby={hasDescription ? descriptionId : undefined} className={cx('kit-checkbox', className)}>
       {({ isSelected, isIndeterminate }) => (
         <>
-          <span className="kit-checkbox__box">
+          <span className="kit-checkbox__box" data-drawn={wasPressed || undefined}>
             {(isSelected || isIndeterminate) && <Mark kind={isIndeterminate ? 'dash' : 'check'} className="kit-checkbox__mark" />}
           </span>
           <span className="kit-checkbox__label">{children}</span>

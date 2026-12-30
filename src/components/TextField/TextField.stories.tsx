@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, userEvent, within } from 'storybook/test';
-import { useState, type ReactNode } from 'react';
+import { useState, type CSSProperties, type ReactNode } from 'react';
 import { Icon } from '../../stories/icons';
 import { IconButton } from '../IconButton';
 import { TextField, type TextFieldProps } from './TextField';
@@ -17,7 +17,7 @@ A filled, single-line text field with a label above the value, an optional descr
 
 **State hooks:** on the root \`[data-invalid]\`, \`[data-disabled]\`, \`[data-readonly]\`, \`[data-required]\`; on the input \`[data-focused]\`, \`[data-focus-visible]\`, \`[data-hovered]\`.
 
-**Custom properties:** \`--kit-comp-text-field-container\`, \`--kit-comp-text-field-input\`, \`--kit-comp-text-field-label\`, \`--kit-comp-text-field-label-focus\`, \`--kit-comp-text-field-indicator\`, \`--kit-comp-text-field-indicator-focus\`, \`--kit-comp-text-field-indicator-width\`, \`--kit-comp-text-field-indicator-width-focus\`, \`--kit-comp-text-field-supporting\`, \`--kit-comp-text-field-prefix\`, \`--kit-comp-text-field-prefix-gap\`, \`--kit-comp-text-field-error\`, \`--kit-comp-text-field-disabled\`, \`--kit-comp-text-field-shape\` (aliases \`--kit-sys-shape-field\`, the field corner; set that to \`var(--kit-sys-shape-bar)\` for square fields), \`--kit-comp-text-field-container-height\`, \`--kit-comp-text-field-padding-inline\`, \`--kit-comp-text-field-padding-block\`, \`--kit-comp-text-field-gap\`, \`--kit-comp-text-field-input-*\`, \`--kit-comp-text-field-label-*\`, \`--kit-comp-text-field-supporting-*\`. Shared: \`--kit-sys-target-min\`, \`--kit-sys-density-scale\`, \`--kit-sys-focus-*\`, \`--kit-sys-state-disabled-outline-style\`.
+**Custom properties:** \`--kit-comp-text-field-container\`, \`--kit-comp-text-field-input\`, \`--kit-comp-text-field-label\`, \`--kit-comp-text-field-label-focus\`, \`--kit-comp-text-field-indicator\`, \`--kit-comp-text-field-indicator-focus\`, \`--kit-comp-text-field-indicator-width\`, \`--kit-comp-text-field-indicator-width-focus\`, \`--kit-comp-text-field-indicator-grow-duration\` (0 by default; set it to \`var(--kit-sys-motion-duration-medium)\` and the focus line grows from the centre, in every field that shares this look), \`--kit-comp-text-field-supporting\`, \`--kit-comp-text-field-prefix\`, \`--kit-comp-text-field-prefix-gap\`, \`--kit-comp-text-field-error\`, \`--kit-comp-text-field-disabled\`, \`--kit-comp-text-field-shape\` (aliases \`--kit-sys-shape-field\`, the field corner; set that to \`var(--kit-sys-shape-bar)\` for square fields), \`--kit-comp-text-field-container-height\`, \`--kit-comp-text-field-padding-inline\`, \`--kit-comp-text-field-padding-block\`, \`--kit-comp-text-field-gap\`, \`--kit-comp-text-field-input-*\`, \`--kit-comp-text-field-label-*\`, \`--kit-comp-text-field-supporting-*\`. Shared: \`--kit-sys-target-min\`, \`--kit-sys-density-scale\`, \`--kit-sys-focus-*\`, \`--kit-sys-state-disabled-outline-style\`.
 `;
 
 const meta = {
@@ -74,6 +74,17 @@ export const DisabledWithDescription: Story = {
 };
 
 export const ReadOnly: Story = { args: { isReadOnly: true, defaultValue: 'Read-only value' } };
+
+/** `--kit-comp-text-field-indicator-grow-duration` above 0: the focus line grows from the centre. */
+export const GrowingIndicator: Story = {
+  decorators: [
+    (Story) => (
+      <div style={{ '--kit-comp-text-field-indicator-grow-duration': 'var(--kit-sys-motion-duration-medium)' } as CSSProperties}>
+        <Story />
+      </div>
+    ),
+  ],
+};
 
 export const Focused: Story = {
   play: async ({ canvasElement }) => {

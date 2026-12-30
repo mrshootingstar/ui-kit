@@ -2,12 +2,17 @@ import type { Ref } from 'react';
 import { ProgressBar } from 'react-aria-components';
 import { cx } from '../../internal';
 
+/** How an unknown amount moves: one bar sweeping across, or the theme's colours flowing along the whole track. */
+export type LinearProgressIndeterminateStyle = 'sweep' | 'flow';
+
 export type LinearProgressProps = {
   value?: number;
   minValue?: number;
   maxValue?: number;
   /** An unknown amount: shown moving, never announced as zero. */
   isIndeterminate?: boolean;
+  /** `flow` suits an answer being written or searched for. Used only while `isIndeterminate`. */
+  indeterminateStyle?: LinearProgressIndeterminateStyle;
   id?: string;
   /** The accessible name; the page shows its own words beside the bar. */
   label: string;
@@ -21,7 +26,7 @@ export type LinearProgressProps = {
  * Determinate or indeterminate (`isIndeterminate`) linear progress. An unknown amount is never
  * announced as zero: it is indeterminate.
  */
-export function LinearProgress({ label, valueText, className, ...rest }: LinearProgressProps) {
+export function LinearProgress({ label, valueText, indeterminateStyle = 'sweep', className, ...rest }: LinearProgressProps) {
   return (
     <ProgressBar
       {...rest}
@@ -29,6 +34,7 @@ export function LinearProgress({ label, valueText, className, ...rest }: LinearP
       valueLabel={valueText}
       className={cx('kit-linear-progress', className)}
       data-indeterminate={rest.isIndeterminate || undefined}
+      data-indeterminate-style={rest.isIndeterminate ? indeterminateStyle : undefined}
     >
       {({ percentage = 0, isIndeterminate }) => (
         <span className="kit-linear-progress__track">

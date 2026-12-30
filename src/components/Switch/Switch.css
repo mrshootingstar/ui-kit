@@ -36,13 +36,23 @@
     border-radius: var(--kit-comp-switch-shape);
     background-color: var(--_kit-switch-track);
     background-image: linear-gradient(var(--_kit-switch-state), var(--_kit-switch-state));
+    transition:
+      background-color var(--kit-comp-switch-toggle-duration) var(--kit-sys-motion-easing-standard),
+      border-color var(--kit-comp-switch-toggle-duration) var(--kit-sys-motion-easing-standard);
   }
 
+  /*
+   * The track holds the handle at its own end, so its outer edge stays put while its size changes. The
+   * margin on the other side is the free room; trading it across slides the handle, only while the toggle
+   * duration is above 0.
+   */
   .kit-switch__handle {
     display: inline-flex;
+    flex: none;
     align-items: center;
     justify-content: center;
     inline-size: var(--_kit-switch-handle-size);
+    margin-inline: 0 calc(100% - var(--_kit-switch-handle-size));
     block-size: var(--_kit-switch-handle-size);
     border-radius: var(--kit-comp-switch-shape);
     background-color: var(--_kit-switch-handle);
@@ -50,7 +60,8 @@
     transition:
       inline-size var(--kit-sys-motion-duration-short) var(--kit-sys-motion-easing-standard),
       block-size var(--kit-sys-motion-duration-short) var(--kit-sys-motion-easing-standard),
-      margin var(--kit-sys-motion-duration-short) var(--kit-sys-motion-easing-standard);
+      margin-inline-start var(--kit-comp-switch-toggle-duration) var(--kit-comp-switch-toggle-easing),
+      margin-inline-end var(--kit-comp-switch-toggle-duration) var(--kit-comp-switch-toggle-easing);
   }
 
   .kit-switch__icon {
@@ -65,8 +76,19 @@
     --_kit-switch-handle-size: var(--kit-comp-switch-selected-handle-size);
   }
 
+  .kit-switch[data-selected] .kit-switch__track {
+    justify-content: flex-end;
+  }
+
   .kit-switch[data-selected] .kit-switch__handle {
-    margin-inline-start: auto;
+    margin-inline: calc(100% - var(--_kit-switch-handle-size)) 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .kit-switch__track,
+    .kit-switch__handle {
+      transition: none;
+    }
   }
 
   .kit-switch[data-pressed] {

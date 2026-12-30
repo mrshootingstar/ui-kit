@@ -7,7 +7,11 @@
       "shape": { "$type": "dimension", "$value": "{sys.shape.bar}" },
       "progress-dot-shape": { "$type": "dimension", "$value": "{sys.shape.round.progress-dot}" },
       "indeterminate-width": { "$type": "dimension", "$value": "40%" },
-      "period": { "$type": "duration", "$value": "1500ms" }
+      "period": { "$type": "duration", "$value": "1500ms" },
+      "flow-start": { "$type": "color", "$value": "{sys.color.primary}" },
+      "flow-middle": { "$type": "color", "$value": "{sys.color.tertiary}" },
+      "flow-end": { "$type": "color", "$value": "{sys.color.secondary}" },
+      "flow-period": { "$type": "duration", "$value": "2400ms" }
     }
   }
 }

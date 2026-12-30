@@ -2376,6 +2376,11 @@
           "$type": "color",
           "$value": "{sys.color.on-surface}"
         },
+        "mark-draw-duration": {
+          "$type": "duration",
+          "$value": "0ms",
+          "$description": "Above 0, the check mark is drawn when a person checks the box."
+        },
         "shape": {
           "$type": "dimension",
           "$value": "{sys.shape.corner}"
@@ -4660,6 +4665,22 @@
         "period": {
           "$type": "duration",
           "$value": "1500ms"
+        },
+        "flow-start": {
+          "$type": "color",
+          "$value": "{sys.color.primary}"
+        },
+        "flow-middle": {
+          "$type": "color",
+          "$value": "{sys.color.tertiary}"
+        },
+        "flow-end": {
+          "$type": "color",
+          "$value": "{sys.color.secondary}"
+        },
+        "flow-period": {
+          "$type": "duration",
+          "$value": "2400ms"
         }
       },
       "link": {
@@ -5403,6 +5424,33 @@
           "$type": "dimension",
           "$value": "{sys.space.200}",
           "$description": "The gap between rows of items in a subgrid section's body; the grid's row gap by default."
+        }
+      },
+      "phone-frame": {
+        "case": {
+          "$type": "color",
+          "$value": "#0b0b0f",
+          "$description": "The phone's body and camera; dark in every mode, as the phone is."
+        },
+        "edge": {
+          "$type": "color",
+          "$value": "#55555f"
+        },
+        "edge-width": {
+          "$type": "dimension",
+          "$value": "{sys.border.thick}"
+        },
+        "screen": {
+          "$type": "color",
+          "$value": "{sys.color.surface}"
+        },
+        "content": {
+          "$type": "color",
+          "$value": "{sys.color.on-surface}"
+        },
+        "home-bar": {
+          "$type": "color",
+          "$value": "{sys.color.on-surface}"
         }
       },
       "placeholder": {
@@ -6309,6 +6357,16 @@
           "$type": "dimension",
           "$value": "{sys.shape.round.switch}"
         },
+        "toggle-duration": {
+          "$type": "duration",
+          "$value": "0ms",
+          "$description": "Above 0, the handle slides across instead of jumping."
+        },
+        "toggle-easing": {
+          "$type": "cubicBezier",
+          "$value": "cubic-bezier(0.3, 1.5, 0.6, 1)",
+          "$description": "Overshoots a little, then settles."
+        },
         "gap": {
           "$type": "dimension",
           "$value": "{sys.space.200}"
@@ -6526,6 +6584,11 @@
         "indicator-width-focus": {
           "$type": "dimension",
           "$value": "{sys.border.thick}"
+        },
+        "indicator-grow-duration": {
+          "$type": "duration",
+          "$value": "0ms",
+          "$description": "Above 0, the focus line grows from the centre."
         },
         "supporting": {
           "$type": "color",

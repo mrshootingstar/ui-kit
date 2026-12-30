@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { CSSProperties } from 'react';
 import { expect, fn, userEvent, within } from 'storybook/test';
 import { Checkbox } from './Checkbox';
 
@@ -9,9 +10,9 @@ An independent yes/no choice (React Aria \`Checkbox\`). The whole row is the tar
 
 **Classes:** \`kit-checkbox\`, \`kit-checkbox-field\` and \`kit-checkbox-field__description\` (with \`description\`), \`kit-checkbox__box\`, \`kit-checkbox__mark\`, \`kit-checkbox__label\`.
 
-**State hooks:** \`[data-selected]\`, \`[data-indeterminate]\`, \`[data-hovered]\`, \`[data-pressed]\`, \`[data-focus-visible]\`, \`[data-disabled]\`, \`[data-invalid]\`, \`[data-readonly]\`, \`[data-required]\`.
+**State hooks:** \`[data-selected]\`, \`[data-indeterminate]\`, \`[data-hovered]\`, \`[data-pressed]\`, \`[data-focus-visible]\`, \`[data-disabled]\`, \`[data-invalid]\`, \`[data-readonly]\`, \`[data-required]\`; on the box \`[data-drawn]\` once a person has changed the box.
 
-**Custom properties:** \`--kit-comp-checkbox-box-size\`, \`--kit-comp-checkbox-outline\`, \`--kit-comp-checkbox-outline-width\`, \`--kit-comp-checkbox-selected-container\`, \`--kit-comp-checkbox-selected-mark\`, \`--kit-comp-checkbox-error\`, \`--kit-comp-checkbox-error-mark\`, \`--kit-comp-checkbox-disabled\`, \`--kit-comp-checkbox-disabled-mark\`, \`--kit-comp-checkbox-label\`, \`--kit-comp-checkbox-shape\`, \`--kit-comp-checkbox-gap\`, \`--kit-comp-checkbox-label-*\`, \`--kit-comp-checkbox-description\`, \`--kit-comp-checkbox-description-*\`. Shared: \`--kit-sys-target-min\`, \`--kit-sys-focus-*\`, \`--kit-sys-state-*\`.
+**Custom properties:** \`--kit-comp-checkbox-box-size\`, \`--kit-comp-checkbox-outline\`, \`--kit-comp-checkbox-outline-width\`, \`--kit-comp-checkbox-selected-container\`, \`--kit-comp-checkbox-selected-mark\`, \`--kit-comp-checkbox-error\`, \`--kit-comp-checkbox-error-mark\`, \`--kit-comp-checkbox-disabled\`, \`--kit-comp-checkbox-disabled-mark\`, \`--kit-comp-checkbox-label\`, \`--kit-comp-checkbox-shape\`, \`--kit-comp-checkbox-gap\`, \`--kit-comp-checkbox-mark-draw-duration\` (0 by default; set it to \`var(--kit-sys-motion-duration-medium)\` to draw the check mark in when a person checks the box, never on load), \`--kit-comp-checkbox-label-*\`, \`--kit-comp-checkbox-description\`, \`--kit-comp-checkbox-description-*\`. Shared: \`--kit-sys-target-min\`, \`--kit-sys-focus-*\`, \`--kit-sys-state-*\`.
 `;
 
 const meta = {
@@ -32,6 +33,17 @@ export const Unchecked: Story = {
     await expect(args.onChange).toHaveBeenCalledWith(true);
     await expect(box).toBeChecked();
   },
+};
+
+/** `--kit-comp-checkbox-mark-draw-duration` above 0: the check mark is drawn when a person checks the box. */
+export const DrawnMark: Story = {
+  decorators: [
+    (Story) => (
+      <div style={{ '--kit-comp-checkbox-mark-draw-duration': 'var(--kit-sys-motion-duration-medium)' } as CSSProperties}>
+        <Story />
+      </div>
+    ),
+  ],
 };
 
 export const Checked: Story = { args: { defaultSelected: true } };

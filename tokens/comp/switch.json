@@ -18,6 +18,8 @@
       "disabled-selected-handle": { "$type": "color", "$value": "{sys.color.surface}" },
       "label": { "$type": "color", "$value": "{sys.color.on-surface}" },
       "shape": { "$type": "dimension", "$value": "{sys.shape.round.switch}" },
+      "toggle-duration": { "$type": "duration", "$value": "0ms", "$description": "Above 0, the handle slides across instead of jumping." },
+      "toggle-easing": { "$type": "cubicBezier", "$value": "cubic-bezier(0.3, 1.5, 0.6, 1)", "$description": "Overshoots a little, then settles." },
       "gap": { "$type": "dimension", "$value": "{sys.space.200}" },
       "label-font": { "$type": "fontFamily", "$value": "{sys.typescale.body-large.font}" },
       "label-size": { "$type": "dimension", "$value": "{sys.typescale.body-large.size}" },

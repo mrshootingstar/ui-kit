@@ -95,6 +95,7 @@ Grid.as	'div'
 HeatGrid.figures	'all'
 IconButton.variant	'standard'
 LargeTopAppBar.headingLevel	1
+LinearProgress.indeterminateStyle	'sweep'
 LinearProgress.percentage	0
 Link.isExternal	false
 Link.newTabLabel	'opens in a new tab'
@@ -112,6 +113,7 @@ MonthGrid.previousLabel	'Previous month'
 NativeSelect.requiredLabel	'required'
 OneTimeCodeField.defaultValue	''
 PageSection.headingLevel	2
+PhoneFrame.device	'iphone'
 RadioGroup.requiredLabel	'required'
 RangeCalendar.nextLabel	'Next month'
 RangeCalendar.previousLabel	'Previous month'

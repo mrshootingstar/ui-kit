@@ -60,6 +60,7 @@ export const componentCss: Record<string, string[]> = {
   Navigation: [fallbacks, mark, own('Menu'), own('Navigation')],
   OneTimeCodeField: [fallbacks, field, own('OneTimeCodeField')],
   PageSection: [fallbacks, own('PageSection')],
+  PhoneFrame: [fallbacks, own('PhoneFrame')],
   PressTarget: [fallbacks, own('PressTarget')],
   RadioGroup: [fallbacks, field, own('RadioGroup')],
   Rating: [fallbacks, field, own('Rating')],

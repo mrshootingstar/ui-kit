@@ -38,6 +38,7 @@ export * from './components/Menu';
 export * from './components/Navigation';
 export * from './components/OneTimeCodeField';
 export * from './components/PageSection';
+export * from './components/PhoneFrame';
 export * from './components/PressTarget';
 export * from './components/RadioGroup';
 export * from './components/Rating';

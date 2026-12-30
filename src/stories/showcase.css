@@ -242,4 +242,48 @@
     font-weight: var(--kit-sys-typescale-label-large-weight);
     transform: translate(-50%, -50%);
   }
+
+  /* Phone frames, given only a width; the screen's content keeps clear of the safe areas. */
+  .kit-showcase__handset {
+    inline-size: min(100%, 17rem);
+  }
+
+  .kit-showcase__handset-pair {
+    inline-size: min(100%, 36rem);
+  }
+
+  .kit-showcase__handsets {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 17rem));
+    gap: var(--kit-sys-space-300);
+    align-items: start;
+  }
+
+  .kit-showcase__handset-screen {
+    display: flex;
+    flex-direction: column;
+    gap: var(--kit-sys-space-200);
+    box-sizing: border-box;
+    block-size: 100%;
+    padding-block: var(--kit-comp-phone-frame-safe-top) var(--kit-comp-phone-frame-safe-bottom);
+    padding-inline: var(--kit-sys-space-200);
+    background-color: var(--kit-sys-color-primary-container);
+    color: var(--kit-sys-color-on-primary-container);
+    font-family: var(--kit-sys-typescale-body-large-font);
+    font-size: var(--kit-sys-typescale-body-large-size);
+  }
+
+  .kit-showcase__handset-screen > * {
+    margin: 0;
+  }
+
+  .kit-showcase__handset-title {
+    font-family: var(--kit-sys-typescale-headline-large-font);
+    font-size: var(--kit-sys-typescale-headline-large-size);
+    font-weight: var(--kit-sys-typescale-headline-large-weight);
+  }
+
+  .kit-showcase__handset-screen > .kit-showcase__handset-end {
+    margin-block-start: auto;
+  }
 }

@@ -1,0 +1,59 @@
+@layer kit {
+  .kit-phone-frame {
+    position: relative;
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-block-size: 0;
+
+    /* Some browsers count the unscaled phone as page width. */
+    overflow: clip;
+    container-type: inline-size;
+  }
+
+  /* Laid out at the phone's real size, then scaled to the frame's width: tan(atan2()) divides one length by another. */
+  .kit-phone-frame__body {
+    position: absolute;
+    top: 0;
+    left: 0;
+    box-sizing: border-box;
+    inline-size: var(--_kit-phone-frame-width);
+    block-size: var(--_kit-phone-frame-height);
+    padding: var(--_kit-phone-frame-bezel);
+    background-color: var(--kit-comp-phone-frame-case);
+    box-shadow: inset 0 0 0 var(--kit-comp-phone-frame-edge-width) var(--kit-comp-phone-frame-edge);
+    transform: scale(tan(atan2(100cqi, var(--_kit-phone-frame-width))));
+    transform-origin: top left;
+  }
+
+  .kit-phone-frame__screen {
+    position: relative;
+    block-size: 100%;
+    overflow: hidden;
+    contain: paint;
+    background-color: var(--kit-comp-phone-frame-screen);
+    color: var(--kit-comp-phone-frame-content);
+  }
+
+  /* The camera and the home bar sit over the screen, as on the phone. */
+  .kit-phone-frame__camera,
+  .kit-phone-frame__home-bar {
+    position: absolute;
+    left: 50%;
+    pointer-events: none;
+    translate: -50% 0;
+  }
+
+  .kit-phone-frame__camera {
+    top: calc(var(--_kit-phone-frame-bezel) + var(--_kit-phone-frame-camera-top));
+    width: var(--_kit-phone-frame-camera-width);
+    height: var(--_kit-phone-frame-camera-height);
+    background-color: var(--kit-comp-phone-frame-case);
+  }
+
+  .kit-phone-frame__home-bar {
+    bottom: calc(var(--_kit-phone-frame-bezel) + var(--_kit-phone-frame-bar-bottom));
+    width: var(--_kit-phone-frame-bar-width);
+    height: var(--_kit-phone-frame-bar-height);
+    background-color: var(--kit-comp-phone-frame-home-bar);
+  }
+}

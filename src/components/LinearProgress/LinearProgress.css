@@ -37,10 +37,40 @@
     animation: kit-linear-progress-sweep var(--kit-comp-linear-progress-period) var(--kit-sys-motion-easing-standard) infinite;
   }
 
+  /* Flow: the same colour at both ends of the picture, so the loop has no seam; the mask softens the bar's ends. */
+  .kit-linear-progress[data-indeterminate-style="flow"] .kit-linear-progress__track {
+    background-color: transparent;
+    mask-image: linear-gradient(to right, transparent, currentcolor 15% 85%, transparent);
+  }
+
+  .kit-linear-progress[data-indeterminate-style="flow"] .kit-linear-progress__indicator {
+    inline-size: 100%;
+    background-image:
+      linear-gradient(
+        to right,
+        var(--kit-comp-linear-progress-flow-start),
+        var(--kit-comp-linear-progress-flow-middle),
+        var(--kit-comp-linear-progress-flow-end),
+        var(--kit-comp-linear-progress-flow-start)
+      );
+    background-size: 300% 100%;
+    animation: kit-linear-progress-flow var(--kit-comp-linear-progress-flow-period) var(--kit-sys-motion-easing-linear) infinite;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .kit-linear-progress[data-indeterminate] .kit-linear-progress__indicator {
       inset-inline-start: calc(50% - var(--kit-comp-linear-progress-indeterminate-width) / 2);
       animation: none;
+    }
+
+    .kit-linear-progress[data-indeterminate-style="flow"] .kit-linear-progress__indicator {
+      inset-inline-start: 0;
+    }
+  }
+
+  @keyframes kit-linear-progress-flow {
+    to {
+      background-position: 150% 0;
     }
   }
 

@@ -1,0 +1,12 @@
+{
+  "comp": {
+    "phone-frame": {
+      "case": { "$type": "color", "$value": "#0b0b0f", "$description": "The phone's body and camera; dark in every mode, as the phone is." },
+      "edge": { "$type": "color", "$value": "#55555f" },
+      "edge-width": { "$type": "dimension", "$value": "{sys.border.thick}" },
+      "screen": { "$type": "color", "$value": "{sys.color.surface}" },
+      "content": { "$type": "color", "$value": "{sys.color.on-surface}" },
+      "home-bar": { "$type": "color", "$value": "{sys.color.on-surface}" }
+    }
+  }
+}
