@@ -11,6 +11,7 @@ const field = own('TextField');
 const spinner = 'internal/Spinner.css';
 const mark = 'internal/Mark.css';
 const placeholder = 'internal/Placeholder.css';
+const onFill = 'internal/OnFill.css';
 
 export const componentCss: Record<string, string[]> = {
   Avatar: [fallbacks, own('Avatar')],
@@ -21,7 +22,7 @@ export const componentCss: Record<string, string[]> = {
   Calendar: [fallbacks, field, mark, spinner, own('IconButton'), own('Calendar')],
   Callout: [fallbacks, own('Callout')],
   Chart: [fallbacks, placeholder, own('Chart')],
-  Card: [fallbacks, mark, own('Card')],
+  Card: [fallbacks, onFill, mark, own('Card')],
   Checkbox: [fallbacks, mark, own('Checkbox')],
   CheckboxGroup: [fallbacks, field, mark, own('Checkbox'), own('CheckboxGroup')],
   Chip: [fallbacks, mark, own('Chip')],
@@ -41,7 +42,7 @@ export const componentCss: Record<string, string[]> = {
   Dialog: [fallbacks, own('Dialog')],
   Disclosure: [fallbacks, mark, own('Disclosure')],
   Divider: [fallbacks, own('Divider')],
-  ExpandableList: [fallbacks, mark, own('List'), own('ExpandableList')],
+  ExpandableList: [fallbacks, onFill, mark, own('List'), own('ExpandableList')],
   Fab: [fallbacks, own('Fab')],
   FileDrop: [fallbacks, spinner, own('Button'), own('FileDrop')],
   Grid: [fallbacks, own('Grid')],
@@ -51,22 +52,22 @@ export const componentCss: Record<string, string[]> = {
   LargeTopAppBar: [fallbacks, own('TopAppBar')],
   LinearProgress: [fallbacks, own('LinearProgress')],
   Link: [fallbacks, mark, own('Link')],
-  List: [fallbacks, own('List')],
-  ListFigure: [fallbacks, own('List')],
+  List: [fallbacks, onFill, own('List')],
+  ListFigure: [fallbacks, onFill, own('List')],
   MediaGrid: [fallbacks, own('MediaGrid')],
   Menu: [fallbacks, mark, own('Menu')],
   MonthGrid: [fallbacks, mark, spinner, own('IconButton'), own('Calendar')],
   NativeSelect: [fallbacks, field, mark, own('Select')],
   Navigation: [fallbacks, mark, own('Menu'), own('Navigation')],
   OneTimeCodeField: [fallbacks, field, own('OneTimeCodeField')],
-  PageSection: [fallbacks, own('PageSection')],
+  PageSection: [fallbacks, onFill, own('PageSection')],
   PhoneFrame: [fallbacks, own('PhoneFrame')],
   PressTarget: [fallbacks, own('PressTarget')],
   RadioGroup: [fallbacks, field, own('RadioGroup')],
   Rating: [fallbacks, field, own('Rating')],
   SearchField: [fallbacks, own('SearchField')],
   Select: [fallbacks, field, mark, own('Select')],
-  SelectableList: [fallbacks, mark, own('Checkbox'), own('List'), own('SelectableList')],
+  SelectableList: [fallbacks, onFill, mark, own('Checkbox'), own('List'), own('SelectableList')],
   Sheet: [fallbacks, own('Sheet')],
   Slider: [fallbacks, own('Slider')],
   Snackbar: [fallbacks, spinner, own('Button'), own('Snackbar')],

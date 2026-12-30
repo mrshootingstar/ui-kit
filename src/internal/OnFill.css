@@ -1,0 +1,87 @@
+/*
+ * Controls without a fill of their own (text and outlined buttons, links, standard and outlined icon
+ * buttons) on a filled surface take the surface's ink, which reads on it. A plain surface inside gives
+ * them back the colours they have outside the fill. :where() adds no weight, so a component's own rule,
+ * such as a status callout's, still wins.
+ */
+@layer kit {
+  .kit-selectable-list-item[data-selected] {
+    --_kit-fill-ink: var(--kit-comp-selectable-list-selected-label);
+  }
+
+  .kit-list-item[data-current] {
+    --_kit-fill-ink: var(--kit-comp-list-current-label);
+  }
+
+  .kit-card:is([data-variant="secondary"], [data-variant="tertiary"], [data-selected]):not([data-disabled]) {
+    --_kit-fill-ink: var(--_kit-card-label);
+  }
+
+  .kit-page-section[data-tone] {
+    --_kit-fill-ink: var(--_kit-page-section-ink);
+  }
+
+  /* The outermost fill remembers the colours from outside it. */
+  :where(
+    .kit-selectable-list-item[data-selected],
+    .kit-list-item[data-current],
+    .kit-card:is([data-variant="secondary"], [data-variant="tertiary"], [data-selected]):not([data-disabled]),
+    .kit-page-section[data-tone]
+  ):not(:where(
+    .kit-selectable-list-item[data-selected],
+    .kit-list-item[data-current],
+    .kit-card:is([data-variant="secondary"], [data-variant="tertiary"], [data-selected]):not([data-disabled]),
+    .kit-page-section[data-tone]
+  ) *) {
+    --_kit-plain-button-text: var(--kit-comp-button-text-label);
+    --_kit-plain-button-outlined: var(--kit-comp-button-outlined-label);
+    --_kit-plain-link: var(--kit-comp-link-label);
+    --_kit-plain-link-current: var(--kit-comp-link-current-label);
+    --_kit-plain-icon-standard: var(--kit-comp-icon-button-standard-icon);
+    --_kit-plain-icon-outlined: var(--kit-comp-icon-button-outlined-icon);
+  }
+
+  :where(
+    .kit-selectable-list-item[data-selected],
+    .kit-list-item[data-current],
+    .kit-card:is([data-variant="secondary"], [data-variant="tertiary"], [data-selected]):not([data-disabled]),
+    .kit-page-section[data-tone]
+  ) > :where(*) {
+    --kit-comp-button-text-label: var(--_kit-fill-ink);
+    --kit-comp-button-outlined-label: var(--_kit-fill-ink);
+    --kit-comp-link-label: var(--_kit-fill-ink);
+    --kit-comp-link-current-label: var(--_kit-fill-ink);
+    --kit-comp-icon-button-standard-icon: var(--_kit-fill-ink);
+    --kit-comp-icon-button-outlined-icon: var(--_kit-fill-ink);
+  }
+
+  :where(
+    .kit-selectable-list-item[data-selected],
+    .kit-list-item[data-current],
+    .kit-card:is([data-variant="secondary"], [data-variant="tertiary"], [data-selected]):not([data-disabled]),
+    .kit-page-section[data-tone]
+  ) :where(
+    .kit-card:not(:is([data-variant="secondary"], [data-variant="tertiary"], [data-selected]):not([data-disabled])),
+    .kit-callout,
+    .kit-disclosure,
+    .kit-code-block,
+    .kit-data-table,
+    .kit-calendar,
+    .kit-event-calendar,
+    .kit-navigation,
+    .kit-top-app-bar,
+    .kit-large-top-app-bar,
+    .kit-bottom-app-bar,
+    .kit-field__container,
+    .kit-search-field__container,
+    .kit-expandable-list-item:not([data-current]) > .kit-expandable-list-item__disclosure[data-expanded],
+    .kit-selectable-list-item:not([data-selected]) > .kit-selectable-list-item__disclosure[data-expanded]
+  ) {
+    --kit-comp-button-text-label: var(--_kit-plain-button-text);
+    --kit-comp-button-outlined-label: var(--_kit-plain-button-outlined);
+    --kit-comp-link-label: var(--_kit-plain-link);
+    --kit-comp-link-current-label: var(--_kit-plain-link-current);
+    --kit-comp-icon-button-standard-icon: var(--_kit-plain-icon-standard);
+    --kit-comp-icon-button-outlined-icon: var(--_kit-plain-icon-outlined);
+  }
+}

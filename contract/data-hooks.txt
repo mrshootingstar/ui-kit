@@ -563,6 +563,14 @@ Navigation styles data-layout
 Navigation styles data-layout="bar"
 Navigation styles data-layout="rail"
 Navigation styles data-pressed
+OnFill styles data-current
+OnFill styles data-disabled
+OnFill styles data-expanded
+OnFill styles data-selected
+OnFill styles data-tone
+OnFill styles data-variant
+OnFill styles data-variant="secondary"
+OnFill styles data-variant="tertiary"
 PageSection emits data-subgrid
 PageSection emits data-subgrid=""
 PageSection emits data-tone

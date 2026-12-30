@@ -3416,3 +3416,37 @@ test('open panels: the space under and beside their content follows the tokens, 
     }
   }
 });
+
+for (const mode of ['light', 'dark'] as const) {
+  for (const contrast of ['standard', 'medium', 'high'] as const) {
+    test(`filled surfaces in ${mode} at ${contrast} contrast: buttons and links reach 4.5:1 and icons 3:1, on the fill and on a plain surface inside it (#231)`, async ({ page }) => {
+      await page.goto(`/iframe.html?id=proofs--filled-surfaces-proof&viewMode=story&globals=mode:${mode};contrast:${contrast}`);
+      await expect(page.getByRole('heading', { level: 1, name: 'Filled surfaces' })).toBeVisible();
+      const seen = await page.locator('[data-proof="filled-surfaces"]').evaluate((root) => {
+        const canvas = document.createElement('canvas').getContext('2d', { willReadFrequently: true })!;
+        const pixel = (color: string) => {
+          canvas.clearRect(0, 0, 1, 1);
+          canvas.fillStyle = color;
+          canvas.fillRect(0, 0, 1, 1);
+          return [...canvas.getImageData(0, 0, 1, 1).data];
+        };
+        const luminance = (color: number[]) => {
+          const [r, g, b] = color.map((value) => (value / 255 <= 0.04045 ? value / 255 / 12.92 : ((value / 255 + 0.055) / 1.055) ** 2.4));
+          return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
+        };
+        return [...root.querySelectorAll('.kit-button, .kit-link, .kit-icon-button')].map((control) => {
+          let ground: Element | null = control;
+          while (ground && pixel(getComputedStyle(ground).backgroundColor)[3]! < 250) ground = ground.parentElement;
+          const pair = [getComputedStyle(control).color, getComputedStyle(ground ?? document.body).backgroundColor].map((color) => luminance(pixel(color)));
+          return {
+            name: `${control.className} ${control.textContent ?? ''} on ${ground?.className}`,
+            ratio: (Math.max(...pair) + 0.05) / (Math.min(...pair) + 0.05),
+            floor: control.matches('.kit-icon-button') ? 3 : 4.5,
+          };
+        });
+      });
+      expect(seen.length).toBeGreaterThan(200);
+      expect([...new Set(seen.filter((each) => each.ratio < each.floor).map((each) => `${each.name}: ${each.ratio.toFixed(2)}`))]).toEqual([]);
+    });
+  }
+}

@@ -2,6 +2,10 @@
 
 All notable changes to this kit. Versions follow semantic versioning.
 
+## 10.20.0
+
+- **Readable buttons and links on filled surfaces** (#231, fix): text and outlined buttons, links (the current one too) and standard and outlined icon buttons now take the surface's own ink on a chosen SelectableList row, a current List or ExpandableList row, a `selected`, `secondary` or `tertiary` Card and a toned PageSection. They kept the primary colour before and fell to between 1.03:1 and 3.66:1; labels now reach 4.5:1 and icons 3:1 in every mode and contrast level. On a plain surface inside a fill, such as a filled Card in a toned section, they keep their usual colours. If you set `--kit-comp-button-text-label` or its siblings on one of these surfaces yourself, set them on the content inside it instead.
+
 ## 10.19.0
 
 A phone frame and four motion effects (#229), and a spacing fix for open panels (#230, consumer-d). The effects are off until you turn them on and hold still under reduced motion; the fix changes how open panels look.

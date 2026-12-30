@@ -3,6 +3,16 @@ import type { CSSProperties } from 'react';
 import tokens from '../tokens/tokens.css?raw';
 import '../tokens/test-presets/round-serif.css';
 import { Button } from '../components/Button';
+import { Callout } from '../components/Callout';
+import { Card } from '../components/Card';
+import { CodeBlock } from '../components/CodeBlock';
+import { Disclosure } from '../components/Disclosure';
+import { ExpandableList, ExpandableListItem } from '../components/ExpandableList';
+import { IconButton } from '../components/IconButton';
+import { Link } from '../components/Link';
+import { List, ListItem } from '../components/List';
+import { PageSection } from '../components/PageSection';
+import { SelectableList } from '../components/SelectableList';
 import { DateField } from '../components/Calendar';
 import { Chip } from '../components/Chip';
 import { ComboBox } from '../components/ComboBox';
@@ -72,6 +82,63 @@ function SquareFields({ globals }: { globals: Record<string, string> }) {
   );
 }
 
+function Controls() {
+  return (
+    <div className="kit-showcase__row" data-proof-controls="">
+      <Button variant="text">Text</Button>
+      <Button variant="outlined">Outlined</Button>
+      <Link href="#link">Link</Link>
+      <Link href="#current" aria-current="page">Current</Link>
+      <IconButton icon={<Icon name="search" />} label="Standard" />
+      <IconButton variant="outlined" icon={<Icon name="search" />} label="Outlined icon" />
+    </div>
+  );
+}
+
+/** The controls straight on a fill, then on each plain surface a fill may hold. */
+function OnFill() {
+  return (
+    <div className="kit-showcase__stack">
+      <Controls />
+      <Card><Controls /></Card>
+      <Callout><Controls /></Callout>
+      <Disclosure title="Details" headingLevel={2} defaultExpanded><Controls /></Disclosure>
+      <CodeBlock code="npm install example-package" label="Example" language="Shell" />
+      <TextField label="Field" trailing={<IconButton icon={<Icon name="close" />} label="Clear" />} />
+      <Card variant="secondary">
+        <Controls />
+        <Card variant="outlined"><Controls /></Card>
+      </Card>
+    </div>
+  );
+}
+
+/** Proof (d): controls without a fill of their own read on every filled surface, and on a plain surface inside one (#231). */
+function FilledSurfaces() {
+  return (
+    <div data-proof="filled-surfaces" className="kit-showcase__stack">
+      <h1>Filled surfaces</h1>
+      <SelectableList label="Chosen" defaultSelectedKeys={['one']} defaultExpandedKeys={['one']}>
+        <SelectableList.Item id="one" textValue="Chosen row">
+          <SelectableList.Summary>Chosen row</SelectableList.Summary>
+          <SelectableList.Panel><OnFill /></SelectableList.Panel>
+        </SelectableList.Item>
+      </SelectableList>
+      <List label="Current">
+        <ListItem label="Current row" current supporting={<Link href="#row">Link</Link>} />
+      </List>
+      <ExpandableList label="Current, open" defaultExpandedKey="one">
+        <ExpandableListItem id="one" label="Current row" current><OnFill /></ExpandableListItem>
+      </ExpandableList>
+      <Card variant="secondary"><OnFill /></Card>
+      <Card variant="tertiary"><OnFill /></Card>
+      <Card action={{ label: 'Choose', isSelected: true, onPress: () => {} }}><OnFill /></Card>
+      <PageSection title="Secondary band" tone="secondary"><OnFill /></PageSection>
+      <PageSection title="Tertiary band" tone="tertiary"><OnFill /></PageSection>
+    </div>
+  );
+}
+
 const meta = {
   title: 'Proofs',
   parameters: { layout: 'padded' },
@@ -82,3 +149,4 @@ export default meta;
 export const WithoutTokens: StoryObj = { name: 'Without tokens', render: () => <Naked /> };
 export const RoundSerifPreset: StoryObj = { name: 'Round serif preset', render: () => <RoundSerif /> };
 export const SquareFieldsProof: StoryObj = { name: 'Square fields', render: (_args, { globals }) => <SquareFields globals={globals as Record<string, string>} /> };
+export const FilledSurfacesProof: StoryObj = { name: 'Filled surfaces', render: () => <FilledSurfaces /> };
