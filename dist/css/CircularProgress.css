@@ -1,0 +1,104 @@
+@layer kit;
+
+/*
+ * The kit's three accessibility fallbacks: the only built-in sizes in core, a documented exception to
+ * the no-literal rule. They take effect only where no token file supplies a value, so a project's
+ * tokens always decide the look.
+ * 1. Target floor: targets stay at least 24px square.
+ * 2. Focus: keyboard focus always draws a visible ring.
+ * 3. Reduced motion: kit animations and transitions stop when the person asks for less motion.
+ */
+/* stylelint-disable unit-disallowed-list, color-no-hex -- the documented fallbacks above */
+@layer kit {
+  @property --kit-sys-target-floor {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 24px;
+  }
+
+  @property --kit-sys-target-min {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 24px;
+  }
+
+  @property --kit-sys-focus-width {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 2px;
+  }
+
+  @property --kit-sys-focus-offset {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 2px;
+  }
+
+  @property --kit-sys-focus-color {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: #000;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :where([class^="kit-"], [class*=" kit-"]),
+    :where([class^="kit-"], [class*=" kit-"])::before,
+    :where([class^="kit-"], [class*=" kit-"])::after {
+      /* Important in a layer: a person's motion setting outranks any styling. */
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+    }
+  }
+}
+/* stylelint-enable unit-disallowed-list, color-no-hex */
+
+@layer kit {
+  .kit-circular-progress {
+    display: inline-flex;
+    flex: none;
+    inline-size: var(--kit-comp-circular-progress-size);
+    block-size: var(--kit-comp-circular-progress-size);
+  }
+
+  .kit-circular-progress__svg {
+    inline-size: 100%;
+    block-size: 100%;
+    transform: rotate(-0.25turn);
+  }
+
+  .kit-circular-progress__track,
+  .kit-circular-progress__indicator {
+    fill: none;
+    stroke-width: var(--kit-comp-circular-progress-width);
+  }
+
+  .kit-circular-progress__track {
+    stroke: var(--kit-comp-circular-progress-track);
+  }
+
+  .kit-circular-progress__indicator {
+    stroke: var(--kit-comp-circular-progress-indicator);
+    transition: stroke-dasharray var(--kit-sys-motion-duration-medium) var(--kit-sys-motion-easing-standard);
+  }
+
+  .kit-circular-progress[data-indeterminate] .kit-circular-progress__svg {
+    animation: kit-circular-progress-spin var(--kit-comp-circular-progress-period) linear infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .kit-circular-progress[data-indeterminate] .kit-circular-progress__svg {
+      animation: none;
+    }
+  }
+
+  @keyframes kit-circular-progress-spin {
+    from {
+      transform: rotate(-0.25turn);
+    }
+
+    to {
+      transform: rotate(0.75turn);
+    }
+  }
+}
